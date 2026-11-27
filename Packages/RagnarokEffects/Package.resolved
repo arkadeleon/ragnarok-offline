@@ -1,0 +1,15 @@
+{
+  "originHash" : "99c21c4652eca36b18bf4b83cf9e2c60c042e09bf632d5601450a453929362df",
+  "pins" : [
+    {
+      "identity" : "ragnarok-lua",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/arkadeleon/ragnarok-lua.git",
+      "state" : {
+        "branch" : "master",
+        "revision" : "a6d151840d8c0610e4cfff19d6fe349dbdebcdb8"
+      }
+    }
+  ],
+  "version" : 3
+}

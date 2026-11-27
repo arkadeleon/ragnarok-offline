@@ -11,6 +11,7 @@ import RagnarokCore
 import RagnarokFileFormats
 import RagnarokRendering
 import RagnarokResources
+import RagnarokScript
 import simd
 import Testing
 @testable import RagnarokEffects
@@ -529,5 +530,36 @@ struct EZ2STRScreenEffectTests {
         #expect(normalMeteor?.animation.str.maxKeyframeIndex == 5)
         #expect(minimalMeteor?.animation.str.maxKeyframeIndex == 2)
         #expect(fallbackAsset?.animation.str.maxKeyframeIndex == 5)
+    }
+
+    @Test("HatEffectTable loads Lua hat effects and spawns looping head-attached EZ2STRScreenEffect")
+    func hatEffectTableLoadsAndSpawns() async {
+        let hatEffectTable = await ResourceManager.testing.hatEffectTable()
+        #expect(!hatEffectTable.entries.isEmpty)
+
+        let firstEntry = hatEffectTable.entries[0]
+        #expect(firstEntry.effectID.rawValue == HatEffectTable.baseEffectID + firstEntry.hatEffectID)
+        #expect(!firstEntry.resourceName.isEmpty)
+
+        let manager = EffectManager(hatEffectTable: hatEffectTable)
+        #expect(manager.supports(firstEntry.effectID))
+        #expect(manager.supportedEffectIDs.contains(firstEntry.effectID))
+
+        let ownerID: EffectTargetID = 42
+        let spawnedID = manager.spawn(
+            EffectSpawnRequest(
+                effectID: firstEntry.effectID,
+                worldPosition: .zero,
+                ownerObjectID: ownerID
+            )
+        )
+        #expect(spawnedID != nil)
+
+        let spawned = manager.activeEffects.first as? EZ2STRScreenEffect
+        #expect(spawned != nil)
+        #expect(spawned?.definition.isHeadEffect == true)
+        #expect(spawned?.definition.isRetained == true)
+        #expect(spawned?.isLooping == true)
+        #expect(spawned?.strPath == firstEntry.resourceName)
     }
 }

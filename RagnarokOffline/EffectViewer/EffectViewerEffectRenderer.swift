@@ -15,6 +15,7 @@ import RagnarokEffects
 import RagnarokRenderAssets
 import RagnarokRendering
 import RagnarokResources
+import RagnarokScript
 import simd
 
 enum EffectViewerPlaybackRate: Double, CaseIterable, Identifiable {
@@ -121,6 +122,7 @@ final class EffectViewerEffectRenderer: Renderer {
     @ObservationIgnored private let primitiveRenderer: EffectPrimitiveBatchRenderer
 
     @ObservationIgnored private var ez2strEffectCatalog: EZ2STREffectCatalog?
+    @ObservationIgnored private var hatEffectTable: HatEffectTable?
     @ObservationIgnored private var manager: EffectManager
     @ObservationIgnored private var tickHistory: [CachedTick] = []
     @ObservationIgnored private var lastRenderTime: TimeInterval?
@@ -132,6 +134,7 @@ final class EffectViewerEffectRenderer: Renderer {
         effectID: EffectID? = nil,
         resourceManager: ResourceManager,
         ez2strEffectCatalog: EZ2STREffectCatalog? = nil,
+        hatEffectTable: HatEffectTable? = nil,
         targetSprite: EffectViewerTargetSprite? = nil
     ) throws {
         self.device = device
@@ -148,7 +151,12 @@ final class EffectViewerEffectRenderer: Renderer {
         self.primitiveRenderer = try EffectPrimitiveBatchRenderer(device: device, configuration: configuration)
 
         self.ez2strEffectCatalog = ez2strEffectCatalog
-        self.manager = EffectManager(assetStore: assetStore, ez2strEffectCatalog: ez2strEffectCatalog)
+        self.hatEffectTable = hatEffectTable
+        self.manager = EffectManager(
+            assetStore: assetStore,
+            ez2strEffectCatalog: ez2strEffectCatalog,
+            hatEffectTable: hatEffectTable
+        )
 
         load(effectID: effectID)
     }
@@ -172,6 +180,11 @@ final class EffectViewerEffectRenderer: Renderer {
     func updateEZ2STREffectCatalog(_ catalog: EZ2STREffectCatalog?) {
         ez2strEffectCatalog = catalog
         manager.ez2strEffectCatalog = catalog
+    }
+
+    func updateHatEffectTable(_ table: HatEffectTable?) {
+        hatEffectTable = table
+        manager.hatEffectTable = table
     }
 
     func togglePlayPause() {
@@ -384,7 +397,11 @@ final class EffectViewerEffectRenderer: Renderer {
 
     private func resetSimulation() {
         manager.removeAll()
-        manager = EffectManager(assetStore: assetStore, ez2strEffectCatalog: ez2strEffectCatalog)
+        manager = EffectManager(
+            assetStore: assetStore,
+            ez2strEffectCatalog: ez2strEffectCatalog,
+            hatEffectTable: hatEffectTable
+        )
         world.resetModifiers()
         tickHistory.removeAll(keepingCapacity: true)
         historyBaseTick = 0

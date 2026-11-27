@@ -7,6 +7,7 @@
 
 import Foundation
 import RagnarokRendering
+import RagnarokScript
 import simd
 
 @MainActor
@@ -38,6 +39,7 @@ public final class EffectManager {
 
     public let assetStore: EffectAssetStore?
     public var ez2strEffectCatalog: EZ2STREffectCatalog?
+    public var hatEffectTable: HatEffectTable?
     public var usesMinimalEffects: Bool
 
     public private(set) var currentTick: Int = 0
@@ -53,10 +55,12 @@ public final class EffectManager {
     public init(
         assetStore: EffectAssetStore? = nil,
         ez2strEffectCatalog: EZ2STREffectCatalog? = nil,
+        hatEffectTable: HatEffectTable? = nil,
         usesMinimalEffects: Bool = false
     ) {
         self.assetStore = assetStore
         self.ez2strEffectCatalog = ez2strEffectCatalog
+        self.hatEffectTable = hatEffectTable
         self.usesMinimalEffects = usesMinimalEffects
     }
 
@@ -73,6 +77,7 @@ public final class EffectManager {
             || ragEffectBuilders[effectID] != nil
             || Self.hasBuiltInDefinition(for: effectID)
             || ez2strEffectCatalog?.entry(for: effectID) != nil
+            || hatEffectTable?.entry(for: effectID) != nil
     }
 
     public var supportedEffectIDs: [EffectID] {
@@ -80,6 +85,7 @@ public final class EffectManager {
             .union(particleEffectBuilders.keys)
             .union(ragEffectBuilders.keys)
             .union(ez2strEffectCatalog?.effectIDs ?? [])
+            .union(hatEffectTable?.effectIDs ?? [])
             .sorted()
     }
 
@@ -248,6 +254,8 @@ public final class EffectManager {
             activeEffects.append(particleEffect)
         } else if let entry = ez2strEffectCatalog?.entry(for: request.effectID) {
             activeEffects.append(EZ2STREffect(id: id, request: request, entry: entry))
+        } else if let entry = hatEffectTable?.entry(for: request.effectID) {
+            activeEffects.append(EZ2STRScreenEffect(id: id, request: request, definition: entry.definition))
         } else if let definition = EZ2STRScreenEffectDefinition.definition(for: request.effectID) {
             activeEffects.append(EZ2STRScreenEffect(id: id, request: request, definition: definition))
             if let ragEffect = RagEffect.makeProcedural(id: id, request: request) {

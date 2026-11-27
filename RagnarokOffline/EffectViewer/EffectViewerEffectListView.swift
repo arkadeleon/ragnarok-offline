@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct EffectViewerEffectListView: View {
-    var effects: [EffectViewerEffect]
+    @Binding var effects: [EffectViewerEffect]
     @Binding var selection: EffectViewerEffect?
 
     @Environment(\.dismiss) private var dismiss
@@ -63,12 +63,12 @@ struct EffectViewerEffectListView: View {
     }
 
     init(
-        effects: [EffectViewerEffect] = EffectViewerEffect.all,
+        effects: Binding<[EffectViewerEffect]> = .constant(EffectViewerEffect.all),
         selection: Binding<EffectViewerEffect?>
     ) {
-        self.effects = effects
+        self._effects = effects
         self._selection = selection
-        self._filteredEffects = State(initialValue: effects)
+        self._filteredEffects = State(initialValue: effects.wrappedValue)
     }
 
     private func scrollToSelectionIfNeeded(using proxy: ScrollViewProxy) {

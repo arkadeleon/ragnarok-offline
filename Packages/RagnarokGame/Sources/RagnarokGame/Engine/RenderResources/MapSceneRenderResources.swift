@@ -11,6 +11,7 @@ import RagnarokEffects
 import RagnarokRenderAssets
 import RagnarokRendering
 import RagnarokResources
+import RagnarokScript
 import simd
 
 @MainActor
@@ -82,9 +83,14 @@ final class MapSceneRenderResources {
         cancelEffectLoads()
         effectAssetLoader = EffectAssetLoader(resourceManager: resourceManager)
         let assetStore = EffectAssetStore(device: device, resourceManager: resourceManager)
-        let ez2strEffectCatalog = await EZ2STREffectCatalog.load(from: resourceManager)
+        async let ez2strEffectCatalog = EZ2STREffectCatalog.load(from: resourceManager)
+        async let hatEffectTable = resourceManager.hatEffectTable()
         effectAssetStore = assetStore
-        effectManager = EffectManager(assetStore: assetStore, ez2strEffectCatalog: ez2strEffectCatalog)
+        effectManager = await EffectManager(
+            assetStore: assetStore,
+            ez2strEffectCatalog: ez2strEffectCatalog,
+            hatEffectTable: hatEffectTable
+        )
         worldEffectResources.removeAll()
         effectResources.removeAll()
         managedEffectIDs.removeAll()

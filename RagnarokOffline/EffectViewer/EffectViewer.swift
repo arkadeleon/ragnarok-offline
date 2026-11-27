@@ -9,6 +9,7 @@ import Metal
 import RagnarokEffects
 import RagnarokRendering
 import RagnarokResources
+import RagnarokScript
 import SwiftUI
 
 struct EffectViewer: View {
@@ -20,6 +21,7 @@ struct EffectViewer: View {
     @State private var selectedEffect: EffectViewerEffect?
     @State private var effects: [EffectViewerEffect] = EffectViewerEffect.all
     @State private var ez2strEffectCatalog: EZ2STREffectCatalog?
+    @State private var hatEffectTable: HatEffectTable?
     @State private var targetSprite: EffectViewerTargetSprite?
     @State private var showsTarget = false
     @State private var renderer: EffectViewerEffectRenderer?
@@ -117,7 +119,7 @@ struct EffectViewer: View {
         .sheet(isPresented: $isPicking) {
             NavigationStack {
                 EffectViewerEffectListView(
-                    effects: effects,
+                    effects: $effects,
                     selection: $selectedEffect
                 )
             }
@@ -126,6 +128,7 @@ struct EffectViewer: View {
         }
         .task {
             async let catalogTask = EZ2STREffectCatalog.load(from: resourceManager)
+            async let hatTableTask = resourceManager.hatEffectTable()
             let device = MTLCreateSystemDefaultDevice()
             async let spriteTask: EffectViewerTargetSprite? = {
                 guard let device else {
@@ -135,9 +138,15 @@ struct EffectViewer: View {
             }()
 
             let loadedCatalog = await catalogTask
+            let loadedHatTable = await hatTableTask
             ez2strEffectCatalog = loadedCatalog
-            effects = EffectViewerEffect.all(ez2strEffectCatalog: loadedCatalog)
+            hatEffectTable = loadedHatTable
+            effects = EffectViewerEffect.all(
+                ez2strEffectCatalog: loadedCatalog,
+                hatEffectTable: loadedHatTable
+            )
             renderer?.updateEZ2STREffectCatalog(loadedCatalog)
+            renderer?.updateHatEffectTable(loadedHatTable)
 
             let loadedSprite = await spriteTask
             targetSprite = loadedSprite
@@ -167,6 +176,7 @@ struct EffectViewer: View {
                     effectID: selectedEffect.effectID,
                     resourceManager: resourceManager,
                     ez2strEffectCatalog: ez2strEffectCatalog,
+                    hatEffectTable: hatEffectTable,
                     targetSprite: targetSprite
                 )
                 newRenderer.showsTarget = showsTarget

@@ -78,6 +78,8 @@ public struct EZ2STRScreenEffectDefinition: Sendable {
     public let headOffsetX: Float
     public let headOffsetYDelta: Float
     public let ignoresRidingHeight: Bool
+    public let adjustsSizeWhenShrinkState: Bool
+    public let adjustsPositionWhenShrinkState: Bool
     public let defaultScale: Float
     public let levelScales: [Int : Float]
     public let defaultRepeatCount: Int
@@ -101,6 +103,8 @@ public struct EZ2STRScreenEffectDefinition: Sendable {
         headOffsetX: Float = 0,
         headOffsetYDelta: Float = 0,
         ignoresRidingHeight: Bool = false,
+        adjustsSizeWhenShrinkState: Bool = false,
+        adjustsPositionWhenShrinkState: Bool = false,
         defaultScale: Float = 1,
         levelScales: [Int : Float] = [:],
         defaultRepeatCount: Int = 0,
@@ -123,6 +127,8 @@ public struct EZ2STRScreenEffectDefinition: Sendable {
         self.headOffsetX = headOffsetX
         self.headOffsetYDelta = headOffsetYDelta
         self.ignoresRidingHeight = ignoresRidingHeight
+        self.adjustsSizeWhenShrinkState = adjustsSizeWhenShrinkState
+        self.adjustsPositionWhenShrinkState = adjustsPositionWhenShrinkState
         self.defaultScale = defaultScale
         self.levelScales = levelScales
         self.defaultRepeatCount = defaultRepeatCount

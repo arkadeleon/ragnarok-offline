@@ -77,6 +77,7 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
         self.renderMode = definition.renderMode
         self.isLooping = definition.isLooping || definition.isHeadEffect
         self.repeatCount = definition.defaultRepeatCount
+        self.fadePulse = definition.adjustsPositionWhenShrinkState
         self.followCamera = definition.followCamera
 
         let initialScale = definition.levelScales[request.level] ?? definition.defaultScale
