@@ -18,6 +18,7 @@ let package = Package(
     dependencies: [
         .package(path: "../BinaryIO"),
         .package(path: "../RagnarokCore"),
+        .package(path: "../RagnarokFileFormats"),
     ],
     targets: [
         .target(
@@ -25,6 +26,7 @@ let package = Package(
             dependencies: [
                 "BinaryIO",
                 "RagnarokCore",
+                "RagnarokFileFormats",
             ],
             resources: [
                 .process("Resources"),

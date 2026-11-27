@@ -7,6 +7,7 @@
 
 import Foundation
 import RagnarokRendering
+import RagnarokResources
 import RagnarokScript
 import simd
 
@@ -38,7 +39,7 @@ public final class EffectManager {
     }
 
     public let assetStore: EffectAssetStore?
-    public var ez2strEffectCatalog: EZ2STREffectCatalog?
+    public var ez2strEffectTable: EZ2STREffectTable?
     public var hatEffectTable: HatEffectTable?
     public var usesMinimalEffects: Bool
 
@@ -54,12 +55,12 @@ public final class EffectManager {
 
     public init(
         assetStore: EffectAssetStore? = nil,
-        ez2strEffectCatalog: EZ2STREffectCatalog? = nil,
+        ez2strEffectTable: EZ2STREffectTable? = nil,
         hatEffectTable: HatEffectTable? = nil,
         usesMinimalEffects: Bool = false
     ) {
         self.assetStore = assetStore
-        self.ez2strEffectCatalog = ez2strEffectCatalog
+        self.ez2strEffectTable = ez2strEffectTable
         self.hatEffectTable = hatEffectTable
         self.usesMinimalEffects = usesMinimalEffects
     }
@@ -76,7 +77,7 @@ public final class EffectManager {
         particleEffectBuilders[effectID] != nil
             || ragEffectBuilders[effectID] != nil
             || Self.hasBuiltInDefinition(for: effectID)
-            || ez2strEffectCatalog?.entry(for: effectID) != nil
+            || ez2strEffectTable?.entry(for: effectID) != nil
             || hatEffectTable?.entry(for: effectID) != nil
     }
 
@@ -84,7 +85,7 @@ public final class EffectManager {
         Set(Self.builtInEffectIDs)
             .union(particleEffectBuilders.keys)
             .union(ragEffectBuilders.keys)
-            .union(ez2strEffectCatalog?.effectIDs ?? [])
+            .union(ez2strEffectTable?.effectIDs ?? [])
             .union(hatEffectTable?.effectIDs ?? [])
             .sorted()
     }
@@ -252,7 +253,7 @@ public final class EffectManager {
             activeEffects.append(builder(id, request))
         } else if let particleEffect = ParticleEffectRegistry.make(id: id, request: request) {
             activeEffects.append(particleEffect)
-        } else if let entry = ez2strEffectCatalog?.entry(for: request.effectID) {
+        } else if let entry = ez2strEffectTable?.entry(for: request.effectID) {
             activeEffects.append(EZ2STREffect(id: id, request: request, entry: entry))
         } else if let entry = hatEffectTable?.entry(for: request.effectID) {
             activeEffects.append(EZ2STRScreenEffect(id: id, request: request, definition: entry.definition))

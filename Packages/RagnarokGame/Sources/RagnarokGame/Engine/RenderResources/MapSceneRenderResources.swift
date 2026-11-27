@@ -83,12 +83,12 @@ final class MapSceneRenderResources {
         cancelEffectLoads()
         effectAssetLoader = EffectAssetLoader(resourceManager: resourceManager)
         let assetStore = EffectAssetStore(device: device, resourceManager: resourceManager)
-        async let ez2strEffectCatalog = EZ2STREffectCatalog.load(from: resourceManager)
+        async let ez2strEffectTable = resourceManager.ez2strEffectTable()
         async let hatEffectTable = resourceManager.hatEffectTable()
         effectAssetStore = assetStore
         effectManager = await EffectManager(
             assetStore: assetStore,
-            ez2strEffectCatalog: ez2strEffectCatalog,
+            ez2strEffectTable: ez2strEffectTable,
             hatEffectTable: hatEffectTable
         )
         worldEffectResources.removeAll()

@@ -7,14 +7,14 @@
 
 import Foundation
 import RagnarokRendering
+import RagnarokResources
 import simd
 
-/// Data-driven STR effect (`ID >= 10000`) ported from `CEZ2STREffectEx` in
-/// `EffectResourceSwitcher.cpp` and `EZ2STREffectEx.cpp`.
+/// Data-driven STR effect (`ID >= 10000`).
 @MainActor
 public final class EZ2STREffect: STREffectRenderable {
     public let id: UUID
-    public let entry: EZ2STREffectCatalog.Entry
+    public let entry: EZ2STREffectTable.Entry
 
     public var effectID: EffectID {
         entry.effectID
@@ -51,7 +51,7 @@ public final class EZ2STREffect: STREffectRenderable {
     public init(
         id: UUID = UUID(),
         request: EffectSpawnRequest,
-        entry: EZ2STREffectCatalog.Entry
+        entry: EZ2STREffectTable.Entry
     ) {
         self.id = id
         self.entry = entry

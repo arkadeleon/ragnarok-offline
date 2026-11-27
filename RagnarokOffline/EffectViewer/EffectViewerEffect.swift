@@ -6,16 +6,17 @@
 //
 
 import RagnarokEffects
+import RagnarokResources
 import RagnarokScript
 
 struct EffectViewerEffect: Identifiable, Hashable {
     static var all: [EffectViewerEffect] {
-        all(ez2strEffectCatalog: nil, hatEffectTable: nil)
+        all(ez2strEffectTable: nil, hatEffectTable: nil)
     }
 
     static func all(
-        ez2strEffectCatalog: EZ2STREffectCatalog?,
-        hatEffectTable: HatEffectTable? = nil
+        ez2strEffectTable: EZ2STREffectTable?,
+        hatEffectTable: HatEffectTable?
     ) -> [EffectViewerEffect] {
         var effectsByID: [EffectID : EffectViewerEffect] = [:]
 
@@ -30,8 +31,8 @@ struct EffectViewerEffect: Identifiable, Hashable {
                 )
             }
         }
-        if let ez2strEffectCatalog {
-            for entry in ez2strEffectCatalog.entries {
+        if let ez2strEffectTable {
+            for entry in ez2strEffectTable.entries {
                 effectsByID[entry.effectID] = EffectViewerEffect(
                     effectID: entry.effectID,
                     customName: entry.displayName

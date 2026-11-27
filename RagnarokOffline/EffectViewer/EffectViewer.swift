@@ -20,7 +20,7 @@ struct EffectViewer: View {
     @State private var isPicking = false
     @State private var selectedEffect: EffectViewerEffect?
     @State private var effects: [EffectViewerEffect] = EffectViewerEffect.all
-    @State private var ez2strEffectCatalog: EZ2STREffectCatalog?
+    @State private var ez2strEffectTable: EZ2STREffectTable?
     @State private var hatEffectTable: HatEffectTable?
     @State private var targetSprite: EffectViewerTargetSprite?
     @State private var showsTarget = false
@@ -127,8 +127,9 @@ struct EffectViewer: View {
             .adaptiveNavigationTransition(sourceID: "effect", in: effectNamespace)
         }
         .task {
-            async let catalogTask = EZ2STREffectCatalog.load(from: resourceManager)
-            async let hatTableTask = resourceManager.hatEffectTable()
+            async let ez2strEffectTableTask = resourceManager.ez2strEffectTable()
+            async let hatEffectTableTask = resourceManager.hatEffectTable()
+
             let device = MTLCreateSystemDefaultDevice()
             async let spriteTask: EffectViewerTargetSprite? = {
                 guard let device else {
@@ -137,20 +138,22 @@ struct EffectViewer: View {
                 return await EffectViewerTargetSprite.loadNovice(device: device, resourceManager: resourceManager)
             }()
 
-            let loadedCatalog = await catalogTask
-            let loadedHatTable = await hatTableTask
-            ez2strEffectCatalog = loadedCatalog
-            hatEffectTable = loadedHatTable
-            effects = EffectViewerEffect.all(
-                ez2strEffectCatalog: loadedCatalog,
-                hatEffectTable: loadedHatTable
-            )
-            renderer?.updateEZ2STREffectCatalog(loadedCatalog)
-            renderer?.updateHatEffectTable(loadedHatTable)
+            let ez2strEffectTable = await ez2strEffectTableTask
+            let hatEffectTable = await hatEffectTableTask
 
-            let loadedSprite = await spriteTask
-            targetSprite = loadedSprite
-            renderer?.targetSprite = loadedSprite
+            self.ez2strEffectTable = ez2strEffectTable
+            self.hatEffectTable = hatEffectTable
+
+            effects = EffectViewerEffect.all(
+                ez2strEffectTable: ez2strEffectTable,
+                hatEffectTable: hatEffectTable
+            )
+            renderer?.updateEZ2STREffectTable(ez2strEffectTable)
+            renderer?.updateHatEffectTable(hatEffectTable)
+
+            let sprite = await spriteTask
+            targetSprite = sprite
+            renderer?.targetSprite = sprite
         }
         .task(id: selectedEffect) {
             loadError = nil
@@ -175,7 +178,7 @@ struct EffectViewer: View {
                     configuration: .default,
                     effectID: selectedEffect.effectID,
                     resourceManager: resourceManager,
-                    ez2strEffectCatalog: ez2strEffectCatalog,
+                    ez2strEffectTable: ez2strEffectTable,
                     hatEffectTable: hatEffectTable,
                     targetSprite: targetSprite
                 )

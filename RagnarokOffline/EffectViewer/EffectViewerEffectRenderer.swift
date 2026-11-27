@@ -121,7 +121,7 @@ final class EffectViewerEffectRenderer: Renderer {
     @ObservationIgnored private let strRenderer: STREffectRenderer
     @ObservationIgnored private let primitiveRenderer: EffectPrimitiveBatchRenderer
 
-    @ObservationIgnored private var ez2strEffectCatalog: EZ2STREffectCatalog?
+    @ObservationIgnored private var ez2strEffectTable: EZ2STREffectTable?
     @ObservationIgnored private var hatEffectTable: HatEffectTable?
     @ObservationIgnored private var manager: EffectManager
     @ObservationIgnored private var tickHistory: [CachedTick] = []
@@ -133,7 +133,7 @@ final class EffectViewerEffectRenderer: Renderer {
         configuration: RenderConfiguration,
         effectID: EffectID? = nil,
         resourceManager: ResourceManager,
-        ez2strEffectCatalog: EZ2STREffectCatalog? = nil,
+        ez2strEffectTable: EZ2STREffectTable? = nil,
         hatEffectTable: HatEffectTable? = nil,
         targetSprite: EffectViewerTargetSprite? = nil
     ) throws {
@@ -150,11 +150,11 @@ final class EffectViewerEffectRenderer: Renderer {
         self.strRenderer = try STREffectRenderer(device: device, configuration: configuration)
         self.primitiveRenderer = try EffectPrimitiveBatchRenderer(device: device, configuration: configuration)
 
-        self.ez2strEffectCatalog = ez2strEffectCatalog
+        self.ez2strEffectTable = ez2strEffectTable
         self.hatEffectTable = hatEffectTable
         self.manager = EffectManager(
             assetStore: assetStore,
-            ez2strEffectCatalog: ez2strEffectCatalog,
+            ez2strEffectTable: ez2strEffectTable,
             hatEffectTable: hatEffectTable
         )
 
@@ -177,9 +177,9 @@ final class EffectViewerEffectRenderer: Renderer {
         spawnEffect(effectID)
     }
 
-    func updateEZ2STREffectCatalog(_ catalog: EZ2STREffectCatalog?) {
-        ez2strEffectCatalog = catalog
-        manager.ez2strEffectCatalog = catalog
+    func updateEZ2STREffectTable(_ table: EZ2STREffectTable?) {
+        ez2strEffectTable = table
+        manager.ez2strEffectTable = table
     }
 
     func updateHatEffectTable(_ table: HatEffectTable?) {
@@ -399,7 +399,7 @@ final class EffectViewerEffectRenderer: Renderer {
         manager.removeAll()
         manager = EffectManager(
             assetStore: assetStore,
-            ez2strEffectCatalog: ez2strEffectCatalog,
+            ez2strEffectTable: ez2strEffectTable,
             hatEffectTable: hatEffectTable
         )
         world.resetModifiers()
