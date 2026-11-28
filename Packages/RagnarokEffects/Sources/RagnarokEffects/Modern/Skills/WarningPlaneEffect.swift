@@ -30,7 +30,7 @@ public final class WarningPlaneEffect: ParticleEffect {
         particle.alpha = 150
         particle.setColor(255, 0, 0)
         particle.sourceBlend = EffectBlendFactor.sourceAlpha.rawValue
-        particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
+        particle.destinationBlend = EffectBlendFactor.one.rawValue
         particle.setTexture("warning_plane.tga")
         planes.append(PlaneState(particle: particle, alphaStep: 2))
 

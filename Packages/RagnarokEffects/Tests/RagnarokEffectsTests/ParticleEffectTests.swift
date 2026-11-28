@@ -194,7 +194,7 @@ struct ParticleEffectTests {
 
     @Test func registryAllBuiltInParticleEffectsSmokeTest() {
         let supportedIDs = ParticleEffectRegistry.supportedEffectIDs
-        #expect(supportedIDs.count == 126)
+        #expect(supportedIDs.count == 161)
 
         for effectID in supportedIDs {
             #expect(EffectManager.hasBuiltInDefinition(for: effectID))
@@ -314,6 +314,87 @@ struct ParticleEffectTests {
                 #expect(vertex.position.x.isFinite)
                 #expect(vertex.position.y.isFinite)
                 #expect(vertex.position.z.isFinite)
+            }
+        }
+    }
+
+    @Test func unregisteredAOEAndWhirlwindEffectsSmokeTest() {
+        let world = RecordingWorldContext()
+        world.targets[1] = EffectTargetState(objectID: 1, worldPosition: .zero, headHeight: 2.0)
+        let context = EffectTickContext(
+            world: world,
+            assets: nil,
+            currentTick: 1,
+            usesMinimalEffects: false,
+            onSpawnChild: { _ in }
+        )
+        let request = EffectSpawnRequest(
+            effectID: .ef_none,
+            worldPosition: .zero,
+            ownerObjectID: 1
+        )
+
+        let effects: [ParticleEffect] = [
+            StormGustEffect(request: request),
+            ElectricEffect(request: request),
+            RotateBgEffect(request: request),
+            SphereWindEffect(request: request),
+            SphereWind2Effect(request: request),
+        ]
+
+        var collector = EffectPrimitiveBatchCollector(fog: Fog(), modelMatrix: matrix_identity_float4x4)
+        for effect in effects {
+            for _ in 0..<30 {
+                effect.tick(context: context)
+            }
+            effect.collectPrimitiveBatches(
+                into: &collector,
+                fog: Fog(),
+                modelMatrix: matrix_identity_float4x4,
+                world: world
+            )
+        }
+
+        #expect(!collector.batches.isEmpty)
+        for batch in collector.batches {
+            for vertex in batch.vertices {
+                #expect(vertex.position.x.isFinite)
+                #expect(vertex.position.y.isFinite)
+                #expect(vertex.position.z.isFinite)
+            }
+        }
+    }
+
+    @Test func particleEffectsOpenedOnFirstTickRemainAlive() {
+        let effectIDs: [EffectID] = [
+            .ef_unk_1099,
+            .ef_unk_1106,
+            .ef_violentquake,
+            .ef_hn_jupitel_thunder_storm,
+        ]
+
+        for effectID in effectIDs {
+            let world = RecordingWorldContext()
+            world.targets[1] = EffectTargetState(objectID: 1, worldPosition: .zero, headHeight: 2.0)
+            world.targets[2] = EffectTargetState(objectID: 2, worldPosition: SIMD3<Float>(-5, 0, -5), headHeight: 2.0)
+            let manager = EffectManager()
+            let request = EffectSpawnRequest(
+                effectID: effectID,
+                worldPosition: .zero,
+                sourceWorldPosition: SIMD3<Float>(-5, 0, -5),
+                ownerObjectID: 1,
+                targetObjectID: 1,
+                sourceObjectID: 2
+            )
+
+            let spawnedID = manager.spawn(request)
+            #expect(spawnedID != nil)
+            #expect(manager.activeEffects.count == 1)
+
+            manager.stepOneTick(world: world)
+            #expect(manager.activeEffects.count == 1, "\(effectID) should stay alive after first tick open")
+            if let effect = manager.activeEffects.first as? ParticleEffect {
+                #expect(effect.frame == 1)
             }
         }
     }

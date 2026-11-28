@@ -101,7 +101,7 @@ open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
     }
 
     public var isAlive: Bool {
-        !isStopped && evaluateIsAlive()
+        !isStopped && (!hasOpened || evaluateIsAlive())
     }
 
     open func evaluateIsAlive() -> Bool {
