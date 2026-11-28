@@ -21,6 +21,8 @@ public final class STRParticle {
     public var alpha: Float = 1.0
     public var life: Float = 1.0
     public var isLooping: Bool = false
+    public var holdLastFrame: Bool = false
+    public var delayMilliseconds: Int = 0
     public var renderMode: STREffectRenderMode = .screen
 
     public private(set) var playbackState = STREffectPlaybackState()
@@ -44,6 +46,11 @@ public final class STRParticle {
             return
         }
 
+        if delayMilliseconds > 0 {
+            delayMilliseconds -= 16
+            return
+        }
+
         if loadedAsset == nil, let assets {
             if let asset = assets.strAsset(atPath: strPath, usesMinimalEffects: usesMinimalEffects) {
                 loadedAsset = asset
@@ -60,6 +67,8 @@ public final class STRParticle {
         let str = asset.animation.str
         if playbackState.step(str: str) {
             currentFrame = playbackState.makeFrame(for: str)
+        } else if holdLastFrame {
+            return
         } else if isLooping {
             playbackState.reset(for: str)
             if playbackState.step(str: str) {

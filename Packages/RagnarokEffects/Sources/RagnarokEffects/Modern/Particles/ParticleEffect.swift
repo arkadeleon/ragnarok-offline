@@ -43,6 +43,9 @@ open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
     /// Effect-space position (`1 GAT cell = 5.0`, Y-down, Z-inverted).
     public var position: SIMD3<Float>
 
+    /// Effect-space source position synced from `sourceObjectID` or `spawnRequest.sourceWorldPosition`.
+    public var sourcePosition: SIMD3<Float>
+
     /// Effect-space direction vector.
     public var direction: SIMD3<Float>
 
@@ -79,6 +82,7 @@ open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
         self.attachmentKey = request.attachmentKey
         self.spawnRequest = request
         self.position = request.effectPosition
+        self.sourcePosition = request.sourceEffectPosition ?? request.effectPosition
         self.direction = request.direction.map(EffectSpace.toEffectVector) ?? .zero
         if request.level != 0 {
             self.effectLevel = request.level
@@ -143,6 +147,7 @@ open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
 
         if !hasOpened {
             syncOwnerState(world: context.world)
+            syncSourcePosition(world: context.world)
             hasOpened = true
             open(context: context)
         } else {
@@ -199,6 +204,15 @@ open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
             world: world,
             assets: lastAssets
         )
+    }
+
+    public func syncSourcePosition(world: any EffectWorldContext) {
+        guard let sourceObjectID else {
+            return
+        }
+        if let state = world.targetState(for: sourceObjectID) {
+            sourcePosition = state.effectPosition
+        }
     }
 
     private func syncOwnerState(world: any EffectWorldContext) {

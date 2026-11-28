@@ -194,7 +194,7 @@ struct ParticleEffectTests {
 
     @Test func registryAllBuiltInParticleEffectsSmokeTest() {
         let supportedIDs = ParticleEffectRegistry.supportedEffectIDs
-        #expect(supportedIDs.count == 86)
+        #expect(supportedIDs.count == 126)
 
         for effectID in supportedIDs {
             #expect(EffectManager.hasBuiltInDefinition(for: effectID))
@@ -205,12 +205,19 @@ struct ParticleEffectTests {
                 worldPosition: .zero,
                 headHeight: 2.0
             )
+            world.targets[2] = EffectTargetState(
+                objectID: 2,
+                worldPosition: SIMD3<Float>(-5, 0, -5),
+                headHeight: 2.0
+            )
             let manager = EffectManager()
             let request = EffectSpawnRequest(
                 effectID: effectID,
                 worldPosition: .zero,
+                sourceWorldPosition: SIMD3<Float>(-5, 0, -5),
                 ownerObjectID: 1,
-                targetObjectID: 1
+                targetObjectID: 1,
+                sourceObjectID: 2
             )
             let spawnedID = manager.spawn(request)
             #expect(spawnedID != nil, "Failed to spawn \(effectID)")
@@ -228,6 +235,86 @@ struct ParticleEffectTests {
                 }
             }
             _ = manager.collectSTRPayloads(fog: Fog(), world: world)
+        }
+    }
+
+    @Test func particleMathAnglesAndViewOffsetRoundTrip() {
+        #expect(abs(ParticleMath.directionAngle(dx: 1, dz: 0) - 0) < 0.01)
+        #expect(abs(ParticleMath.directionAngle(dx: 0, dz: 1) - 90) < 0.01)
+        #expect(abs(ParticleMath.directionAngle(dx: -1, dz: 0) - 180) < 0.01)
+        #expect(abs(ParticleMath.directionAngle(dx: 0, dz: -1) - 270) < 0.01)
+
+        let viewOffset = SIMD3<Float>(3.0, -10.0, 2.5)
+        let effectOffset = ParticleMath.viewOffsetToEffectOffset(
+            viewOffset,
+            cameraYawDegrees: 35,
+            cameraPitchDegrees: 45
+        )
+        let roundTrip = ParticleMath.effectDeltaToViewSpace(
+            effectOffset,
+            cameraYawDegrees: 35,
+            cameraPitchDegrees: 45
+        )
+        #expect(abs(roundTrip.x - viewOffset.x) < 0.001)
+        #expect(abs(roundTrip.y - viewOffset.y) < 0.001)
+        #expect(abs(roundTrip.z - viewOffset.z) < 0.001)
+
+        let angleRight = ParticleMath.screenAngle(
+            from: .zero,
+            to: SIMD3<Float>(10, 0, 0),
+            cameraYawDegrees: 0,
+            cameraPitchDegrees: 0
+        )
+        #expect(abs(angleRight - 0) < 0.01)
+    }
+
+    @Test func strParticleDelayAndUnregisteredProjectileSmokeTest() {
+        let particle = STRParticle(position: .zero)
+        particle.load("test.str")
+        particle.delayMilliseconds = 32
+        particle.process(assets: nil, usesMinimalEffects: false)
+        #expect(particle.delayMilliseconds == 16)
+        particle.process(assets: nil, usesMinimalEffects: false)
+        #expect(particle.delayMilliseconds == 0)
+
+        let world = RecordingWorldContext()
+        world.targets[1] = EffectTargetState(objectID: 1, worldPosition: .zero, headHeight: 2.0)
+        world.targets[2] = EffectTargetState(objectID: 2, worldPosition: SIMD3<Float>(-5, 0, -5), headHeight: 2.0)
+
+        let context = EffectTickContext(
+            world: world,
+            assets: nil,
+            currentTick: 1,
+            usesMinimalEffects: false,
+            onSpawnChild: { _ in }
+        )
+
+        let arrowRequest = EffectSpawnRequest(
+            effectID: .ef_none,
+            worldPosition: .zero,
+            sourceWorldPosition: SIMD3<Float>(-5, 0, -5),
+            ownerObjectID: 1,
+            sourceObjectID: 2
+        )
+        let arrow = ArrowEffect(request: arrowRequest)
+        for _ in 0..<20 {
+            arrow.tick(context: context)
+        }
+        #expect(arrow.sourcePosition == EffectSpace.toEffectPosition(SIMD3<Float>(-5, 0, -5)))
+
+        let volcano = VolcanoEffect(request: arrowRequest)
+        for _ in 0..<20 {
+            volcano.tick(context: context)
+        }
+        var collector = EffectPrimitiveBatchCollector(fog: Fog(), modelMatrix: matrix_identity_float4x4)
+        arrow.collectPrimitiveBatches(into: &collector, fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
+        volcano.collectPrimitiveBatches(into: &collector, fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
+        for batch in collector.batches {
+            for vertex in batch.vertices {
+                #expect(vertex.position.x.isFinite)
+                #expect(vertex.position.y.isFinite)
+                #expect(vertex.position.z.isFinite)
+            }
         }
     }
 
