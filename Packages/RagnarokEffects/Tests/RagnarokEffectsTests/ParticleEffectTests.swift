@@ -194,7 +194,7 @@ struct ParticleEffectTests {
 
     @Test func registryAllBuiltInParticleEffectsSmokeTest() {
         let supportedIDs = ParticleEffectRegistry.supportedEffectIDs
-        #expect(supportedIDs.count == 161)
+        #expect(supportedIDs.count == 195)
 
         for effectID in supportedIDs {
             #expect(EffectManager.hasBuiltInDefinition(for: effectID))
@@ -397,6 +397,63 @@ struct ParticleEffectTests {
                 #expect(effect.frame == 1)
             }
         }
+    }
+
+    @Test func dynamicStateParticleEffectsControlAPIs() {
+        let world = RecordingWorldContext()
+        world.targets[1] = EffectTargetState(objectID: 1, worldPosition: .zero, headHeight: 2.0)
+        let context = EffectTickContext(
+            world: world,
+            assets: nil,
+            currentTick: 1,
+            usesMinimalEffects: false,
+            onSpawnChild: { _ in }
+        )
+
+        let energyOrb = EnergyOrbEffect(request: EffectSpawnRequest(effectID: .ef_chookgi, worldPosition: .zero, ownerObjectID: 1))
+        energyOrb.tick(context: context)
+        #expect(energyOrb.count == 0)
+        energyOrb.setCount(5)
+        #expect(energyOrb.count == 5)
+        energyOrb.tick(context: context)
+
+        let coins = RichsCoinEffect(request: EffectSpawnRequest(effectID: .ef_rl_b_trap, worldPosition: .zero, ownerObjectID: 1))
+        coins.setCoinCount(7)
+        coins.tick(context: context)
+
+        let tetra = TetraBallEffect(request: EffectSpawnRequest(effectID: .ef_tetra_vortex_ball_1, worldPosition: .zero, ownerObjectID: 1))
+        tetra.tick(context: context)
+        #expect(tetra.activeCount == 1)
+        tetra.addBall(effectID: .ef_tetra_vortex_ball_2, at: 1)
+        #expect(tetra.activeCount == 2)
+        tetra.moveFirst(to: 2)
+        tetra.removeBall(at: 1)
+        #expect(tetra.activeCount == 1)
+
+        let servant = ServantWeaponNewEffect(request: EffectSpawnRequest(effectID: .ef_dk_servantweapon, worldPosition: .zero, ownerObjectID: 1))
+        servant.tick(context: context)
+        servant.addWeapon()
+        servant.addWeapon()
+        #expect(servant.weaponCount == 2)
+        servant.shoot(.phantom)
+        #expect(servant.weaponCount == 1)
+
+        let abyss = FromTheAbyssEffect(request: EffectSpawnRequest(effectID: .ef_unk_2109, worldPosition: .zero, ownerObjectID: 1))
+        abyss.tick(context: context)
+        abyss.setLevel(3)
+        #expect(abyss.level == 3)
+        abyss.setLevel(1)
+        #expect(abyss.level == 1)
+
+        let talisman = TalismanMarkEffect(request: EffectSpawnRequest(effectID: .ef_unk_2355, worldPosition: .zero, ownerObjectID: 1, level: 4))
+        talisman.tick(context: context)
+        talisman.playEnd()
+        talisman.tick(context: context)
+
+        var collector = EffectPrimitiveBatchCollector(fog: Fog(), modelMatrix: matrix_identity_float4x4)
+        energyOrb.collectPrimitiveBatches(into: &collector, fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
+        coins.collectPrimitiveBatches(into: &collector, fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
+        #expect(!collector.batches.isEmpty)
     }
 
     @Test func mapEffectScriptSpawnsAndConfiguresWorldEffects() async throws {
