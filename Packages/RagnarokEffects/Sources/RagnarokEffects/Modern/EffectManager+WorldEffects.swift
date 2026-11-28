@@ -14,12 +14,9 @@ extension EffectManager {
     private static let mapScriptManagedEffectIDs: Set<EffectID> = [
         .ef_emitter,
         .ef_animated_emitter,
-        .ef_new_rangedattack,
-    ]
-
-    private static let deferredMapScriptEffectIDs: Set<EffectID> = [
         .ef_magic_floor,
         .ef_evils_paw,
+        .ef_new_rangedattack,
         .ef_wind_effect,
     ]
 
@@ -38,10 +35,6 @@ extension EffectManager {
 
         for worldEffect in worldEffects {
             let effectID = EffectID(rawValue: worldEffect.effectID)
-            if Self.deferredMapScriptEffectIDs.contains(effectID) {
-                continue
-            }
-
             let isScriptManaged = Self.mapScriptManagedEffectIDs.contains(effectID)
                 || (otherEffectIDs.contains(effectID) && supports(effectID))
 
@@ -98,6 +91,60 @@ extension EffectManager {
             }
         }
 
+        if let magicFloors = indexedEffects[.ef_magic_floor] {
+            for info in script.magicFloors {
+                guard magicFloors.indices.contains(info.index),
+                      let effect = magicFloors[info.index] as? MagicFloorEffect else {
+                    continue
+                }
+                if let areaSize = info.areaSize {
+                    effect.areaSize = areaSize
+                }
+                if let scaleParameter = info.scaleParameter {
+                    effect.scaleParameter = scaleParameter
+                }
+                if let baseAngle = info.baseAngle {
+                    effect.baseAngle = baseAngle
+                }
+                if let rotationParameter = info.rotationParameter {
+                    effect.rotationParameter = rotationParameter
+                }
+                if let baseAlpha = info.baseAlpha {
+                    effect.baseAlpha = baseAlpha
+                }
+                if let fadeAlpha = info.fadeAlpha {
+                    effect.fadeAlpha = fadeAlpha
+                }
+                for (slotIndex, height) in info.heights where effect.heights.indices.contains(slotIndex) {
+                    effect.heights[slotIndex] = height
+                }
+                if info.resetsParticles {
+                    effect.resetParticles()
+                }
+            }
+        }
+
+        if let evilsPaws = indexedEffects[.ef_evils_paw] {
+            for info in script.evilsPaws {
+                guard evilsPaws.indices.contains(info.index),
+                      let effect = evilsPaws[info.index] as? EvilsPawEffect else {
+                    continue
+                }
+                if let offset = info.offset {
+                    effect.offset = offset
+                }
+                if let size = info.size {
+                    effect.size = size
+                }
+                if let frameDelay = info.frameDelay {
+                    effect.frameDelay = frameDelay
+                }
+                if info.resetsParticles {
+                    effect.resetParticles()
+                }
+            }
+        }
+
         if let ez2strs = indexedEffects[.ef_new_rangedattack] {
             for info in script.ez2strs {
                 guard ez2strs.indices.contains(info.index),
@@ -115,6 +162,57 @@ extension EffectManager {
                 }
                 if let alpha = info.alpha {
                     effect.setAlpha(alpha)
+                }
+            }
+        }
+
+        if let windEffects = indexedEffects[.ef_wind_effect] {
+            for info in script.windEffects {
+                guard windEffects.indices.contains(info.index),
+                      let effect = windEffects[info.index] as? WindEffect else {
+                    continue
+                }
+                if let rawPosition = info.position {
+                    effect.position = convertScriptPosition(rawPosition, mapWidth: mapWidth, mapHeight: mapHeight)
+                }
+                if let ringCount = info.ringCount {
+                    effect.ringCount = ringCount
+                }
+                if let color = info.color {
+                    effect.red = color.x
+                    effect.green = color.y
+                    effect.blue = color.z
+                    effect.maxAlpha = color.w
+                }
+                if let particleScale = info.particleScale {
+                    effect.particleScale = particleScale
+                }
+                if let width = info.width {
+                    effect.width = width
+                }
+                if let height = info.height {
+                    effect.height = height
+                }
+                if let angleSpeed = info.angleSpeed {
+                    effect.angleSpeed = angleSpeed
+                }
+                if let arcLength = info.arcLength {
+                    effect.arcLength = arcLength
+                }
+                if let rotation = info.rotation {
+                    effect.rotation = rotation
+                }
+                if let sourceBlend = info.sourceBlend {
+                    effect.sourceBlend = sourceBlend
+                }
+                if let destinationBlend = info.destinationBlend {
+                    effect.destinationBlend = destinationBlend
+                }
+                if let texturePath = info.texturePath, !texturePath.isEmpty {
+                    effect.texturePath = texturePath
+                }
+                if info.resetsParticles {
+                    effect.resetParticles()
                 }
             }
         }
@@ -169,16 +267,7 @@ extension EffectManager {
             emitter.acceleration = acceleration
         }
         if let rawPosition = info.position {
-            if mapWidth > 0 && mapHeight > 0 {
-                let worldPosition = SIMD3<Float>(
-                    rawPosition.x * EffectSpace.effectToWorldScale + Float(mapWidth),
-                    -rawPosition.y * EffectSpace.effectToWorldScale,
-                    -(rawPosition.z * EffectSpace.effectToWorldScale + Float(mapHeight))
-                )
-                emitter.position = EffectSpace.toEffectPosition(worldPosition)
-            } else {
-                emitter.position = rawPosition
-            }
+            emitter.position = convertScriptPosition(rawPosition, mapWidth: mapWidth, mapHeight: mapHeight)
         }
         if let spread = info.spread {
             emitter.spread = spread
@@ -243,5 +332,21 @@ extension EffectManager {
         if info.resetsParticles {
             emitter.resetParticles()
         }
+    }
+
+    private func convertScriptPosition(
+        _ rawPosition: SIMD3<Float>,
+        mapWidth: Int,
+        mapHeight: Int
+    ) -> SIMD3<Float> {
+        if mapWidth > 0 && mapHeight > 0 {
+            let worldPosition = SIMD3<Float>(
+                rawPosition.x * EffectSpace.effectToWorldScale + Float(mapWidth),
+                -rawPosition.y * EffectSpace.effectToWorldScale,
+                -(rawPosition.z * EffectSpace.effectToWorldScale + Float(mapHeight))
+            )
+            return EffectSpace.toEffectPosition(worldPosition)
+        }
+        return rawPosition
     }
 }

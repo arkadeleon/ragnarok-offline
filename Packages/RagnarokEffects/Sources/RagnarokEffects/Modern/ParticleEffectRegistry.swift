@@ -11,9 +11,21 @@ import Foundation
 public enum ParticleEffectRegistry {
     private static let effectTypes: [EffectID : ParticleEffect.Type] = {
         var table: [EffectID : ParticleEffect.Type] = [
-            // Core emitters
+            // Core emitters & map script effects
             .ef_emitter: EmitterEffect.self,
             .ef_animated_emitter: AnimatedEmitterEffect.self,
+            .ef_magic_floor: MagicFloorEffect.self,
+            .ef_evils_paw: EvilsPawEffect.self,
+            .ef_wind_effect: WindEffect.self,
+
+            // Atmosphere & ground effects
+            .ef_smoke: SmokeEffect.self,
+            .ef_cherryblossom: CherryBlossomEffect.self,
+            .ef_mapchain: MapChainEffect.self,
+            .ef_ra_unlimit: CommonFloorEffect.self,
+            .ef_power_of_gaia: RectUpEffect.self,
+            .ef_warning_plane: WarningPlaneEffect.self,
+            .ef_unk_1146: CloudEffect.self,
 
             // Range & utility effects
             .ef_kg_kagehumi: SquareRangeEffect.self,

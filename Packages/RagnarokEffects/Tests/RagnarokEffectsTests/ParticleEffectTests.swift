@@ -194,7 +194,7 @@ struct ParticleEffectTests {
 
     @Test func registryAllBuiltInParticleEffectsSmokeTest() {
         let supportedIDs = ParticleEffectRegistry.supportedEffectIDs
-        #expect(supportedIDs.count == 46)
+        #expect(supportedIDs.count == 56)
 
         for effectID in supportedIDs {
             #expect(EffectManager.hasBuiltInDefinition(for: effectID))
@@ -253,13 +253,98 @@ struct ParticleEffectTests {
 
         #expect(remaining.count == 1)
         #expect(remaining[0].effectID == EffectID.ef_torch.rawValue)
-        #expect(manager.activeEffects.count == 1)
+        #expect(manager.activeEffects.count == 4)
 
-        let emitter = try #require(manager.activeEffects.first as? EmitterEffect)
+        let emitter = try #require(manager.activeEffects.compactMap { $0 as? EmitterEffect }.first)
         #expect(emitter.count == 30)
         #expect(emitter.texturePath == "smoke2.bmp")
         #expect(emitter.particleSpeed == 9)
         #expect(emitter.sourceBlend == 10)
         #expect(emitter.destinationBlend == 2)
+
+        #expect(manager.activeEffects.contains { $0 is MagicFloorEffect })
+        #expect(manager.activeEffects.contains { $0 is EvilsPawEffect })
+        #expect(manager.activeEffects.contains { $0 is WindEffect })
+    }
+
+    @Test func mapEffectScriptConfiguresMagicFloorEvilsPawAndWindEffects() throws {
+        let script = MapEffectScript(
+            version: 2,
+            magicFloors: [
+                MapEffectScript.MagicFloorInfo(
+                    index: 0,
+                    scaleParameter: 24.0,
+                    baseAngle: 45.0,
+                    baseAlpha: 180.0,
+                    resetsParticles: true
+                ),
+            ],
+            evilsPaws: [
+                MapEffectScript.EvilsPawInfo(
+                    index: 0,
+                    offset: SIMD3<Float>(1, -25, 2),
+                    size: 64,
+                    frameDelay: 3,
+                    resetsParticles: true
+                ),
+            ],
+            windEffects: [
+                MapEffectScript.WindEffectInfo(
+                    index: 0,
+                    ringCount: 3,
+                    color: SIMD4<UInt8>(120, 180, 240, 160),
+                    particleScale: 15.0,
+                    width: 1.5,
+                    height: 40.0,
+                    angleSpeed: 4.0,
+                    arcLength: 180,
+                    rotation: SIMD3<Float>(10, 0, 20),
+                    sourceBlend: 5,
+                    destinationBlend: 7,
+                    texturePath: "effect\\cloud11.tga",
+                    resetsParticles: true
+                ),
+            ]
+        )
+
+        let manager = EffectManager()
+        let world = RecordingWorldContext()
+        let worldEffects: [WorldEffect] = [
+            WorldEffect(effectID: EffectID.ef_magic_floor.rawValue, position: [10, 0, -10]),
+            WorldEffect(effectID: EffectID.ef_evils_paw.rawValue, position: [12, 0, -12]),
+            WorldEffect(effectID: EffectID.ef_wind_effect.rawValue, position: [14, 0, -14]),
+        ]
+
+        let remaining = manager.spawnWorldEffects(
+            worldEffects,
+            mapEffectScript: script,
+            mapWidth: 100,
+            mapHeight: 100
+        )
+        #expect(remaining.isEmpty)
+
+        let magicFloor = try #require(manager.activeEffects.compactMap { $0 as? MagicFloorEffect }.first)
+        #expect(magicFloor.scaleParameter == 24.0)
+        #expect(magicFloor.baseAngle == 45.0)
+        #expect(magicFloor.baseAlpha == 180.0)
+
+        let evilsPaw = try #require(manager.activeEffects.compactMap { $0 as? EvilsPawEffect }.first)
+        #expect(evilsPaw.offset == SIMD3<Float>(1, -25, 2))
+        #expect(evilsPaw.size == 64)
+        #expect(evilsPaw.frameDelay == 3)
+
+        let wind = try #require(manager.activeEffects.compactMap { $0 as? WindEffect }.first)
+        #expect(wind.ringCount == 3)
+        #expect(wind.red == 120 && wind.green == 180 && wind.blue == 240 && wind.maxAlpha == 160)
+        #expect(wind.particleScale == 15.0)
+        #expect(wind.width == 1.5)
+        #expect(wind.height == 40.0)
+
+        for _ in 0..<10 {
+            manager.stepOneTick(world: world)
+        }
+        let payloads = manager.collectPrimitivePayloads(fog: Fog(), world: world)
+        #expect(!payloads.isEmpty)
+        #expect(payloads.allSatisfy { !$0.vertices.isEmpty })
     }
 }

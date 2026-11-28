@@ -55,8 +55,7 @@ private struct EffectViewerProgressRow: View {
                         renderer?.seek(toTick: Int(newValue.rounded()))
                     }
                 ),
-                in: Double(minTick)...Double(sliderUpperBound),
-                step: 1
+                in: Double(minTick)...Double(sliderUpperBound)
             ) { editing in
                 if editing {
                     renderer?.pause()
