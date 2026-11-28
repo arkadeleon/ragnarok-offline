@@ -35,6 +35,44 @@ public enum ParticleEffectRegistry {
 
             // Character particle bundles
             .ef_kr_chop_chop: ChopChopClawMarksEffect.self,
+
+            // Level auras
+            .ef_level99: Level99Effect.self,
+            .ef_level99_orb1: Level99Orb1Effect.self,
+            .ef_level99_orb2: Level99Orb2Effect.self,
+            .ef_level150: Level150Effect.self,
+            .ef_level150_sub: Level150SubEffect.self,
+            .ef_level160: Level150Effect.self,
+            .ef_level160_sub: Level150SubEffect.self,
+            .ef_level185: Level150Effect.self,
+            .ef_level185_sub: Level150SubEffect.self,
+            .ef_level4th: Level150Effect.self,
+            .ef_level4th_sub: Level150SubEffect.self,
+
+            // Heal & spirit absorption
+            .ef_heal: HealEffect.self,
+            .ef_heal2: HealEffect.self,
+            .ef_heal3: HealEffect.self,
+            .ef_heal4: HealEffect.self,
+            .ef_absorbspirits: HealEffect.self,
+            .ef_unk_1113: HealEffect.self,
+            .ef_unk_1143: HealEffect.self,
+            .ef_unk_1144: HealEffect.self,
+
+            // Drop item & random option beacons
+            .ef_dropitem_pink: DropItemEffect.self,
+            .ef_dropitem_yellow: DropItemEffect.self,
+            .ef_dropitem_purple: DropItemEffect.self,
+            .ef_dropitem_blue: DropItemEffect.self,
+            .ef_dropitem_green: DropItemEffect.self,
+            .ef_dropitem_red: DropItemEffect.self,
+            .ef_unk_1187: RandomOptEffect.self,
+            .ef_unk_1188: RandomOptEffect.self,
+            .ef_unk_1191: RandomOptEffect.self,
+
+            // Footprints
+            .ef_unk_2411: FootprintEffect.self,
+            .ef_unk_2412: FootprintStrEffect.self,
         ]
 
         // Sprite effects (39 IDs)

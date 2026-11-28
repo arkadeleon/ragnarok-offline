@@ -9,10 +9,10 @@ import Foundation
 import RagnarokRenderAssets
 import RagnarokRendering
 import RagnarokResources
-import RagnarokScript
 import simd
 import Testing
 @testable import RagnarokEffects
+@testable import RagnarokScript
 
 @MainActor
 private final class EventTestParticleEffect: ParticleEffect {
@@ -194,7 +194,7 @@ struct ParticleEffectTests {
 
     @Test func registryAllBuiltInParticleEffectsSmokeTest() {
         let supportedIDs = ParticleEffectRegistry.supportedEffectIDs
-        #expect(supportedIDs.count == 56)
+        #expect(supportedIDs.count == 86)
 
         for effectID in supportedIDs {
             #expect(EffectManager.hasBuiltInDefinition(for: effectID))
