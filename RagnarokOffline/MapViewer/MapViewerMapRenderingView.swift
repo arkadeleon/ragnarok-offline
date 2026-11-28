@@ -115,7 +115,7 @@ struct MapViewerMapRenderingView: View {
         }
     }
 
-    private func loadRenderer() async throws -> RSWFilePreviewRenderer {
+    private func loadRenderer() async throws -> MapViewerMapRenderer {
         let world = try await resourceManager.world(mapName: "\(map.name).rsw")
         let worldAssetLoader = WorldAssetLoader()
         let worldAsset = try await worldAssetLoader.load(
@@ -126,7 +126,7 @@ struct MapViewerMapRenderingView: View {
         let mapEffectScript = await resourceManager.mapEffectScript(forMapName: map.name)
 
         let device = MTLCreateSystemDefaultDevice()!
-        let renderer = try RSWFilePreviewRenderer(
+        let renderer = try MapViewerMapRenderer(
             device: device,
             configuration: .default,
             worldAsset: worldAsset,
