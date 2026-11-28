@@ -56,6 +56,12 @@ open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
     public var emissionStopped: Bool = false
     public var forceRender: Bool = false
     public var headAttached: Bool = false
+    public var areaSize: Float = 0
+    public var scaleParameter: Float = 0
+    public var baseAngle: Double = 0
+    public var rotationParameter: Float = 0
+    public var baseAlpha: Double = 0
+    public var fadeAlpha: Double = 0
     public var heights: [Float] = Array(repeating: 0, count: 21)
     public var events: [ParticleEffectEvent] = []
 
@@ -102,6 +108,9 @@ open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
     }
 
     open func close() {
+    }
+
+    open func resetParticles() {
     }
 
     open func onProcess(context: EffectTickContext) {

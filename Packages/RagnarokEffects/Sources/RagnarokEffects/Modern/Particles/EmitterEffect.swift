@@ -39,6 +39,7 @@ open class EmitterEffect: ParticleEffect {
     public var particleSpeed: Float = 1.0
     public var depthTest: Bool = true
     public var usesWorldOrientation: Bool = false
+    public var rotation: SIMD3<Float> = .zero
     public var fixedAlpha: Bool = false
     public var duration: Int = -1
 
@@ -62,6 +63,35 @@ open class EmitterEffect: ParticleEffect {
 
     open override func close() {
         particles.removeAll()
+    }
+
+    public func setCount(_ newCount: Int) {
+        let clamped = max(0, newCount)
+        guard count != clamped else {
+            return
+        }
+        count = clamped
+        if !particles.isEmpty {
+            particles = (0..<clamped).map { _ in
+                let particle = Particle(position: position)
+                particle.active = false
+                return particle
+            }
+        }
+    }
+
+    open override func resetParticles() {
+        if fixedAlpha && rateMin == 0 && rateMax == 0 {
+            for particle in particles {
+                initParticle(particle)
+                particle.alpha = alpha
+            }
+            return
+        }
+        for particle in particles where particle.active {
+            initParticle(particle)
+            particle.alpha = alpha
+        }
     }
 
     open func initParticle(_ particle: Particle) {
@@ -90,24 +120,18 @@ open class EmitterEffect: ParticleEffect {
     }
 
     open func updateParticle(_ particle: Particle, world: any EffectWorldContext) {
-        let totalLifeFrames = max(1, Int((particle.life * 60.0).rounded()))
         if !fixedAlpha {
-            let maxAlpha = Float(alpha)
-            if particle.elapsedFrames < 60 {
-                let ratio = Float(particle.elapsedFrames) / 60.0
-                particle.alpha = UInt8(clamping: Int(maxAlpha * ratio))
-            } else if totalLifeFrames - particle.elapsedFrames < 60 {
-                let remaining = max(0, totalLifeFrames - particle.elapsedFrames)
-                let ratio = Float(remaining) / 60.0
-                particle.alpha = UInt8(clamping: Int(maxAlpha * ratio))
+            let fade = timeScale * 255.0
+            let currentAlpha = Float(particle.alpha)
+            if particle.life * 60.0 - Float(particle.elapsedFrames) < 60.0 {
+                particle.alpha = UInt8(clamping: Int(currentAlpha - fade))
             } else {
-                particle.alpha = alpha
+                particle.alpha = UInt8(clamping: Int(currentAlpha + fade))
             }
         }
 
-        let dt = timeScale * particleSpeed
-        particle.velocity += particle.acceleration * dt
-        particle.position += particle.velocity * dt
+        particle.position += particle.velocity * (particleSpeed * timeScale)
+        particle.velocity += particle.acceleration * timeScale
 
         let scaleMatrix = ParticleMath.makeScaleMatrix(
             particle.scale * particle.width,
@@ -116,14 +140,14 @@ open class EmitterEffect: ParticleEffect {
         )
 
         if usesWorldOrientation {
-            let rotX = EffectSpace.rotationX(radians: particle.angleX)
-            let rotY = EffectSpace.rotationY(radians: particle.angleY)
-            let rotZ = EffectSpace.rotationZ(radians: particle.angleZ)
+            let rotX = EffectSpace.rotationX(radians: rotation.x * EffectSpace.clientPi / 180.0)
+            let rotY = EffectSpace.rotationY(radians: rotation.y * EffectSpace.clientPi / 180.0)
+            let rotZ = EffectSpace.rotationZ(radians: rotation.z * EffectSpace.clientPi / 180.0)
             let translate = ParticleMath.makeTranslationMatrix(particle.position)
             particle.transform = translate * rotZ * rotY * rotX * scaleMatrix
         } else {
             let pitchRadians = world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
-            let rotX = EffectSpace.rotationX(radians: pitchRadians)
+            let rotX = EffectSpace.rotationX(radians: -pitchRadians)
             particle.transform = rotX * scaleMatrix
         }
     }

@@ -2364,7 +2364,7 @@ extension EffectID {
     public static let ef_tempering = EffectID(rawValue: 2340)
     public static let ef_blast_forge = EffectID(rawValue: 2341)
     public static let ef_blast_forge_hit = EffectID(rawValue: 2342)
-    public static let ef_unk_2343 = EffectID(rawValue: 2343)
+    public static let ef_wind_effect = EffectID(rawValue: 2343)
     public static let ef_unk_2344 = EffectID(rawValue: 2344)
     public static let ef_unk_2345 = EffectID(rawValue: 2345)
     public static let ef_pok_94 = EffectID(rawValue: 2346)
@@ -4851,7 +4851,7 @@ extension EffectID {
         case 2340: "ef_tempering"
         case 2341: "ef_blast_forge"
         case 2342: "ef_blast_forge_hit"
-        case 2343: "ef_unk_2343"
+        case 2343: "ef_wind_effect"
         case 2344: "ef_unk_2344"
         case 2345: "ef_unk_2345"
         case 2346: "ef_pok_94"

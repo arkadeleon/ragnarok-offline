@@ -2353,7 +2353,7 @@ extension EffectID {
         case .ef_tempering: return 2340
         case .ef_blast_forge: return 2341
         case .ef_blast_forge_hit: return 2342
-        case .ef_unk_2343: return 2343
+        case .ef_wind_effect: return 2343
         case .ef_unk_2344: return 2344
         case .ef_unk_2345: return 2345
         case .ef_pok_94: return 99999999

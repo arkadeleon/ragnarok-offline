@@ -8,19 +8,65 @@
 import Foundation
 import Metal
 import RagnarokCore
+import RagnarokEffects
 import RagnarokRenderAssets
 import RagnarokRendering
+import RagnarokResources
+import RagnarokScript
 import simd
 
+@MainActor
+private final class RSWFilePreviewEffectWorldContext: EffectWorldContext {
+    var cameraWorldPosition: SIMD3<Float> = .zero
+    var cameraYawDegrees: Float = 0
+    var cameraPitchDegrees: Float = 90
+
+    func terrainHeight(atEffectX x: Float, effectZ z: Float) -> Float {
+        0
+    }
+
+    func targetState(for targetID: EffectTargetID) -> EffectTargetState? {
+        nil
+    }
+
+    func isWithinRange(ofEffectPosition position: SIMD3<Float>, maxDistance: Float) -> Bool {
+        true
+    }
+
+    func playSound(named name: String, atWorldPosition position: SIMD3<Float>?, delay: TimeInterval) {
+    }
+
+    func shakeCamera(amplitude: Float, duration: TimeInterval, frequency: Float) {
+    }
+
+    func applyTargetModifier(_ modifier: EffectTargetModifier, to targetID: EffectTargetID) {
+    }
+
+    func spawnChildEffect(_ request: EffectSpawnRequest) {
+    }
+}
+
+@MainActor
 public class RSWFilePreviewRenderer: Renderer {
+    private enum RenderPayload {
+        case world(WorldRenderer.RenderPayload)
+        case strEffect(STREffectRenderer.RenderPayload)
+        case primitiveEffect(EffectPrimitiveBatchRenderer.RenderPayload)
+    }
+
     public let device: any MTLDevice
     public let configuration: RenderConfiguration
 
-    private let renderQueue = RenderQueue<WorldRenderer.RenderPayload>()
+    private let renderQueue = RenderQueue<RenderPayload>()
     private let worldRenderer: WorldRenderer
     private let worldResource: WorldRenderResource
     private let groundAsset: GroundRenderAsset
     private let fog: Fog
+
+    private let strEffectRenderer: STREffectRenderer?
+    private let primitiveBatchRenderer: EffectPrimitiveBatchRenderer?
+    private let effectManager: EffectManager?
+    private let effectWorldContext: RSWFilePreviewEffectWorldContext?
 
     public let camera: OrbitalCamera
 
@@ -28,7 +74,13 @@ public class RSWFilePreviewRenderer: Renderer {
     private var lastCamera: RenderCamera?
     private var lastBounds: CGRect = .zero
 
-    public init(device: any MTLDevice, configuration: RenderConfiguration, worldAsset: WorldAsset) throws {
+    public init(
+        device: any MTLDevice,
+        configuration: RenderConfiguration,
+        worldAsset: WorldAsset,
+        resourceManager: ResourceManager? = nil,
+        mapEffectScript: MapEffectScript? = nil
+    ) throws {
         self.device = device
         self.configuration = configuration
 
@@ -36,6 +88,26 @@ public class RSWFilePreviewRenderer: Renderer {
         worldResource = WorldRenderResource(device: device, asset: worldAsset)
         groundAsset = worldAsset.ground
         fog = Fog()
+
+        if let resourceManager {
+            let assetStore = EffectAssetStore(device: device, resourceManager: resourceManager)
+            let manager = EffectManager(assetStore: assetStore)
+            manager.spawnWorldEffects(
+                worldAsset.effects,
+                mapEffectScript: mapEffectScript,
+                mapWidth: worldAsset.ground.width / 2,
+                mapHeight: worldAsset.ground.height / 2
+            )
+            self.effectManager = manager
+            self.effectWorldContext = RSWFilePreviewEffectWorldContext()
+            self.strEffectRenderer = try STREffectRenderer(device: device, configuration: configuration)
+            self.primitiveBatchRenderer = try EffectPrimitiveBatchRenderer(device: device, configuration: configuration)
+        } else {
+            self.effectManager = nil
+            self.effectWorldContext = nil
+            self.strEffectRenderer = nil
+            self.primitiveBatchRenderer = nil
+        }
 
         let defaultDistance = -groundAsset.altitude / 5 + 200
         camera = OrbitalCamera(distance: defaultDistance)
@@ -55,6 +127,17 @@ public class RSWFilePreviewRenderer: Renderer {
     public func makeCamera(atTime time: TimeInterval, viewport: MTLViewport) -> RenderCamera {
         camera.update(atTime: time)
         camera.update(size: viewport.size)
+
+        if let effectWorldContext {
+            let inverseView = camera.viewMatrix.inverse
+            effectWorldContext.cameraWorldPosition = [
+                inverseView.columns.3.x,
+                inverseView.columns.3.y,
+                inverseView.columns.3.z,
+            ]
+            effectWorldContext.cameraYawDegrees = degrees(camera.azimuth)
+            effectWorldContext.cameraPitchDegrees = degrees(camera.elevation)
+        }
 
         return RenderCamera(
             viewMatrix: camera.viewMatrix,
@@ -88,8 +171,29 @@ public class RSWFilePreviewRenderer: Renderer {
             fog: fog,
             modelMatrix: modelMatrix,
             includeWater: true,
-            into: renderQueue
+            into: renderQueue,
+            transform: RenderPayload.world
         )
+
+        if let effectManager, let effectWorldContext, let strEffectRenderer, let primitiveBatchRenderer {
+            effectManager.update(atTime: frame.time, world: effectWorldContext)
+
+            for payload in effectManager.collectSTRPayloads(fog: fog, modelMatrix: modelMatrix, world: effectWorldContext) {
+                strEffectRenderer.submit(
+                    payload: payload,
+                    into: renderQueue,
+                    transformPayload: RenderPayload.strEffect
+                )
+            }
+
+            for payload in effectManager.collectPrimitivePayloads(fog: fog, modelMatrix: modelMatrix, world: effectWorldContext) {
+                primitiveBatchRenderer.submit(
+                    payload: payload,
+                    into: renderQueue,
+                    transformPayload: RenderPayload.primitiveEffect
+                )
+            }
+        }
 
         for view in frame.views {
             renderCommandEncoder.setViewport(view.viewport)
@@ -101,11 +205,27 @@ public class RSWFilePreviewRenderer: Renderer {
 
             for bucket in RenderPassBucket.allCases {
                 for item in renderQueue.items(in: bucket) {
-                    worldRenderer.render(
-                        payload: item.payload,
-                        camera: view.camera,
-                        renderCommandEncoder: renderCommandEncoder
-                    )
+                    switch item.payload {
+                    case .world(let payload):
+                        worldRenderer.render(
+                            payload: payload,
+                            camera: view.camera,
+                            renderCommandEncoder: renderCommandEncoder
+                        )
+                    case .strEffect(let payload):
+                        strEffectRenderer?.render(
+                            payload: payload,
+                            camera: view.camera,
+                            renderCommandEncoder: renderCommandEncoder
+                        )
+                    case .primitiveEffect(let payload):
+                        primitiveBatchRenderer?.render(
+                            payload: payload,
+                            viewport: view.viewport,
+                            camera: view.camera,
+                            renderCommandEncoder: renderCommandEncoder
+                        )
+                    }
                 }
             }
         }

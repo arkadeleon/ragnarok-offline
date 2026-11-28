@@ -858,6 +858,12 @@ extension MapScene: EffectWorldContext {
         )
     }
 
+    public func isWithinRange(ofEffectPosition position: SIMD3<Float>, maxDistance: Float) -> Bool {
+        let playerEffectPosition = EffectSpace.toEffectPosition(world.player.worldPosition)
+        let delta = position - playerEffectPosition
+        return simd_length_squared(delta) <= maxDistance * maxDistance
+    }
+
     public func playSound(named name: String, atWorldPosition position: SIMD3<Float>?, delay: TimeInterval) {
         let source = position.map { GameAudio.Source(position: $0, range: .infinity) }
         audioPlayer.playSoundEffect(named: name, from: source, afterDelay: delay)

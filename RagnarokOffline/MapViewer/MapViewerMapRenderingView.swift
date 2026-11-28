@@ -7,6 +7,7 @@
 
 import RagnarokRenderAssets
 import RagnarokResources
+import RagnarokScript
 import SwiftUI
 
 #if os(visionOS)
@@ -122,9 +123,16 @@ struct MapViewerMapRenderingView: View {
             resourceManager: resourceManager,
             progress: progress
         )
+        let mapEffectScript = await resourceManager.mapEffectScript(forMapName: map.name)
 
         let device = MTLCreateSystemDefaultDevice()!
-        let renderer = try RSWFilePreviewRenderer(device: device, configuration: .default, worldAsset: worldAsset)
+        let renderer = try RSWFilePreviewRenderer(
+            device: device,
+            configuration: .default,
+            worldAsset: worldAsset,
+            resourceManager: resourceManager,
+            mapEffectScript: mapEffectScript
+        )
         return renderer
     }
 }

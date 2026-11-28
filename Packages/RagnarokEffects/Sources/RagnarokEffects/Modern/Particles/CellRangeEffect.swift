@@ -79,7 +79,7 @@ public final class CellRangeEffect: ParticleEffect {
         particle.position = SIMD3<Float>(cellX, cellY, cellZ)
 
         let pitchRadians = world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
-        let rotation = EffectSpace.rotationX(radians: pitchRadians + EffectSpace.clientPi)
+        let rotation = EffectSpace.rotationX(radians: -pitchRadians + EffectSpace.clientPi)
         let scale = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
         particle.transform = rotation * scale
     }

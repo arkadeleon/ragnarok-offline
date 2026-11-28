@@ -109,13 +109,25 @@ final class MapSceneRenderResources {
         effectManager.collectPrimitivePayloads(fog: fog, world: world)
     }
 
-    func loadWorldEffects(_ effects: [WorldEffect]) async {
+    func loadWorldEffects(
+        _ effects: [WorldEffect],
+        mapEffectScript: MapEffectScript?,
+        mapWidth: Int,
+        mapHeight: Int
+    ) async {
+        let remainingEffects = effectManager.spawnWorldEffects(
+            effects,
+            mapEffectScript: mapEffectScript,
+            mapWidth: mapWidth,
+            mapHeight: mapHeight
+        )
+
         guard let effectAssetLoader else {
             return
         }
 
         var resources: [EffectRenderResourceGroup] = []
-        for effect in effects {
+        for effect in remainingEffects {
             let effectID = EffectID(rawValue: effect.effectID)
             let definitions = EffectTable.definitions(for: effectID)
             do {
@@ -285,7 +297,9 @@ extension MapSceneRenderResources: MapSceneObserver {
         spriteAssetStore?.removeAll()
         spriteDrawables.removeAll()
         cancelEffectLoads()
-        effectManager.removeAll()
+        for instanceID in managedEffectIDs {
+            effectManager.removeEffect(instanceID: instanceID)
+        }
         effectResources.removeAll()
         managedEffectIDs.removeAll()
     }

@@ -6,7 +6,10 @@
 //
 
 import Foundation
+import RagnarokRenderAssets
 import RagnarokRendering
+import RagnarokResources
+import RagnarokScript
 import simd
 import Testing
 @testable import RagnarokEffects
@@ -226,5 +229,37 @@ struct ParticleEffectTests {
             }
             _ = manager.collectSTRPayloads(fog: Fog(), world: world)
         }
+    }
+
+    @Test func mapEffectScriptSpawnsAndConfiguresWorldEffects() async throws {
+        let script = await ResourceManager.testing.mapEffectScript(forMapName: "harboro1.rsw")
+        #expect(!script.isEmpty)
+
+        let manager = EffectManager()
+        let worldEffects: [WorldEffect] = [
+            WorldEffect(effectID: EffectID.ef_emitter.rawValue, position: [10, 0, -10]),
+            WorldEffect(effectID: EffectID.ef_magic_floor.rawValue, position: [16, 0, -16]),
+            WorldEffect(effectID: EffectID.ef_evils_paw.rawValue, position: [18, 0, -18]),
+            WorldEffect(effectID: EffectID.ef_wind_effect.rawValue, position: [20, 0, -20]),
+            WorldEffect(effectID: EffectID.ef_torch.rawValue, position: [22, 0, -22]),
+        ]
+
+        let remaining = manager.spawnWorldEffects(
+            worldEffects,
+            mapEffectScript: script,
+            mapWidth: 200,
+            mapHeight: 180
+        )
+
+        #expect(remaining.count == 1)
+        #expect(remaining[0].effectID == EffectID.ef_torch.rawValue)
+        #expect(manager.activeEffects.count == 1)
+
+        let emitter = try #require(manager.activeEffects.first as? EmitterEffect)
+        #expect(emitter.count == 30)
+        #expect(emitter.texturePath == "smoke2.bmp")
+        #expect(emitter.particleSpeed == 9)
+        #expect(emitter.sourceBlend == 10)
+        #expect(emitter.destinationBlend == 2)
     }
 }

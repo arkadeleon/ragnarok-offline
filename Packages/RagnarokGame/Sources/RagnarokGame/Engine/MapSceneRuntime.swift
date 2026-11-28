@@ -44,6 +44,8 @@ final class MapSceneRuntime {
             progress: progress
         )
 
+        let mapEffectScript = await scene.resourceManager.mapEffectScript(forMapName: scene.mapName)
+
         renderResources.loadWorld(worldAsset)
 
         renderResources.prepareSprites(shadowmap: GroundShadowmap(gnd: world.gnd))
@@ -51,7 +53,12 @@ final class MapSceneRuntime {
         await renderResources.prepareEffects(resourceManager: scene.resourceManager) { [audioPlayer = scene.audioPlayer] soundName, delay in
             audioPlayer.playSoundEffect(named: soundName, afterDelay: delay)
         }
-        await renderResources.loadWorldEffects(worldAsset.effects)
+        await renderResources.loadWorldEffects(
+            worldAsset.effects,
+            mapEffectScript: mapEffectScript,
+            mapWidth: Int(world.gnd.width),
+            mapHeight: Int(world.gnd.height)
+        )
 
         await scene.load(world: world)
     }

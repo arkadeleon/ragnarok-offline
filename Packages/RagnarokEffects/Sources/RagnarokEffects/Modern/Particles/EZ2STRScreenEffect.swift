@@ -16,7 +16,7 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
     public let effectID: EffectID
 
     public let definition: EZ2STRScreenEffectDefinition
-    public let strPath: String
+    public private(set) var strPath: String
 
     public let ownerObjectID: EffectTargetID?
     public let targetObjectID: EffectTargetID?
@@ -116,6 +116,23 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
 
     public func setAlpha(_ alpha: Float) {
         transform.alpha = alpha
+    }
+
+    public func setResourcePath(_ path: String) {
+        strPath = path
+        loadedAsset = nil
+        currentFrame = nil
+        playbackState = STREffectPlaybackState()
+    }
+
+    public func setRenderFlags(_ flags: UInt32) {
+        if (flags & 0x200) != 0 {
+            renderMode = .screen
+        } else if (flags & 0x8) != 0 {
+            renderMode = .ground
+        } else {
+            renderMode = .billboard
+        }
     }
 
     public func setWindowOffset(_ offset: SIMD3<Float>, attachToWindow: Bool, windowID: Int = -1) {
