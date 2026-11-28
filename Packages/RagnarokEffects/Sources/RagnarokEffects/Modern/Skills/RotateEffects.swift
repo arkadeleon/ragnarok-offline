@@ -303,6 +303,9 @@ struct RotatingCloudRing {
         }
 
         let texture = assets?.texture(atPath: "effect\\cloud11.tga")
+        if assets != nil && texture == nil {
+            return
+        }
         let renderState = EffectPrimitiveRenderState(
             srcBlend: .sourceAlpha,
             dstBlend: EffectBlendFactor(d3dBlend: destinationBlend),

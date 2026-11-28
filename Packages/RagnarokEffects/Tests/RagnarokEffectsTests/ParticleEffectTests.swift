@@ -194,7 +194,7 @@ struct ParticleEffectTests {
 
     @Test func registryAllBuiltInParticleEffectsSmokeTest() {
         let supportedIDs = ParticleEffectRegistry.supportedEffectIDs
-        #expect(supportedIDs.count == 195)
+        #expect(supportedIDs.count == 215)
 
         for effectID in supportedIDs {
             #expect(EffectManager.hasBuiltInDefinition(for: effectID))
@@ -454,6 +454,76 @@ struct ParticleEffectTests {
         energyOrb.collectPrimitiveBatches(into: &collector, fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
         coins.collectPrimitiveBatches(into: &collector, fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
         #expect(!collector.batches.isEmpty)
+    }
+
+    @Test func unregisteredClassicAndFieldEffectsSmokeTest() {
+        let world = RecordingWorldContext()
+        world.targets[1] = EffectTargetState(objectID: 1, worldPosition: .zero, headHeight: 2.0)
+        let context = EffectTickContext(
+            world: world,
+            assets: nil,
+            currentTick: 1,
+            usesMinimalEffects: false,
+            onSpawnChild: { _ in }
+        )
+        let request = EffectSpawnRequest(effectID: .ef_none, worldPosition: .zero, ownerObjectID: 1)
+
+        let effects: [ParticleEffect] = [
+            BashEffect(request: request),
+            MagnumBreakEffect(request: request),
+            HitLineEffect(request: request),
+            RedLineEffect(request: request),
+            GlassWallEffect(request: request),
+            HealSpEffect(request: request),
+            StealEffect(request: request),
+            PokJukEffect(request: request),
+            FlowerCastingEffect(request: request),
+            SaintCastingEffect(request: request),
+            FortuneKissEffect(request: request),
+            RichManKimEffect(request: request),
+            MapMagicZoneEffect(request: request),
+            MappillarEffect(request: request),
+            RainbowEffect(request: request),
+            StarEffect(request: request),
+        ]
+
+        var collector = EffectPrimitiveBatchCollector(fog: Fog(), modelMatrix: matrix_identity_float4x4)
+        for effect in effects {
+            for _ in 0..<20 {
+                effect.tick(context: context)
+            }
+            effect.collectPrimitiveBatches(into: &collector, fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
+        }
+
+        #expect(!collector.batches.isEmpty)
+        for batch in collector.batches {
+            for vertex in batch.vertices {
+                #expect(vertex.position.x.isFinite)
+                #expect(vertex.position.y.isFinite)
+                #expect(vertex.position.z.isFinite)
+            }
+        }
+
+        let machine = AMachineEffect(request: EffectSpawnRequest(effectID: .ef_a_machine, worldPosition: .zero, ownerObjectID: 1))
+        machine.tick(context: context)
+        machine.playAttack()
+        #expect(machine.state == 1)
+
+        let cane = CaneOfEvilEyeEffect(request: EffectSpawnRequest(effectID: .ef_unk_2307, worldPosition: .zero, ownerObjectID: 1))
+        cane.tick(context: context)
+        cane.finish()
+        cane.tick(context: context)
+
+        let cube = CurseOfCubeEffect(request: EffectSpawnRequest(effectID: .ef_npc_curse_of_red_cube, worldPosition: .zero, ownerObjectID: 1))
+        cube.tick(context: context)
+        cube.restartWithShock()
+        cube.tick(context: context)
+
+        let switcher = EffectResourceSwitcher(request: EffectSpawnRequest(effectID: .ef_unk_2472, worldPosition: .zero, ownerObjectID: 1))
+        switcher.setNames(source: "loop.str", target: "end.str")
+        switcher.startSwitch()
+        #expect(switcher.isSwitching)
+        switcher.tick(context: context)
     }
 
     @Test func mapEffectScriptSpawnsAndConfiguresWorldEffects() async throws {

@@ -49,7 +49,7 @@ public struct EffectAssetLoader: Sendable {
             }
             return .`3D`(effect, animation: animation)
         case .cylinder(let definition):
-            let effect = CylinderEffect(definition: definition)
+            let effect = LegacyCylinderEffect(definition: definition)
             let texturePath = ResourcePath.effectDirectory.appending(subpath: definition.textureName)
             let image = try await resourceManager.image(at: texturePath)
             return .cylinder(effect, textureImage: image.cgImage.unpremultiplyingAlpha() ?? image.cgImage)

@@ -188,6 +188,28 @@ public enum ParticleEffectRegistry {
             .ef_eternal_slash_count: EternalSlashCountEffect.self,
             .ef_unk_2109: FromTheAbyssEffect.self,
             .ef_unk_2355: TalismanMarkEffect.self,
+
+            // Remaining combat, fullscreen & resource-switcher effects
+            .ef_fallen_angel: FallenAngelEffect.self,
+            .ef_thunder_plazma_blast: JupitelThunderHitEffect.self,
+            .ef_floral_flare_road: FloralFlareRoadEffect.self,
+            .ef_a_machine: AMachineEffect.self,
+            .ef_dancing_knife: DancingKnifeEffect.self,
+            .ef_unk_1851: CompetentiaEffect.self,
+            .ef_shc_shadow_exceed: ShadowExceedNewEffect.self,
+            .ef_shadow_exceed: ShadowExceedEffect.self,
+            .ef_petitio: PetitioEffect.self,
+            .ef_pneumaticus_procella: PneumaticusProcellaEffect.self,
+            .ef_eternal_slash: EternalSlashAttackEffect.self,
+            .ef_second_faith_hit: RandomHitEffect.self,
+            .ef_second_judgement: RandomHitEffect.self,
+            .ef_unk_2077: CylinderEffect.self,
+            .ef_frostbite_screen: FullScreenEffect.self,
+            .ef_npc_curse_of_red_cube: CurseOfCubeEffect.self,
+            .ef_npc_curse_of_blue_cube: CurseOfCubeEffect.self,
+            .ef_unk_2307: CaneOfEvilEyeEffect.self,
+            .ef_unk_2472: EffectResourceSwitcher.self,
+            .ef_unk_2473: EffectResourceSwitcher.self,
         ]
 
         // Sprite effects (39 IDs)

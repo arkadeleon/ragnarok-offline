@@ -24,8 +24,8 @@ public final class CylinderEffectRenderResource {
         public var rotationMatrix: simd_float4x4
     }
 
-    public let effect: CylinderEffect
-    public let instance: CylinderEffect.Instance
+    public let effect: LegacyCylinderEffect
+    public let instance: LegacyCylinderEffect.Instance
     public let vertices: [CylinderEffectVertex]
     public let texture: (any MTLTexture)?
     public let duration: TimeInterval
@@ -40,8 +40,8 @@ public final class CylinderEffectRenderResource {
 
     public init(
         device: any MTLDevice,
-        effect: CylinderEffect,
-        instance: CylinderEffect.Instance,
+        effect: LegacyCylinderEffect,
+        instance: LegacyCylinderEffect.Instance,
         textureImage: CGImage,
         duration: TimeInterval? = nil
     ) {

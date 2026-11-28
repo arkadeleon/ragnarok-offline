@@ -42,6 +42,9 @@ public final class EvilLandEffect: ParticleEffect {
     ) {
         let texture = assets?.texture(atPath: baseTexturePath)
             ?? assets?.texture(atPath: alphaTexturePath)
+        if assets != nil && texture == nil {
+            return
+        }
         let renderState = EffectPrimitiveRenderState(
             srcBlend: .sourceAlpha,
             dstBlend: .oneMinusSourceAlpha,

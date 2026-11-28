@@ -68,6 +68,9 @@ public final class SphereWindEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         let texture = assets?.texture(atPath: texturePath)
+        if assets != nil && texture == nil {
+            return
+        }
         for band in bands {
             band.render(
                 at: position,
@@ -141,6 +144,9 @@ public final class SphereWind2Effect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         let texture = assets?.texture(atPath: "effect\\fire_ivy.bmp")
+        if assets != nil && texture == nil {
+            return
+        }
         for band in bands where band.elapsedFrames >= 0 && band.alpha > 0 {
             band.render(
                 at: position,

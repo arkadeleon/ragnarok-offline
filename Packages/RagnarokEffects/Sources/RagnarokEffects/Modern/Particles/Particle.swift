@@ -148,6 +148,9 @@ public final class Particle {
         )
 
         let texture = texturePath.isEmpty ? nil : assets?.texture(atPath: texturePath)
+        if !texturePath.isEmpty && assets != nil && texture == nil {
+            return
+        }
         let renderState = EffectPrimitiveRenderState(
             srcBlend: EffectBlendFactor(d3dBlend: sourceBlend),
             dstBlend: EffectBlendFactor(d3dBlend: destinationBlend),

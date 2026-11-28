@@ -77,6 +77,9 @@ public final class ElectricEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         let texture = assets?.texture(atPath: "effect\\elec1.tga")
+        if assets != nil && texture == nil {
+            return
+        }
         let renderState = EffectPrimitiveRenderState(
             srcBlend: .sourceAlpha,
             dstBlend: .one,

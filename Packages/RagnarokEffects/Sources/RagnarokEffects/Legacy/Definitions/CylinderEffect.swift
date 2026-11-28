@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct CylinderEffect: Sendable {
+public struct LegacyCylinderEffect: Sendable {
     public struct Instance: Sendable {
         public let duplicateID: Int
         public let sound: EffectSound?
@@ -46,13 +46,13 @@ public struct CylinderEffect: Sendable {
     }
 
     public let definition: CylinderEffectDefinition
-    public let instances: [CylinderEffect.Instance]
+    public let instances: [LegacyCylinderEffect.Instance]
 
     public init(definition: CylinderEffectDefinition) {
         self.definition = definition
 
         self.instances = (0..<definition.duplicate.count).map { duplicateID in
-            CylinderEffect.Instance(definition: definition, duplicateID: duplicateID)
+            LegacyCylinderEffect.Instance(definition: definition, duplicateID: duplicateID)
         }
     }
 }
