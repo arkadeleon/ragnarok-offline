@@ -20,12 +20,6 @@ final public class ScriptContext: Resource {
         return result
     }
 
-    public func drawOnTop(forRobeID robeID: Int, genderID: Int, jobID: Int, actionIndex: Int, frameIndex: Int) -> Bool {
-        let arguments: [LuaValue] = [robeID, genderID, jobID, actionIndex, frameIndex].map { .number(Double($0)) }
-        let result = call("_New_DrawOnTop", with: arguments).booleanValue
-        return result ?? false
-    }
-
     private func call(_ name: String, with arguments: [LuaValue]) -> LuaValue {
         do {
             return try context.call(name, with: arguments)

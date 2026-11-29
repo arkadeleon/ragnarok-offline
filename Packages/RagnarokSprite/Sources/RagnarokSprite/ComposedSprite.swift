@@ -14,7 +14,7 @@ final public class ComposedSprite: Sendable {
     public let configuration: ComposedSprite.Configuration
     let resourceManager: ResourceManager
 
-    let scriptContext: ScriptContext
+    let robeLayerTable: RobeLayerTable
     let robeNameTable: RobeNameTable
 
     public let parts: [ComposedSprite.Part]
@@ -30,9 +30,10 @@ final public class ComposedSprite: Sendable {
         self.configuration = configuration
         self.resourceManager = resourceManager
 
-        scriptContext = await resourceManager.scriptContext()
+        robeLayerTable = await resourceManager.robeLayerTable()
         robeNameTable = await resourceManager.robeNameTable()
 
+        let scriptContext = await resourceManager.scriptContext()
         let composer = ComposedSprite.Composer(configuration: configuration, resourceManager: resourceManager, scriptContext: scriptContext)
 
         if configuration.job.isPlayer {
@@ -166,10 +167,10 @@ extension ComposedSprite {
         case .south, .southwest, .east, .southeast: false
         }
 
-        let scriptContext = scriptContext
+        let robeLayerTable = robeLayerTable
         let robeNameTable = robeNameTable
         let zIndexForGarment: () -> Int = { [configuration] in
-            let drawOnTop = scriptContext.drawOnTop(
+            let drawOnTop = robeLayerTable.drawOnTop(
                 forRobeID: configuration.garment,
                 genderID: configuration.gender.rawValue,
                 jobID: configuration.job.rawValue,

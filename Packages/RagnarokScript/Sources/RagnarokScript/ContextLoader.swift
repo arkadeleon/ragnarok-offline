@@ -47,21 +47,8 @@ actor ContextLoader {
         async let jobname = resourceManager.script(at: ["datainfo", "jobname"])
         async let jobname_f = resourceManager.script(at: ["datainfo", "jobname_f"])
 
-        async let spriterobeid = resourceManager.script(at: ["datainfo", "spriterobeid"])
-
         async let jobinheritlist = resourceManager.script(at: ["skillinfoz", "jobinheritlist"])
         async let skillid = resourceManager.script(at: ["skillinfoz", "skillid"])
-
-        async let smalllayerdir_female = resourceManager.script(at: ["spreditinfo", "smalllayerdir_female"])
-        async let smalllayerdir_male = resourceManager.script(at: ["spreditinfo", "smalllayerdir_male"])
-        async let biglayerdir_female = resourceManager.script(at: ["spreditinfo", "biglayerdir_female"])
-        async let biglayerdir_male = resourceManager.script(at: ["spreditinfo", "biglayerdir_male"])
-        async let _2dlayerdir_f = resourceManager.script(at: ["spreditinfo", "2dlayerdir_f"])
-        async let _new_smalllayerdir_female = resourceManager.script(at: ["spreditinfo", "_new_smalllayerdir_female"])
-        async let _new_smalllayerdir_male = resourceManager.script(at: ["spreditinfo", "_new_smalllayerdir_male"])
-        async let _new_biglayerdir_female = resourceManager.script(at: ["spreditinfo", "_new_biglayerdir_female"])
-        async let _new_biglayerdir_male = resourceManager.script(at: ["spreditinfo", "_new_biglayerdir_male"])
-        async let _new_2dlayerdir_f = resourceManager.script(at: ["spreditinfo", "_new_2dlayerdir_f"])
 
         async let offsetitempos_f = resourceManager.script(at: ["offsetitempos", "offsetitempos_f"])
         async let offsetitempos = resourceManager.script(at: ["offsetitempos", "offsetitempos"])
@@ -71,21 +58,8 @@ actor ContextLoader {
         await loadScript(jobname, in: context)
         await loadScript(jobname_f, in: context)
 
-        await loadScript(spriterobeid, in: context)
-
         await loadScript(jobinheritlist, in: context)
         await loadScript(skillid, in: context)
-
-        await loadScript(smalllayerdir_female, in: context)
-        await loadScript(smalllayerdir_male, in: context)
-        await loadScript(biglayerdir_female, in: context)
-        await loadScript(biglayerdir_male, in: context)
-        await loadScript(_2dlayerdir_f, in: context)
-        await loadScript(_new_smalllayerdir_female, in: context)
-        await loadScript(_new_smalllayerdir_male, in: context)
-        await loadScript(_new_biglayerdir_female, in: context)
-        await loadScript(_new_biglayerdir_male, in: context)
-        await loadScript(_new_2dlayerdir_f, in: context)
 
         await loadScript(offsetitempos_f, in: context)
         await loadScript(offsetitempos, in: context)
