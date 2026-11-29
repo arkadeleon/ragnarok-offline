@@ -115,7 +115,7 @@ struct WorldMapView: View {
         guard let selectedWorld, let selectedMap else {
             return []
         }
-        return selectedWorld.maps.filter { $0.rect == selectedMap.rect }
+        return selectedWorld.groups.lazy.flatMap(\.maps).filter { $0.rect == selectedMap.rect }
     }
 }
 
@@ -221,7 +221,7 @@ private struct WorldMapImageView: View {
         }
 
         // Floors of one dungeon share a rect, so the first of them stands for the spot.
-        return world.maps.first(where: { $0.rect.cgRect.contains(point) })
+        return world.groups.lazy.flatMap(\.maps).first(where: { $0.rect.cgRect.contains(point) })
     }
 }
 
@@ -235,45 +235,54 @@ private struct WorldMapOverlayView: View {
 
     var body: some View {
         Canvas { context, _ in
-            let entrancesByGroupIndex = Dictionary(
-                world.dungeonEntrances.map({ ($0.groupIndex, $0) }),
-                uniquingKeysWith: { first, _ in first }
-            )
-
-            for map in world.maps {
-                guard let entrance = entrancesByGroupIndex[map.groupIndex],
-                      let line = connector(from: entrance.rect.scaled(by: fittedScale), to: map.rect.scaled(by: fittedScale)) else {
+            for group in world.groups {
+                guard let entrance = group.entrance else {
                     continue
                 }
 
-                context.stroke(line, with: .color(Color(#colorLiteral(red: 1, green: 0, blue: 0, alpha: 0.5))), lineWidth: strokeWidth)
+                for map in group.maps {
+                    guard let line = connector(from: entrance.rect.scaled(by: fittedScale), to: map.rect.scaled(by: fittedScale)) else {
+                        continue
+                    }
+
+                    context.stroke(line, with: .color(Color(#colorLiteral(red: 1, green: 0, blue: 0, alpha: 0.5))), lineWidth: strokeWidth)
+                }
             }
 
             // Floors of the same dungeon often share a spot. Filling every one of
             // them would stack up to a solid box, so only the first is filled.
             var filledOrigins: Set<SIMD2<Int>> = []
 
-            let entrances = world.dungeonEntrances.map({ ($0.rect, true) })
-            let maps = world.maps.map({ ($0.rect, entrancesByGroupIndex[$0.groupIndex] != nil) })
-
-            for (rect, isDungeonEntrance) in entrances + maps {
-                let path = Path(roundedRect: rect.scaled(by: fittedScale), cornerRadius: cornerRadius, style: .circular)
-
-                guard isDungeonEntrance else {
-                    context.stroke(path, with: .color(Color(#colorLiteral(red: 0.8666666667, green: 0.8666666667, blue: 0.8666666667, alpha: 0.4784313725))), lineWidth: strokeWidth)
-                    continue
+            for group in world.groups {
+                if let entrance = group.entrance {
+                    let rect = entrance.rect
+                    let path = Path(roundedRect: rect.scaled(by: fittedScale), cornerRadius: cornerRadius, style: .circular)
+                    if filledOrigins.insert(SIMD2(rect.left, rect.top)).inserted {
+                        context.fill(path, with: .color(Color(#colorLiteral(red: 1, green: 0, blue: 0, alpha: 0.4))))
+                    }
+                    context.stroke(path, with: .color(Color(#colorLiteral(red: 1, green: 0, blue: 0, alpha: 0.6))), lineWidth: strokeWidth)
                 }
 
-                if filledOrigins.insert(SIMD2(rect.left, rect.top)).inserted {
-                    context.fill(path, with: .color(Color(#colorLiteral(red: 1, green: 0, blue: 0, alpha: 0.4))))
+                for map in group.maps {
+                    let rect = map.rect
+                    let path = Path(roundedRect: rect.scaled(by: fittedScale), cornerRadius: cornerRadius, style: .circular)
+
+                    guard group.isDungeon else {
+                        context.stroke(path, with: .color(Color(#colorLiteral(red: 0.8666666667, green: 0.8666666667, blue: 0.8666666667, alpha: 0.4784313725))), lineWidth: strokeWidth)
+                        continue
+                    }
+
+                    if filledOrigins.insert(SIMD2(rect.left, rect.top)).inserted {
+                        context.fill(path, with: .color(Color(#colorLiteral(red: 1, green: 0, blue: 0, alpha: 0.4))))
+                    }
+                    context.stroke(path, with: .color(Color(#colorLiteral(red: 1, green: 0, blue: 0, alpha: 0.6))), lineWidth: strokeWidth)
                 }
-                context.stroke(path, with: .color(Color(#colorLiteral(red: 1, green: 0, blue: 0, alpha: 0.6))), lineWidth: strokeWidth)
             }
 
             // A dungeon is named on the floors its entrance points to, not on the
             // entrance itself.
-            for entrance in world.dungeonEntrances {
-                guard let map = world.maps.first(where: { $0.groupIndex == entrance.groupIndex }) else {
+            for group in world.groups {
+                guard let entrance = group.entrance, let map = group.maps.first else {
                     continue
                 }
 
@@ -289,8 +298,10 @@ private struct WorldMapOverlayView: View {
                 // once, under the dungeon name.
                 var labeledOrigins: Set<SIMD2<Int>> = []
 
-                for entrance in world.dungeonEntrances where !entrance.monsterLevel.isEmpty {
-                    guard let map = world.maps.first(where: { $0.groupIndex == entrance.groupIndex }) else {
+                for group in world.groups {
+                    guard let entrance = group.entrance,
+                          !entrance.monsterLevel.isEmpty,
+                          let map = group.maps.first else {
                         continue
                     }
 
@@ -300,18 +311,19 @@ private struct WorldMapOverlayView: View {
                     draw(entrance.monsterLevel, in: rect, y: rect.minY + rect.height * 0.8, size: 8, context: context)
                 }
 
-                for map in world.maps where !map.monsterLevel.isEmpty {
-                    guard entrancesByGroupIndex[map.groupIndex] == nil,
-                          labeledOrigins.insert(SIMD2(map.rect.left, map.rect.top)).inserted else {
-                        continue
-                    }
+                for group in world.groups where !group.isDungeon {
+                    for map in group.maps where !map.monsterLevel.isEmpty {
+                        guard labeledOrigins.insert(SIMD2(map.rect.left, map.rect.top)).inserted else {
+                            continue
+                        }
 
-                    let rect = map.rect.scaled(by: fittedScale)
-                    draw(map.monsterLevel, in: rect, y: rect.midY, size: 20, context: context)
+                        let rect = map.rect.scaled(by: fittedScale)
+                        draw(map.monsterLevel, in: rect, y: rect.midY, size: 20, context: context)
+                    }
                 }
             }
 
-            if let currentMap = world.maps.first(where: { $0.mapName.mapNameStem == currentMapName.mapNameStem }) {
+            if let currentMap = world.groups.lazy.flatMap(\.maps).first(where: { $0.mapName.mapNameStem == currentMapName.mapNameStem }) {
                 let path = Path(roundedRect: currentMap.rect.scaled(by: fittedScale), cornerRadius: cornerRadius, style: .circular)
                 context.fill(path, with: .color(Color(#colorLiteral(red: 1, green: 0.5019607843, blue: 0, alpha: 0.5))))
                 context.stroke(path, with: .color(Color(#colorLiteral(red: 0.8666666667, green: 0.8666666667, blue: 0.8666666667, alpha: 0.4784313725))), lineWidth: strokeWidth)
@@ -390,8 +402,7 @@ private struct WorldMapPreviewsView: View {
     }
 
     private var maps: [WorldViewData.Map] {
-        let dungeonGroupIndices = Set(world.dungeonEntrances.map(\.groupIndex))
-        return world.maps.filter { !dungeonGroupIndices.contains($0.groupIndex) }
+        world.groups.filter { !$0.isDungeon }.flatMap(\.maps)
     }
 }
 
