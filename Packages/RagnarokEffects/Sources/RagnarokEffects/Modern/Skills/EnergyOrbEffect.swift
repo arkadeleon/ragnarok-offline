@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Orbiting spirit sphere / elemental orb effect (`ef_chookgi*`, `ef_ob_gensou`).
-@MainActor
 public final class EnergyOrbEffect: ParticleEffect {
     public private(set) var count: Int = 0
     public var mode: Int = 2

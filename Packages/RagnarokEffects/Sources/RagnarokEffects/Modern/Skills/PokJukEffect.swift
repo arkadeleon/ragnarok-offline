@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Firework burst emitting radial colored spark quads.
-@MainActor
 public final class PokJukEffect: ParticleEffect {
     private struct Spark {
         let particle: Particle

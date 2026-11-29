@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Looping Climax aura paired with a level-specific bottom STR (`ef_climax`).
-@MainActor
 public final class ClimaxEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
 

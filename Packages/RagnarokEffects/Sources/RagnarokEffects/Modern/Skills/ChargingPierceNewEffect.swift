@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Fourth-job Dragon Knight charging pierce floating STR counters (`ef_dk_chargingpierce`).
-@MainActor
 public final class ChargingPierceNewEffect: ParticleEffect {
     private static let slotOffsets: [SIMD3<Float>] = [
         SIMD3<Float>(-7.5, -23.45, 0.0),

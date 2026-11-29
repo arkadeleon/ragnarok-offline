@@ -14,7 +14,6 @@ import Testing
 @testable import RagnarokEffects
 @testable import RagnarokScript
 
-@MainActor
 private final class EventTestParticleEffect: ParticleEffect {
     var openCount: Int = 0
     var closeCount: Int = 0

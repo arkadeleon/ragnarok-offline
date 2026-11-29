@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Modern ACT/SPR-based particle effect supporting aura, immune property, costume, and burst sprite effects.
-@MainActor
 public final class SpriteEffect: ParticleEffect {
     public private(set) var particles: [SpriteParticle] = []
 

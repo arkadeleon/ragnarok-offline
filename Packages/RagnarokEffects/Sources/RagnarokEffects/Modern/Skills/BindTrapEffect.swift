@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Ground-aligned trap marker quad scaled by trap tier (`ef_bind_trap1`, `ef_bind_trap2`, `ef_bind_trap3`).
-@MainActor
 public final class BindTrapEffect: ParticleEffect {
     private var particle: Particle?
 

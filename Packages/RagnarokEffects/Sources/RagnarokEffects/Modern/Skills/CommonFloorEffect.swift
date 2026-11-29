@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Dual rotating ground circle floor effect (e.g. Ranger Unlimit).
-@MainActor
 public final class CommonFloorEffect: ParticleEffect {
     private struct FloorLayer {
         let particle: Particle

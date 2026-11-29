@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Linear fast-traveling STR arrow (`ef_new_triangleshot_arrow`).
-@MainActor
 public final class TriangleShotArrow: ParticleEffect {
     public var delayMilliseconds: Int = 0
 

@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Expanding four-ring elemental ground vortex (`ef_volcano`, `ef_deluge`, `ef_violentgale`, `ef_landprotector`, `ef_ganbantein`, `ef_gumgang2`..`9`).
-@MainActor
 public final class VolcanoEffect: ParticleEffect {
     private struct RingSegmentState {
         let particle: Particle

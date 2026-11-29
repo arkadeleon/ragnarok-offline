@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Cycling electric plasma blast billboards (`ef_thunder_plazma_blast`).
-@MainActor
 public final class JupitelThunderHitEffect: ParticleEffect {
     private var textures: [String] = []
     private var sparkParticle: Particle?

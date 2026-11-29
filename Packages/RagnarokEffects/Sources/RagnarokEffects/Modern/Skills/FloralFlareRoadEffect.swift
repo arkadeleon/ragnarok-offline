@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Ground floral base paired with 15 staggered flare bursts (`ef_floral_flare_road`).
-@MainActor
 public final class FloralFlareRoadEffect: ParticleEffect {
     private var baseEmitter: STRParticle?
     private var flareEmitters: [STRParticle] = []

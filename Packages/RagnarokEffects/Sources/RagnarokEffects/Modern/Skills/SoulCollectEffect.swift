@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Orbiting soul-energy pairs scaled and colored by collected count (`ef_soul_collect`).
-@MainActor
 public final class SoulCollectEffect: ParticleEffect {
     private var particles: [Particle] = []
 

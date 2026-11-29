@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Five-slot floating Dragon Knight Servant Weapon STR array (`ef_servantweapon`).
-@MainActor
 public final class ServantWeaponEffect: ParticleEffect {
     private let offsets: [SIMD3<Float>] = [
         SIMD3<Float>(-7.0, -2.0, 0.0),

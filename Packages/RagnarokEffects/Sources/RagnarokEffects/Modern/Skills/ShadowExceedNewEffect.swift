@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Updated Shadow Cross billboard Shadow Exceed STR burst (`ef_shc_shadow_exceed`).
-@MainActor
 public final class ShadowExceedNewEffect: ParticleEffect {
     private var frontEmitters: [STRParticle] = []
     private var backEmitters: [STRParticle] = []

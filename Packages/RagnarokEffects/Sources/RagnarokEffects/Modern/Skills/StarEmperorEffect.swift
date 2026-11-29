@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Expanding textured sphere burst and ground shockwave ring (`ef_novaexplosing`, `ef_star_emperor`).
-@MainActor
 public final class StarEmperorEffect: ParticleEffect {
     private struct SphereCell {
         let particle: Particle

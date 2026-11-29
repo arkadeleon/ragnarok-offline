@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// ACT/SPR missile projectile with job-selectable bullet sprite (`ef_unk_2404`).
-@MainActor
 public final class SprArrowEffect: ParticleEffect {
     public var delayFrames: Float = 0.0
 

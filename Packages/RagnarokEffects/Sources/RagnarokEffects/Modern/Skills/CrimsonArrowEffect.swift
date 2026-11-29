@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Screen-angle oriented STR projectile shots (`ef_crimsonarrow`, `ef_rhythmshooting_shot`, `ef_frenzy_shot`, `ef_unlucky_rush`, `ef_judgement_cross_shot`).
-@MainActor
 public final class CrimsonArrowEffect: ParticleEffect {
     private var emitter: STRParticle?
 

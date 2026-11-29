@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Grid of looping Nyanggrass STR tufts scaled by skill level (`ef_su_lope`).
-@MainActor
 public final class NyanggrassEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
     private var gridSize: Int = 0

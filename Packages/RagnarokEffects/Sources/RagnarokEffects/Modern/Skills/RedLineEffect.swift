@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Expanding red ring ribbon burst.
-@MainActor
 public final class RedLineEffect: ParticleEffect {
     private var particles: [Particle] = []
 

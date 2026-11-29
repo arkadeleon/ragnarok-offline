@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Initial astral impact followed by periodic randomized sub-strikes (`ef_astral_strike`).
-@MainActor
 public final class AstralStrikeEffect: ParticleEffect {
     private var initialEmitters: [STRParticle] = []
     private var subEmitters: [STRParticle] = []

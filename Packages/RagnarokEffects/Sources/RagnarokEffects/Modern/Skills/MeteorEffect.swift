@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Falling sprite meteor shower and carrot-beat meteor effects (`ef_unk_1099`, `ef_unk_1111`, `ef_unk_1106`, `ef_unk_1112`).
-@MainActor
 public final class MeteorEffect: ParticleEffect {
     private var particles: [SpriteParticle] = []
     private var quakeFrame: Int = -1

@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Three-state Meister A-Machine STR controller (`ef_a_machine`).
-@MainActor
 public final class AMachineEffect: ParticleEffect {
     public private(set) var state: Int = 0
     private var stateEmitters: [Int : STRParticle] = [:]

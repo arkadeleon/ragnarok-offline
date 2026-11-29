@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Dual-layer Eternal Slash STR strike (`ef_eternal_slash`).
-@MainActor
 public final class EternalSlashAttackEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
 

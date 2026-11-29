@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Screen/world STR particle effect runtime driven by `STREffectPlaybackState` and `EZ2STRScreenEffectDefinition`.
-@MainActor
 public final class EZ2STRScreenEffect: STREffectRenderable {
     public let id: UUID
     public let effectID: EffectID

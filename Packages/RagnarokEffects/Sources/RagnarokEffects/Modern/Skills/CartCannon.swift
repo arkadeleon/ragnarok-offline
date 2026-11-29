@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Linear fast-traveling STR shell (`ef_new_cart_cannon`).
-@MainActor
 public final class CartCannon: ParticleEffect {
     public var delayMilliseconds: Int = 0
 

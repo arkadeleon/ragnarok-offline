@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Swirling windstorm and arrow barrage STR spawner scaled by skill level (`ef_gale_storm`).
-@MainActor
 public final class GaleStormEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
     private var cellCount: Int = 5

@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Eight surrounding evil-eye STR emitters firing periodic light beams inward (`ef_unk_2307`).
-@MainActor
 public final class CaneOfEvilEyeEffect: ParticleEffect {
     private enum Phase {
         case start

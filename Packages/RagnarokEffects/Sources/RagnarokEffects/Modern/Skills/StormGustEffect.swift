@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Drifting tilted ice crystal shards for storm-gust ground frost.
-@MainActor
 public final class StormGustEffect: ParticleEffect {
     private struct Shard {
         let particle: Particle

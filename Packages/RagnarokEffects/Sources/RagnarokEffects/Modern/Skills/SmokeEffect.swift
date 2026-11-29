@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Rising chimney smoke effect rendered with rotating sprite puffs.
-@MainActor
 public final class SmokeEffect: ParticleEffect {
     private struct PuffState {
         let particle: SpriteParticle

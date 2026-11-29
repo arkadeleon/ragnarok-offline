@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Configurable quad particle emitter supporting pooled particle emission, velocity/acceleration, fade, and billboard/3D orientation.
-@MainActor
 open class EmitterEffect: ParticleEffect {
     public var velocityMin: SIMD3<Float> = SIMD3<Float>(-2, 2, -2)
     public var velocityMax: SIMD3<Float> = SIMD3<Float>(2, -1, 2)

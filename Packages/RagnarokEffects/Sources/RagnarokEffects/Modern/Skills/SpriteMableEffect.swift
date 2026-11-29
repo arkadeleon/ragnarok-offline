@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Three bobbing and orbiting Doram sprite marbles (`ef_spritemable`).
-@MainActor
 public final class SpriteMableEffect: ParticleEffect {
     private struct Marble {
         let particle: SpriteParticle

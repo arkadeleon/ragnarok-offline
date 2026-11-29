@@ -9,7 +9,6 @@ import Foundation
 import simd
 
 /// Rapid ring-distributed claw mark STR bursts around a target (`EF_KR_CHOP_CHOP`).
-@MainActor
 public final class ChopChopClawMarksEffect: CharacterParticleBundle {
     private static let ringPoints: [SIMD2<Float>] = {
         let outer = makeRadialGrid(center: SIMD2<Int>(0, 0), radius: 3)

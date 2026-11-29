@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Arced spinning item projectiles with multi-segment trails (`ef_throwitem` .. `ef_kaihou`).
-@MainActor
 public final class ThrowItemEffect: ParticleEffect {
     private struct ProjectileParticleState {
         let particle: Particle

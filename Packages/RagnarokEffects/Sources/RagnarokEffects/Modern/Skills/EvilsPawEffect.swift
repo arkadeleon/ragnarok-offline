@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Animated 20-frame billboard effect configurable by map effect scripts.
-@MainActor
 public final class EvilsPawEffect: ParticleEffect {
     public var offset: SIMD3<Float> = SIMD3<Float>(0, -40, 0)
     public var size: Int = 50

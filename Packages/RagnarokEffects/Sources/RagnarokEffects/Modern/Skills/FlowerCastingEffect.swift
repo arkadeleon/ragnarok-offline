@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Layered blooming blue ring casting aura.
-@MainActor
 public final class FlowerCastingEffect: ParticleEffect {
     private var rings: [Particle] = []
 

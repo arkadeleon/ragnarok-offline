@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Stacked rotating whirlwind quads and dual-layer cloud ribbons (`ef_stormkick`, `ef_stormkick8`).
-@MainActor
 public final class StormKickEffect: ParticleEffect {
     private var stormParticles: [Particle] = []
     private var rings: [RotatingCloudRing] = []

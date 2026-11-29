@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Orbiting Rebellion coins with additional glow halos when `coinCount > 5` (`ef_rl_b_trap`).
-@MainActor
 public final class RichsCoinEffect: ParticleEffect {
     public var coinCount: Int = 0
 

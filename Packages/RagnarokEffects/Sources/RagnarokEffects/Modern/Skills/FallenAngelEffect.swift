@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Falling feather STR dash effect (`ef_fallen_angel`).
-@MainActor
 public final class FallenAngelEffect: ParticleEffect {
     private var emitter: STRParticle?
     private var startPosition: SIMD3<Float> = .zero

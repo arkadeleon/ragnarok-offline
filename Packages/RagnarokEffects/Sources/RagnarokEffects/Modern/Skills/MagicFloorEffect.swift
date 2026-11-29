@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Rotating multi-layer magic circle with rising cloud ribbons.
-@MainActor
 public final class MagicFloorEffect: ParticleEffect {
     private struct CloudState {
         let particle: Particle

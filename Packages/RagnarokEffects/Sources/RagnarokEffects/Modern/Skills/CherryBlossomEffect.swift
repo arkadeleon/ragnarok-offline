@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Drifting cherry blossom petal billboard cloud.
-@MainActor
 public final class CherryBlossomEffect: ParticleEffect {
     private struct PetalState {
         let particle: Particle

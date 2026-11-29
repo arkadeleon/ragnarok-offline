@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Three-layer rotating vertical light pillar marking random-option dropped items.
-@MainActor
 public final class RandomOptEffect: ParticleEffect {
     private struct PillarSegmentState {
         let particle: Particle

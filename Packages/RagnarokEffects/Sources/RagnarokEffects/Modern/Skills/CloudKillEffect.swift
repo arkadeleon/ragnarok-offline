@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Rising toxic cloud sprite grid (`ef_cloud_kill`).
-@MainActor
 public final class CloudKillEffect: ParticleEffect {
     private var particles: [SpriteParticle] = []
     private var hasScheduledFadeOut: Bool = false

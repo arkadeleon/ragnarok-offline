@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// 3x3 grid of rising, pulsing square light-wall columns (Power of Gaia).
-@MainActor
 public final class RectUpEffect: ParticleEffect {
     private struct CornerState {
         let particle: Particle

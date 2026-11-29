@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Rotating 3D chain-ring bands with pulsing additive glow overlays.
-@MainActor
 public final class MapChainEffect: ParticleEffect {
     private struct ChainSegment {
         let particle: Particle

@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// High-level aura (150 / 160 / 185 / 4th job) with animated bubble ribbons and pulsing ground shocks.
-@MainActor
 public final class Level150Effect: ParticleEffect {
     private struct BubbleSegmentState {
         let particle: Particle

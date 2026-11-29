@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Screen-angle oriented STR slash dash (`ef_savage_impact`).
-@MainActor
 public final class SavageImpactEffect: ParticleEffect {
     private var emitter: STRParticle?
 

@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Rising ambient map light pillar rings.
-@MainActor
 public final class MappillarEffect: ParticleEffect {
     private var rings: [Particle] = []
 

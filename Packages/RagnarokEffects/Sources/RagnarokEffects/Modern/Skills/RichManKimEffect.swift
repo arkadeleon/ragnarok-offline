@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Floating coin-pouch icons rising around the Rich Man Kim skill area.
-@MainActor
 public final class RichManKimEffect: ParticleEffect {
     private var particles: [Particle] = []
 

@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Looping target ring paired with 40 staggered Cardinal storm strikes (`ef_pneumaticus_procella`).
-@MainActor
 public final class PneumaticusProcellaEffect: ParticleEffect {
     private var targetEmitter: STRParticle?
     private var strikeEmitters: [STRParticle] = []

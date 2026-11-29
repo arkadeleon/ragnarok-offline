@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Ground-shaking STR eruptions for Violent Quake (`ef_violentquake`) and All Bloom (`ef_unk_1798`).
-@MainActor
 public final class ViolentQuakeEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
 

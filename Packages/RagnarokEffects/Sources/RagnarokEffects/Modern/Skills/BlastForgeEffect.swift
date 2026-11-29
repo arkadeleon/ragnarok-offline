@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Retained forge field alternating between a looping idle aura and a 1-second blast pair (`ef_blast_forge`).
-@MainActor
 public final class BlastForgeEffect: ParticleEffect {
     private var loopEmitters: [STRParticle] = []
     private var blastEmitters: [STRParticle] = []

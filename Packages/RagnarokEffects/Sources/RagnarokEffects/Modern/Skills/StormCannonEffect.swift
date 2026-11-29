@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Traveling dual-layer STR storm cannon blast that fades out after passing its destination (`ef_storm_cannon`).
-@MainActor
 public final class StormCannonEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
     private var moveDirection: SIMD3<Float> = .zero

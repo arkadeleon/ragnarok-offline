@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Drifting cherry-blossom petal scatter burst (`ef_ko_huumaranka`).
-@MainActor
 public final class ScatterEffect: ParticleEffect {
     private struct Petal {
         let particle: SpriteParticle

@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Circular orbiting multi-trail hawk boomerang (`ef_hawk_boomerang`).
-@MainActor
 public final class HawkVumerangEffect: ParticleEffect {
     private let trailCount: Int = 10
     private let angularRange: Double = 6.283184051513672

@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Up to 10 floating charge orbs displayed above the caster (`ef_new_chargingpierce`).
-@MainActor
 public final class ChargingPierceEffect: ParticleEffect {
     private static let slotOffsets: [SIMD3<Float>] = [
         SIMD3<Float>(-5.0, -2.5, 0.0),

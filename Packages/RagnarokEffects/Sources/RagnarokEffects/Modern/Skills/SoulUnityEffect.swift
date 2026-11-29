@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Floating overhead Soul Unity emblem billboard (`ef_soul_unity`).
-@MainActor
 public final class SoulUnityEffect: ParticleEffect {
     public var isRiding: Bool = false
     private var particle: Particle?

@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Directional STR bolt aimed along the screen-plane vector from target to source (`ef_crescivebolt`).
-@MainActor
 public final class CresciveBolt: ParticleEffect {
     private var particle: STRParticle?
 

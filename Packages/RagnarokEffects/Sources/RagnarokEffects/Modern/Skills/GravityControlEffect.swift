@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Gravity levitation effect with looping STR aura and target vertical lift (`ef_unk_1201`, `ef_unk_2400`).
-@MainActor
 public final class GravityControlEffect: ParticleEffect {
     private var emitter: STRParticle?
     private var heightOffset: Float = 0.0

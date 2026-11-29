@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Secondary expanding shock rings accompanying high-level auras (`ef_level150_sub` .. `ef_level4th_sub`).
-@MainActor
 public final class Level150SubEffect: ParticleEffect {
     private struct RingState {
         let particle: Particle

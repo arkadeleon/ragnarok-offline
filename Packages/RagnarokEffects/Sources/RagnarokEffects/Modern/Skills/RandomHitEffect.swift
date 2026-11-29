@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Cycling angled hit-slash STR for Second Faith / Second Judgement (`ef_second_faith_hit`, `ef_second_judgement`).
-@MainActor
 public final class RandomHitEffect: ParticleEffect {
     private static var nextVariantIndex: Int = 0
     private var emitter: STRParticle?

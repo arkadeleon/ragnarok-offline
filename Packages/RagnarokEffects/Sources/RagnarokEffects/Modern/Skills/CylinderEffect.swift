@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Rotating 21-segment tapered cast cylinder (`ef_unk_2077`).
-@MainActor
 public final class CylinderEffect: ParticleEffect {
     private var segments: [Particle] = []
 

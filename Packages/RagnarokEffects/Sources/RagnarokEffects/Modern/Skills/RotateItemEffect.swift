@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Orbiting kunai item trail (`ef_rotate_huumaranka`).
-@MainActor
 public final class RotateItemEffect: ParticleEffect {
     private var particles: [Particle] = []
 

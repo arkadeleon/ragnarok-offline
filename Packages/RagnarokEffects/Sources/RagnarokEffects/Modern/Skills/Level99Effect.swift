@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Base level 99 blue aura with pulsing ground sparkles and three rotating rising ribbons.
-@MainActor
 public final class Level99Effect: ParticleEffect {
     private struct SparkleState {
         let particle: Particle

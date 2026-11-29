@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Ten scattered looping ground-height STR cast particles (`ef_unk_1851`).
-@MainActor
 public final class CompetentiaEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
     private var remainingLifetimeTicks: Int?

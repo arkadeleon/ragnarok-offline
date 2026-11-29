@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Flat ground-aligned square range indicator (`EF_KG_KAGEHUMI`).
-@MainActor
 public final class SquareRangeEffect: ParticleEffect {
     public var size: Float = 1.0
     public var needsResize: Bool = false

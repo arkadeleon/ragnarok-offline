@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Flying shuriken STR projectile that transitions into a looping trap at its destination (`ef_ss_fuumashouaku`).
-@MainActor
 public final class FuumaShouakuEffect: ParticleEffect {
     private var projectile: STRParticle?
     private var groundLoop: STRParticle?

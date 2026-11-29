@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Rising translucent green cylindrical ring aura (`ef_wm_frigg_song`).
-@MainActor
 public final class FriggSongEffect: ParticleEffect {
     private struct RingSegment {
         let particle: Particle

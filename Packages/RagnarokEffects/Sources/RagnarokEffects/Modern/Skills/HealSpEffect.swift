@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Rising blue SP recovery column and sparkle sprites.
-@MainActor
 public final class HealSpEffect: ParticleEffect {
     private var column: Particle?
     private var sparkles: [SpriteParticle] = []

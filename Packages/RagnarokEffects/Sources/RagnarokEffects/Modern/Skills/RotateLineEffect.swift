@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Swirling 4-ring cloud ribbon vortex (`ef_rotate_line_gray`, `ef_rotate_line_blue`).
-@MainActor
 public final class RotateLineEffect: ParticleEffect {
     private var rings: [RotatingCloudRing] = []
 

@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Combined rotating storm-quad backdrop and multi-layer cloud ribbons.
-@MainActor
 public final class RotateBgEffect: ParticleEffect {
     private var stormParticles: [Particle] = []
     private var rings: [RotatingCloudRing] = []

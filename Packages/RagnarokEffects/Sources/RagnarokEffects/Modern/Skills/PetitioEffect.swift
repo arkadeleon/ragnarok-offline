@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Dual-layer Cardinal Petitio STR impact with camera quake (`ef_petitio`).
-@MainActor
 public final class PetitioEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
 

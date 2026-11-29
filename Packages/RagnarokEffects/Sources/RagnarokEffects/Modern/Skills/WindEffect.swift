@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Swirling multi-ring ribbon wind effect configurable by map effect scripts.
-@MainActor
 public final class WindEffect: ParticleEffect {
     private enum FadeState {
         case fadeIn

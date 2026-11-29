@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Three orbiting celestial stance icons around an actor (`ef_sun_stance`, `ef_lunar_stance`, `ef_star_stance`, `ef_universe_stance`).
-@MainActor
 public final class SunStanceEffect: ParticleEffect {
     private var particles: [Particle] = []
 

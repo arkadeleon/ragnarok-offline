@@ -11,7 +11,6 @@ import RagnarokRendering
 import RagnarokShaders
 import simd
 
-@MainActor
 public protocol EffectPrimitiveRenderable: EffectInstance {
     func collectPrimitiveBatches(
         into collector: inout EffectPrimitiveBatchCollector,

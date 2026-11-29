@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Expanding jagged 3-sided lightning bolt arcs radiating around a point.
-@MainActor
 public final class ElectricEffect: ParticleEffect {
     private struct BoltArc {
         var baseAngleDegrees: Float

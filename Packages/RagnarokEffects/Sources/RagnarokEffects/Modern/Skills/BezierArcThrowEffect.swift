@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Base class for curved quadratic-Bezier STR projectile throws from `position` to `targetPosition`.
-@MainActor
 open class BezierArcThrowEffect: ParticleEffect {
     open var strPath: String { "" }
 

@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Curved quadratic-Bezier elemental throw followed by a three-layer STR ground impact.
-@MainActor
 public final class AcidifiedThrow: ParticleEffect {
     private var projectileEmitter: STRParticle?
     private var impactEmitters: [STRParticle?] = [nil, nil, nil]

@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Radiating white hit-line streaks.
-@MainActor
 public final class HitLineEffect: ParticleEffect {
     private var particles: [Particle] = []
 

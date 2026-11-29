@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Expanding pink spherical wind ribbon burst with fade-in and fade-out.
-@MainActor
 public final class SphereWind2Effect: ParticleEffect {
     private var bands: [SphereWindBand] = []
 

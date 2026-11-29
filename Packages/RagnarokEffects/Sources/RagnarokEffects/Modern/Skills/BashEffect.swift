@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Radial flash and slash impact burst.
-@MainActor
 public final class BashEffect: ParticleEffect {
     private var particles: [Particle] = []
 

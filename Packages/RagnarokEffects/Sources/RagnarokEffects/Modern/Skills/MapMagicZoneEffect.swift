@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Rotating magic circle ground zone with rising sparkles.
-@MainActor
 public final class MapMagicZoneEffect: ParticleEffect {
     private var circles: [Particle] = []
     private var sparkles: [Particle] = []

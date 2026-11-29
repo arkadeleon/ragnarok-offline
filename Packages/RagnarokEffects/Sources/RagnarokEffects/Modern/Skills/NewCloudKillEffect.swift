@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Multi-layered toxic cloud field with ground circle, clouds, smoke, mist, and lightning (`ef_new_cloud_kill`).
-@MainActor
 public final class NewCloudKillEffect: ParticleEffect {
     private struct AtlasQuad {
         var offset: SIMD3<Float>

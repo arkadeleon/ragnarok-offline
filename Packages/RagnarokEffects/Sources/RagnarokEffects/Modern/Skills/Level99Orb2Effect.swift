@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Rising white circle particles accompanying the level 99 aura (`ef_level99_orb2`).
-@MainActor
 public final class Level99Orb2Effect: ParticleEffect {
     private struct OrbState {
         let particle: Particle

@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// STR-based alternating left/right footprint trail with ground bottom and billboard top layers (`ef_unk_2412`).
-@MainActor
 public final class FootprintStrEffect: ParticleEffect {
     public var bottomFiles: (left: String, right: String) = ("", "")
     public var topFiles: (left: String, right: String) = ("", "")

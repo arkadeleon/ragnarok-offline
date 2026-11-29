@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Up to five looping elemental Tetra Vortex STR orbs (`ef_tetra_vortex_ball_1`...`4`).
-@MainActor
 public final class TetraBallEffect: ParticleEffect {
     private var balls: [STRParticle?] = Array(repeating: nil, count: 5)
 

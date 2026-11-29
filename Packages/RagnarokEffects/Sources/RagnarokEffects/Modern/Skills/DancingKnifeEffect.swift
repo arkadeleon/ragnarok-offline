@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Two-stage Shadow Cross Dancing Knife STR effect (`ef_dancing_knife`).
-@MainActor
 public final class DancingKnifeEffect: ParticleEffect {
     private var firstEmitters: [STRParticle] = []
     private var secondEmitters: [STRParticle] = []

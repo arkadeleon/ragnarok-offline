@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Three-phase red/blue Curse of Cube STR controller (`ef_npc_curse_of_red_cube`, `ef_npc_curse_of_blue_cube`).
-@MainActor
 public final class CurseOfCubeEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
     private var spawnPhase: Int = 0

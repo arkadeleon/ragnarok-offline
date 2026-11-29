@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Seven-band arching rainbow light ribbon.
-@MainActor
 public final class RainbowEffect: ParticleEffect {
     private var bands: [Particle] = []
 

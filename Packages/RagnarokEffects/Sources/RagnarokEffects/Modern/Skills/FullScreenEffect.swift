@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Full-viewport four-quadrant mirrored screen overlay (`ef_frostbite_screen`).
-@MainActor
 public final class FullScreenEffect: ParticleEffect {
     private var texturePath: String = ""
     private var isLoaded: Bool = false

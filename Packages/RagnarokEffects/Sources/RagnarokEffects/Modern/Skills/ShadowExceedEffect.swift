@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Directional Shadow Exceed STR burst that spawns `ef_kagemusya` upon completion (`ef_shadow_exceed`).
-@MainActor
 public final class ShadowExceedEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
     private var hasSpawnedFinish: Bool = false

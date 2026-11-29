@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Gravity-bouncing steal sparkle sprites.
-@MainActor
 public final class StealEffect: ParticleEffect {
     private struct Spark {
         let particle: SpriteParticle

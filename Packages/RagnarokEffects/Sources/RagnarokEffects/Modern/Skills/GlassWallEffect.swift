@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Rising blue protective barrier rings.
-@MainActor
 public final class GlassWallEffect: ParticleEffect {
     private var particles: [Particle] = []
 

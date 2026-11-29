@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Glowing pulsing light core with radiating spherical rays (`ef_lightsphere_sun`, `ef_lightsphere_moon`, `ef_lightsphere_star`).
-@MainActor
 public final class LightSphereEffect: ParticleEffect {
     private struct RayParticle {
         let particle: Particle

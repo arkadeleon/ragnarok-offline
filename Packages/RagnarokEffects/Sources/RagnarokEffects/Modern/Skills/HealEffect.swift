@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Rising light columns, flare cones, and drifting cross sparks for heal and spirit-absorption effects.
-@MainActor
 public final class HealEffect: ParticleEffect {
     private enum Variant {
         case heal

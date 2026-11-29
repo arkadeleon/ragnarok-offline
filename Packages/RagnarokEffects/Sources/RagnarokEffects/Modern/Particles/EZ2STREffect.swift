@@ -11,7 +11,6 @@ import RagnarokResources
 import simd
 
 /// Data-driven STR effect (`ID >= 10000`).
-@MainActor
 public final class EZ2STREffect: STREffectRenderable {
     public let id: UUID
     public let entry: EZ2STREffectTable.Entry

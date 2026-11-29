@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Up to five level-driven orbiting shadow-ball STR emitters (`ef_unk_2109`).
-@MainActor
 public final class FromTheAbyssEffect: ParticleEffect {
     private enum Phase {
         case inactive

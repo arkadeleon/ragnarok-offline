@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Spherical multi-band swirling wind ribbons around an actor.
-@MainActor
 public final class SphereWindEffect: ParticleEffect {
     private var bands: [SphereWindBand] = []
     private var texturePath: String = "effect\\blue_ivy.bmp"

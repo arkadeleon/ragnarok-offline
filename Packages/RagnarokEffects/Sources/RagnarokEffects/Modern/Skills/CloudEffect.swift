@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Drifting ambient map cloud billboard with breathing scale and fade cycle.
-@MainActor
 public final class CloudEffect: ParticleEffect {
     private var particle: Particle?
     private var driftX: Float = 0

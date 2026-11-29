@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Projectile lightning orb followed by a staggered multi-quadrant thunderbolt storm (`ef_hn_jupitel_thunder_storm`).
-@MainActor
 public final class JupitelThunderStormEffect: ParticleEffect {
     private var ball: STRParticle?
     private var bolts: [STRParticle] = []

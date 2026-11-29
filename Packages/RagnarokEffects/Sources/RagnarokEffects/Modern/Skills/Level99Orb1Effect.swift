@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Rising blue light orbs accompanying the level 99 aura (`ef_level99_orb1`).
-@MainActor
 public final class Level99Orb1Effect: ParticleEffect {
     private struct OrbState {
         let particle: Particle

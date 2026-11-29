@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Snaring root-twist sprite attached to an actor (`ef_su_sv_roottwist`).
-@MainActor
 public final class RootTwistEffect: ParticleEffect {
     private var particle: SpriteParticle?
 

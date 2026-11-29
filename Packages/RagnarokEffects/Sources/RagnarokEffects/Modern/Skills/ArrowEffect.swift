@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Classic ACT/SPR arrow and monster bullet projectile flying from origin to target.
-@MainActor
 public final class ArrowEffect: ParticleEffect {
     public var startFrame: Float = 0.0
     public var targetPosition: SIMD3<Float> = .zero

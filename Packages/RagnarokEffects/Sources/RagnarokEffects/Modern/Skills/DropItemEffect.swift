@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Looping colored STR beacon marking dropped items on the ground.
-@MainActor
 public final class DropItemEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
 

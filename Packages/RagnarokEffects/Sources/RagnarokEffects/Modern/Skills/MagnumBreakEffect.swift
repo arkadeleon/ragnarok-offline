@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Expanding fiery shockwave ring and central blast.
-@MainActor
 public final class MagnumBreakEffect: ParticleEffect {
     private var particles: [Particle] = []
 

@@ -30,7 +30,6 @@ public struct ParticleEffectEvent: Sendable, Equatable {
 }
 
 /// Base class for modern particle-driven effects supporting quad particles, sprite particles, and STR particles.
-@MainActor
 open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
     public let id: UUID
     public let effectID: EffectID

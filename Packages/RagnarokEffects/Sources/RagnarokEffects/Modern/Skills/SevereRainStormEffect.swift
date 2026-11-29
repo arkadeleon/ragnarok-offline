@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Area rain, crystal storm, starfall, and bombardment STR spawner covering 10 `EffectID`s.
-@MainActor
 public final class SevereRainStormEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
     private var elapsedFrames: Int = 0

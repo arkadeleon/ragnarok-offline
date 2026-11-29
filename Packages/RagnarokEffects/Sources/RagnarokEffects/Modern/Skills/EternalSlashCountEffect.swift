@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Overhead Eternal Slash combo counter STR (`ef_eternal_slash_count`).
-@MainActor
 public final class EternalSlashCountEffect: ParticleEffect {
     private var emitter: STRParticle?
 

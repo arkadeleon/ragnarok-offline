@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Pulsing red ground telegraph plane used by monster AoE skills.
-@MainActor
 public final class WarningPlaneEffect: ParticleEffect {
     private struct PlaneState {
         let particle: Particle

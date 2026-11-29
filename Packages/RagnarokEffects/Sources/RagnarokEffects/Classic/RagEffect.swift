@@ -11,7 +11,6 @@ import simd
 
 /// Procedural effect host running a 60Hz `stateCnt` state machine and
 /// coordinating owned `EffectPrimitive` child instances and optional STR playback.
-@MainActor
 public final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
     public typealias ProcessHandler = (RagEffect, EffectTickContext) -> Bool
 

@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Floating kiss-mark icons rising around a dancer skill target.
-@MainActor
 public final class FortuneKissEffect: ParticleEffect {
     private var particles: [Particle] = []
 

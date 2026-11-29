@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Twinkling orbiting star sprites around an actor.
-@MainActor
 public final class StarEffect: ParticleEffect {
     private var stars: [Particle] = []
 

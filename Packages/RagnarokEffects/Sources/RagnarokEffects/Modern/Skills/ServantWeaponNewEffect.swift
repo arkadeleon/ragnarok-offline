@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Orbiting billboard Servant Weapon STR array with dynamic add/shoot controls (`ef_dk_servantweapon`).
-@MainActor
 public final class ServantWeaponNewEffect: ParticleEffect {
     public enum ShotKind: Sendable, Equatable {
         case attack

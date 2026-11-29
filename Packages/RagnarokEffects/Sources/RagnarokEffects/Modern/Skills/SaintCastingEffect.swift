@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Multi-ring saint casting circle with selectable color theme.
-@MainActor
 public final class SaintCastingEffect: ParticleEffect {
     private var rings: [Particle] = []
 

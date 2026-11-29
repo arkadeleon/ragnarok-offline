@@ -9,7 +9,6 @@ import Foundation
 import simd
 
 /// Emitter subclass cycling between shockwave and plasma texture sequences per particle.
-@MainActor
 public final class AnimatedEmitterEffect: EmitterEffect {
     private var frameSequences: [[String]] = []
 

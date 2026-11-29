@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Two-phase curved boomerang projectile (`ef_new_axeboomerang` and `ef_shield_shooting`).
-@MainActor
 public final class AxeBoomerang: ParticleEffect {
     private var emitter: STRParticle?
     private var particlePosition: SIMD3<Float> = .zero

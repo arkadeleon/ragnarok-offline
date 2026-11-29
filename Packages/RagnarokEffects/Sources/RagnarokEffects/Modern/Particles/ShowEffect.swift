@@ -8,7 +8,6 @@
 import Foundation
 
 /// Container effect tracking tagged child effects attached to an actor (`EF_SHOW_EFFECT` / 2375).
-@MainActor
 public final class ShowEffect: ParticleEffect {
     public private(set) var taggedEffects: [Int : EffectID] = [:]
 

@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Terrain-conforming scrolling demonic ground grid (`ef_evilland`).
-@MainActor
 public final class EvilLandEffect: ParticleEffect {
     private var gridSize: Int = 1
     private var uvOffsetV: Float = 0.0

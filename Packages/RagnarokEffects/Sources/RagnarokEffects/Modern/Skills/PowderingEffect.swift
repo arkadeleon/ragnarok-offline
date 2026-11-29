@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Rising green smoke clouds and sparkling powder sprites (`ef_su_cn_powdering`).
-@MainActor
 public final class PowderingEffect: ParticleEffect {
     private struct SmokeItem {
         let particle: Particle

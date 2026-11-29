@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Base effect managing a dynamic bundle of `STRParticle` instances attached to an actor.
-@MainActor
 open class CharacterParticleBundle: ParticleEffect {
     public var elapsedFrames: Int = 0
     public var particles: [STRParticle] = []

@@ -10,7 +10,6 @@ import RagnarokRendering
 import simd
 
 /// Grid-cell ground effect spawning a `(2*range+1) x (2*range+1)` lattice of terrain-snapped particles.
-@MainActor
 public final class CellRangeEffect: ParticleEffect {
     public var cellSize: Float = 5.0
     public var gridRange: Int = 1

@@ -11,7 +11,6 @@ import RagnarokRendering
 import simd
 
 /// Orbiting 8-direction tuna sprite shield (`ef_tunaparty`).
-@MainActor
 public final class TunaPartyEffect: ParticleEffect {
     private var particle: SpriteParticle?
     private var phase: Float = 0.0
