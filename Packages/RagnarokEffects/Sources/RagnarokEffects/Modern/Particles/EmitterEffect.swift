@@ -45,6 +45,8 @@ open class EmitterEffect: ParticleEffect {
     public private(set) var emitCarry: Float = 0
     public private(set) var particles: [Particle] = []
 
+    private var needsResetOnOpen: Bool = false
+
     open override func evaluateIsAlive() -> Bool {
         if duration > 0 && frame >= duration {
             return particles.contains(where: \.active)
@@ -58,9 +60,14 @@ open class EmitterEffect: ParticleEffect {
             particle.active = false
             return particle
         }
+        if needsResetOnOpen {
+            needsResetOnOpen = false
+            resetParticles()
+        }
     }
 
     open override func close() {
+        needsResetOnOpen = false
         particles.removeAll()
     }
 
@@ -92,6 +99,10 @@ open class EmitterEffect: ParticleEffect {
     }
 
     open override func resetParticles() {
+        guard !particles.isEmpty else {
+            needsResetOnOpen = true
+            return
+        }
         if fixedAlpha && rateMin == 0 && rateMax == 0 {
             for particle in particles {
                 initParticle(particle)
@@ -182,7 +193,8 @@ open class EmitterEffect: ParticleEffect {
         for particle in particles where particle.active {
             updateParticle(particle, world: context.world)
             particle.elapsedFrames += 1
-            if Float(particle.elapsedFrames) >= particle.life * 60.0 {
+            let isExpired = particle.life != 0 && Float(particle.elapsedFrames) >= particle.life * 60.0
+            if isExpired && (!fixedAlpha || emissionStopped) {
                 particle.active = false
             }
         }
