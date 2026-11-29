@@ -42,9 +42,6 @@ actor ContextLoader {
     private func load(using resourceManager: ResourceManager) async -> LuaContext {
         let context = LuaContext()
 
-        async let accessoryid = resourceManager.script(at: ["datainfo", "accessoryid"])
-        async let accname = resourceManager.script(at: ["datainfo", "accname"])
-        async let accname_f = resourceManager.script(at: ["datainfo", "accname_f"])
 
         async let jobidentity = resourceManager.script(at: ["datainfo", "jobidentity"])
         async let npcidentity = resourceManager.script(at: ["datainfo", "npcidentity"])
@@ -78,9 +75,6 @@ actor ContextLoader {
         async let offsetitempos_f = resourceManager.script(at: ["offsetitempos", "offsetitempos_f"])
         async let offsetitempos = resourceManager.script(at: ["offsetitempos", "offsetitempos"])
 
-        await loadScript(accessoryid, in: context)
-        await loadScript(accname, in: context)
-        await loadScript(accname_f, in: context)
 
         await loadScript(jobidentity, in: context)
         await loadScript(npcidentity, in: context)

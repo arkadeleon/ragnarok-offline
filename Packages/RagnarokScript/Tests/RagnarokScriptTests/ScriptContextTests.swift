@@ -19,11 +19,6 @@ final class ScriptContextTests: XCTestCase {
         }
     }
 
-    func testAccessoryName() async throws {
-        let goggles = await scriptContext.accessoryName(forAccessoryID: 1)
-        XCTAssertEqual(goggles, K2L("_고글"))
-    }
-
     func testJobName() async throws {
         let etc01 = await scriptContext.jobName(forJobID: 46)
         XCTAssertEqual(etc01, "1_ETC_01")

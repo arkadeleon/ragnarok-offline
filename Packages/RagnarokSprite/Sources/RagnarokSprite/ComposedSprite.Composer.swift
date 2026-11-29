@@ -362,9 +362,14 @@ extension ComposedSprite.Part {
             return nil
         }
 
+        let accessoryNameTable = await resourceManager.accessoryNameTable()
         let pathGenerator = SpritePathGenerator(scriptContext: scriptContext)
 
-        guard let spritePath = pathGenerator.generateHeadgearSpritePath(headgear: headgear, gender: gender) else {
+        guard let spritePath = pathGenerator.generateHeadgearSpritePath(
+            headgear: headgear,
+            gender: gender,
+            accessoryNameTable: accessoryNameTable
+        ) else {
             return nil
         }
 

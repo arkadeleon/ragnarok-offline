@@ -155,8 +155,8 @@ class SpritePathGenerator {
         }
     }
 
-    func generateHeadgearSpritePath(headgear: Int, gender: Gender) -> ResourcePath? {
-        guard let accessoryName = scriptContext.accessoryName(forAccessoryID: headgear) else {
+    func generateHeadgearSpritePath(headgear: Int, gender: Gender, accessoryNameTable: AccessoryNameTable) -> ResourcePath? {
+        guard let accessoryName = accessoryNameTable.accessoryName(forAccessoryID: headgear) else {
             return nil
         }
 

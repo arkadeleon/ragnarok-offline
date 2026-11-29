@@ -15,12 +15,6 @@ final public class ScriptContext: Resource {
         self.context = context
     }
 
-    public func accessoryName(forAccessoryID accessoryID: Int) -> String? {
-        // The script answers with an empty string for an accessory it has no name for.
-        let result = call("ReqAccName", with: [.number(Double(accessoryID))]).stringValue
-        return result?.isEmpty == false ? result : nil
-    }
-
     public func jobName(forJobID jobID: Int) -> String? {
         let result = call("ReqJobName", with: [.number(Double(jobID))]).stringValue
         return result
