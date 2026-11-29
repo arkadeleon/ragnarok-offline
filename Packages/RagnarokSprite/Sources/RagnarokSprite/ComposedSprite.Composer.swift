@@ -286,9 +286,17 @@ extension ComposedSprite.Part {
             return nil
         }
 
+        let weaponNameTable = await resourceManager.weaponNameTable()
         let pathGenerator = SpritePathGenerator(scriptContext: scriptContext)
 
-        guard let spritePath = pathGenerator.generateWeaponSpritePath(job: job, weapon: weapon, isSlash: false, gender: gender, madoType: madoType) else {
+        guard let spritePath = pathGenerator.generateWeaponSpritePath(
+            job: job,
+            weapon: weapon,
+            isSlash: false,
+            gender: gender,
+            madoType: madoType,
+            weaponNameTable: weaponNameTable
+        ) else {
             return nil
         }
 
@@ -312,9 +320,17 @@ extension ComposedSprite.Part {
             return nil
         }
 
+        let weaponNameTable = await resourceManager.weaponNameTable()
         let pathGenerator = SpritePathGenerator(scriptContext: scriptContext)
 
-        guard let spritePath = pathGenerator.generateWeaponSpritePath(job: job, weapon: weapon, isSlash: true, gender: gender, madoType: madoType) else {
+        guard let spritePath = pathGenerator.generateWeaponSpritePath(
+            job: job,
+            weapon: weapon,
+            isSlash: true,
+            gender: gender,
+            madoType: madoType,
+            weaponNameTable: weaponNameTable
+        ) else {
             return nil
         }
 

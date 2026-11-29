@@ -87,7 +87,7 @@ class SpritePathGenerator {
         }
     }
 
-    func generateWeaponSpritePath(job: SpriteJob, weapon: Int, isSlash: Bool = false, gender: Gender, madoType: MadoType = .robot) -> ResourcePath? {
+    func generateWeaponSpritePath(job: SpriteJob, weapon: Int, isSlash: Bool = false, gender: Gender, madoType: MadoType = .robot, weaponNameTable: WeaponNameTable) -> ResourcePath? {
         guard job.isPlayer || job.isMercenary else {
             return nil
         }
@@ -105,14 +105,13 @@ class SpritePathGenerator {
                 jobName = (jobName.0, madogearJobName)
             }
 
-            var weaponName = scriptContext.weaponName(forWeaponID: weapon)
+            var weaponName = weaponNameTable.weaponName(forWeaponID: weapon)
 
             if weaponName == nil && !isMadogear {
-                if let realWeaponID = scriptContext.realWeaponID(forWeaponID: weapon) {
-                    weaponName = scriptContext.weaponName(forWeaponID: realWeaponID)
-                    if weaponName == nil {
-                        weaponName = "_\(weapon)"
-                    }
+                let realWeaponID = weaponNameTable.realWeaponID(forWeaponID: weapon)
+                weaponName = weaponNameTable.weaponName(forWeaponID: realWeaponID)
+                if weaponName == nil {
+                    weaponName = "_\(weapon)"
                 }
             }
 

@@ -31,17 +31,6 @@ final public class ScriptContext: Resource {
         return result
     }
 
-    public func weaponName(forWeaponID weaponID: Int) -> String? {
-        // The script answers with an empty string for a weapon it has no name for.
-        let result = call("ReqWeaponName", with: [.number(Double(weaponID))]).stringValue
-        return result?.isEmpty == false ? result : nil
-    }
-
-    public func realWeaponID(forWeaponID weaponID: Int) -> Int? {
-        let result = call("GetRealWeaponId", with: [.number(Double(weaponID))]).intValue
-        return result
-    }
-
     public func drawOnTop(forRobeID robeID: Int, genderID: Int, jobID: Int, actionIndex: Int, frameIndex: Int) -> Bool {
         let arguments: [LuaValue] = [robeID, genderID, jobID, actionIndex, frameIndex].map { .number(Double($0)) }
         let result = call("_New_DrawOnTop", with: arguments).booleanValue

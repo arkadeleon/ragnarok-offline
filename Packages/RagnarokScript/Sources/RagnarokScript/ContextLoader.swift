@@ -42,7 +42,6 @@ actor ContextLoader {
     private func load(using resourceManager: ResourceManager) async -> LuaContext {
         let context = LuaContext()
 
-
         async let jobidentity = resourceManager.script(at: ["datainfo", "jobidentity"])
         async let npcidentity = resourceManager.script(at: ["datainfo", "npcidentity"])
         async let jobname = resourceManager.script(at: ["datainfo", "jobname"])
@@ -54,9 +53,6 @@ actor ContextLoader {
         async let spriterobeid = resourceManager.script(at: ["datainfo", "spriterobeid"])
         async let spriterobename = resourceManager.script(at: ["datainfo", "spriterobename"])
         async let spriterobename_f = resourceManager.script(at: ["datainfo", "spriterobename_f"])
-
-        async let weapontable = resourceManager.script(at: ["datainfo", "weapontable"])
-        async let weapontable_f = resourceManager.script(at: ["datainfo", "weapontable_f"])
 
         async let jobinheritlist = resourceManager.script(at: ["skillinfoz", "jobinheritlist"])
         async let skillid = resourceManager.script(at: ["skillinfoz", "skillid"])
@@ -75,7 +71,6 @@ actor ContextLoader {
         async let offsetitempos_f = resourceManager.script(at: ["offsetitempos", "offsetitempos_f"])
         async let offsetitempos = resourceManager.script(at: ["offsetitempos", "offsetitempos"])
 
-
         await loadScript(jobidentity, in: context)
         await loadScript(npcidentity, in: context)
         await loadScript(jobname, in: context)
@@ -87,9 +82,6 @@ actor ContextLoader {
         await loadScript(spriterobeid, in: context)
         await loadScript(spriterobename, in: context)
         await loadScript(spriterobename_f, in: context)
-
-        await loadScript(weapontable, in: context)
-        await loadScript(weapontable_f, in: context)
 
         await loadScript(jobinheritlist, in: context)
         await loadScript(skillid, in: context)

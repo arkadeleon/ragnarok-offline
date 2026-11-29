@@ -36,12 +36,4 @@ final class ScriptContextTests: XCTestCase {
         let chonchon = await scriptContext.shadowFactor(forJobID: 1011)
         XCTAssertEqual(chonchon, 0.5)
     }
-
-    func testWeaponName() async throws {
-        let shortsword = await scriptContext.weaponName(forWeaponID: 1)
-        XCTAssertEqual(shortsword, K2L("_단검"))
-
-        let mainGauche = await scriptContext.realWeaponID(forWeaponID: 31)
-        XCTAssertEqual(mainGauche, 1)
-    }
 }
