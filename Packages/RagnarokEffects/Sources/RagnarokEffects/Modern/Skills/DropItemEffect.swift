@@ -27,7 +27,7 @@ public final class DropItemEffect: ParticleEffect {
         bottomEmitter.renderMode = .screen
 
         emitters = [mainEmitter, bottomEmitter]
-        events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "wav\\effect\\\(soundName)"))
+        events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\\(soundName)"))
     }
 
     public override func close() {
