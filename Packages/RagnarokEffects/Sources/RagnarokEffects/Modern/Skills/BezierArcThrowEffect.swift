@@ -99,19 +99,3 @@ open class BezierArcThrowEffect: ParticleEffect {
         return [payload]
     }
 }
-
-/// Curved Bezier throw for Thundering Orb (`ef_unk_2441`).
-@MainActor
-public final class ThunderingOrbEffect: BezierArcThrowEffect {
-    public override var strPath: String {
-        "DRUID\\KR_THUNDERING_ORB\\thundering_orb_orb\\thundering_orb_small.str"
-    }
-}
-
-/// Curved Bezier throw for Wind Bomb (`ef_unk_2468`).
-@MainActor
-public final class WindBombEffect: BezierArcThrowEffect {
-    public override var strPath: String {
-        "DRUID\\DR_WIND_BOMB\\wind_bomb_tornado\\wind_bomb_tornado.str"
-    }
-}

@@ -1,5 +1,5 @@
 //
-//  CylinderEffect.swift
+//  LegacyCylinderEffect.swift
 //  RagnarokEffects
 //
 //  Created by Leon Li on 2026/8/25.
