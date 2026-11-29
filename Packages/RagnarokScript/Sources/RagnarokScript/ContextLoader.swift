@@ -47,9 +47,6 @@ actor ContextLoader {
         async let jobname = resourceManager.script(at: ["datainfo", "jobname"])
         async let jobname_f = resourceManager.script(at: ["datainfo", "jobname_f"])
 
-        async let shadowtable = resourceManager.script(at: ["datainfo", "shadowtable"])
-        async let shadowtable_f = resourceManager.script(at: ["datainfo", "shadowtable_f"])
-
         async let spriterobeid = resourceManager.script(at: ["datainfo", "spriterobeid"])
 
         async let jobinheritlist = resourceManager.script(at: ["skillinfoz", "jobinheritlist"])
@@ -73,9 +70,6 @@ actor ContextLoader {
         await loadScript(npcidentity, in: context)
         await loadScript(jobname, in: context)
         await loadScript(jobname_f, in: context)
-
-        await loadScript(shadowtable, in: context)
-        await loadScript(shadowtable_f, in: context)
 
         await loadScript(spriterobeid, in: context)
 

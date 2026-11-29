@@ -23,12 +23,4 @@ final class ScriptContextTests: XCTestCase {
         let etc01 = await scriptContext.jobName(forJobID: 46)
         XCTAssertEqual(etc01, "1_ETC_01")
     }
-
-    func testShadowFactor() async throws {
-        let warp = await scriptContext.shadowFactor(forJobID: 45)
-        XCTAssertEqual(warp, 0)
-
-        let chonchon = await scriptContext.shadowFactor(forJobID: 1011)
-        XCTAssertEqual(chonchon, 0.5)
-    }
 }

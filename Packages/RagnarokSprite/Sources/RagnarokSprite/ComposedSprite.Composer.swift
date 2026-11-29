@@ -433,13 +433,14 @@ extension ComposedSprite.Part {
         resourceManager: ResourceManager,
         scriptContext: ScriptContext
     ) async throws -> ComposedSprite.Part {
+        let shadowFactorTable = await resourceManager.shadowFactorTable()
         let pathGenerator = SpritePathGenerator(scriptContext: scriptContext)
 
         let spritePath = pathGenerator.generateShadowSpritePath()
         let shadowSprite = try await resourceManager.sprite(at: spritePath)
 
         var shadowPart = ComposedSprite.Part(sprite: shadowSprite, semantic: .shadow)
-        if let shadowFactor = scriptContext.shadowFactor(forJobID: configuration.job.rawValue), shadowFactor >= 0 {
+        if let shadowFactor = shadowFactorTable.shadowFactor(forJobID: configuration.job.rawValue) {
             shadowPart.scaleFactor = shadowFactor
         }
         return shadowPart

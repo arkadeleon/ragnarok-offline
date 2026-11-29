@@ -20,11 +20,6 @@ final public class ScriptContext: Resource {
         return result
     }
 
-    public func shadowFactor(forJobID jobID: Int) -> Double? {
-        let result = call("ReqshadowFactor", with: [.number(Double(jobID))]).numberValue
-        return result
-    }
-
     public func drawOnTop(forRobeID robeID: Int, genderID: Int, jobID: Int, actionIndex: Int, frameIndex: Int) -> Bool {
         let arguments: [LuaValue] = [robeID, genderID, jobID, actionIndex, frameIndex].map { .number(Double($0)) }
         let result = call("_New_DrawOnTop", with: arguments).booleanValue
