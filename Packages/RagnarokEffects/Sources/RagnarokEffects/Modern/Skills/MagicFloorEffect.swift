@@ -67,7 +67,7 @@ public final class MagicFloorEffect: ParticleEffect {
             floors[index].phase = Int(Float(particle.rowIndex) * rotationParameter)
             particle.alpha = UInt8(clamping: Int(baseAlpha))
             particle.sourceBlend = EffectBlendFactor.sourceAlpha.rawValue
-            particle.destinationBlend = EffectBlendFactor.one.rawValue
+            particle.destinationBlend = EffectBlendFactor.destinationAlpha.rawValue
             particle.localVertices = (
                 SIMD3<Float>(-1, 1, 1),
                 SIMD3<Float>(1, 1, 1),
