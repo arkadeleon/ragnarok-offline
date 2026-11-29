@@ -1171,8 +1171,11 @@ public final class EffectPrimitive {
         let p3 = v4 + offset
 
         let color = Self.normalizedRGBA(alpha: alpha, red: finalRed, green: finalGreen, blue: finalBlue)
-        let renderState = EffectPrimitiveRenderState(srcBlend: srcBlend, dstBlend: dstBlend, extra: extra)
         let texture = resolveTexture(at: textureIndex, assets: assets)
+        if texture == nil && expectsTexture(at: textureIndex, assets: assets) {
+            return
+        }
+        let renderState = EffectPrimitiveRenderState(srcBlend: srcBlend, dstBlend: dstBlend, extra: extra)
         let center = (p0 + p1 + p2 + p3) * 0.25
 
         collector.appendEffectQuad(
@@ -1243,11 +1246,14 @@ public final class EffectPrimitive {
         let p3 = v4 + position
 
         let color = Self.normalizedRGBA(alpha: effectiveAlpha, red: finalRed, green: finalGreen, blue: finalBlue)
+        let texture = resolveTexture(at: textureIndex, assets: assets)
+        if texture == nil && expectsTexture(at: textureIndex, assets: assets) {
+            return
+        }
         let renderState = EffectPrimitiveRenderState(
             srcBlend: .sourceAlpha,
             dstBlend: EffectBlendFactor(d3dBlend: resolvedDstBlend)
         )
-        let texture = resolveTexture(at: textureIndex, assets: assets)
         let center = (p0 + p1 + p2 + p3) * 0.25
 
         collector.appendEffectQuad(
@@ -1303,11 +1309,14 @@ public final class EffectPrimitive {
         let p3 = v4 + position
 
         let color = Self.normalizedRGBA(alpha: alphaB, red: finalRed, green: finalGreen, blue: finalBlue)
+        let texture = resolveTexture(at: 0, assets: assets)
+        if texture == nil && expectsTexture(at: 0, assets: assets) {
+            return
+        }
         let renderState = EffectPrimitiveRenderState(
             srcBlend: .sourceAlpha,
             dstBlend: EffectBlendFactor(d3dBlend: resolvedDstBlend)
         )
-        let texture = resolveTexture(at: 0, assets: assets)
         let center = (p0 + p1 + p2 + p3) * 0.25
 
         collector.appendEffectQuad(
@@ -1334,6 +1343,13 @@ public final class EffectPrimitive {
             return nil
         }
         return assets.texture(atPath: state.texturePaths[index])
+    }
+
+    func expectsTexture(at index: Int, assets: EffectAssetStore?) -> Bool {
+        guard assets != nil, index >= 0, index < state.texturePaths.count else {
+            return false
+        }
+        return !state.texturePaths[index].isEmpty
     }
 
     // MARK: - Internal Utilities

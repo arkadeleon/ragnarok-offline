@@ -234,8 +234,11 @@ extension EffectPrimitive {
         let p2 = EffectSpace.transformVector(v2, by: state.rotTransform) + position
         let p3 = EffectSpace.transformVector(v3, by: state.rotTransform) + position
 
-        let color = EffectPrimitiveBatchCollector.unpackARGB(state.argb)
         let texture = resolveTexture(at: currentMotion, assets: assets)
+        if texture == nil && expectsTexture(at: currentMotion, assets: assets) {
+            return
+        }
+        let color = EffectPrimitiveBatchCollector.unpackARGB(state.argb)
         let renderState = EffectPrimitiveRenderState(renderFlag: state.renderFlag)
 
         collector.appendEffectQuad(
@@ -279,8 +282,11 @@ extension EffectPrimitive {
             ),
         ]
 
-        let color = EffectPrimitiveBatchCollector.unpackARGB(state.argb)
         let texture = resolveTexture(at: currentMotion, assets: assets)
+        if texture == nil && expectsTexture(at: currentMotion, assets: assets) {
+            return
+        }
+        let color = EffectPrimitiveBatchCollector.unpackARGB(state.argb)
         let renderState = EffectPrimitiveRenderState(renderFlag: EffectPrimitiveState.RenderFlag.alpha)
 
         for (c0, c1, c2, c3) in planes {
@@ -378,8 +384,11 @@ extension EffectPrimitive {
         into collector: inout EffectPrimitiveBatchCollector,
         assets: EffectAssetStore?
     ) {
-        let color = EffectPrimitiveBatchCollector.unpackARGB(state.argb)
         let texture = resolveTexture(at: currentMotion, assets: assets)
+        if texture == nil && expectsTexture(at: currentMotion, assets: assets) {
+            return
+        }
+        let color = EffectPrimitiveBatchCollector.unpackARGB(state.argb)
         let renderState = EffectPrimitiveRenderState(renderFlag: state.renderFlag)
 
         collector.appendScreen2DQuad(

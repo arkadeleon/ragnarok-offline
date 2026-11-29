@@ -1354,6 +1354,9 @@ extension EffectPrimitive {
     ) {
         let cellSize: Float = 5.0
         let texture = resolveTexture(at: 0, assets: assets) ?? assets?.texture(atPath: "effect\\magic_target.tga")
+        if assets != nil && texture == nil {
+            return
+        }
         let renderState = EffectPrimitiveRenderState(
             srcBlend: .sourceAlpha,
             dstBlend: .oneMinusSourceAlpha,

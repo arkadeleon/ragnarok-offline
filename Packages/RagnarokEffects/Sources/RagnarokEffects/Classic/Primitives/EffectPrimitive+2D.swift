@@ -144,9 +144,12 @@ extension EffectPrimitive {
         let v2 = SIMD2<Float>(width * cosRoll - negHeight * sinRoll - 0.5, width * sinRoll + negHeight * cosRoll - 0.5) + centerOffset
         let v3 = SIMD2<Float>(p3X - 0.5, p3Y - 0.5) + centerOffset
 
-        let color = EffectPrimitiveBatchCollector.unpackARGB(state.argb)
         let motionIndex = (state.cooldownSkillID != nil || state.slots[0].life == 98) ? 0 : currentMotion
         let texture = resolveTexture(at: motionIndex, assets: assets)
+        if texture == nil && expectsTexture(at: motionIndex, assets: assets) {
+            return
+        }
+        let color = EffectPrimitiveBatchCollector.unpackARGB(state.argb)
         let flag = state.useRenderFlag[0] != 0 ? state.renderFlag : EffectPrimitiveState.RenderFlag.alpha
         let renderState = make2DRenderState(renderFlag: flag)
 
@@ -225,9 +228,12 @@ extension EffectPrimitive {
             SIMD2<Float>(x * cs - y * sn, y * cs + x * sn) + centerOffset
         }
 
+        let texture = resolveTexture(at: currentMotion, assets: assets)
+        if texture == nil && expectsTexture(at: currentMotion, assets: assets) {
+            return
+        }
         let color = EffectPrimitiveBatchCollector.unpackARGB(state.argb)
         let white = SIMD4<Float>(1, 1, 1, 1)
-        let texture = resolveTexture(at: currentMotion, assets: assets)
         let renderState = make2DRenderState(renderFlag: EffectPrimitiveState.RenderFlag.alpha)
 
         let leftMid = rotateOffset(-halfWidth, notch - halfHeight)
@@ -315,8 +321,11 @@ extension EffectPrimitive {
         let v1 = SIMD2<Float>(radius * firstCos, -radius * firstSin) + centerOffset
         let v2 = SIMD2<Float>(radius * secondCos, -radius * secondSin) + centerOffset
 
-        let color = EffectPrimitiveBatchCollector.unpackARGB(state.argb)
         let texture = resolveTexture(at: 0, assets: assets)
+        if texture == nil && expectsTexture(at: 0, assets: assets) {
+            return
+        }
+        let color = EffectPrimitiveBatchCollector.unpackARGB(state.argb)
         let renderState = make2DRenderState(renderFlag: EffectPrimitiveState.RenderFlag.alpha)
 
         collector.appendScreen2DTriangle(
@@ -366,8 +375,11 @@ extension EffectPrimitive {
         let (anchor, centerOffset, isAbsolute) = resolved2DAnchorAndOffset()
         let innerSize = state.radius - state.size
         let maxAngle = 360.0 - state.arcAngle
-        let color = EffectPrimitiveBatchCollector.unpackARGB(state.argb)
         let texture = resolveTexture(at: 0, assets: assets)
+        if texture == nil && expectsTexture(at: 0, assets: assets) {
+            return
+        }
+        let color = EffectPrimitiveBatchCollector.unpackARGB(state.argb)
         let renderState = make2DRenderState(renderFlag: EffectPrimitiveState.RenderFlag.alpha)
 
         var uInc: Float = 0

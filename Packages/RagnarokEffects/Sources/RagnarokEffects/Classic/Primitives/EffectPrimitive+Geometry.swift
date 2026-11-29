@@ -67,8 +67,11 @@ extension EffectPrimitive {
             argb = state.argb
         }
 
-        let color = EffectPrimitiveBatchCollector.unpackARGB(argb)
         let texture = resolveTexture(at: 0, assets: assets)
+        if texture == nil && expectsTexture(at: 0, assets: assets) {
+            return
+        }
+        let color = EffectPrimitiveBatchCollector.unpackARGB(argb)
         let renderState: EffectPrimitiveRenderState = isSparkle
             ? EffectPrimitiveRenderState(srcBlend: .sourceAlpha, dstBlend: .one, depthTest: true, depthWrite: false, cullMode: .none, bucket: .translucent)
             : EffectPrimitiveRenderState(renderFlag: EffectPrimitiveState.RenderFlag.alpha)
@@ -131,8 +134,11 @@ extension EffectPrimitive {
         into collector: inout EffectPrimitiveBatchCollector,
         assets: EffectAssetStore?
     ) {
-        let renderState = EffectPrimitiveRenderState(renderFlag: EffectPrimitiveState.RenderFlag.alpha)
         let texture = resolveTexture(at: 0, assets: assets)
+        if texture == nil && expectsTexture(at: 0, assets: assets) {
+            return
+        }
+        let renderState = EffectPrimitiveRenderState(renderFlag: EffectPrimitiveState.RenderFlag.alpha)
         let segmentCount = min(max(0, state.numSegment), state.records.count)
 
         for index in 0..<segmentCount {
@@ -212,8 +218,11 @@ extension EffectPrimitive {
             return
         }
 
-        let renderState = EffectPrimitiveRenderState(renderFlag: state.renderFlag)
         let texture = resolveTexture(at: 0, assets: assets)
+        if texture == nil && expectsTexture(at: 0, assets: assets) {
+            return
+        }
+        let renderState = EffectPrimitiveRenderState(renderFlag: state.renderFlag)
         let segmentCount = min(max(0, state.numSegment), state.records.count)
         let maxAngle = 360.0 - state.arcAngle
         var uInc: Float = 0
@@ -370,8 +379,11 @@ extension EffectPrimitive {
             return
         }
 
-        let renderState = EffectPrimitiveRenderState(renderFlag: EffectPrimitiveState.RenderFlag.alpha)
         let texture = resolveTexture(at: currentMotion, assets: assets)
+        if texture == nil && expectsTexture(at: currentMotion, assets: assets) {
+            return
+        }
+        let renderState = EffectPrimitiveRenderState(renderFlag: EffectPrimitiveState.RenderFlag.alpha)
         let color = EffectPrimitiveBatchCollector.unpackARGB(state.argb)
         let maxAngle = 360.0 - state.arcAngle
         var uInc: Float = 0
@@ -467,8 +479,11 @@ extension EffectPrimitive {
             return
         }
 
-        let renderState = EffectPrimitiveRenderState(renderFlag: EffectPrimitiveState.RenderFlag.alpha)
         let texture = resolveTexture(at: 0, assets: assets)
+        if texture == nil && expectsTexture(at: 0, assets: assets) {
+            return
+        }
+        let renderState = EffectPrimitiveRenderState(renderFlag: EffectPrimitiveState.RenderFlag.alpha)
         let color = EffectPrimitiveBatchCollector.unpackARGB(state.argb)
         let incU = 1.0 / (360.0 / state.arcAngle)
         let incV = 1.0 / (180.0 / state.arcAngle)
