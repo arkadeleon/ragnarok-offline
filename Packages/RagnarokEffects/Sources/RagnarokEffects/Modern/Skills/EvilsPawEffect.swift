@@ -84,14 +84,7 @@ public final class EvilsPawEffect: ParticleEffect {
             return
         }
 
-        if delayCounter > 0 {
-            delayCounter -= 1
-        } else {
-            delayCounter = frameDelay
-            textureIndex = (textureIndex + 1) % Self.texturePaths.count
-            particle.setTexture(Self.texturePaths[textureIndex])
-        }
-
+        particle.setTexture(Self.texturePaths[textureIndex])
         particle.position = position + offset
         particle.scale = Float(size)
 
@@ -101,6 +94,12 @@ public final class EvilsPawEffect: ParticleEffect {
         let scale = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
         particle.transform = rotX * rotZ * scale
         particle.elapsedFrames += 1
+
+        delayCounter -= 1
+        if delayCounter < 0 {
+            textureIndex = (textureIndex + 1) % Self.texturePaths.count
+            delayCounter = frameDelay
+        }
     }
 
     public override func collectParticles(
