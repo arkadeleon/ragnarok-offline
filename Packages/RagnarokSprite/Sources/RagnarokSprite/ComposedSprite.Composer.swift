@@ -12,18 +12,15 @@ extension ComposedSprite {
     final class Composer {
         let configuration: ComposedSprite.Configuration
         let resourceManager: ResourceManager
-        let scriptContext: ScriptContext
 
-        init(configuration: ComposedSprite.Configuration, resourceManager: ResourceManager, scriptContext: ScriptContext) {
+        init(configuration: ComposedSprite.Configuration, resourceManager: ResourceManager) {
             self.configuration = configuration
             self.resourceManager = resourceManager
-            self.scriptContext = scriptContext
         }
 
         func composePlayerSprite() async throws -> [ComposedSprite.Part] {
             let configuration = configuration
             let resourceManager = resourceManager
-            let scriptContext = scriptContext
 
             var parts = try await withThrowingTaskGroup(
                 of: ComposedSprite.Part?.self,
@@ -34,8 +31,7 @@ extension ComposedSprite {
                 // Body
                 let bodyPart = try await ComposedSprite.Part.generatePlayerBodyPart(
                     configuration: configuration,
-                    resourceManager: resourceManager,
-                    scriptContext: scriptContext
+                    resourceManager: resourceManager
                 )
                 if let bodyPart {
                     parts.append(bodyPart)
@@ -45,8 +41,7 @@ extension ComposedSprite {
                 taskGroup.addTask {
                     var headPart = try await ComposedSprite.Part.generatePlayerHeadPart(
                         configuration: configuration,
-                        resourceManager: resourceManager,
-                        scriptContext: scriptContext
+                        resourceManager: resourceManager
                     )
                     headPart?.parent = bodyPart?.sprite
                     return headPart
@@ -57,8 +52,7 @@ extension ComposedSprite {
                     do {
                         let weaponPart = try await ComposedSprite.Part.generateWeaponPart(
                             configuration: configuration,
-                            resourceManager: resourceManager,
-                            scriptContext: scriptContext
+                            resourceManager: resourceManager
                         )
                         return weaponPart
                     } catch {
@@ -72,8 +66,7 @@ extension ComposedSprite {
                     do {
                         let weaponSlashPart = try await ComposedSprite.Part.generateWeaponSlashPart(
                             configuration: configuration,
-                            resourceManager: resourceManager,
-                            scriptContext: scriptContext
+                            resourceManager: resourceManager
                         )
                         return weaponSlashPart
                     } catch {
@@ -87,8 +80,7 @@ extension ComposedSprite {
                     do {
                         let shieldPart = try await ComposedSprite.Part.generateShieldPart(
                             configuration: configuration,
-                            resourceManager: resourceManager,
-                            scriptContext: scriptContext
+                            resourceManager: resourceManager
                         )
                         return shieldPart
                     } catch {
@@ -104,8 +96,7 @@ extension ComposedSprite {
                             var headgearPart = try await ComposedSprite.Part.generateHeadgearPart(
                                 configuration: configuration,
                                 headgearIndex: headgearIndex,
-                                resourceManager: resourceManager,
-                                scriptContext: scriptContext
+                                resourceManager: resourceManager
                             )
                             headgearPart?.parent = bodyPart?.sprite
                             return headgearPart
@@ -121,8 +112,7 @@ extension ComposedSprite {
                     do {
                         let garmentPart = try await ComposedSprite.Part.generateGarmentPart(
                             configuration: configuration,
-                            resourceManager: resourceManager,
-                            scriptContext: scriptContext
+                            resourceManager: resourceManager
                         )
                         return garmentPart
                     } catch {
@@ -135,8 +125,7 @@ extension ComposedSprite {
                 taskGroup.addTask {
                     try await ComposedSprite.Part.generateShadowPart(
                         configuration: configuration,
-                        resourceManager: resourceManager,
-                        scriptContext: scriptContext
+                        resourceManager: resourceManager
                     )
                 }
 
@@ -159,7 +148,6 @@ extension ComposedSprite {
         func composeNonPlayerSprite() async throws -> [ComposedSprite.Part] {
             let configuration = configuration
             let resourceManager = resourceManager
-            let scriptContext = scriptContext
 
             let parts = try await withThrowingTaskGroup(
                 of: ComposedSprite.Part?.self,
@@ -169,9 +157,13 @@ extension ComposedSprite {
 
                 // Body
                 taskGroup.addTask {
-                    let pathGenerator = SpritePathGenerator(scriptContext: scriptContext)
+                    let npcNameTable = await resourceManager.npcNameTable()
+                    let pathGenerator = SpritePathGenerator()
 
-                    guard let bodySpritePath = pathGenerator.generateNonPlayerSpritePath(job: configuration.job) else {
+                    guard let bodySpritePath = pathGenerator.generateNonPlayerSpritePath(
+                        job: configuration.job,
+                        npcNameTable: npcNameTable
+                    ) else {
                         return nil
                     }
 
@@ -184,8 +176,7 @@ extension ComposedSprite {
                 taskGroup.addTask {
                     try await ComposedSprite.Part.generateShadowPart(
                         configuration: configuration,
-                        resourceManager: resourceManager,
-                        scriptContext: scriptContext
+                        resourceManager: resourceManager
                     )
                 }
 
@@ -204,8 +195,7 @@ extension ComposedSprite {
 extension ComposedSprite.Part {
     static func generatePlayerBodyPart(
         configuration: ComposedSprite.Configuration,
-        resourceManager: ResourceManager,
-        scriptContext: ScriptContext
+        resourceManager: ResourceManager
     ) async throws -> ComposedSprite.Part? {
         let job = configuration.job
         let gender = configuration.gender
@@ -213,7 +203,7 @@ extension ComposedSprite.Part {
         let outfit = configuration.outfit
         let madoType = configuration.madoType
 
-        let pathGenerator = SpritePathGenerator(scriptContext: scriptContext)
+        let pathGenerator = SpritePathGenerator()
 
         var bodySprite: SpriteResource?
 
@@ -248,15 +238,14 @@ extension ComposedSprite.Part {
 
     static func generatePlayerHeadPart(
         configuration: ComposedSprite.Configuration,
-        resourceManager: ResourceManager,
-        scriptContext: ScriptContext
+        resourceManager: ResourceManager
     ) async throws -> ComposedSprite.Part? {
         let job = configuration.job
         let gender = configuration.gender
         let hairStyle = configuration.hairStyle
         let hairColor = configuration.hairColor
 
-        let pathGenerator = SpritePathGenerator(scriptContext: scriptContext)
+        let pathGenerator = SpritePathGenerator()
 
         guard let spritePath = pathGenerator.generatePlayerHeadSpritePath(job: job, hairStyle: hairStyle, gender: gender) else {
             return nil
@@ -274,8 +263,7 @@ extension ComposedSprite.Part {
 
     static func generateWeaponPart(
         configuration: ComposedSprite.Configuration,
-        resourceManager: ResourceManager,
-        scriptContext: ScriptContext
+        resourceManager: ResourceManager
     ) async throws -> ComposedSprite.Part? {
         let job = configuration.job
         let gender = configuration.gender
@@ -287,7 +275,7 @@ extension ComposedSprite.Part {
         }
 
         let weaponNameTable = await resourceManager.weaponNameTable()
-        let pathGenerator = SpritePathGenerator(scriptContext: scriptContext)
+        let pathGenerator = SpritePathGenerator()
 
         guard let spritePath = pathGenerator.generateWeaponSpritePath(
             job: job,
@@ -308,8 +296,7 @@ extension ComposedSprite.Part {
 
     static func generateWeaponSlashPart(
         configuration: ComposedSprite.Configuration,
-        resourceManager: ResourceManager,
-        scriptContext: ScriptContext
+        resourceManager: ResourceManager
     ) async throws -> ComposedSprite.Part? {
         let job = configuration.job
         let gender = configuration.gender
@@ -321,7 +308,7 @@ extension ComposedSprite.Part {
         }
 
         let weaponNameTable = await resourceManager.weaponNameTable()
-        let pathGenerator = SpritePathGenerator(scriptContext: scriptContext)
+        let pathGenerator = SpritePathGenerator()
 
         guard let spritePath = pathGenerator.generateWeaponSpritePath(
             job: job,
@@ -342,8 +329,7 @@ extension ComposedSprite.Part {
 
     static func generateShieldPart(
         configuration: ComposedSprite.Configuration,
-        resourceManager: ResourceManager,
-        scriptContext: ScriptContext
+        resourceManager: ResourceManager
     ) async throws -> ComposedSprite.Part? {
         let job = configuration.job
         let gender = configuration.gender
@@ -353,7 +339,7 @@ extension ComposedSprite.Part {
             return nil
         }
 
-        let pathGenerator = SpritePathGenerator(scriptContext: scriptContext)
+        let pathGenerator = SpritePathGenerator()
 
         guard let spritePath = pathGenerator.generateShieldSpritePath(job: job, shield: shield, gender: gender) else {
             return nil
@@ -368,8 +354,7 @@ extension ComposedSprite.Part {
     static func generateHeadgearPart(
         configuration: ComposedSprite.Configuration,
         headgearIndex: Int,
-        resourceManager: ResourceManager,
-        scriptContext: ScriptContext
+        resourceManager: ResourceManager
     ) async throws -> ComposedSprite.Part? {
         let gender = configuration.gender
         let headgear = configuration.headgears[headgearIndex]
@@ -379,7 +364,7 @@ extension ComposedSprite.Part {
         }
 
         let accessoryNameTable = await resourceManager.accessoryNameTable()
-        let pathGenerator = SpritePathGenerator(scriptContext: scriptContext)
+        let pathGenerator = SpritePathGenerator()
 
         guard let spritePath = pathGenerator.generateHeadgearSpritePath(
             headgear: headgear,
@@ -399,8 +384,7 @@ extension ComposedSprite.Part {
 
     static func generateGarmentPart(
         configuration: ComposedSprite.Configuration,
-        resourceManager: ResourceManager,
-        scriptContext: ScriptContext
+        resourceManager: ResourceManager
     ) async throws -> ComposedSprite.Part? {
         let job = configuration.job
         let gender = configuration.gender
@@ -411,7 +395,7 @@ extension ComposedSprite.Part {
         }
 
         let robeNameTable = await resourceManager.robeNameTable()
-        let pathGenerator = SpritePathGenerator(scriptContext: scriptContext)
+        let pathGenerator = SpritePathGenerator()
 
         guard let spritePath = pathGenerator.generateGarmentSpritePath(
             job: job,
@@ -430,11 +414,10 @@ extension ComposedSprite.Part {
 
     static func generateShadowPart(
         configuration: ComposedSprite.Configuration,
-        resourceManager: ResourceManager,
-        scriptContext: ScriptContext
+        resourceManager: ResourceManager
     ) async throws -> ComposedSprite.Part {
         let shadowFactorTable = await resourceManager.shadowFactorTable()
-        let pathGenerator = SpritePathGenerator(scriptContext: scriptContext)
+        let pathGenerator = SpritePathGenerator()
 
         let spritePath = pathGenerator.generateShadowSpritePath()
         let shadowSprite = try await resourceManager.sprite(at: spritePath)

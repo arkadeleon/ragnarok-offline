@@ -11,12 +11,6 @@ import RagnarokResources
 import RagnarokScript
 
 class SpritePathGenerator {
-    let scriptContext: ScriptContext
-
-    init(scriptContext: ScriptContext) {
-        self.scriptContext = scriptContext
-    }
-
     func generateShadowSpritePath() -> ResourcePath {
         ResourcePath.spriteDirectory.appending("shadow")
     }
@@ -65,12 +59,12 @@ class SpritePathGenerator {
         }
     }
 
-    func generateNonPlayerSpritePath(job: SpriteJob) -> ResourcePath? {
+    func generateNonPlayerSpritePath(job: SpriteJob, npcNameTable: NPCNameTable) -> ResourcePath? {
         guard !job.isPlayer else {
             return nil
         }
 
-        guard let jobName = jobSpriteName(for: job) else {
+        guard let jobName = npcNameTable.npcName(forJobID: job.rawValue) else {
             return nil
         }
 
@@ -265,14 +259,10 @@ class SpritePathGenerator {
     }
 
     private func jobSpriteName(for job: SpriteJob, madoType: MadoType = .robot) -> String? {
-        if job.isPlayer {
-            if job.isMadogear && madoType == .suit {
-                suitMadogearJobName(for: job)
-            } else {
-                JobNameTable.name(for: job.rawValue)
-            }
+        if job.isMadogear && madoType == .suit {
+            suitMadogearJobName(for: job)
         } else {
-            scriptContext.jobName(forJobID: job.rawValue)
+            JobNameTable.name(for: job.rawValue)
         }
     }
 

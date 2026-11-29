@@ -33,13 +33,11 @@ final public class ComposedSprite: Sendable {
         robeLayerTable = await resourceManager.robeLayerTable()
         robeNameTable = await resourceManager.robeNameTable()
 
-        let scriptContext = await resourceManager.scriptContext()
-        let composer = ComposedSprite.Composer(configuration: configuration, resourceManager: resourceManager, scriptContext: scriptContext)
+        let composer = ComposedSprite.Composer(configuration: configuration, resourceManager: resourceManager)
+        let pathGenerator = SpritePathGenerator()
 
         if configuration.job.isPlayer {
             parts = try await composer.composePlayerSprite()
-
-            let pathGenerator = SpritePathGenerator(scriptContext: scriptContext)
 
             if let imfPath = pathGenerator.generateIMFPath(job: configuration.job, gender: configuration.gender) {
                 let imfPath = imfPath.appendingPathExtension("imf")
