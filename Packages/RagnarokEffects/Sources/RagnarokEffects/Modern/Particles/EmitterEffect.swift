@@ -64,6 +64,18 @@ open class EmitterEffect: ParticleEffect {
         particles.removeAll()
     }
 
+    open override func checkRange(world: any EffectWorldContext) {
+        if world.isWithinRange(ofEffectPosition: position, maxDistance: range) {
+            outsideRange = false
+            emissionStopped = false
+        } else {
+            emissionStopped = true
+            if !particles.contains(where: \.active) {
+                outsideRange = true
+            }
+        }
+    }
+
     public func setCount(_ newCount: Int) {
         let clamped = max(0, newCount)
         guard count != clamped else {

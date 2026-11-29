@@ -154,11 +154,11 @@ open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
         }
 
         checkRange(world: context.world)
-
-        if !outsideRange {
-            dispatchEvents(forFrame: frame, world: context.world)
+        guard !outsideRange else {
+            return
         }
 
+        dispatchEvents(forFrame: frame, world: context.world)
         onProcess(context: context)
         frame += 1
     }
@@ -227,7 +227,7 @@ open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
         }
     }
 
-    private func checkRange(world: any EffectWorldContext) {
+    open func checkRange(world: any EffectWorldContext) {
         outsideRange = !world.isWithinRange(ofEffectPosition: position, maxDistance: range)
     }
 
