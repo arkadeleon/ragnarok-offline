@@ -20,12 +20,6 @@ final public class ScriptContext: Resource {
         return result
     }
 
-    public func robeName(forRobeID robeID: Int, checkEnglish: Bool) -> String? {
-        // The script answers with an empty string for a robe it has no name for.
-        let result = call("ReqRobSprName_V2", with: [.number(Double(robeID)), .boolean(checkEnglish)]).stringValue
-        return result?.isEmpty == false ? result : nil
-    }
-
     public func shadowFactor(forJobID jobID: Int) -> Double? {
         let result = call("ReqshadowFactor", with: [.number(Double(jobID))]).numberValue
         return result
@@ -34,11 +28,6 @@ final public class ScriptContext: Resource {
     public func drawOnTop(forRobeID robeID: Int, genderID: Int, jobID: Int, actionIndex: Int, frameIndex: Int) -> Bool {
         let arguments: [LuaValue] = [robeID, genderID, jobID, actionIndex, frameIndex].map { .number(Double($0)) }
         let result = call("_New_DrawOnTop", with: arguments).booleanValue
-        return result ?? false
-    }
-
-    public func isTopLayer(forRobeID robeID: Int) -> Bool {
-        let result = call("IsTopLayer", with: [.number(Double(robeID))]).booleanValue
         return result ?? false
     }
 

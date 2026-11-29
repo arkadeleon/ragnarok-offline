@@ -87,7 +87,14 @@ class SpritePathGenerator {
         }
     }
 
-    func generateWeaponSpritePath(job: SpriteJob, weapon: Int, isSlash: Bool = false, gender: Gender, madoType: MadoType = .robot, weaponNameTable: WeaponNameTable) -> ResourcePath? {
+    func generateWeaponSpritePath(
+        job: SpriteJob,
+        weapon: Int,
+        isSlash: Bool = false,
+        gender: Gender,
+        madoType: MadoType = .robot,
+        weaponNameTable: WeaponNameTable
+    ) -> ResourcePath? {
         guard job.isPlayer || job.isMercenary else {
             return nil
         }
@@ -162,13 +169,20 @@ class SpritePathGenerator {
         return ResourcePath.spriteDirectory.appending([K2L("악세사리"), gender.name, "\(gender.name)\(accessoryName)"])
     }
 
-    func generateGarmentSpritePath(job: SpriteJob, garment: Int, gender: Gender, checkEnglish: Bool = false, useFallback: Bool = false) -> ResourcePath? {
+    func generateGarmentSpritePath(
+        job: SpriteJob,
+        garment: Int,
+        gender: Gender,
+        checkEnglish: Bool = false,
+        useFallback: Bool = false,
+        robeNameTable: RobeNameTable
+    ) -> ResourcePath? {
         guard job.isPlayer else {
             return nil
         }
 
         guard let jobName = jobSpriteName(for: job),
-              let robeName = scriptContext.robeName(forRobeID: garment, checkEnglish: checkEnglish) else {
+              let robeName = robeNameTable.robeName(forRobeID: garment, checkEnglish: checkEnglish) else {
             return nil
         }
 

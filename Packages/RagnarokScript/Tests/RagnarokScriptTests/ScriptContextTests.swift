@@ -24,11 +24,6 @@ final class ScriptContextTests: XCTestCase {
         XCTAssertEqual(etc01, "1_ETC_01")
     }
 
-    func testRobeName() async throws {
-        let wings = await scriptContext.robeName(forRobeID: 1, checkEnglish: false)
-        XCTAssertEqual(wings, K2L("천사날개"))
-    }
-
     func testShadowFactor() async throws {
         let warp = await scriptContext.shadowFactor(forJobID: 45)
         XCTAssertEqual(warp, 0)

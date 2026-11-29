@@ -15,6 +15,7 @@ final public class ComposedSprite: Sendable {
     let resourceManager: ResourceManager
 
     let scriptContext: ScriptContext
+    let robeNameTable: RobeNameTable
 
     public let parts: [ComposedSprite.Part]
     public let imf: IMF?
@@ -30,6 +31,7 @@ final public class ComposedSprite: Sendable {
         self.resourceManager = resourceManager
 
         scriptContext = await resourceManager.scriptContext()
+        robeNameTable = await resourceManager.robeNameTable()
 
         let composer = ComposedSprite.Composer(configuration: configuration, resourceManager: resourceManager, scriptContext: scriptContext)
 
@@ -165,6 +167,7 @@ extension ComposedSprite {
         }
 
         let scriptContext = scriptContext
+        let robeNameTable = robeNameTable
         let zIndexForGarment: () -> Int = { [configuration] in
             let drawOnTop = scriptContext.drawOnTop(
                 forRobeID: configuration.garment,
@@ -174,7 +177,7 @@ extension ComposedSprite {
                 frameIndex: frameIndex
             )
             if drawOnTop {
-                return scriptContext.isTopLayer(forRobeID: configuration.garment) ? 25 : (isNorth ? 16 : 11)
+                return robeNameTable.isTopLayer(forRobeID: configuration.garment) ? 25 : (isNorth ? 16 : 11)
             } else {
                 return 5
             }

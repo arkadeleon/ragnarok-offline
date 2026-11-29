@@ -410,9 +410,15 @@ extension ComposedSprite.Part {
             return nil
         }
 
+        let robeNameTable = await resourceManager.robeNameTable()
         let pathGenerator = SpritePathGenerator(scriptContext: scriptContext)
 
-        guard let spritePath = pathGenerator.generateGarmentSpritePath(job: job, garment: garment, gender: gender) else {
+        guard let spritePath = pathGenerator.generateGarmentSpritePath(
+            job: job,
+            garment: garment,
+            gender: gender,
+            robeNameTable: robeNameTable
+        ) else {
             return nil
         }
 
