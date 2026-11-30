@@ -656,42 +656,33 @@ extension MapScene {
         let beginEffectID = objectSkill.skillID
             .flatMap { skillEffectInfoTable?.entry(forSkillID: $0.rawValue)?.beginEffectID }
             .map(EffectID.init(rawValue:))
+        let performActionInfo = objectSkill.skillID.map {
+            SkillActionInfo.performAction(for: $0, beginEffectID: beginEffectID)
+        }
 
         if let sourceObject = world.objects[objectSkill.sourceObjectID] {
-            if let targetObject = world.objects[objectSkill.targetObjectID] {
-                sourceObject.setDirection(SpriteDirection(sourcePosition: sourceObject.gridPosition, targetPosition: targetObject.gridPosition))
-            }
+            let keepMotion = objectSkill.skillID.map {
+                SkillDamageEffectInfo.keepsAttackMotion(for: $0, damageType: objectSkill.damageType)
+            } ?? false
 
-            let action: SpriteActionType? = if let skillID = objectSkill.skillID {
-                SkillActionInfo.performAction(for: skillID, beginEffectID: beginEffectID)
-                    .resolvedSpriteActionType(forJobID: sourceObject.job)
-            } else {
-                SpriteActionType.availableActionTypes(forJobID: sourceObject.job).contains(.skill) ? .skill : .attack1
+            if let targetObject = world.objects[objectSkill.targetObjectID], !keepMotion {
+                let direction = SpriteDirection(sourcePosition: sourceObject.gridPosition, targetPosition: targetObject.gridPosition)
+                sourceObject.setDirection(direction)
             }
 
             let duration = TimeInterval(objectSkill.attackDelay) / 1000
             sourceObject.attackDelay = duration
-            if let action {
-                let nextActionType = SpriteActionType.afterAttackActionType(forJobID: sourceObject.job)
-                sourceObject.perform(action, completion: .after(duration, nextActionType: nextActionType))
+            if !keepMotion {
+                let action: SpriteActionType? = if let performActionInfo {
+                    performActionInfo.resolvedSpriteActionType(forJobID: sourceObject.job)
+                } else {
+                    SpriteActionType.availableActionTypes(forJobID: sourceObject.job).contains(.skill) ? .skill : .attack1
+                }
+                if let action {
+                    let nextActionType = SpriteActionType.afterAttackActionType(forJobID: sourceObject.job)
+                    sourceObject.perform(action, completion: .after(duration, nextActionType: nextActionType))
+                }
             }
-        }
-
-        if objectSkill.isHealingSkill, let targetObject = world.objects[objectSkill.targetObjectID] {
-            let combatText = CombatText(
-                creationTime: currentTime,
-                target: CombatText.Target(
-                    objectID: objectSkill.targetObjectID,
-                    initialWorldPosition: targetObject.worldPosition,
-                    isPlayer: targetObject.type == .pc
-                ),
-                amount: objectSkill.level,
-                kind: .hpRecovery,
-                delay: 0
-            )
-            world.combatTexts.append(combatText)
-
-            audioPlayer.playSoundEffect(named: "_heal_effect.wav")
         }
 
         let hits = MapObjectHit.hits(for: objectSkill)
@@ -704,10 +695,12 @@ extension MapScene {
             return
         }
 
+        addSkillDamageEffects(
+            for: objectSkill,
+            performCastEffectID: performActionInfo?.effectID ?? .ef_none,
+            currentTime: currentTime
+        )
         addSkillBeforeHitEffects(for: objectSkill, hits: hits)
-        addSkillHitEffects(for: objectSkill, hits: hits)
-        addSkillEffects(for: objectSkill)
-        addSkillSuccessEffects(for: objectSkill)
     }
 
     // MARK: - Dropped Item
@@ -1136,83 +1129,89 @@ extension MapScene {
         }
     }
 
-    private func addSkillHitEffects(for objectSkill: MapObjectSkill, hits: [MapObjectHit]) {
-        guard objectSkill.damage > 0,
-              let skillID = objectSkill.skillID,
-              let targetObject = world.objects[objectSkill.targetObjectID] else {
-            return
+    private func addSkillDamageEffects(
+        for objectSkill: MapObjectSkill,
+        performCastEffectID: EffectID,
+        currentTime: TimeInterval
+    ) {
+        let sourceObject = world.objects[objectSkill.sourceObjectID]
+        let targetObject = world.objects[objectSkill.targetObjectID]
+        let isTargetPlayer = objectSkill.targetObjectID == world.player.objectID
+
+        let damageInfo = SkillDamageEffectInfo.info(
+            for: objectSkill,
+            performCastEffectID: performCastEffectID,
+            isTargetPlayer: isTargetPlayer
+        )
+
+        if damageInfo.shakesCamera {
+            shakeCamera(amplitude: 1.0, duration: 0.35, frequency: 20.0)
         }
 
-        let currentTime = CACurrentMediaTime()
+        for sound in damageInfo.sounds {
+            let soundSource: GameAudio.Source? = switch sound.anchor {
+            case .source:
+                sourceObject.map { GameAudio.Source(position: $0.worldPosition, range: .infinity) }
+            case .global:
+                nil
+            }
+            audioPlayer.playSoundEffect(named: sound.name, from: soundSource)
+        }
 
-        for effectReference in SkillEffectTable.hitEffects(for: skillID) {
-            for hit in hits {
+        for effectSpawn in damageInfo.effects {
+            switch effectSpawn.anchor {
+            case .target:
+                guard let targetObject else {
+                    continue
+                }
                 let effect = MapSceneEffect(
-                    kind: .effect(effectReference),
+                    kind: .effect(.id(effectSpawn.effectID)),
                     creationTime: currentTime,
                     gridPosition: targetObject.gridPosition,
                     worldPosition: targetObject.worldPosition,
-                    sourceWorldPosition: world.objects[objectSkill.sourceObjectID]?.worldPosition,
+                    sourceWorldPosition: sourceObject?.worldPosition,
                     targetObjectID: objectSkill.targetObjectID,
                     sourceObjectID: objectSkill.sourceObjectID,
                     ownerObjectID: nil,
-                    level: objectSkill.level,
-                    delay: hit.delay
+                    level: effectSpawn.count > 0 ? effectSpawn.count : objectSkill.level,
+                    delay: effectSpawn.delay
+                )
+                addEffect(effect)
+            case .source:
+                guard let sourceObject else {
+                    continue
+                }
+                let effect = MapSceneEffect(
+                    kind: .effect(.id(effectSpawn.effectID)),
+                    creationTime: currentTime,
+                    gridPosition: sourceObject.gridPosition,
+                    worldPosition: sourceObject.worldPosition,
+                    sourceWorldPosition: sourceObject.worldPosition,
+                    targetObjectID: objectSkill.sourceObjectID,
+                    sourceObjectID: objectSkill.sourceObjectID,
+                    ownerObjectID: objectSkill.sourceObjectID,
+                    level: effectSpawn.count > 0 ? effectSpawn.count : objectSkill.level,
+                    delay: effectSpawn.delay
+                )
+                addEffect(effect)
+            case .sourceToTarget:
+                guard let sourceObject, let targetObject else {
+                    continue
+                }
+                let effect = MapSceneEffect(
+                    kind: .effect(.id(effectSpawn.effectID)),
+                    creationTime: currentTime,
+                    gridPosition: sourceObject.gridPosition,
+                    worldPosition: sourceObject.worldPosition,
+                    sourceWorldPosition: targetObject.worldPosition,
+                    targetObjectID: objectSkill.targetObjectID,
+                    sourceObjectID: objectSkill.sourceObjectID,
+                    ownerObjectID: objectSkill.sourceObjectID,
+                    level: effectSpawn.count > 0 ? effectSpawn.count : objectSkill.level,
+                    delay: effectSpawn.delay
                 )
                 addEffect(effect)
             }
-        }
-    }
-
-    private func addSkillEffects(for objectSkill: MapObjectSkill) {
-        guard let skillID = objectSkill.skillID,
-              world.objects[objectSkill.sourceObjectID] != nil,
-              let targetObject = world.objects[objectSkill.targetObjectID],
-              objectSkill.damageType != .splash, objectSkill.damageType != .splash_endure else {
-            return
-        }
-
-        let currentTime = CACurrentMediaTime()
-
-        for effectReference in SkillEffectTable.effects(for: skillID) {
-            let effect = MapSceneEffect(
-                kind: .effect(effectReference),
-                creationTime: currentTime,
-                gridPosition: targetObject.gridPosition,
-                worldPosition: targetObject.worldPosition,
-                sourceWorldPosition: world.objects[objectSkill.sourceObjectID]?.worldPosition,
-                targetObjectID: objectSkill.targetObjectID,
-                sourceObjectID: objectSkill.sourceObjectID,
-                ownerObjectID: nil,
-                level: objectSkill.level,
-                delay: TimeInterval(objectSkill.attackDelay) / 1000
-            )
-            addEffect(effect)
-        }
-    }
-
-    private func addSkillSuccessEffects(for objectSkill: MapObjectSkill) {
-        guard objectSkill.isSuccess,
-              let skillID = objectSkill.skillID,
-              let targetObject = world.objects[objectSkill.targetObjectID] else {
-            return
-        }
-
-        let currentTime = CACurrentMediaTime()
-
-        for effectReference in SkillEffectTable.successEffects(for: skillID) {
-            let effect = MapSceneEffect(
-                kind: .effect(effectReference),
-                creationTime: currentTime,
-                gridPosition: targetObject.gridPosition,
-                worldPosition: targetObject.worldPosition,
-                sourceWorldPosition: world.objects[objectSkill.sourceObjectID]?.worldPosition,
-                targetObjectID: objectSkill.targetObjectID,
-                sourceObjectID: objectSkill.sourceObjectID,
-                ownerObjectID: nil,
-                level: objectSkill.level
-            )
-            addEffect(effect)
         }
     }
 }

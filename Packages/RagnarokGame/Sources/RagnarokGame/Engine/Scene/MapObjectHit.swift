@@ -89,7 +89,11 @@ extension MapObjectHit {
 
     static func hits(for objectSkill: MapObjectSkill) -> [MapObjectHit] {
         let damage = objectSkill.damage
-        let count = objectSkill.count
+        let isMultiHitType = objectSkill.damageType == .multi_hit
+            || objectSkill.damageType == .multi_hit_endure
+            || objectSkill.damageType == .multi_hit_critical
+        let rawCount = objectSkill.count > 0 && objectSkill.count <= 36 ? objectSkill.count : 1
+        let count = isMultiHitType ? rawCount : 1
 
         // A negative damage means the skill does not deal damage.
         guard damage >= 0, count > 0 else {
@@ -97,10 +101,14 @@ extension MapObjectHit {
         }
 
         let showsCombo = count > 1 && damage > 0
+        let firstHitDelay = TimeInterval(objectSkill.attackDelay) / 1000
+            + (objectSkill.skillID.map(SkillDamageEffectInfo.firstHitExtraDelay(for:)) ?? 0)
+        let interval = objectSkill.skillID.map(SkillDamageEffectInfo.multiHitInterval(for:))
+            ?? MapObjectHit.multiHitInterval
 
         let hits = (0..<count).map { i in
             MapObjectHit(
-                delay: TimeInterval(objectSkill.attackDelay) / 1000 + MapObjectHit.multiHitInterval * TimeInterval(i),
+                delay: firstHitDelay + interval * TimeInterval(i),
                 damage: damage / count,
                 combo: showsCombo ? MapObjectHit.Combo(damage: damage * (i + 1) / count, isFinal: i + 1 == count) : nil
             )
