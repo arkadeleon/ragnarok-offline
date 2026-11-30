@@ -700,7 +700,6 @@ extension MapScene {
             performCastEffectID: performActionInfo?.effectID ?? .ef_none,
             currentTime: currentTime
         )
-        addSkillBeforeHitEffects(for: objectSkill, hits: hits)
     }
 
     // MARK: - Dropped Item
@@ -1101,34 +1100,6 @@ extension MapScene {
         }
     }
 
-    private func addSkillBeforeHitEffects(for objectSkill: MapObjectSkill, hits: [MapObjectHit]) {
-        guard objectSkill.damage > 0,
-              let skillID = objectSkill.skillID,
-              let targetObject = world.objects[objectSkill.targetObjectID] else {
-            return
-        }
-
-        let currentTime = CACurrentMediaTime()
-
-        for effectReference in SkillEffectTable.beforeHitEffects(for: skillID) {
-            for i in hits.indices {
-                let effect = MapSceneEffect(
-                    kind: .effect(effectReference),
-                    creationTime: currentTime,
-                    gridPosition: targetObject.gridPosition,
-                    worldPosition: targetObject.worldPosition,
-                    sourceWorldPosition: world.objects[objectSkill.sourceObjectID]?.worldPosition,
-                    targetObjectID: objectSkill.targetObjectID,
-                    sourceObjectID: objectSkill.sourceObjectID,
-                    ownerObjectID: nil,
-                    level: objectSkill.level,
-                    delay: MapObjectHit.multiHitInterval * TimeInterval(i)
-                )
-                addEffect(effect)
-            }
-        }
-    }
-
     private func addSkillDamageEffects(
         for objectSkill: MapObjectSkill,
         performCastEffectID: EffectID,
@@ -1156,6 +1127,32 @@ extension MapScene {
                 nil
             }
             audioPlayer.playSoundEffect(named: sound.name, from: soundSource)
+        }
+
+        if damageInfo.spawnsArrowShower, let sourceObject, let targetObject {
+            let offsets: [SIMD2<Int>] = [
+                [0, 0],
+                [1, 0], [1, 1], [1, -1],
+                [-1, 0], [-1, 1], [-1, -1],
+                [0, 1], [0, -1],
+            ]
+            for offset in offsets {
+                let gridPosition = targetObject.gridPosition &+ offset
+                guard world.mapGrid.contains(gridPosition) else {
+                    continue
+                }
+                let effect = MapSceneEffect(
+                    kind: .arrowProjectile(sourceJobID: sourceObject.job),
+                    creationTime: currentTime,
+                    gridPosition: gridPosition,
+                    worldPosition: world.mapGrid.worldPosition(for: gridPosition),
+                    sourceWorldPosition: sourceObject.worldPosition,
+                    targetObjectID: offset == .zero ? objectSkill.targetObjectID : nil,
+                    sourceObjectID: objectSkill.sourceObjectID,
+                    ownerObjectID: nil
+                )
+                addEffect(effect)
+            }
         }
 
         for effectSpawn in damageInfo.effects {
@@ -1207,6 +1204,23 @@ extension MapScene {
                     targetObjectID: objectSkill.targetObjectID,
                     sourceObjectID: objectSkill.sourceObjectID,
                     ownerObjectID: objectSkill.sourceObjectID,
+                    level: effectSpawn.count > 0 ? effectSpawn.count : objectSkill.level,
+                    delay: effectSpawn.delay
+                )
+                addEffect(effect)
+            case .targetToSource:
+                guard let sourceObject, let targetObject else {
+                    continue
+                }
+                let effect = MapSceneEffect(
+                    kind: .effect(.id(effectSpawn.effectID)),
+                    creationTime: currentTime,
+                    gridPosition: targetObject.gridPosition,
+                    worldPosition: targetObject.worldPosition,
+                    sourceWorldPosition: sourceObject.worldPosition,
+                    targetObjectID: objectSkill.targetObjectID,
+                    sourceObjectID: objectSkill.sourceObjectID,
+                    ownerObjectID: nil,
                     level: effectSpawn.count > 0 ? effectSpawn.count : objectSkill.level,
                     delay: effectSpawn.delay
                 )

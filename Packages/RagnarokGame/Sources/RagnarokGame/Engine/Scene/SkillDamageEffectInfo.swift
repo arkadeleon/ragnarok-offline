@@ -16,6 +16,7 @@ struct SkillDamageEffectInfo: Sendable, Equatable {
         case target
         case source
         case sourceToTarget
+        case targetToSource
     }
 
     struct EffectSpawn: Sendable, Equatable {
@@ -36,6 +37,7 @@ struct SkillDamageEffectInfo: Sendable, Equatable {
     }
 
     var shakesCamera: Bool = false
+    var spawnsArrowShower: Bool = false
     var sounds: [SoundCue] = []
     var effects: [EffectSpawn] = []
 }
@@ -93,8 +95,11 @@ extension SkillDamageEffectInfo {
         let effectiveLevel = skillID == .kn_pierce ? hitCount : objectSkill.level
         let baseDelay = TimeInterval(objectSkill.attackDelay) / 1000
 
+        info.appendNotifySkillEffects(for: skillID, usesMinimalEffects: usesMinimalEffects)
+
         // Splash damage skills only trigger target hit/follow effects for select modern skills.
         if objectSkill.damageType == .splash {
+            info.appendSkillEffects(for: skillID, hitCount: hitCount, usesMinimalEffects: usesMinimalEffects)
             switch skillID {
             case .ag_destructive_hurricane,
                  .ag_crystal_impact,
@@ -115,10 +120,10 @@ extension SkillDamageEffectInfo {
                  .wh_hawkboomerang,
                  .abc_from_the_abyss_atk:
                 if let hitEffect = effectID(for: skillID) {
-                    info.effects.append(.init(effectID: hitEffect, anchor: .target, delay: baseDelay))
+                    info.effects.append(EffectSpawn(effectID: hitEffect, anchor: .target, delay: baseDelay))
                 }
                 if let followEffect = followEffectID(for: skillID, level: effectiveLevel) {
-                    info.effects.append(.init(effectID: followEffect, anchor: .target, delay: baseDelay))
+                    info.effects.append(EffectSpawn(effectID: followEffect, anchor: .target, delay: baseDelay))
                 }
             default:
                 break
@@ -127,6 +132,7 @@ extension SkillDamageEffectInfo {
         }
 
         if objectSkill.damageType == .splash_endure {
+            info.appendSkillEffects(for: skillID, hitCount: hitCount, usesMinimalEffects: usesMinimalEffects)
             return info
         }
 
@@ -162,22 +168,24 @@ extension SkillDamageEffectInfo {
             true
         }
         if showsCastEffect, objectSkill.level != -2, performCastEffectID != .ef_none {
-            info.effects.append(.init(effectID: performCastEffectID, anchor: .source, count: hitCount))
+            info.effects.append(EffectSpawn(effectID: performCastEffectID, anchor: .source, count: hitCount))
         }
+
+        info.appendSkillEffects(for: skillID, hitCount: hitCount, usesMinimalEffects: usesMinimalEffects)
 
         switch skillID {
         case .abr_battle_buster:
-            info.sounds.append(.init(name: "effect\\MT_SUMMON_ABR_BATTLE_WARIOR.wav", anchor: .source))
+            info.sounds.append(SoundCue(name: "effect\\MT_SUMMON_ABR_BATTLE_WARIOR.wav", anchor: .source))
         case .abr_dual_cannon_fire:
-            info.sounds.append(.init(name: "effect\\MT_SUMMON_ABR_DUAL_CANNON.wav", anchor: .source))
+            info.sounds.append(SoundCue(name: "effect\\MT_SUMMON_ABR_DUAL_CANNON.wav", anchor: .source))
         case .abr_infinity_buster:
-            info.sounds.append(.init(name: "effect\\MT_SUMMON_ABR_INFINITY.wav", anchor: .source))
+            info.sounds.append(SoundCue(name: "effect\\MT_SUMMON_ABR_INFINITY.wav", anchor: .source))
         default:
             break
         }
 
         if let casterEffect = effectID(for: skillID) {
-            info.effects.append(.init(effectID: casterEffect, anchor: .sourceToTarget, count: hitCount))
+            info.effects.append(EffectSpawn(effectID: casterEffect, anchor: .sourceToTarget, count: hitCount))
         }
 
         var followEffect = followEffectID(for: skillID, level: effectiveLevel)
@@ -244,54 +252,54 @@ extension SkillDamageEffectInfo {
         let firstHitDelay = baseDelay + firstHitExtraDelay(for: skillID)
         if objectSkill.damage > 0 {
             if let hitEffect {
-                info.effects.append(.init(effectID: hitEffect, anchor: .target, delay: firstHitDelay))
+                info.effects.append(EffectSpawn(effectID: hitEffect, anchor: .target, delay: firstHitDelay))
             }
             if let followEffect {
-                info.effects.append(.init(effectID: followEffect, anchor: .target, delay: firstHitDelay))
+                info.effects.append(EffectSpawn(effectID: followEffect, anchor: .target, delay: firstHitDelay))
             }
         }
 
         // Combo and post-execution effects.
         switch skillID {
         case .mo_chaincombo:
-            info.effects.append(.init(effectID: .ef_teihit1, anchor: .target))
-            info.effects.append(.init(effectID: .ef_gumgang3, anchor: .source))
-            info.effects.append(.init(effectID: .ef_chaincombo, anchor: .target))
+            info.effects.append(EffectSpawn(effectID: .ef_teihit1, anchor: .target))
+            info.effects.append(EffectSpawn(effectID: .ef_gumgang3, anchor: .source))
+            info.effects.append(EffectSpawn(effectID: .ef_chaincombo, anchor: .target))
         case .mo_combofinish:
             info.shakesCamera = true
-            info.sounds.append(.init(name: K2L("effect\\mon_맹룡과강.wav")))
-            info.effects.append(.init(effectID: .ef_gumgang3, anchor: .source))
-            info.effects.append(.init(effectID: .ef_hitline, anchor: .source))
+            info.sounds.append(SoundCue(name: K2L("effect\\mon_맹룡과강.wav")))
+            info.effects.append(EffectSpawn(effectID: .ef_gumgang3, anchor: .source))
+            info.effects.append(EffectSpawn(effectID: .ef_hitline, anchor: .source))
         case .ch_palmstrike:
             info.shakesCamera = true
-            info.sounds.append(.init(name: K2L("effect\\맹호경파산.wav")))
-            info.effects.append(.init(effectID: .ef_hitline2, anchor: .target))
+            info.sounds.append(SoundCue(name: K2L("effect\\맹호경파산.wav")))
+            info.effects.append(EffectSpawn(effectID: .ef_hitline2, anchor: .target))
         case .ch_tigerfist:
             info.shakesCamera = true
-            info.effects.append(.init(effectID: .ef_bash3d2, anchor: .source))
-            info.effects.append(.init(effectID: .ef_gumgang3, anchor: .source))
+            info.effects.append(EffectSpawn(effectID: .ef_bash3d2, anchor: .source))
+            info.effects.append(EffectSpawn(effectID: .ef_gumgang3, anchor: .source))
         case .ch_chaincrush:
-            info.effects.append(.init(effectID: .ef_gumgang3, anchor: .source))
-            info.effects.append(.init(effectID: .ef_chemical2dash, anchor: .sourceToTarget))
+            info.effects.append(EffectSpawn(effectID: .ef_gumgang3, anchor: .source))
+            info.effects.append(EffectSpawn(effectID: .ef_chemical2dash, anchor: .sourceToTarget))
         case .sr_earthshaker:
             info.shakesCamera = true
-            info.sounds.append(.init(name: "effect\\SR_EARTHSHAKER.wav"))
-            info.effects.append(.init(effectID: .ef_gumgang5, anchor: .source))
-            info.effects.append(.init(effectID: .ef_electric4, anchor: .source))
+            info.sounds.append(SoundCue(name: "effect\\SR_EARTHSHAKER.wav"))
+            info.effects.append(EffectSpawn(effectID: .ef_gumgang5, anchor: .source))
+            info.effects.append(EffectSpawn(effectID: .ef_electric4, anchor: .source))
         case .sr_fallenempire:
             info.shakesCamera = true
-            info.sounds.append(.init(name: "effect\\SR_FALLENEMPIRE.wav"))
-            info.effects.append(.init(effectID: .ef_new_fallenempire, anchor: .target))
-            info.effects.append(.init(effectID: .ef_new_fallenempire_bottom, anchor: .target))
+            info.sounds.append(SoundCue(name: "effect\\SR_FALLENEMPIRE.wav"))
+            info.effects.append(EffectSpawn(effectID: .ef_new_fallenempire, anchor: .target))
+            info.effects.append(EffectSpawn(effectID: .ef_new_fallenempire_bottom, anchor: .target))
         case .sr_rampageblaster:
             if objectSkill.sourceObjectID != objectSkill.targetObjectID {
-                info.effects.append(.init(effectID: .ef_blue_hit, anchor: .target))
-                info.effects.append(.init(effectID: .ef_quakebody3, anchor: .target))
-                info.effects.append(.init(effectID: .ef_fireball4, anchor: .sourceToTarget))
+                info.effects.append(EffectSpawn(effectID: .ef_blue_hit, anchor: .target))
+                info.effects.append(EffectSpawn(effectID: .ef_quakebody3, anchor: .target))
+                info.effects.append(EffectSpawn(effectID: .ef_fireball4, anchor: .sourceToTarget))
             }
         case .rl_qd_shot:
-            info.effects.append(.init(effectID: .ef_teihit1, anchor: .target))
-            info.effects.append(.init(effectID: .ef_chaincombo, anchor: .target))
+            info.effects.append(EffectSpawn(effectID: .ef_teihit1, anchor: .target))
+            info.effects.append(EffectSpawn(effectID: .ef_chaincombo, anchor: .target))
         default:
             break
         }
@@ -360,10 +368,10 @@ extension SkillDamageEffectInfo {
             }
 
             if let currentHitEffect {
-                info.effects.append(.init(effectID: currentHitEffect, anchor: .target, delay: hitDelay))
+                info.effects.append(EffectSpawn(effectID: currentHitEffect, anchor: .target, delay: hitDelay))
             }
             if let stepFollowEffect {
-                info.effects.append(.init(effectID: stepFollowEffect, anchor: .target, delay: hitDelay))
+                info.effects.append(EffectSpawn(effectID: stepFollowEffect, anchor: .target, delay: hitDelay))
             }
         }
 

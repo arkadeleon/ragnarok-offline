@@ -88,6 +88,7 @@ public final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
             self.param[index] = request.parameters[index]
         }
         self.level = request.level
+        self.count = UInt32(max(0, request.level))
         if let duration {
             self.duration = duration
         } else if let requestDuration = request.duration, requestDuration > 0 {
