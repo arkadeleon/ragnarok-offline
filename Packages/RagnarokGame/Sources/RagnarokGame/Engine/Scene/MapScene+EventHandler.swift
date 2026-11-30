@@ -377,6 +377,10 @@ extension MapScene {
 
         cancelCast(for: sourceObject)
 
+        guard castTime > 0 || skillID == .mo_extremityfist else {
+            return
+        }
+
         let beginEffectID = skillEffectInfoTable?.entry(forSkillID: skillID.rawValue)?.beginEffectID.map(EffectID.init(rawValue:))
         let actionInfo = SkillActionInfo.castAction(
             for: skillID,
