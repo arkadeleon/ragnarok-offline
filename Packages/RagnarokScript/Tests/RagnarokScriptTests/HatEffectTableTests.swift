@@ -23,5 +23,29 @@ final class HatEffectTableTests: XCTestCase {
         let firstEntry = try XCTUnwrap(hatEffectTable.entries.first)
         XCTAssertFalse(firstEntry.resourceName.isEmpty)
         XCTAssertEqual(hatEffectTable.entry(forHatEffectID: firstEntry.hatEffectID), firstEntry)
+        XCTAssertEqual(hatEffectTable.effectType(forHatEffectID: firstEntry.hatEffectID), firstEntry.effectType)
+
+        XCTAssertFalse(hatEffectTable.effectTypesByHatEffectID.isEmpty)
+        XCTAssertFalse(hatEffectTable.builtInEffectIDsByHatEffectID.isEmpty)
+        let (builtInHatEffectID, builtInEffectID) = try XCTUnwrap(hatEffectTable.builtInEffectIDsByHatEffectID.first)
+        XCTAssertEqual(hatEffectTable.builtInEffectID(forHatEffectID: builtInHatEffectID), builtInEffectID)
+
+        XCTAssertFalse(hatEffectTable.effectHatItemIDs.isEmpty)
+        let sampleItemID = try XCTUnwrap(hatEffectTable.effectHatItemIDs.first)
+        XCTAssertTrue(hatEffectTable.isEffectHatItem(sampleItemID))
+        XCTAssertFalse(hatEffectTable.isEffectHatItem(-1))
+
+        XCTAssertFalse(
+            hatEffectTable.footprintPNGInfosByHatEffectID.isEmpty &&
+                hatEffectTable.footprintSTRInfosByHatEffectID.isEmpty
+        )
+        if let (pngHatEffectID, pngInfo) = hatEffectTable.footprintPNGInfosByHatEffectID.first {
+            XCTAssertEqual(hatEffectTable.effectType(forHatEffectID: pngHatEffectID), .footprintPNG)
+            XCTAssertEqual(hatEffectTable.footprintPNGInfo(forHatEffectID: pngHatEffectID), pngInfo)
+        }
+        if let (strHatEffectID, strInfo) = hatEffectTable.footprintSTRInfosByHatEffectID.first {
+            XCTAssertEqual(hatEffectTable.effectType(forHatEffectID: strHatEffectID), .footprintSTR)
+            XCTAssertEqual(hatEffectTable.footprintSTRInfo(forHatEffectID: strHatEffectID), strInfo)
+        }
     }
 }
