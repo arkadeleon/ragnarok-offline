@@ -322,8 +322,15 @@ final class PlaySession {
         case let packet as PACKET_ZC_ACK_TOUSESKILL:
             messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_USE_SKILL:
-            let objectSkill = MapObjectSkill(from: packet)
-            mapScene?.onMapObjectSkillPerformed(objectSkill: objectSkill)
+            if let skillID = SkillID(rawValue: Int(packet.SKID)) {
+                mapScene?.onMapObjectSkillUsed(
+                    skillID: skillID,
+                    level: Int(packet.level),
+                    sourceObjectID: packet.srcAID,
+                    targetObjectID: packet.targetAID,
+                    isSuccess: packet.result == 1
+                )
+            }
         case let packet as PACKET_ZC_NOTIFY_SKILL:
             let objectSkill = MapObjectSkill(from: packet)
             mapScene?.onMapObjectSkillPerformed(objectSkill: objectSkill)

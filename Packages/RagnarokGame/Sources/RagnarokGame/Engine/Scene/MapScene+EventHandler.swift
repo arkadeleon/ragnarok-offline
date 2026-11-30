@@ -426,6 +426,230 @@ extension MapScene {
         }
     }
 
+    public func onMapObjectSkillUsed(
+        skillID: SkillID,
+        level: Int,
+        sourceObjectID: GameObjectID,
+        targetObjectID: GameObjectID,
+        isSuccess: Bool
+    ) {
+        let currentTime = CACurrentMediaTime()
+        let sourceObject = world.objects[sourceObjectID]
+        let targetObject = world.objects[targetObjectID]
+        let useInfo = SkillUseEffectInfo.info(for: skillID, level: level, result: isSuccess)
+
+        if let sourceObject {
+            if let targetObject, sourceObjectID != targetObjectID {
+                let direction = SpriteDirection(sourcePosition: sourceObject.gridPosition, targetPosition: targetObject.gridPosition)
+                sourceObject.setDirection(direction)
+            }
+
+            let nextActionType = SpriteActionType.afterAttackActionType(forJobID: sourceObject.job)
+            switch useInfo.casterMotion {
+            case .attack:
+                sourceObject.perform(.attack1, completion: .once(nextActionType: nextActionType))
+            case .none:
+                break
+            case .defaultPerform:
+                let beginEffectID = skillEffectInfoTable?.entry(forSkillID: skillID.rawValue)?.beginEffectID.map(EffectID.init(rawValue:))
+                if let action = SkillActionInfo.performAction(for: skillID, beginEffectID: beginEffectID)
+                    .resolvedSpriteActionType(forJobID: sourceObject.job) {
+                    sourceObject.perform(action, completion: .once(nextActionType: nextActionType))
+                }
+            }
+        }
+
+        spawnSkillUseEffects(
+            useInfo.preResultEffects,
+            level: level,
+            sourceObject: sourceObject,
+            targetObject: targetObject,
+            sourceObjectID: sourceObjectID,
+            targetObjectID: targetObjectID,
+            currentTime: currentTime
+        )
+
+        guard isSuccess else {
+            return
+        }
+
+        if useInfo.usesLuaFallback {
+            if let entry = skillEffectInfoTable?.entry(forSkillID: skillID.rawValue) {
+                let anchorObject = entry.isOnTarget ? (targetObject ?? sourceObject) : (sourceObject ?? targetObject)
+                if let anchorObject {
+                    if let waveFileName = entry.waveFileName {
+                        let source = GameAudio.Source(position: anchorObject.worldPosition, range: .infinity)
+                        audioPlayer.playSoundEffect(named: waveFileName, from: source)
+                    }
+                    let effectTargetID: GameObjectID? = sourceObjectID != targetObjectID ? targetObjectID : nil
+                    for rawEffectID in entry.effectIDs {
+                        let effect = MapSceneEffect(
+                            kind: .effect(.id(EffectID(rawValue: rawEffectID))),
+                            creationTime: currentTime,
+                            gridPosition: anchorObject.gridPosition,
+                            worldPosition: anchorObject.worldPosition,
+                            sourceWorldPosition: sourceObject?.worldPosition,
+                            targetObjectID: effectTargetID,
+                            sourceObjectID: sourceObjectID,
+                            ownerObjectID: anchorObject.objectID,
+                            level: level
+                        )
+                        addEffect(effect)
+                    }
+                }
+                if let targetObject {
+                    if let targetWaveFileName = entry.targetWaveFileName {
+                        let source = GameAudio.Source(position: targetObject.worldPosition, range: .infinity)
+                        audioPlayer.playSoundEffect(named: targetWaveFileName, from: source)
+                    }
+                    for rawEffectID in entry.targetEffectIDs {
+                        let effect = MapSceneEffect(
+                            kind: .effect(.id(EffectID(rawValue: rawEffectID))),
+                            creationTime: currentTime,
+                            gridPosition: targetObject.gridPosition,
+                            worldPosition: targetObject.worldPosition,
+                            sourceWorldPosition: sourceObject?.worldPosition,
+                            targetObjectID: targetObjectID,
+                            sourceObjectID: sourceObjectID,
+                            ownerObjectID: targetObjectID,
+                            level: level
+                        )
+                        addEffect(effect)
+                    }
+                }
+            }
+            return
+        }
+
+        if useInfo.shakesCamera {
+            shakeCamera(amplitude: 1.0, duration: 0.35, frequency: 20.0)
+        }
+
+        if let recoveryNumber = useInfo.recoveryNumber, let targetObject {
+            let combatText = CombatText(
+                creationTime: currentTime,
+                target: CombatText.Target(
+                    objectID: targetObjectID,
+                    initialWorldPosition: targetObject.worldPosition,
+                    isPlayer: targetObject.type == .pc
+                ),
+                amount: level,
+                kind: recoveryNumber == .hp ? .hpRecovery : .spRecovery,
+                delay: 0
+            )
+            world.combatTexts.append(combatText)
+        }
+
+        for sound in useInfo.sounds {
+            let soundSource: GameAudio.Source? = switch sound.anchor {
+            case .target:
+                targetObject.map { GameAudio.Source(position: $0.worldPosition, range: .infinity) }
+            case .source:
+                sourceObject.map { GameAudio.Source(position: $0.worldPosition, range: .infinity) }
+            case .global:
+                nil
+            }
+            audioPlayer.playSoundEffect(named: sound.name, from: soundSource)
+        }
+
+        spawnSkillUseEffects(
+            useInfo.effects,
+            level: level,
+            sourceObject: sourceObject,
+            targetObject: targetObject,
+            sourceObjectID: sourceObjectID,
+            targetObjectID: targetObjectID,
+            currentTime: currentTime
+        )
+    }
+
+    private func spawnSkillUseEffects(
+        _ effectSpawns: [SkillUseEffectInfo.EffectSpawn],
+        level: Int,
+        sourceObject: MapSceneMapObject?,
+        targetObject: MapSceneMapObject?,
+        sourceObjectID: GameObjectID,
+        targetObjectID: GameObjectID,
+        currentTime: TimeInterval
+    ) {
+        for effectSpawn in effectSpawns {
+            let effectLevel = effectSpawn.usesSkillLevel ? level : 0
+            switch effectSpawn.anchor {
+            case .target:
+                guard let targetObject else {
+                    continue
+                }
+                if effectSpawn.requiresPlayerTarget && !SpriteJob(rawValue: targetObject.job).isPlayer {
+                    continue
+                }
+                let effect = MapSceneEffect(
+                    kind: .effect(.id(effectSpawn.effectID)),
+                    creationTime: currentTime,
+                    gridPosition: targetObject.gridPosition,
+                    worldPosition: targetObject.worldPosition,
+                    sourceWorldPosition: sourceObject?.worldPosition,
+                    targetObjectID: targetObjectID,
+                    sourceObjectID: sourceObjectID,
+                    ownerObjectID: targetObjectID,
+                    level: effectLevel,
+                    delay: effectSpawn.delay
+                )
+                addEffect(effect)
+            case .source:
+                guard let sourceObject else {
+                    continue
+                }
+                let effect = MapSceneEffect(
+                    kind: .effect(.id(effectSpawn.effectID)),
+                    creationTime: currentTime,
+                    gridPosition: sourceObject.gridPosition,
+                    worldPosition: sourceObject.worldPosition,
+                    sourceWorldPosition: sourceObject.worldPosition,
+                    targetObjectID: sourceObjectID,
+                    sourceObjectID: sourceObjectID,
+                    ownerObjectID: sourceObjectID,
+                    level: effectLevel,
+                    delay: effectSpawn.delay
+                )
+                addEffect(effect)
+            case .sourceToTarget:
+                guard let sourceObject, let targetObject else {
+                    continue
+                }
+                let effect = MapSceneEffect(
+                    kind: .effect(.id(effectSpawn.effectID)),
+                    creationTime: currentTime,
+                    gridPosition: sourceObject.gridPosition,
+                    worldPosition: sourceObject.worldPosition,
+                    sourceWorldPosition: targetObject.worldPosition,
+                    targetObjectID: targetObjectID,
+                    sourceObjectID: sourceObjectID,
+                    ownerObjectID: sourceObjectID,
+                    level: effectLevel,
+                    delay: effectSpawn.delay
+                )
+                addEffect(effect)
+            case .targetToSource:
+                guard let sourceObject, let targetObject else {
+                    continue
+                }
+                let effect = MapSceneEffect(
+                    kind: .effect(.id(effectSpawn.effectID)),
+                    creationTime: currentTime,
+                    gridPosition: targetObject.gridPosition,
+                    worldPosition: targetObject.worldPosition,
+                    sourceWorldPosition: sourceObject.worldPosition,
+                    targetObjectID: targetObjectID,
+                    sourceObjectID: sourceObjectID,
+                    ownerObjectID: targetObjectID,
+                    level: effectLevel,
+                    delay: effectSpawn.delay
+                )
+                addEffect(effect)
+            }
+        }
+    }
+
     public func onMapObjectSkillPerformed(objectSkill: MapObjectSkill) {
         let currentTime = CACurrentMediaTime()
 
