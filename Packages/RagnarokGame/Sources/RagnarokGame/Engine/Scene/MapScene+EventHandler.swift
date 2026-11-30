@@ -377,60 +377,42 @@ extension MapScene {
 
         cancelCast(for: sourceObject)
 
-        if castTime > 0 {
-            let effectID: EffectID = switch element {
-            case .water: .ef_beginspell2
-            case .earth: .ef_beginspell5
-            case .fire: .ef_beginspell3
-            case .wind: .ef_beginspell4
-            case .poison: .ef_beginspell7
-            case .holy, .ghost: .ef_beginspell6
-            case .dark, .undead: .ef_darkcasting
-            default: .ef_beginspell
-            }
+        let beginEffectID = skillEffectInfoTable?.entry(forSkillID: skillID.rawValue)?.beginEffectID.map(EffectID.init(rawValue:))
+        let actionInfo = SkillActionInfo.castAction(
+            for: skillID,
+            element: element,
+            sourceJobID: sourceObject.job,
+            beginEffectID: beginEffectID
+        )
 
-            let spellEffect = MapSceneEffect(
-                kind: .effect(.id(effectID)),
+        if let soundName = actionInfo.soundName {
+            let source = GameAudio.Source(position: sourceObject.worldPosition, range: .infinity)
+            audioPlayer.playSoundEffect(named: soundName, from: source)
+        }
+
+        if castTime > 0 {
+            sourceObject.cast = MapObjectCast(
+                startTime: currentTime,
+                duration: castTime
+            )
+
+            if let actionType = actionInfo.resolvedSpriteActionType(forJobID: sourceObject.job) {
+                sourceObject.perform(actionType, completion: .after(castTime, nextActionType: .idle))
+            }
+        }
+
+        if actionInfo.effectID != .ef_none {
+            let castEffect = MapSceneEffect(
+                kind: .effect(.id(actionInfo.effectID)),
                 creationTime: currentTime,
                 gridPosition: sourceObject.gridPosition,
                 worldPosition: sourceObject.worldPosition,
                 targetObjectID: sourceObjectID,
                 ownerObjectID: sourceObjectID,
                 attachmentKey: .cast,
-                duration: castTime
+                duration: castTime > 0 ? castTime : nil
             )
-            addEffect(spellEffect)
-
-            sourceObject.cast = MapObjectCast(
-                startTime: currentTime,
-                duration: castTime
-            )
-        }
-
-        if let beginEffectID = skillEffectInfoTable?.entry(forSkillID: skillID.rawValue)?.beginEffectID {
-            let effect = MapSceneEffect(
-                kind: .effect(.id(EffectID(rawValue: beginEffectID))),
-                creationTime: currentTime,
-                gridPosition: sourceObject.gridPosition,
-                worldPosition: sourceObject.worldPosition,
-                targetObjectID: sourceObjectID,
-                ownerObjectID: sourceObjectID,
-                attachmentKey: .cast
-            )
-            addEffect(effect)
-        } else {
-            for effectReference in SkillEffectTable.beginCastEffects(for: skillID) {
-                let effect = MapSceneEffect(
-                    kind: .effect(effectReference),
-                    creationTime: currentTime,
-                    gridPosition: sourceObject.gridPosition,
-                    worldPosition: sourceObject.worldPosition,
-                    targetObjectID: sourceObjectID,
-                    ownerObjectID: sourceObjectID,
-                    attachmentKey: .cast
-                )
-                addEffect(effect)
-            }
+            addEffect(castEffect)
         }
     }
 
@@ -443,18 +425,28 @@ extension MapScene {
     public func onMapObjectSkillPerformed(objectSkill: MapObjectSkill) {
         let currentTime = CACurrentMediaTime()
 
+        let beginEffectID = objectSkill.skillID
+            .flatMap { skillEffectInfoTable?.entry(forSkillID: $0.rawValue)?.beginEffectID }
+            .map(EffectID.init(rawValue:))
+
         if let sourceObject = world.objects[objectSkill.sourceObjectID] {
             if let targetObject = world.objects[objectSkill.targetObjectID] {
                 sourceObject.setDirection(SpriteDirection(sourcePosition: sourceObject.gridPosition, targetPosition: targetObject.gridPosition))
             }
 
-            let availableActionTypes = SpriteActionType.availableActionTypes(forJobID: sourceObject.job)
-            let action: SpriteActionType = availableActionTypes.contains(.skill) ? .skill : .attack1
-            let duration = TimeInterval(objectSkill.attackDelay) / 1000
-            let nextActionType = SpriteActionType.afterAttackActionType(forJobID: sourceObject.job)
+            let action: SpriteActionType? = if let skillID = objectSkill.skillID {
+                SkillActionInfo.performAction(for: skillID, beginEffectID: beginEffectID)
+                    .resolvedSpriteActionType(forJobID: sourceObject.job)
+            } else {
+                SpriteActionType.availableActionTypes(forJobID: sourceObject.job).contains(.skill) ? .skill : .attack1
+            }
 
+            let duration = TimeInterval(objectSkill.attackDelay) / 1000
             sourceObject.attackDelay = duration
-            sourceObject.perform(action, completion: .after(duration, nextActionType: nextActionType))
+            if let action {
+                let nextActionType = SpriteActionType.afterAttackActionType(forJobID: sourceObject.job)
+                sourceObject.perform(action, completion: .after(duration, nextActionType: nextActionType))
+            }
         }
 
         if objectSkill.isHealingSkill, let targetObject = world.objects[objectSkill.targetObjectID] {
