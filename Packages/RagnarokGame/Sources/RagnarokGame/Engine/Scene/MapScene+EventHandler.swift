@@ -593,13 +593,34 @@ extension MapScene {
 
     // MARK: - Other
 
-    public func onGroundSkillCast(skillID: SkillID, sourceObjectID: GameObjectID, position: SIMD2<Int>) {
+    public func onGroundSkillCast(
+        skillID: SkillID,
+        level: Int,
+        sourceObjectID: GameObjectID,
+        position: SIMD2<Int>
+    ) {
         guard world.mapGrid.contains(position) else {
             return
         }
 
         let currentTime = CACurrentMediaTime()
         let worldPosition = world.mapGrid.worldPosition(for: position)
+        let sourceObject = world.objects[sourceObjectID]
+        let groundInfo = GroundSkillEffectInfo.info(for: skillID, level: level)
+
+        if let sourceObject, groundInfo.casterMotion == .defaultPerform {
+            if position != sourceObject.gridPosition {
+                let direction = SpriteDirection(sourcePosition: sourceObject.gridPosition, targetPosition: position)
+                sourceObject.setDirection(direction)
+            }
+
+            let beginEffectID = skillEffectInfoTable?.entry(forSkillID: skillID.rawValue)?.beginEffectID.map(EffectID.init(rawValue:))
+            if let action = SkillActionInfo.performAction(for: skillID, beginEffectID: beginEffectID)
+                .resolvedSpriteActionType(forJobID: sourceObject.job) {
+                let nextActionType = SpriteActionType.afterAttackActionType(forJobID: sourceObject.job)
+                sourceObject.perform(action, completion: .once(nextActionType: nextActionType))
+            }
+        }
 
         if let entry = skillEffectInfoTable?.entry(forSkillID: skillID.rawValue),
            !entry.groundEffectIDs.isEmpty {
@@ -614,28 +635,94 @@ extension MapScene {
                     creationTime: currentTime,
                     gridPosition: position,
                     worldPosition: worldPosition,
-                    sourceWorldPosition: world.objects[sourceObjectID]?.worldPosition,
+                    sourceWorldPosition: sourceObject?.worldPosition,
                     targetObjectID: nil,
                     sourceObjectID: sourceObjectID,
-                    ownerObjectID: nil
+                    ownerObjectID: nil,
+                    level: level
                 )
                 addEffect(effect)
             }
             return
         }
 
-        for effectReference in SkillEffectTable.effects(for: skillID) {
-            let effect = MapSceneEffect(
-                kind: .effect(effectReference),
-                creationTime: currentTime,
-                gridPosition: position,
-                worldPosition: worldPosition,
-                sourceWorldPosition: world.objects[sourceObjectID]?.worldPosition,
-                targetObjectID: nil,
-                sourceObjectID: sourceObjectID,
-                ownerObjectID: nil
-            )
-            addEffect(effect)
+        for soundName in groundInfo.soundNames {
+            let source = GameAudio.Source(position: worldPosition, range: .infinity)
+            audioPlayer.playSoundEffect(named: soundName, from: source)
+        }
+
+        for effectSpawn in groundInfo.effects {
+            let effectDuration = effectSpawn.durationTicks.map { TimeInterval($0) / 60.0 }
+            let effectLevel = effectSpawn.usesSkillLevel ? level : 0
+
+            switch effectSpawn.anchor {
+            case .ground:
+                let effect = MapSceneEffect(
+                    kind: .effect(.id(effectSpawn.effectID)),
+                    creationTime: currentTime,
+                    gridPosition: position,
+                    worldPosition: worldPosition,
+                    sourceWorldPosition: sourceObject?.worldPosition,
+                    targetObjectID: nil,
+                    sourceObjectID: sourceObjectID,
+                    ownerObjectID: nil,
+                    level: effectLevel,
+                    delay: effectSpawn.delay,
+                    duration: effectDuration
+                )
+                addEffect(effect)
+            case .groundOffset(let offset):
+                let effect = MapSceneEffect(
+                    kind: .effect(.id(effectSpawn.effectID)),
+                    creationTime: currentTime,
+                    gridPosition: position,
+                    worldPosition: worldPosition + offset,
+                    sourceWorldPosition: sourceObject?.worldPosition,
+                    targetObjectID: nil,
+                    sourceObjectID: sourceObjectID,
+                    ownerObjectID: nil,
+                    level: effectLevel,
+                    delay: effectSpawn.delay,
+                    duration: effectDuration
+                )
+                addEffect(effect)
+            case .caster:
+                guard let sourceObject else {
+                    continue
+                }
+                let effect = MapSceneEffect(
+                    kind: .effect(.id(effectSpawn.effectID)),
+                    creationTime: currentTime,
+                    gridPosition: sourceObject.gridPosition,
+                    worldPosition: sourceObject.worldPosition,
+                    sourceWorldPosition: sourceObject.worldPosition,
+                    targetObjectID: sourceObjectID,
+                    sourceObjectID: sourceObjectID,
+                    ownerObjectID: sourceObjectID,
+                    level: effectLevel,
+                    delay: effectSpawn.delay,
+                    duration: effectDuration
+                )
+                addEffect(effect)
+            case .casterWithGroundTarget:
+                guard let sourceObject else {
+                    continue
+                }
+                let effect = MapSceneEffect(
+                    kind: .effect(.id(effectSpawn.effectID)),
+                    creationTime: currentTime,
+                    gridPosition: sourceObject.gridPosition,
+                    worldPosition: sourceObject.worldPosition,
+                    sourceWorldPosition: worldPosition,
+                    targetObjectID: sourceObjectID,
+                    sourceObjectID: sourceObjectID,
+                    ownerObjectID: sourceObjectID,
+                    level: effectLevel,
+                    delay: effectSpawn.delay,
+                    duration: effectDuration
+                )
+                addEffect(effect)
+            }
         }
     }
 }
