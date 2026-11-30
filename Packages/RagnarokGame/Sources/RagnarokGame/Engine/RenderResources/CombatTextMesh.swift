@@ -20,7 +20,7 @@ struct CombatTextMesh {
         let geometries: [CombatTextGlyphGeometry]
         let spacing: Float
         switch combatText.kind {
-        case .hpRecovery, .spRecovery, .damage, .combo, .finalCombo:
+        case .hpRecovery, .spRecovery, .damage, .combo, .finalCombo, .effect:
             geometries = glyphSet.geometries(for: combatText.amount)
             spacing = 2
         case .miss:
@@ -33,16 +33,7 @@ struct CombatTextMesh {
             return
         }
 
-        var color: SIMD4<Float> = switch combatText.kind {
-        case .hpRecovery:
-            [0, 1, 0, 1]
-        case .spRecovery:
-            [0.13, 0.19, 0.75, 1]
-        case .miss, .damage:
-            combatText.target.isPlayer ? [1, 0, 0, 1] : [1, 1, 1, 1]
-        case .combo, .finalCombo:
-            [0.9, 0.9, 0.15, 1]
-        }
+        var color = combatText.color
         color.w *= alpha
 
         var vertices: [SpriteVertex] = []

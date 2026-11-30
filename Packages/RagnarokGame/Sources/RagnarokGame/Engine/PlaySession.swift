@@ -294,9 +294,18 @@ final class PlaySession {
             let cooldown = SkillCooldown(from: packet, startTime: currentTime)
             setSkillCooldown(cooldown)
         case let packet as PACKET_ZC_USESKILL_ACK:
-            if let skillID = SkillID(rawValue: Int(packet.skillId)),
-               let element = Element(rawValue: Int(packet.element)) {
-                mapScene?.onMapObjectSkillCast(skillID: skillID, sourceObjectID: packet.srcId, element: element, castTime: TimeInterval(packet.delayTime) / 1000)
+            if let skillID = SkillID(rawValue: Int(packet.skillId)) {
+                let element = Element(rawValue: Int(packet.element)) ?? .neutral
+                let targetObjectID = packet.dstId != 0 ? packet.dstId : nil
+                let gridPosition = SIMD2(Int(packet.x), Int(packet.y))
+                mapScene?.onMapObjectSkillCast(
+                    skillID: skillID,
+                    sourceObjectID: packet.srcId,
+                    targetObjectID: targetObjectID,
+                    gridPosition: gridPosition,
+                    element: element,
+                    castTime: TimeInterval(packet.delayTime) / 1000
+                )
             }
         case let packet as PACKET_ZC_WARPLIST:
             warpList = WarpList(from: packet)
@@ -522,6 +531,28 @@ final class PlaySession {
         case let packet as PACKET_ZC_NOTIFY_EFFECT2:
             let effectID = EffectID(rawValue: Int(packet.effectID))
             mapScene?.onEffectSpawned(effectID: effectID, objectID: packet.AID)
+        case let packet as PACKET_ZC_NOTIFY_EFFECT3:
+            let effectID = EffectID(rawValue: Int(packet.effectId))
+            let amount = Int(packet.num)
+            if packet.aid == account.accountID {
+                switch effectID {
+                case .ef_hptime:
+                    let hp = min(max(0, playerStatus.hp + amount), playerStatus.maxHp)
+                    if playerStatus.hp != hp {
+                        playerStatus.hp = hp
+                        mapScene?.onPlayerStatusChanged(property: .hp, value: hp)
+                    }
+                case .ef_sptime:
+                    let sp = min(max(0, playerStatus.sp + amount), playerStatus.maxSp)
+                    if playerStatus.sp != sp {
+                        playerStatus.sp = sp
+                        mapScene?.onPlayerStatusChanged(property: .sp, value: sp)
+                    }
+                default:
+                    break
+                }
+            }
+            mapScene?.onVisualEffectSpawned(effectID: effectID, objectID: packet.aid, amount: amount)
         case let packet as PACKET_ZC_SAY_DIALOG:
             if dialog?.npcID == packet.NpcID {
                 dialog?.update(from: packet)

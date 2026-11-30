@@ -34,7 +34,7 @@ extension CombatText {
         let scale: Float
         let worldPosition: SIMD3<Float>
         switch kind {
-        case .hpRecovery, .spRecovery:
+        case .hpRecovery, .spRecovery, .effect:
             scale = max((1 - t * 2) * 3, 0.8)
             worldPosition = [
                 anchor.x,

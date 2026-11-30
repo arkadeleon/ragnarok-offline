@@ -14,6 +14,7 @@ import simd
 public final class ArrowEffect: ParticleEffect {
     public var startFrame: Float = 0.0
     public var targetPosition: SIMD3<Float> = .zero
+    public var sourceJobID: Int = 0
 
     private var spriteParticle: SpriteParticle?
     private var startPosition: SIMD3<Float> = .zero
@@ -25,14 +26,6 @@ public final class ArrowEffect: ParticleEffect {
     private var elapsedTicks: Int = 0
     private var frameCount: Int = 0
 
-    public func setBulletSprite(name: String) {
-        guard let spriteParticle, !name.isEmpty else {
-            return
-        }
-        spriteParticle.setSprite(K2L("몬스터\\\(name).spr"))
-        spriteParticle.setAction(K2L("몬스터\\\(name).act"))
-    }
-
     public override func open(context: EffectTickContext) {
         startPosition = SIMD3<Float>(position.x, position.y - 10.0, position.z)
         targetPosition = sourcePosition
@@ -42,11 +35,12 @@ public final class ArrowEffect: ParticleEffect {
         elapsedTicks = 0
         frameCount = 0
 
+        let bulletName = bulletSpriteName(forJobID: sourceJobID)
         let particle = SpriteParticle(position: startPosition, renderOptions: 0x101)
         particle.effectID = effectID
         particle.loopMode = .manual
-        particle.setSprite(K2L("몬스터\\skel_archer_arrow.spr"))
-        particle.setAction(K2L("몬스터\\skel_archer_arrow.act"))
+        particle.setSprite(K2L("몬스터\\\(bulletName).spr"))
+        particle.setAction(K2L("몬스터\\\(bulletName).act"))
         spriteParticle = particle
     }
 
@@ -128,5 +122,54 @@ public final class ArrowEffect: ParticleEffect {
             return
         }
         spriteParticle.render(into: &collector, assets: assets)
+    }
+
+    private func bulletSpriteName(forJobID jobID: Int) -> String {
+        switch jobID {
+        case 1500, 1555: // JT_PARASITE, JT_G_PARASITE
+            "PARASITE_BULLET"
+        case 1410, 1550: // JT_LIVE_PEACH_TREE, JT_G_LIVE_PEACH_TREE
+            "PEACH_TREE_BULLET"
+        case 1412, 1531: // JT_EVIL_CLOUD_HERMIT, JT_G_EVIL_CLOUD_HERMIT
+            "GINSENG_BULLET"
+        case 1495, 20274: // JT_STONE_SHOOTER, JT_ILL_STONE_SHOOTER
+            "STONE_SHOOTER_BULLET"
+        case 1498, 20275, 20279: // JT_WOOTAN_SHOOTER, JT_ILL_WOOTAN_SHOOTER, JT_G_ILL_WOOTAN_SHOOTER
+            "WOOTAN_SHOOTER_BULLET"
+        case 1664: // JT_POTON_CANON
+            "CANON_BULLET"
+        case 1665: // JT_POTON_CANON_1
+            "CANON_BULLET_1"
+        case 1666: // JT_POTON_CANON_2
+            "CANON_BULLET_2"
+        case 1667: // JT_POTON_CANON_3
+            "CANON_BULLET_3"
+        case 1688, 2021: // JT_LADY_TANEE, JT_PHYLLA
+            "LADY_TANEE_BULLET"
+        case 1865: // JT_RAGGED_ZOMBIE
+            "RAGGED_ZOMBIE_BULLET"
+        case 2364: // JT_PETAL
+            "PETAL_BULLET"
+        case 2475: // JT_MG_CORRUPTION_ROOT
+            "MG_CORRUPTION_ROOT_BULLET"
+        case 3882: // JT_E_MD_NYAILO
+            "e_nyailo_ammo"
+        case 4217, 4218, 4219, 4220, 4221, 4308, 4315: // JT_TRIBE_DORAM, JT_DO_SUMMONER*, JT_SPIRIT_HANDLER*
+            "su_soulattack"
+        case 20575: // JT_MD_C_CORRUPTION_ROOT
+            "mg_corruption_root_bullet"
+        case 20851: // JT_SUMMON_HELLTREE
+            "SUMMON_HELLTREE_FRUIT"
+        case 21520, 21589: // JT_EP19_LIMACINA, JT_G_EP19_LIMACINA
+            "EP19_LIMACINA_BULLET"
+        case 21970: // JT_EP20_MELIBE_ICESLUG
+            "phylla_bullet"
+        case 21985, 22001: // JT_EP20_RGAN_WARLOCK, JT_G_EP20_RGAN_WARLOCK
+            "canon_bullet_3"
+        case 22175, 22176: // JT_MD_PRI_RIGEL_AC, JT_MD_PRI_RIGEL_ACS
+            "RIGEL_BULLET"
+        default: // JT_RAYDRIC_ARCHER_H, JT_MD_C_RAYDRIC_ARCHER, JT_MD_C_RAY_ARCHER_G, player bows
+            "skel_archer_arrow"
+        }
     }
 }

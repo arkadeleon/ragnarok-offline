@@ -11,6 +11,7 @@ import RagnarokConstants
 import RagnarokEffects
 import RagnarokModels
 import RagnarokRendering
+import RagnarokScript
 import RagnarokSprite
 import simd
 
@@ -134,7 +135,7 @@ extension MapScene {
 
         if object.job == 45 { // JT_WARPNPC
             let effect = MapSceneEffect(
-                reference: .id(.ef_warpzone2),
+                kind: .effect(.id(.ef_warpzone2)),
                 creationTime: CACurrentMediaTime(),
                 gridPosition: position,
                 worldPosition: mapObject.worldPosition,
@@ -193,7 +194,7 @@ extension MapScene {
             if type == .respawn || type == .teleport,
                let object = world.objects[objectID], object.effectState != .invisible {
                 let effect = MapSceneEffect(
-                    reference: .id(.ef_teleportation2),
+                    kind: .effect(.id(.ef_teleportation2)),
                     creationTime: CACurrentMediaTime(),
                     gridPosition: object.gridPosition,
                     worldPosition: object.worldPosition,
@@ -350,9 +351,26 @@ extension MapScene {
         addArrowProjectileEffect(for: objectAction)
     }
 
-    public func onMapObjectSkillCast(skillID: SkillID, sourceObjectID: GameObjectID, element: Element, castTime: TimeInterval) {
+    public func onMapObjectSkillCast(
+        skillID: SkillID,
+        sourceObjectID: GameObjectID,
+        targetObjectID: GameObjectID? = nil,
+        gridPosition: SIMD2<Int>? = nil,
+        element: Element,
+        castTime: TimeInterval
+    ) {
         guard let sourceObject = world.objects[sourceObjectID] else {
             return
+        }
+
+        if let targetObjectID,
+           targetObjectID != sourceObjectID,
+           let targetObject = world.objects[targetObjectID] {
+            sourceObject.setDirection(SpriteDirection(sourcePosition: sourceObject.gridPosition, targetPosition: targetObject.gridPosition))
+        } else if let gridPosition,
+                  gridPosition != .zero,
+                  gridPosition != sourceObject.gridPosition {
+            sourceObject.setDirection(SpriteDirection(sourcePosition: sourceObject.gridPosition, targetPosition: gridPosition))
         }
 
         let currentTime = CACurrentMediaTime()
@@ -372,7 +390,7 @@ extension MapScene {
             }
 
             let spellEffect = MapSceneEffect(
-                reference: .id(effectID),
+                kind: .effect(.id(effectID)),
                 creationTime: currentTime,
                 gridPosition: sourceObject.gridPosition,
                 worldPosition: sourceObject.worldPosition,
@@ -389,9 +407,9 @@ extension MapScene {
             )
         }
 
-        for effectReference in SkillEffectTable.beginCastEffects(for: skillID) {
+        if let beginEffectID = skillEffectInfoTable?.entry(forSkillID: skillID.rawValue)?.beginEffectID {
             let effect = MapSceneEffect(
-                reference: effectReference,
+                kind: .effect(.id(EffectID(rawValue: beginEffectID))),
                 creationTime: currentTime,
                 gridPosition: sourceObject.gridPosition,
                 worldPosition: sourceObject.worldPosition,
@@ -400,6 +418,19 @@ extension MapScene {
                 attachmentKey: .cast
             )
             addEffect(effect)
+        } else {
+            for effectReference in SkillEffectTable.beginCastEffects(for: skillID) {
+                let effect = MapSceneEffect(
+                    kind: .effect(effectReference),
+                    creationTime: currentTime,
+                    gridPosition: sourceObject.gridPosition,
+                    worldPosition: sourceObject.worldPosition,
+                    targetObjectID: sourceObjectID,
+                    ownerObjectID: sourceObjectID,
+                    attachmentKey: .cast
+                )
+                addEffect(effect)
+            }
         }
     }
 
@@ -447,6 +478,12 @@ extension MapScene {
 
         addCombatTexts(for: hits, targetObjectID: objectSkill.targetObjectID, currentTime: currentTime)
 
+        if let skillID = objectSkill.skillID,
+           let entry = skillEffectInfoTable?.entry(forSkillID: skillID.rawValue) {
+            addSkillEffectInfoEffects(entry, for: objectSkill, hits: hits, currentTime: currentTime)
+            return
+        }
+
         addSkillBeforeHitEffects(for: objectSkill, hits: hits)
         addSkillHitEffects(for: objectSkill, hits: hits)
         addSkillEffects(for: objectSkill)
@@ -470,41 +507,86 @@ extension MapScene {
 
     // MARK: - Effect
 
-    public func onSpecialEffectSpawned(effect: NotifyEffect, objectID: GameObjectID) {
-        guard let object = world.objects[objectID] else {
-            return
-        }
-
-        let effectID: EffectID? = switch effect {
-        case .base_level_up:
-            .ef_angel
-        case .job_level_up:
-            .ef_joblvup
-        default:
-            nil
-        }
-
-        if let effectID {
-            let effect = MapSceneEffect(
-                reference: .id(effectID),
-                creationTime: CACurrentMediaTime(),
-                gridPosition: object.gridPosition,
-                worldPosition: object.worldPosition,
-                targetObjectID: objectID,
-                ownerObjectID: objectID
-            )
-            addEffect(effect)
-        }
-    }
-
     public func onEffectSpawned(effectID: EffectID, objectID: GameObjectID) {
         guard let object = world.objects[objectID] else {
             return
         }
 
         let effect = MapSceneEffect(
-            reference: .id(effectID),
+            kind: .effect(.id(effectID)),
             creationTime: CACurrentMediaTime(),
+            gridPosition: object.gridPosition,
+            worldPosition: object.worldPosition,
+            targetObjectID: objectID,
+            ownerObjectID: objectID
+        )
+        addEffect(effect)
+    }
+
+    public func onSpecialEffectSpawned(effect: NotifyEffect, objectID: GameObjectID) {
+        guard let object = world.objects[objectID] else {
+            return
+        }
+
+        let effectID: EffectID = switch effect {
+        case .base_level_up:
+            .ef_angel
+        case .job_level_up:
+            .ef_joblvup
+        case .refine_failure:
+            .ef_refinefail
+        case .refine_success:
+            .ef_refineok
+        case .game_over:
+            .ef_none
+        case .pharmacy_success:
+            .ef_pharmacy_ok
+        case .pharmacy_failure:
+            .ef_pharmacy_fail
+        case .super_novice_base_level_up:
+            .ef_angel2
+        case .super_novice_job_level_up:
+            .ef_joblvup50
+        case .taekwon_base_level_up:
+            .ef_angel3
+        }
+
+        let effect = MapSceneEffect(
+            kind: .effect(.id(effectID)),
+            creationTime: CACurrentMediaTime(),
+            gridPosition: object.gridPosition,
+            worldPosition: object.worldPosition,
+            targetObjectID: objectID,
+            ownerObjectID: objectID
+        )
+        addEffect(effect)
+    }
+
+    public func onVisualEffectSpawned(effectID: EffectID, objectID: GameObjectID, amount: Int) {
+        guard let object = world.objects[objectID] else {
+            return
+        }
+
+        let currentTime = CACurrentMediaTime()
+
+        if amount > 0, let combatTextKind = CombatText.Kind(effectID: effectID) {
+            let combatText = CombatText(
+                creationTime: currentTime,
+                target: CombatText.Target(
+                    objectID: objectID,
+                    initialWorldPosition: object.worldPosition,
+                    isPlayer: object.type == .pc
+                ),
+                amount: amount,
+                kind: combatTextKind,
+                delay: 0
+            )
+            world.combatTexts.append(combatText)
+        }
+
+        let effect = MapSceneEffect(
+            kind: .effect(.id(effectID)),
+            creationTime: currentTime,
             gridPosition: object.gridPosition,
             worldPosition: object.worldPosition,
             targetObjectID: objectID,
@@ -523,9 +605,32 @@ extension MapScene {
         let currentTime = CACurrentMediaTime()
         let worldPosition = world.mapGrid.worldPosition(for: position)
 
+        if let entry = skillEffectInfoTable?.entry(forSkillID: skillID.rawValue),
+           !entry.groundEffectIDs.isEmpty {
+            if let waveFileName = entry.waveFileName {
+                let source = GameAudio.Source(position: worldPosition, range: .infinity)
+                audioPlayer.playSoundEffect(named: waveFileName, from: source)
+            }
+
+            for rawEffectID in entry.groundEffectIDs {
+                let effect = MapSceneEffect(
+                    kind: .effect(.id(EffectID(rawValue: rawEffectID))),
+                    creationTime: currentTime,
+                    gridPosition: position,
+                    worldPosition: worldPosition,
+                    sourceWorldPosition: world.objects[sourceObjectID]?.worldPosition,
+                    targetObjectID: nil,
+                    sourceObjectID: sourceObjectID,
+                    ownerObjectID: nil
+                )
+                addEffect(effect)
+            }
+            return
+        }
+
         for effectReference in SkillEffectTable.effects(for: skillID) {
             let effect = MapSceneEffect(
-                reference: effectReference,
+                kind: .effect(effectReference),
                 creationTime: currentTime,
                 gridPosition: position,
                 worldPosition: worldPosition,
@@ -594,7 +699,7 @@ extension MapScene {
         }
 
         let effect = MapSceneEffect(
-            reference: .id(.ef_hit1),
+            kind: .effect(.id(.ef_hit1)),
             creationTime: CACurrentMediaTime(),
             gridPosition: targetObject.gridPosition,
             worldPosition: targetObject.worldPosition,
@@ -622,7 +727,7 @@ extension MapScene {
         }
 
         let effect = MapSceneEffect(
-            reference: .name("ef_arrow_projectile"),
+            kind: .arrowProjectile(sourceJobID: sourceObject.job),
             creationTime: CACurrentMediaTime(),
             gridPosition: targetObject.gridPosition,
             worldPosition: targetObject.worldPosition,
@@ -633,6 +738,67 @@ extension MapScene {
             delay: TimeInterval(objectAction.sourceSpeed) / 1000
         )
         addEffect(effect)
+    }
+
+    private func addSkillEffectInfoEffects(
+        _ entry: SkillEffectInfoTable.Entry,
+        for objectSkill: MapObjectSkill,
+        hits: [MapObjectHit],
+        currentTime: TimeInterval
+    ) {
+        let sourceObject = world.objects[objectSkill.sourceObjectID]
+        let targetObject = world.objects[objectSkill.targetObjectID]
+        let isSplash = objectSkill.damageType == .splash || objectSkill.damageType == .splash_endure
+
+        if !isSplash, let sourceObject {
+            let anchorObject = entry.isOnTarget ? (targetObject ?? sourceObject) : sourceObject
+            if let waveFileName = entry.waveFileName {
+                let source = GameAudio.Source(position: anchorObject.worldPosition, range: .infinity)
+                audioPlayer.playSoundEffect(named: waveFileName, from: source)
+            }
+
+            let targetID: GameObjectID? = objectSkill.sourceObjectID != objectSkill.targetObjectID
+                ? objectSkill.targetObjectID
+                : nil
+            for rawEffectID in entry.effectIDs {
+                let effect = MapSceneEffect(
+                    kind: .effect(.id(EffectID(rawValue: rawEffectID))),
+                    creationTime: currentTime,
+                    gridPosition: anchorObject.gridPosition,
+                    worldPosition: anchorObject.worldPosition,
+                    sourceWorldPosition: sourceObject.worldPosition,
+                    targetObjectID: targetID,
+                    sourceObjectID: objectSkill.sourceObjectID,
+                    ownerObjectID: anchorObject.objectID,
+                    level: objectSkill.level
+                )
+                addEffect(effect)
+            }
+        }
+
+        if let targetObject {
+            let targetDelay = hits.first?.delay ?? 0
+            if let targetWaveFileName = entry.targetWaveFileName {
+                let source = GameAudio.Source(position: targetObject.worldPosition, range: .infinity)
+                audioPlayer.playSoundEffect(named: targetWaveFileName, from: source, afterDelay: targetDelay)
+            }
+
+            for rawEffectID in entry.targetEffectIDs {
+                let effect = MapSceneEffect(
+                    kind: .effect(.id(EffectID(rawValue: rawEffectID))),
+                    creationTime: currentTime,
+                    gridPosition: targetObject.gridPosition,
+                    worldPosition: targetObject.worldPosition,
+                    sourceWorldPosition: sourceObject?.worldPosition,
+                    targetObjectID: objectSkill.targetObjectID,
+                    sourceObjectID: objectSkill.sourceObjectID,
+                    ownerObjectID: nil,
+                    level: objectSkill.level,
+                    delay: targetDelay
+                )
+                addEffect(effect)
+            }
+        }
     }
 
     private func addSkillBeforeHitEffects(for objectSkill: MapObjectSkill, hits: [MapObjectHit]) {
@@ -647,7 +813,7 @@ extension MapScene {
         for effectReference in SkillEffectTable.beforeHitEffects(for: skillID) {
             for i in hits.indices {
                 let effect = MapSceneEffect(
-                    reference: effectReference,
+                    kind: .effect(effectReference),
                     creationTime: currentTime,
                     gridPosition: targetObject.gridPosition,
                     worldPosition: targetObject.worldPosition,
@@ -675,7 +841,7 @@ extension MapScene {
         for effectReference in SkillEffectTable.hitEffects(for: skillID) {
             for hit in hits {
                 let effect = MapSceneEffect(
-                    reference: effectReference,
+                    kind: .effect(effectReference),
                     creationTime: currentTime,
                     gridPosition: targetObject.gridPosition,
                     worldPosition: targetObject.worldPosition,
@@ -703,7 +869,7 @@ extension MapScene {
 
         for effectReference in SkillEffectTable.effects(for: skillID) {
             let effect = MapSceneEffect(
-                reference: effectReference,
+                kind: .effect(effectReference),
                 creationTime: currentTime,
                 gridPosition: targetObject.gridPosition,
                 worldPosition: targetObject.worldPosition,
@@ -729,7 +895,7 @@ extension MapScene {
 
         for effectReference in SkillEffectTable.successEffects(for: skillID) {
             let effect = MapSceneEffect(
-                reference: effectReference,
+                kind: .effect(effectReference),
                 creationTime: currentTime,
                 gridPosition: targetObject.gridPosition,
                 worldPosition: targetObject.worldPosition,

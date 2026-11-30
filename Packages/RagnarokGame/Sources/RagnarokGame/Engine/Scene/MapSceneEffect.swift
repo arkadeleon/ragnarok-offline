@@ -10,8 +10,13 @@ import RagnarokEffects
 import simd
 
 final class MapSceneEffect: Identifiable {
+    enum Kind {
+        case effect(EffectReference)
+        case arrowProjectile(sourceJobID: Int)
+    }
+
     let id: UUID
-    let reference: EffectReference
+    let kind: MapSceneEffect.Kind
     let creationTime: TimeInterval
     let gridPosition: SIMD2<Int>
     let worldPosition: SIMD3<Float>
@@ -36,7 +41,7 @@ final class MapSceneEffect: Identifiable {
     let duration: TimeInterval?
 
     init(
-        reference: EffectReference,
+        kind: MapSceneEffect.Kind,
         creationTime: TimeInterval,
         gridPosition: SIMD2<Int>,
         worldPosition: SIMD3<Float>,
@@ -50,7 +55,7 @@ final class MapSceneEffect: Identifiable {
         duration: TimeInterval? = nil
     ) {
         self.id = UUID()
-        self.reference = reference
+        self.kind = kind
         self.creationTime = creationTime
         self.gridPosition = gridPosition
         self.worldPosition = worldPosition

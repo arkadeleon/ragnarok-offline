@@ -16,6 +16,7 @@ import RagnarokPackets
 import RagnarokRenderAssets
 import RagnarokRendering
 import RagnarokResources
+import RagnarokScript
 import RagnarokSprite
 import simd
 
@@ -44,6 +45,8 @@ public final class MapScene {
     weak var observer: (any MapSceneObserver)?
 
     let state: MapSceneState
+
+    var skillEffectInfoTable: SkillEffectInfoTable?
 
     var camera = MapSceneCamera()
     var lastCameraWorldPosition: SIMD3<Float>?
@@ -110,10 +113,15 @@ public final class MapScene {
     }
 
     func load(world worldResource: WorldResource) async {
-        let fogParameterTable = await resourceManager.fogParameterTable()
+        async let fogParameterTableTask = resourceManager.fogParameterTable()
+        async let skillEffectInfoTableTask = resourceManager.skillEffectInfoTable()
+
+        let fogParameterTable = await fogParameterTableTask
         if let parameter = fogParameterTable.fogParameter(forMapName: mapName) {
             world.fog = Fog(near: parameter.near, far: parameter.far, color: parameter.color.rgb)
         }
+
+        skillEffectInfoTable = await skillEffectInfoTableTask
 
         world.sounds = worldResource.rsw.sounds.map { sound in
             MapSceneSound(sound: sound, gnd: worldResource.gnd)
@@ -879,7 +887,7 @@ extension MapScene: EffectWorldContext {
 
     public func spawnChildEffect(_ request: EffectSpawnRequest) {
         let effect = MapSceneEffect(
-            reference: .id(request.effectID),
+            kind: .effect(.id(request.effectID)),
             creationTime: CACurrentMediaTime(),
             gridPosition: [Int(request.worldPosition.x), Int(-request.worldPosition.z)],
             worldPosition: request.worldPosition,

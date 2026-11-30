@@ -148,7 +148,7 @@ final class MapSceneRenderResources {
         worldEffectResources = resources
     }
 
-    private func loadEffect(_ effect: MapSceneEffect) {
+    private func loadEffect(_ effect: MapSceneEffect, reference: EffectReference) {
         let instanceID = effect.id
         effectLoadTasks.removeValue(forKey: instanceID)?.cancel()
         effectResources.removeValue(forKey: instanceID)
@@ -166,7 +166,7 @@ final class MapSceneRenderResources {
                     return
                 }
 
-                let definitions = EffectTable.definitions(for: effect.reference)
+                let definitions = EffectTable.definitions(for: reference)
                 let assetGroup = try await effectAssetLoader.loadAssetGroup(with: definitions)
                 guard !Task.isCancelled else {
                     return
@@ -192,7 +192,7 @@ final class MapSceneRenderResources {
 
                 effectResources[instanceID] = resourceGroup
             } catch {
-                logger.warning("Map scene failed to load effect \(effect.reference): \(error)")
+                logger.warning("Map scene failed to load effect \(reference): \(error)")
             }
         }
     }
@@ -267,26 +267,40 @@ extension MapSceneRenderResources: MapSceneObserver {
     }
 
     func mapSceneDidAddEffect(_ effect: MapSceneEffect) {
-        if case .id(let effectID) = effect.reference, effectManager.supports(effectID) {
-            let request = EffectSpawnRequest(
-                effectID: effectID,
-                worldPosition: effect.worldPosition,
-                sourceWorldPosition: effect.sourceWorldPosition,
-                ownerObjectID: effect.ownerObjectID,
+        switch effect.kind {
+        case .effect(let reference):
+            if case .id(let effectID) = reference, effectManager.supports(effectID) {
+                let request = EffectSpawnRequest(
+                    effectID: effectID,
+                    worldPosition: effect.worldPosition,
+                    sourceWorldPosition: effect.sourceWorldPosition,
+                    ownerObjectID: effect.ownerObjectID,
+                    targetObjectID: effect.targetObjectID,
+                    sourceObjectID: effect.sourceObjectID,
+                    attachmentKey: effect.attachmentKey,
+                    level: effect.level,
+                    delay: effect.delay,
+                    duration: effect.duration
+                )
+                if effectManager.spawn(request, id: effect.id) != nil {
+                    managedEffectIDs.insert(effect.id)
+                    return
+                }
+            }
+
+            loadEffect(effect, reference: reference)
+        case .arrowProjectile(let sourceJobID):
+            effectManager.spawnArrowProjectile(
+                from: effect.sourceWorldPosition ?? effect.worldPosition,
+                to: effect.worldPosition,
                 targetObjectID: effect.targetObjectID,
                 sourceObjectID: effect.sourceObjectID,
-                attachmentKey: effect.attachmentKey,
-                level: effect.level,
+                sourceJobID: sourceJobID,
                 delay: effect.delay,
-                duration: effect.duration
+                id: effect.id
             )
-            if effectManager.spawn(request, id: effect.id) != nil {
-                managedEffectIDs.insert(effect.id)
-                return
-            }
+            managedEffectIDs.insert(effect.id)
         }
-
-        loadEffect(effect)
     }
 
     func mapSceneDidRemoveEffect(instanceID: UUID) {

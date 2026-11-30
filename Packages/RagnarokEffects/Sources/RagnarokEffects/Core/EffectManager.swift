@@ -17,7 +17,7 @@ public final class EffectManager {
 
     private struct PendingSpawn {
         let id: UUID
-        let request: EffectSpawnRequest
+        let instances: [any EffectInstance]
         var remainingTicks: Int
     }
 
@@ -105,23 +105,45 @@ public final class EffectManager {
 
     @discardableResult
     public func spawn(_ request: EffectSpawnRequest, id: UUID = UUID()) -> UUID? {
-        guard supports(request.effectID) else {
+        let instances = makeInstances(id: id, request: request)
+        guard !instances.isEmpty else {
             return nil
         }
 
-        if request.delay > 0 {
-            let delayTicks = max(1, Int((request.delay * Self.tickRate).rounded()))
-            let spawn = PendingSpawn(id: id, request: request, remainingTicks: delayTicks)
-            pendingSpawns.append(spawn)
-            return id
-        }
+        enqueue(instances, id: id, delay: request.delay)
+        return id
+    }
 
-        return spawnImmediately(id: id, request: request)
+    @discardableResult
+    public func spawnArrowProjectile(
+        from sourceWorldPosition: SIMD3<Float>,
+        to targetWorldPosition: SIMD3<Float>,
+        targetObjectID: EffectTargetID? = nil,
+        sourceObjectID: EffectTargetID? = nil,
+        sourceJobID: Int = 0,
+        delay: TimeInterval = 0,
+        id: UUID = UUID()
+    ) -> UUID {
+        let request = EffectSpawnRequest(
+            effectID: .ef_none,
+            worldPosition: sourceWorldPosition,
+            sourceWorldPosition: targetWorldPosition,
+            targetObjectID: targetObjectID,
+            sourceObjectID: sourceObjectID,
+            delay: delay
+        )
+        let effect = ArrowEffect(id: id, request: request)
+        effect.sourceJobID = sourceJobID
+
+        enqueue([effect], id: id, delay: delay)
+        return id
     }
 
     public func removeEffects(ownedBy ownerObjectID: EffectTargetID, key: EffectAttachmentKey? = nil) {
-        pendingSpawns.removeAll {
-            $0.request.ownerObjectID == ownerObjectID && (key == nil || $0.request.attachmentKey == key)
+        pendingSpawns.removeAll { spawn in
+            spawn.instances.contains {
+                $0.ownerObjectID == ownerObjectID && (key == nil || $0.attachmentKey == key)
+            }
         }
         activeEffects.removeAll { effect in
             let matches = effect.ownerObjectID == ownerObjectID && (key == nil || effect.attachmentKey == key)
@@ -247,30 +269,40 @@ public final class EffectManager {
         return payloads
     }
 
-    @discardableResult
-    private func spawnImmediately(id: UUID, request: EffectSpawnRequest) -> UUID? {
-        if let builder = particleEffectBuilders[request.effectID] {
-            activeEffects.append(builder(id, request))
-        } else if let particleEffect = ParticleEffectRegistry.make(id: id, request: request) {
-            activeEffects.append(particleEffect)
-        } else if let entry = ez2strEffectTable?.entry(for: request.effectID) {
-            activeEffects.append(EZ2STREffect(id: id, request: request, entry: entry))
-        } else if let entry = hatEffectTable?.entry(for: request.effectID) {
-            activeEffects.append(EZ2STRScreenEffect(id: id, request: request, definition: entry.definition))
-        } else if let definition = EZ2STRScreenEffectDefinition.definition(for: request.effectID) {
-            activeEffects.append(EZ2STRScreenEffect(id: id, request: request, definition: definition))
-            if let ragEffect = RagEffect.makeProcedural(id: id, request: request) {
-                activeEffects.append(ragEffect)
-            }
-        } else if let builder = ragEffectBuilders[request.effectID] {
-            activeEffects.append(builder(id, request))
-        } else if let ragEffect = RagEffect.make(id: id, request: request, usesMinimalEffects: usesMinimalEffects) {
-            activeEffects.append(ragEffect)
+    private func enqueue(_ instances: [any EffectInstance], id: UUID, delay: TimeInterval) {
+        if delay > 0 {
+            let delayTicks = max(1, Int((delay * Self.tickRate).rounded()))
+            let spawn = PendingSpawn(id: id, instances: instances, remainingTicks: delayTicks)
+            pendingSpawns.append(spawn)
         } else {
-            return nil
+            activeEffects.append(contentsOf: instances)
         }
+    }
 
-        return id
+    private func makeInstances(id: UUID, request: EffectSpawnRequest) -> [any EffectInstance] {
+        if let builder = particleEffectBuilders[request.effectID] {
+            return [builder(id, request)]
+        } else if let particleEffect = ParticleEffectRegistry.make(id: id, request: request) {
+            return [particleEffect]
+        } else if let entry = ez2strEffectTable?.entry(for: request.effectID) {
+            return [EZ2STREffect(id: id, request: request, entry: entry)]
+        } else if let entry = hatEffectTable?.entry(for: request.effectID) {
+            return [EZ2STRScreenEffect(id: id, request: request, definition: entry.definition)]
+        } else if let definition = EZ2STRScreenEffectDefinition.definition(for: request.effectID) {
+            var instances: [any EffectInstance] = [
+                EZ2STRScreenEffect(id: id, request: request, definition: definition)
+            ]
+            if let ragEffect = RagEffect.makeProcedural(id: id, request: request) {
+                instances.append(ragEffect)
+            }
+            return instances
+        } else if let builder = ragEffectBuilders[request.effectID] {
+            return [builder(id, request)]
+        } else if let ragEffect = RagEffect.make(id: id, request: request, usesMinimalEffects: usesMinimalEffects) {
+            return [ragEffect]
+        } else {
+            return []
+        }
     }
 
     private func processPendingSpawns() {
@@ -290,7 +322,7 @@ public final class EffectManager {
         }
 
         for spawn in readySpawns {
-            _ = spawnImmediately(id: spawn.id, request: spawn.request)
+            activeEffects.append(contentsOf: spawn.instances)
         }
     }
 }

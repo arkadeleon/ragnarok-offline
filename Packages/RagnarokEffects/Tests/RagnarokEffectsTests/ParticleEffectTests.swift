@@ -641,4 +641,41 @@ struct ParticleEffectTests {
         #expect(!payloads.isEmpty)
         #expect(payloads.allSatisfy { !$0.vertices.isEmpty })
     }
+
+    @Test func effectManagerSpawnsArrowProjectileImmediateAndDelayed() throws {
+        let manager = EffectManager()
+        let world = RecordingWorldContext()
+        world.targets[1] = EffectTargetState(objectID: 1, worldPosition: SIMD3<Float>(5, 0, 5), headHeight: 2.0)
+
+        let immediateID = manager.spawnArrowProjectile(
+            from: .zero,
+            to: SIMD3<Float>(5, 0, 5),
+            targetObjectID: 1,
+            sourceObjectID: 2,
+            sourceJobID: 1500
+        )
+        #expect(manager.contains(instanceID: immediateID))
+        let immediateArrow = try #require(manager.activeEffects.first { $0.id == immediateID } as? ArrowEffect)
+        #expect(immediateArrow.sourceJobID == 1500)
+
+        manager.stepOneTick(world: world)
+        #expect(immediateArrow.isAlive)
+
+        let delayedID = manager.spawnArrowProjectile(
+            from: .zero,
+            to: SIMD3<Float>(5, 0, 5),
+            targetObjectID: 1,
+            sourceObjectID: 2,
+            sourceJobID: 4218,
+            delay: 0.1
+        )
+        #expect(manager.contains(instanceID: delayedID))
+        #expect(!manager.activeEffects.contains { $0.id == delayedID })
+
+        for _ in 0..<6 {
+            manager.stepOneTick(world: world)
+        }
+        let delayedArrow = try #require(manager.activeEffects.first { $0.id == delayedID } as? ArrowEffect)
+        #expect(delayedArrow.sourceJobID == 4218)
+    }
 }
