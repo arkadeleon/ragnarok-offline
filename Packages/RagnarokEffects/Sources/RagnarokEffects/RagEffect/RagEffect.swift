@@ -11,48 +11,48 @@ import simd
 
 /// Procedural effect host running a 60Hz `stateCnt` state machine and
 /// coordinating owned `EffectPrimitive` child instances and optional STR playback.
-public final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
-    public typealias ProcessHandler = (RagEffect, EffectTickContext) -> Bool
+final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
+    typealias ProcessHandler = (RagEffect, EffectTickContext) -> Bool
 
-    public let id: UUID
-    public let effectID: EffectID
-    public let ownerObjectID: EffectTargetID?
-    public let targetObjectID: EffectTargetID?
-    public let sourceObjectID: EffectTargetID?
-    public let attachmentKey: EffectAttachmentKey
+    let id: UUID
+    let effectID: EffectID
+    let ownerObjectID: EffectTargetID?
+    let targetObjectID: EffectTargetID?
+    let sourceObjectID: EffectTargetID?
+    let attachmentKey: EffectAttachmentKey
 
-    public var position: SIMD3<Float>
-    public var sourcePosition: SIMD3<Float>?
-    public var deltaPos: SIMD3<Float> = .zero
-    public var deltaPos2: SIMD3<Float> = .zero
-    public var deltaPos3: SIMD3<Float> = .zero
-    public var param: [Float] = [0, 0, 0, 0]
-    public var longitude: Float = 0
-    public var latitude: Float = 0
-    public var defZ: UInt32 = 0
-    public var isDirection: UInt32 = 0
-    public var level: Int
-    public var flag: UInt32 = 0
-    public var count: UInt32 = 0
-    public var stateCnt: Int = 0
-    public var duration: Int
-    public var tag: UInt32 = 0
-    public var visibilityFlags: UInt8 = 0
-    public var forceRender: Bool = false
+    var position: SIMD3<Float>
+    var sourcePosition: SIMD3<Float>?
+    var deltaPos: SIMD3<Float> = .zero
+    var deltaPos2: SIMD3<Float> = .zero
+    var deltaPos3: SIMD3<Float> = .zero
+    var param: [Float] = [0, 0, 0, 0]
+    var longitude: Float = 0
+    var latitude: Float = 0
+    var defZ: UInt32 = 0
+    var isDirection: UInt32 = 0
+    var level: Int
+    var flag: UInt32 = 0
+    var count: UInt32 = 0
+    var stateCnt: Int = 0
+    var duration: Int
+    var tag: UInt32 = 0
+    var visibilityFlags: UInt8 = 0
+    var forceRender: Bool = false
 
     /// Optional `[red, green, blue, dstBlend]` override channels applied by child primitives (`-1` means unset).
-    public var colorChannels: [Int32] = [-1, -1, -1, -1]
+    var colorChannels: [Int32] = [-1, -1, -1, -1]
 
-    public private(set) var primitives: [EffectPrimitive] = []
-    public private(set) var isMasterAlive: Bool = true
-    public private(set) var strPath: String?
-    public var strPlaybackState: STREffectPlaybackState?
+    private(set) var primitives: [EffectPrimitive] = []
+    private(set) var isMasterAlive: Bool = true
+    private(set) var strPath: String?
+    var strPlaybackState: STREffectPlaybackState?
 
-    public var worldPosition: SIMD3<Float> {
+    var worldPosition: SIMD3<Float> {
         EffectSpace.toWorldPosition(position)
     }
 
-    public var isAlive: Bool {
+    var isAlive: Bool {
         isMasterAlive || !primitives.isEmpty
     }
 
@@ -64,7 +64,7 @@ public final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
     private var currentSTROffset: SIMD2<Float> = SIMD2<Float>(0, -80)
     private var currentSTRWorldPosition: SIMD3<Float>?
 
-    public init(
+    init(
         id: UUID,
         request: EffectSpawnRequest,
         duration: Int? = nil,
@@ -100,7 +100,7 @@ public final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
     }
 
     @discardableResult
-    public func launchPrimitive(
+    func launchPrimitive(
         _ primitiveID: EffectPrimitiveID,
         deltaPos: SIMD3<Float> = .zero
     ) -> EffectPrimitive {
@@ -110,7 +110,7 @@ public final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
         return primitive
     }
 
-    public func configureSTR(path: String, loopLimit: Int = 0) {
+    func configureSTR(path: String, loopLimit: Int = 0) {
         strPath = path
         loadedSTRAsset = nil
         currentSTRFrame = nil
@@ -125,7 +125,7 @@ public final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
     }
 
     @discardableResult
-    public func configureSTRFromDefinition(usesMinimalEffects: Bool = false) -> Bool {
+    func configureSTRFromDefinition(usesMinimalEffects: Bool = false) -> Bool {
         guard let definition = STRDefinition.definition(for: effectID) else {
             return false
         }
@@ -137,7 +137,7 @@ public final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
     }
 
     @discardableResult
-    public func processEZ2STR(
+    func processEZ2STR(
         offset: SIMD3<Float> = SIMD3<Float>(0, -80, 0),
         atEffectPosition effectPosition: SIMD3<Float>? = nil,
         restartsOnEnd: Bool = false,
@@ -256,16 +256,16 @@ public final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
     }
 
     @discardableResult
-    public func processEZ2STRRaised(context: EffectTickContext) -> Bool {
+    func processEZ2STRRaised(context: EffectTickContext) -> Bool {
         processEZ2STR(offset: SIMD3<Float>(0, -80, 0), context: context)
     }
 
     @discardableResult
-    public func processEZ2STRAtTarget(context: EffectTickContext) -> Bool {
+    func processEZ2STRAtTarget(context: EffectTickContext) -> Bool {
         processEZ2STR(offset: SIMD3<Float>(0, -80, 0), atEffectPosition: deltaPos, context: context)
     }
 
-    public func tick(context: EffectTickContext) {
+    func tick(context: EffectTickContext) {
         lastAssets = context.assets
 
         if let targetObjectID, let targetState = context.world.targetState(for: targetObjectID), targetState.isValid {
@@ -300,7 +300,7 @@ public final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
         primitives.removeAll { !$0.isAlive }
     }
 
-    public func stop() {
+    func stop() {
         isMasterAlive = false
         currentSTRFrame = nil
         loadedSTRAsset = nil
@@ -310,7 +310,7 @@ public final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
         primitives.removeAll()
     }
 
-    public func collectPrimitiveBatches(
+    func collectPrimitiveBatches(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,
@@ -321,7 +321,7 @@ public final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
         }
     }
 
-    public func makeSTRRenderPayloads(
+    func makeSTRRenderPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext

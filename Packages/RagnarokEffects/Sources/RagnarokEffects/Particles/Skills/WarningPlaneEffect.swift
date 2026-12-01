@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Pulsing red ground telegraph plane used by monster AoE skills.
-public final class WarningPlaneEffect: ParticleEffect {
+final class WarningPlaneEffect: ParticleEffect {
     private struct PlaneState {
         let particle: Particle
         var alphaStep: Int
@@ -19,7 +19,7 @@ public final class WarningPlaneEffect: ParticleEffect {
     private var planes: [PlaneState] = []
     private var expireTick: Int?
 
-    public func addPlane(at effectPosition: SIMD3<Float>, duration: TimeInterval? = nil) {
+    func addPlane(at effectPosition: SIMD3<Float>, duration: TimeInterval? = nil) {
         let particle = Particle(position: effectPosition)
         particle.effectID = effectID
         particle.columnIndex = 0
@@ -40,11 +40,11 @@ public final class WarningPlaneEffect: ParticleEffect {
         }
     }
 
-    public func addPlane(atWorldPosition worldPosition: SIMD3<Float>, duration: TimeInterval? = nil) {
+    func addPlane(atWorldPosition worldPosition: SIMD3<Float>, duration: TimeInterval? = nil) {
         addPlane(at: EffectSpace.toEffectPosition(worldPosition), duration: duration)
     }
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         if planes.isEmpty {
             addPlane(at: position, duration: spawnRequest.duration)
         }
@@ -53,18 +53,18 @@ public final class WarningPlaneEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         planes.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         if let expireTick, frame >= expireTick {
             return false
         }
         return actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let cancelYaw = EffectSpace.rotationY(
             radians: -context.world.cameraYawDegrees / 180.0 * EffectSpace.clientPi
         )
@@ -88,7 +88,7 @@ public final class WarningPlaneEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

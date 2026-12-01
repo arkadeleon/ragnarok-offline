@@ -8,33 +8,33 @@
 import Metal
 import RagnarokRendering
 
-public enum EffectPrimitiveRenderMode: Int32, Hashable, Sendable {
+enum EffectPrimitiveRenderMode: Int32, Hashable, Sendable {
     case world3D = 0
     case billboard3D = 1
     case screen2D = 2
     case screen2DAbsolute = 3
 }
 
-public struct EffectPrimitiveRenderState: Hashable, Sendable {
-    public static let alpha = EffectPrimitiveRenderState()
-    public static let additive = EffectPrimitiveRenderState(srcBlend: .sourceAlpha, dstBlend: .one)
-    public static let pureAdditive = EffectPrimitiveRenderState(srcBlend: .one, dstBlend: .one)
-    public static let inverseMask = EffectPrimitiveRenderState(srcBlend: .zero, dstBlend: .oneMinusSourceColor)
+struct EffectPrimitiveRenderState: Hashable, Sendable {
+    static let alpha = EffectPrimitiveRenderState()
+    static let additive = EffectPrimitiveRenderState(srcBlend: .sourceAlpha, dstBlend: .one)
+    static let pureAdditive = EffectPrimitiveRenderState(srcBlend: .one, dstBlend: .one)
+    static let inverseMask = EffectPrimitiveRenderState(srcBlend: .zero, dstBlend: .oneMinusSourceColor)
 
-    public var srcBlend: EffectBlendFactor
-    public var dstBlend: EffectBlendFactor
-    public var depthTest: Bool
-    public var depthWrite: Bool
-    public var cullMode: MTLCullMode
-    public var bucket: RenderPassBucket
-    public var depthBias: Float
-    public var alphaTestThreshold: Float
+    var srcBlend: EffectBlendFactor
+    var dstBlend: EffectBlendFactor
+    var depthTest: Bool
+    var depthWrite: Bool
+    var cullMode: MTLCullMode
+    var bucket: RenderPassBucket
+    var depthBias: Float
+    var alphaTestThreshold: Float
 
-    public var isAdditive: Bool {
+    var isAdditive: Bool {
         dstBlend.isAdditiveDestination
     }
 
-    public init(
+    init(
         srcBlend: EffectBlendFactor = .sourceAlpha,
         dstBlend: EffectBlendFactor = .oneMinusSourceAlpha,
         depthTest: Bool = true,

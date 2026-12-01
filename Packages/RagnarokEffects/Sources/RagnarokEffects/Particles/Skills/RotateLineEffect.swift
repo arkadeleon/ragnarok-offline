@@ -11,10 +11,10 @@ import RagnarokRendering
 import simd
 
 /// Swirling 4-ring cloud ribbon vortex (`ef_rotate_line_gray`, `ef_rotate_line_blue`).
-public final class RotateLineEffect: ParticleEffect {
+final class RotateLineEffect: ParticleEffect {
     private var rings: [RotatingCloudRing] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         rings.removeAll()
         let isBlue = (effectID == .ef_rotate_line_blue)
         let startAngles = [0, 90, 180, 270]
@@ -38,21 +38,21 @@ public final class RotateLineEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         rings.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for index in rings.indices {
             rings[index].advance()
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

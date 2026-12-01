@@ -11,25 +11,25 @@ import RagnarokRendering
 import simd
 
 /// Rising toxic cloud sprite grid (`ef_cloud_kill`).
-public final class CloudKillEffect: ParticleEffect {
+final class CloudKillEffect: ParticleEffect {
     private var particles: [SpriteParticle] = []
     private var hasScheduledFadeOut: Bool = false
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 9999
         particles.removeAll()
         hasScheduledFadeOut = false
     }
 
-    public override func close() {
+    override func close() {
         particles.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         if !actorExists && !hasScheduledFadeOut {
             hasScheduledFadeOut = true
             emissionStopped = true
@@ -81,7 +81,7 @@ public final class CloudKillEffect: ParticleEffect {
         particles.removeAll { !$0.isActive }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

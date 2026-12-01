@@ -11,8 +11,8 @@ import RagnarokRendering
 import simd
 
 /// ACT/SPR missile projectile with job-selectable bullet sprite (`ef_unk_2404`).
-public final class SprArrowEffect: ParticleEffect {
-    public var delayFrames: Float = 0.0
+final class SprArrowEffect: ParticleEffect {
+    var delayFrames: Float = 0.0
 
     private var spriteParticle: SpriteParticle?
     private var launched: Bool = false
@@ -24,7 +24,7 @@ public final class SprArrowEffect: ParticleEffect {
     private var heading: Float = 0.0
     private var elapsedTicks: Int = 0
 
-    public func setBulletSprite(name: String) {
+    func setBulletSprite(name: String) {
         guard let spriteParticle else {
             return
         }
@@ -36,7 +36,7 @@ public final class SprArrowEffect: ParticleEffect {
         spriteParticle.setAction(K2L("몬스터\\\(name).act"))
     }
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         let particle = SpriteParticle(position: position, renderOptions: 0x101)
         particle.effectID = effectID
         particle.columnIndex = 0
@@ -54,15 +54,15 @@ public final class SprArrowEffect: ParticleEffect {
         elapsedTicks = 0
     }
 
-    public override func close() {
+    override func close() {
         spriteParticle = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         isActiveState
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard let spriteParticle else {
             return
         }
@@ -118,7 +118,7 @@ public final class SprArrowEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

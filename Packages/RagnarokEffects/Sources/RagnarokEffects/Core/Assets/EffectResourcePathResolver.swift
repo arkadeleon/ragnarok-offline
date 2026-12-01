@@ -8,10 +8,10 @@
 /// Resolves minimal-effect STR resource paths when `TT_MIN_EFFECT_ON_OFF` is enabled,
 /// ported from explicit branches in `EZ2STREffect.cpp` / `Skills/*.cpp` and
 /// `CEZ2STRParticle::ResolvePath()` in `Particle.cpp`.
-public struct EffectResourcePathResolver: Sendable {
+struct EffectResourcePathResolver: Sendable {
     /// Explicit STR path replacements gated on `TT_MIN_EFFECT_ON_OFF`
     /// (108 from `CEZ2STRScreenEffect::InitParticle` and 4 from `Skills/*.cpp`).
-    public static let explicitMinimalSTRPaths: [String : String] = [
+    static let explicitMinimalSTRPaths: [String : String] = [
         // EZ2STREffect.cpp (108)
         "new_counter_slash\\new_counter_slash\\new_counter_slash.str": "mineffect\\new_counter_slash\\new_counter_slash\\new_counter_slash.str",
         "new_rayofgenesis\\new_rayofgenesis\\new_rayofgenesis.str": "mineffect\\new_rayofgenesis\\new_rayofgenesis\\new_rayofgenesis.str",
@@ -129,16 +129,16 @@ public struct EffectResourcePathResolver: Sendable {
     ]
 
     /// Whether minimal effects (`TT_MIN_EFFECT_ON_OFF`) are enabled.
-    public var usesMinimalEffects: Bool
+    var usesMinimalEffects: Bool
 
-    public init(usesMinimalEffects: Bool = false) {
+    init(usesMinimalEffects: Bool = false) {
         self.usesMinimalEffects = usesMinimalEffects
     }
 
     /// Returns the same-directory `min_`-prefixed candidate STR path matching
     /// `CEZ2STRParticle::ResolvePath()` (`^(.+\\)(\w+\.str)$`), or `nil` if
     /// `path` lacks a directory backslash prefix or a word-character `.str` filename.
-    public static func minimalCandidateSTRPath(forPath path: String) -> String? {
+    static func minimalCandidateSTRPath(forPath path: String) -> String? {
         guard let separatorIndex = path.lastIndex(of: "\\"),
               separatorIndex > path.startIndex else {
             return nil
@@ -164,7 +164,7 @@ public struct EffectResourcePathResolver: Sendable {
     }
 
     /// Resolves an explicit `TT_MIN_EFFECT_ON_OFF` STR path replacement.
-    public func resolveExplicitSTRPath(_ path: String) -> String {
+    func resolveExplicitSTRPath(_ path: String) -> String {
         guard usesMinimalEffects else {
             return path
         }
@@ -174,7 +174,7 @@ public struct EffectResourcePathResolver: Sendable {
     /// Returns ordered candidate STR paths to try when loading `path`.
     /// When `usesMinimalEffects` is `true`, prefers an explicit replacement or a same-directory
     /// `min_` file and falls back to `path` if the minimal asset is unavailable.
-    public func candidateSTRPaths(forPath path: String) -> [String] {
+    func candidateSTRPaths(forPath path: String) -> [String] {
         guard usesMinimalEffects else {
             return [path]
         }

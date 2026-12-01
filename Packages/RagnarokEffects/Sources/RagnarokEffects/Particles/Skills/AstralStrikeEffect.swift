@@ -10,12 +10,12 @@ import RagnarokRendering
 import simd
 
 /// Initial astral impact followed by periodic randomized sub-strikes (`ef_astral_strike`).
-public final class AstralStrikeEffect: ParticleEffect {
+final class AstralStrikeEffect: ParticleEffect {
     private var initialEmitters: [STRParticle] = []
     private var subEmitters: [STRParticle] = []
     private var subTickCounter: Int = 0
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         initialEmitters.removeAll()
         subEmitters.removeAll()
         subTickCounter = 0
@@ -32,16 +32,16 @@ public final class AstralStrikeEffect: ParticleEffect {
         events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\AG_ASTRAL_STRIKE1.wav"))
     }
 
-    public override func close() {
+    override func close() {
         initialEmitters.removeAll()
         subEmitters.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for emitter in initialEmitters {
             emitter.position = position
             emitter.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
@@ -93,7 +93,7 @@ public final class AstralStrikeEffect: ParticleEffect {
         subEmitters.removeAll { $0.life < 0 }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

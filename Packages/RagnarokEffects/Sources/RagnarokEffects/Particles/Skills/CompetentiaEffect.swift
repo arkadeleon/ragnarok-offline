@@ -10,11 +10,11 @@ import RagnarokRendering
 import simd
 
 /// Ten scattered looping ground-height STR cast particles (`ef_unk_1851`).
-public final class CompetentiaEffect: ParticleEffect {
+final class CompetentiaEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
     private var remainingLifetimeTicks: Int?
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         emitters.removeAll()
         remainingLifetimeTicks = nil
 
@@ -32,22 +32,22 @@ public final class CompetentiaEffect: ParticleEffect {
         events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\EF_BeginSpell.wav"))
     }
 
-    public override func close() {
+    override func close() {
         emitters.removeAll()
     }
 
-    public func setLifeTime(_ ticks: Int) {
+    func setLifeTime(_ ticks: Int) {
         remainingLifetimeTicks = max(0, ticks)
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         if let remainingLifetimeTicks, remainingLifetimeTicks <= 0 {
             return false
         }
         return !emitters.isEmpty
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         if let remaining = remainingLifetimeTicks {
             remainingLifetimeTicks = max(0, remaining - 1)
         }
@@ -58,7 +58,7 @@ public final class CompetentiaEffect: ParticleEffect {
         emitters.removeAll { $0.life < 0 }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

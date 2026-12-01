@@ -11,12 +11,12 @@ import RagnarokRendering
 import simd
 
 /// Spherical multi-band swirling wind ribbons around an actor.
-public final class SphereWindEffect: ParticleEffect {
+final class SphereWindEffect: ParticleEffect {
     private var bands: [SphereWindBand] = []
     private var texturePath: String = "effect\\blue_ivy.bmp"
     private var tintColor: (UInt8, UInt8, UInt8) = (100, 100, 255)
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         bands.removeAll()
         if effectID.rawValue == 394 {
             texturePath = "effect\\fire_ivy.bmp"
@@ -45,21 +45,21 @@ public final class SphereWindEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         bands.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for index in bands.indices {
             bands[index].angleDegrees = (bands[index].angleDegrees + bands[index].spinSpeed).truncatingRemainder(dividingBy: 360.0)
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

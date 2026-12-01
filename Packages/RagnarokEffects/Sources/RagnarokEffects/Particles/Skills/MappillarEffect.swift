@@ -10,10 +10,10 @@ import RagnarokRendering
 import simd
 
 /// Rising ambient map light pillar rings.
-public final class MappillarEffect: ParticleEffect {
+final class MappillarEffect: ParticleEffect {
     private var rings: [Particle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         rings.removeAll()
         for index in 0..<5 {
             let ring = Particle(position: position)
@@ -25,15 +25,15 @@ public final class MappillarEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         rings.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let rotX = EffectSpace.rotationX(radians: EffectSpace.clientPi * 0.5)
         for ring in rings {
             ring.height = (ring.height + 0.4).truncatingRemainder(dividingBy: 40.0)
@@ -43,7 +43,7 @@ public final class MappillarEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

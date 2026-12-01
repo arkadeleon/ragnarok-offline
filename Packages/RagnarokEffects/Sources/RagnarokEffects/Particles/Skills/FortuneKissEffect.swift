@@ -10,10 +10,10 @@ import RagnarokRendering
 import simd
 
 /// Floating kiss-mark icons rising around a dancer skill target.
-public final class FortuneKissEffect: ParticleEffect {
+final class FortuneKissEffect: ParticleEffect {
     private var particles: [Particle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         particles.removeAll()
         for index in 0..<6 {
             let spot = ParticleMath.randomDiscPoint(center: position, radius: 8.0)
@@ -26,15 +26,15 @@ public final class FortuneKissEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         particles.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let pitchRadians = context.world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
         let rotX = EffectSpace.rotationX(radians: pitchRadians)
         for particle in particles {
@@ -48,7 +48,7 @@ public final class FortuneKissEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

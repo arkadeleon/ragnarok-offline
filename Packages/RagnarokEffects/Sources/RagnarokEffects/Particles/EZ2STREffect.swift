@@ -11,33 +11,33 @@ import RagnarokResources
 import simd
 
 /// Data-driven STR effect (`ID >= 10000`).
-public final class EZ2STREffect: STREffectRenderable {
-    public let id: UUID
-    public let entry: EZ2STREffectTable.Entry
-    public let particle: STRParticle
+final class EZ2STREffect: STREffectRenderable {
+    let id: UUID
+    let entry: EZ2STREffectTable.Entry
+    let particle: STRParticle
 
-    public var effectID: EffectID {
+    var effectID: EffectID {
         entry.effectID
     }
 
-    public let ownerObjectID: EffectTargetID?
-    public let targetObjectID: EffectTargetID?
-    public let attachmentKey: EffectAttachmentKey
+    let ownerObjectID: EffectTargetID?
+    let targetObjectID: EffectTargetID?
+    let attachmentKey: EffectAttachmentKey
 
-    public private(set) var worldPosition: SIMD3<Float>
-    public private(set) var elapsedTicks: Int = 0
-    public private(set) var isAlive: Bool = true
-    public private(set) var isFinished: Bool = false
+    private(set) var worldPosition: SIMD3<Float>
+    private(set) var elapsedTicks: Int = 0
+    private(set) var isAlive: Bool = true
+    private(set) var isFinished: Bool = false
 
-    public var isFadingOut: Bool = false
-    public var lifetimeTicks: Int = 0
+    var isFadingOut: Bool = false
+    var lifetimeTicks: Int = 0
 
     private var delayTicks: Int
     private var eventTick: Int = 0
     private var soundTriggered: Bool = false
     private var quakeTriggered: Bool = false
 
-    public init(
+    init(
         id: UUID = UUID(),
         request: EffectSpawnRequest,
         entry: EZ2STREffectTable.Entry
@@ -88,7 +88,7 @@ public final class EZ2STREffect: STREffectRenderable {
         }
     }
 
-    public func tick(context: EffectTickContext) {
+    func tick(context: EffectTickContext) {
         guard isAlive else {
             return
         }
@@ -143,12 +143,12 @@ public final class EZ2STREffect: STREffectRenderable {
         elapsedTicks += 1
     }
 
-    public func stop() {
+    func stop() {
         isAlive = false
         particle.stop()
     }
 
-    public func makeSTRRenderPayloads(
+    func makeSTRRenderPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext

@@ -118,7 +118,7 @@ public final class EffectAssetStore {
         return false
     }
 
-    public func spriteAsset(spritePath: String, actionPath: String) -> EffectSpriteAsset? {
+    func spriteAsset(spritePath: String, actionPath: String) -> EffectSpriteAsset? {
         let key = SpriteCacheKey(
             spritePath: Self.normalizedTextureKey(forPath: spritePath),
             actionPath: Self.normalizedTextureKey(forPath: actionPath)
@@ -135,7 +135,7 @@ public final class EffectAssetStore {
     }
 
     @discardableResult
-    public func preloadSpriteAsset(spritePath: String, actionPath: String) async -> EffectSpriteAsset? {
+    func preloadSpriteAsset(spritePath: String, actionPath: String) async -> EffectSpriteAsset? {
         let key = SpriteCacheKey(
             spritePath: Self.normalizedTextureKey(forPath: spritePath),
             actionPath: Self.normalizedTextureKey(forPath: actionPath)
@@ -152,7 +152,7 @@ public final class EffectAssetStore {
         }
     }
 
-    public func hasFailedSpriteAsset(spritePath: String, actionPath: String) -> Bool {
+    func hasFailedSpriteAsset(spritePath: String, actionPath: String) -> Bool {
         let key = SpriteCacheKey(
             spritePath: Self.normalizedTextureKey(forPath: spritePath),
             actionPath: Self.normalizedTextureKey(forPath: actionPath)

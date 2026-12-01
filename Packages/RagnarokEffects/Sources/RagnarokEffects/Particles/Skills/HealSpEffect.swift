@@ -11,11 +11,11 @@ import RagnarokRendering
 import simd
 
 /// Rising blue SP recovery column and sparkle sprites.
-public final class HealSpEffect: ParticleEffect {
+final class HealSpEffect: ParticleEffect {
     private var column: Particle?
     private var sparkles: [SpriteParticle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 100
         sparkles.removeAll()
 
@@ -38,16 +38,16 @@ public final class HealSpEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         column = nil
         sparkles.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         if let column {
             column.position = SIMD3<Float>(position.x, position.y - 10.0, position.z)
             column.alpha = UInt8(max(Int(column.alpha) - 2, 0))
@@ -63,7 +63,7 @@ public final class HealSpEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

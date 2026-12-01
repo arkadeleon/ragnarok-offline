@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Dual rotating ground circle floor effect (e.g. Ranger Unlimit).
-public final class CommonFloorEffect: ParticleEffect {
+final class CommonFloorEffect: ParticleEffect {
     private struct FloorLayer {
         let particle: Particle
         var angle: Float
@@ -21,19 +21,19 @@ public final class CommonFloorEffect: ParticleEffect {
     private var layers: [FloorLayer] = []
     private var needsResetOnOpen: Bool = false
 
-    public func setColor(_ red: UInt8, _ green: UInt8, _ blue: UInt8) {
+    func setColor(_ red: UInt8, _ green: UInt8, _ blue: UInt8) {
         for layer in layers {
             layer.particle.setColor(red, green, blue)
         }
     }
 
-    public func setParticleTexture(_ texturePath: String) {
+    func setParticleTexture(_ texturePath: String) {
         for layer in layers {
             layer.particle.setTexture(texturePath)
         }
     }
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         for index in 0..<2 {
             let initialAngle = index * 180
             let particle = Particle(position: position)
@@ -62,11 +62,11 @@ public final class CommonFloorEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         layers.removeAll()
     }
 
-    public override func resetParticles() {
+    override func resetParticles() {
         guard !layers.isEmpty else {
             needsResetOnOpen = true
             return
@@ -90,11 +90,11 @@ public final class CommonFloorEffect: ParticleEffect {
         }
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let rotX = EffectSpace.rotationX(radians: 90.0 / 180.0 * EffectSpace.clientPi)
 
         for index in layers.indices {
@@ -116,7 +116,7 @@ public final class CommonFloorEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

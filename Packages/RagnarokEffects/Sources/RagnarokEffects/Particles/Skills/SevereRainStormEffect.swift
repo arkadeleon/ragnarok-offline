@@ -11,11 +11,11 @@ import RagnarokRendering
 import simd
 
 /// Area rain, crystal storm, starfall, and bombardment STR spawner covering 10 `EffectID`s.
-public final class SevereRainStormEffect: ParticleEffect {
+final class SevereRainStormEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
     private var elapsedFrames: Int = 0
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         emitters.removeAll()
         elapsedFrames = 0
         if effectID == .ef_ske_twinkling_galaxy {
@@ -23,11 +23,11 @@ public final class SevereRainStormEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         emitters.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         switch effectID {
         case .ef_unk_1752, .ef_cross_rain, .ef_ig_cross_rain:
             return actorExists
@@ -43,7 +43,7 @@ public final class SevereRainStormEffect: ParticleEffect {
         }
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         spawnParticles(context: context)
 
         let galaxyViewOffset: SIMD3<Float>
@@ -67,7 +67,7 @@ public final class SevereRainStormEffect: ParticleEffect {
         elapsedFrames += 1
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Glowing pulsing light core with radiating spherical rays (`ef_lightsphere_sun`, `ef_lightsphere_moon`, `ef_lightsphere_star`).
-public final class LightSphereEffect: ParticleEffect {
+final class LightSphereEffect: ParticleEffect {
     private struct RayParticle {
         let particle: Particle
         let pitchDegrees: Int
@@ -23,7 +23,7 @@ public final class LightSphereEffect: ParticleEffect {
     private var spheres: [Particle] = []
     private var rays: [RayParticle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         spheres.removeAll()
         rays.removeAll()
         createSphereParticles()
@@ -31,16 +31,16 @@ public final class LightSphereEffect: ParticleEffect {
         createRayParticles(axisMode: 1)
     }
 
-    public override func close() {
+    override func close() {
         spheres.removeAll()
         rays.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         spheres.contains { $0.alpha > 0 } || rays.contains { $0.particle.alpha > 0 }
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let pitchRadians = context.world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
         let rotX = EffectSpace.rotationX(radians: pitchRadians)
 
@@ -102,7 +102,7 @@ public final class LightSphereEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

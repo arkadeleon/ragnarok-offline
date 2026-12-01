@@ -10,11 +10,11 @@ import RagnarokRendering
 import simd
 
 /// Cycling angled hit-slash STR for Second Faith / Second Judgement (`ef_second_faith_hit`, `ef_second_judgement`).
-public final class RandomHitEffect: ParticleEffect {
+final class RandomHitEffect: ParticleEffect {
     private static var nextVariantIndex: Int = 0
     private var emitter: STRParticle?
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         let offsetsX: [Float] = [0.0, 4.0, -4.0]
         let offsetsY: [Float] = [-7.0, -6.0, -5.0]
         let angles: [Float] = [0.0, 320.0, 40.0]
@@ -41,18 +41,18 @@ public final class RandomHitEffect: ParticleEffect {
         emitter = particle
     }
 
-    public override func close() {
+    override func close() {
         emitter = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         guard let emitter else {
             return false
         }
         return emitter.life >= 0
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard let emitter else {
             return
         }
@@ -60,7 +60,7 @@ public final class RandomHitEffect: ParticleEffect {
         emitter.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

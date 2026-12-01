@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Three-layer rotating vertical light pillar marking random-option dropped items.
-public final class RandomOptEffect: ParticleEffect {
+final class RandomOptEffect: ParticleEffect {
     private struct PillarSegmentState {
         let particle: Particle
         var angle: Float
@@ -20,19 +20,19 @@ public final class RandomOptEffect: ParticleEffect {
     private var previousBottom: SIMD3<Float> = .zero
     private var previousTop: SIMD3<Float> = .zero
 
-    public func setColor(_ red: UInt8, _ green: UInt8, _ blue: UInt8) {
+    func setColor(_ red: UInt8, _ green: UInt8, _ blue: UInt8) {
         for segment in segments {
             segment.particle.setColor(red, green, blue)
         }
     }
 
-    public func setParticleTexture(_ path: String) {
+    func setParticleTexture(_ path: String) {
         for segment in segments {
             segment.particle.setTexture(path)
         }
     }
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         let angleStep = 18 // Int(360.0 / 20.0)
         var ring = 0
         var baseAngle = 0
@@ -116,15 +116,15 @@ public final class RandomOptEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         segments.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for index in segments.indices {
             let particle = segments[index].particle
             particle.position = position
@@ -136,7 +136,7 @@ public final class RandomOptEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

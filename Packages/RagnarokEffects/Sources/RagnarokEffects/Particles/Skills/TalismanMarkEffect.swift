@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Orbiting four-guardian Soul Ascetic talisman STR marks (`ef_unk_2355`).
-public final class TalismanMarkEffect: ParticleEffect {
+final class TalismanMarkEffect: ParticleEffect {
     private enum Phase {
         case start
         case loop
@@ -47,7 +47,7 @@ public final class TalismanMarkEffect: ParticleEffect {
 
     private var entries: [MarkEntry] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         retained = true
         entries.removeAll()
 
@@ -68,11 +68,11 @@ public final class TalismanMarkEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         entries.removeAll()
     }
 
-    public func playEnd() {
+    func playEnd() {
         for index in entries.indices {
             let symbolIndex = entries[index].symbolIndex
             let emitter = STRParticle(position: position)
@@ -83,11 +83,11 @@ public final class TalismanMarkEffect: ParticleEffect {
         }
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists && !entries.isEmpty
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         var nextEntries: [MarkEntry] = []
         nextEntries.reserveCapacity(entries.count)
 
@@ -125,7 +125,7 @@ public final class TalismanMarkEffect: ParticleEffect {
         entries = nextEntries
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

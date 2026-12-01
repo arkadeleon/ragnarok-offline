@@ -10,13 +10,13 @@ import RagnarokRendering
 import simd
 
 /// Updated Shadow Cross billboard Shadow Exceed STR burst (`ef_shc_shadow_exceed`).
-public final class ShadowExceedNewEffect: ParticleEffect {
+final class ShadowExceedNewEffect: ParticleEffect {
     private var frontEmitters: [STRParticle] = []
     private var backEmitters: [STRParticle] = []
     private var drawBackEmitters: Bool = false
     private var hasSpawnedFinish: Bool = false
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         retained = true
         frontEmitters.removeAll()
         backEmitters.removeAll()
@@ -54,16 +54,16 @@ public final class ShadowExceedNewEffect: ParticleEffect {
         backEmitters = [backBottom, backMain]
     }
 
-    public override func close() {
+    override func close() {
         frontEmitters.removeAll()
         backEmitters.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists && !frontEmitters.isEmpty && !backEmitters.isEmpty
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let targetState = ownerObjectID.flatMap { context.world.targetState(for: $0) }
         let angleRadians = (targetState?.facingAngle ?? 0) / 180.0 * EffectSpace.clientPi
         let direction = (targetState?.directionIndex ?? 0) % 8
@@ -99,7 +99,7 @@ public final class ShadowExceedNewEffect: ParticleEffect {
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

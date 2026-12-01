@@ -11,11 +11,11 @@ import RagnarokRendering
 import simd
 
 /// Grid of looping Nyanggrass STR tufts scaled by skill level (`ef_su_lope`).
-public final class NyanggrassEffect: ParticleEffect {
+final class NyanggrassEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
     private var gridSize: Int = 0
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         emitters.removeAll()
         switch effectLevel {
         case 1, 2:
@@ -45,21 +45,21 @@ public final class NyanggrassEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         emitters.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for emitter in emitters {
             emitter.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

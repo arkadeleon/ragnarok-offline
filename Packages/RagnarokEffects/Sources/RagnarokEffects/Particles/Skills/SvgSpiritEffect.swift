@@ -11,13 +11,13 @@ import RagnarokRendering
 import simd
 
 /// Charging savage spirit sprite projectile (`ef_unk_1128`).
-public final class SvgSpiritEffect: ParticleEffect {
+final class SvgSpiritEffect: ParticleEffect {
     private var emitter: SpriteParticle?
     private var directionDegrees: Float = 0.0
     private var stepSpeed: Float = 0.0
     private var travelled: SIMD3<Float> = .zero
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 16
         let dx = sourcePosition.x - position.x
         let dz = sourcePosition.z - position.z
@@ -43,18 +43,18 @@ public final class SvgSpiritEffect: ParticleEffect {
         emitter = particle
     }
 
-    public override func close() {
+    override func close() {
         emitter = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         guard let emitter else {
             return false
         }
         return emitter.elapsedFrames < effectLifetime
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard let emitter else {
             return
         }
@@ -84,7 +84,7 @@ public final class SvgSpiritEffect: ParticleEffect {
         emitter.elapsedFrames += 1
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Rotating 3D chain-ring bands with pulsing additive glow overlays.
-public final class MapChainEffect: ParticleEffect {
+final class MapChainEffect: ParticleEffect {
     private struct ChainSegment {
         let particle: Particle
         var angle: Float
@@ -26,7 +26,7 @@ public final class MapChainEffect: ParticleEffect {
 
     private static let tiltAngles: [Int] = [25, 50, 95, 120, 165]
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         for tilt in Self.tiltAngles {
             createChainBand(tilt: tilt)
         }
@@ -36,11 +36,11 @@ public final class MapChainEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         segments.removeAll()
     }
 
-    public override func resetParticles() {
+    override func resetParticles() {
         guard !segments.isEmpty else {
             needsResetOnOpen = true
             return
@@ -65,11 +65,11 @@ public final class MapChainEffect: ParticleEffect {
         }
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let cancelYaw = EffectSpace.rotationY(
             radians: -context.world.cameraYawDegrees / 180.0 * EffectSpace.clientPi
         )
@@ -138,7 +138,7 @@ public final class MapChainEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Drifting tilted ice crystal shards for storm-gust ground frost.
-public final class StormGustEffect: ParticleEffect {
+final class StormGustEffect: ParticleEffect {
     private struct Shard {
         let particle: Particle
         let yawDegrees: Int
@@ -20,7 +20,7 @@ public final class StormGustEffect: ParticleEffect {
 
     private var shards: [Shard] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         shards.removeAll()
         guard !context.usesMinimalEffects else {
             return
@@ -42,15 +42,15 @@ public final class StormGustEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         shards.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for index in shards.indices {
             let particle = shards[index].particle
             particle.elapsedFrames += 1
@@ -70,7 +70,7 @@ public final class StormGustEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

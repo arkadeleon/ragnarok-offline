@@ -10,11 +10,11 @@ import RagnarokRendering
 import simd
 
 /// Three-state Meister A-Machine STR controller (`ef_a_machine`).
-public final class AMachineEffect: ParticleEffect {
-    public private(set) var state: Int = 0
+final class AMachineEffect: ParticleEffect {
+    private(set) var state: Int = 0
     private var stateEmitters: [Int : STRParticle] = [:]
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         retained = true
         state = 0
         stateEmitters.removeAll()
@@ -36,15 +36,15 @@ public final class AMachineEffect: ParticleEffect {
         stateEmitters[2] = waiting
     }
 
-    public override func close() {
+    override func close() {
         stateEmitters.removeAll()
     }
 
-    public func playAttack() {
+    func playAttack() {
         setState(1)
     }
 
-    public func setState(_ newState: Int) {
+    func setState(_ newState: Int) {
         guard let emitter = stateEmitters[newState] else {
             return
         }
@@ -53,11 +53,11 @@ public final class AMachineEffect: ParticleEffect {
         state = newState
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard let emitter = stateEmitters[state] else {
             return
         }
@@ -75,7 +75,7 @@ public final class AMachineEffect: ParticleEffect {
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

@@ -11,7 +11,7 @@ import RagnarokRendering
 import simd
 
 /// Rising light columns, flare cones, and drifting cross sparks for heal and spirit-absorption effects.
-public final class HealEffect: ParticleEffect {
+final class HealEffect: ParticleEffect {
     private enum Variant {
         case heal
         case heal2
@@ -52,7 +52,7 @@ public final class HealEffect: ParticleEffect {
     private var coneEdgeBottom: SIMD3<Float> = .zero
     private var coneEdgeTop: SIMD3<Float> = .zero
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 100
         spawnTick = 0
 
@@ -66,17 +66,17 @@ public final class HealEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         columns.removeAll()
         cones.removeAll()
         sparks.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         spawnParticles()
 
         for index in columns.indices {
@@ -222,7 +222,7 @@ public final class HealEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

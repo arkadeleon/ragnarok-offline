@@ -11,11 +11,11 @@ import RagnarokRendering
 import simd
 
 /// Orbiting 8-direction tuna sprite shield (`ef_tunaparty`).
-public final class TunaPartyEffect: ParticleEffect {
+final class TunaPartyEffect: ParticleEffect {
     private var particle: SpriteParticle?
     private var phase: Float = 0.0
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 9999
         phase = 0.0
 
@@ -30,15 +30,15 @@ public final class TunaPartyEffect: ParticleEffect {
         particle = sprite
     }
 
-    public override func close() {
+    override func close() {
         particle = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard let particle else {
             return
         }
@@ -65,7 +65,7 @@ public final class TunaPartyEffect: ParticleEffect {
         particle.elapsedFrames += 1
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

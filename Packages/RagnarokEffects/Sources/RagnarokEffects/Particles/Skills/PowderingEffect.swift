@@ -11,7 +11,7 @@ import RagnarokRendering
 import simd
 
 /// Rising green smoke clouds and sparkling powder sprites (`ef_su_cn_powdering`).
-public final class PowderingEffect: ParticleEffect {
+final class PowderingEffect: ParticleEffect {
     private struct SmokeItem {
         let particle: Particle
         var state: Int = 0
@@ -30,7 +30,7 @@ public final class PowderingEffect: ParticleEffect {
     private var smokeItems: [SmokeItem] = []
     private var spriteItems: [SpriteItem] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         smokeItems.removeAll()
         spriteItems.removeAll()
 
@@ -84,16 +84,16 @@ public final class PowderingEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         smokeItems.removeAll()
         spriteItems.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         smokeItems.contains { $0.state != 2 } || spriteItems.contains { $0.state != 2 }
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let pitchRadians = context.world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
         let rotX = EffectSpace.rotationX(radians: pitchRadians)
 
@@ -161,7 +161,7 @@ public final class PowderingEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

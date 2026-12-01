@@ -10,8 +10,8 @@ import RagnarokRendering
 import simd
 
 /// Linear fast-traveling STR arrow (`ef_new_triangleshot_arrow`).
-public final class TriangleShotArrow: ParticleEffect {
-    public var delayMilliseconds: Int = 0
+final class TriangleShotArrow: ParticleEffect {
+    var delayMilliseconds: Int = 0
 
     private var arrow: STRParticle?
     private var currentPosition: SIMD3<Float> = .zero
@@ -20,7 +20,7 @@ public final class TriangleShotArrow: ParticleEffect {
     private var speed: Float = 1.0
     private var step: Int = 0
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         currentPosition = position
         let strPath = context.usesMinimalEffects
             ? "mineffect\\new_triangleshot\\new_triangleshot_arrow\\new_triangleshot_arrow.str"
@@ -61,15 +61,15 @@ public final class TriangleShotArrow: ParticleEffect {
         emitter.transform.angle = 360.0 - yaw
     }
 
-    public override func close() {
+    override func close() {
         arrow = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         Float(step) <= 8.0 / speed
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         if delayMilliseconds > 0 {
             delayMilliseconds -= 16
             return
@@ -85,7 +85,7 @@ public final class TriangleShotArrow: ParticleEffect {
         step += 1
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

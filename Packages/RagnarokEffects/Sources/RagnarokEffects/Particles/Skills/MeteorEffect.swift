@@ -11,11 +11,11 @@ import RagnarokRendering
 import simd
 
 /// Falling sprite meteor shower and carrot-beat meteor effects (`ef_unk_1099`, `ef_unk_1111`, `ef_unk_1106`, `ef_unk_1112`).
-public final class MeteorEffect: ParticleEffect {
+final class MeteorEffect: ParticleEffect {
     private var particles: [SpriteParticle] = []
     private var quakeFrame: Int = -1
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         particles.removeAll()
         quakeFrame = -1
 
@@ -63,15 +63,15 @@ public final class MeteorEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         particles.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !particles.isEmpty
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         if quakeFrame >= 0 && frame == quakeFrame {
             context.world.shakeCamera(amplitude: 0.4, duration: 0.3, frequency: 30)
         }
@@ -84,7 +84,7 @@ public final class MeteorEffect: ParticleEffect {
         particles.removeAll { !$0.isActive }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

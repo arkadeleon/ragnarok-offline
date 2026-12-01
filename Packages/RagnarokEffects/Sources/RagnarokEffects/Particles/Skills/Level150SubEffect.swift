@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Secondary expanding shock rings accompanying high-level auras (`ef_level150_sub` .. `ef_level4th_sub`).
-public final class Level150SubEffect: ParticleEffect {
+final class Level150SubEffect: ParticleEffect {
     private struct RingState {
         let particle: Particle
         var angle: Float
@@ -21,7 +21,7 @@ public final class Level150SubEffect: ParticleEffect {
 
     private var rings: [RingState] = []
 
-    public func setDestinationBlend(_ blend: Int32) {
+    func setDestinationBlend(_ blend: Int32) {
         guard blend != -1 else {
             return
         }
@@ -30,13 +30,13 @@ public final class Level150SubEffect: ParticleEffect {
         }
     }
 
-    public func setColor(_ red: UInt8, _ green: UInt8, _ blue: UInt8) {
+    func setColor(_ red: UInt8, _ green: UInt8, _ blue: UInt8) {
         for ring in rings {
             ring.particle.setColor(red, green, blue)
         }
     }
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         let palette: [(UInt8, UInt8, UInt8)] = [
             (105, 105, 255), (5, 5, 255), (55, 55, 255), (155, 155, 255),
             (255, 255, 105), (255, 255, 5), (255, 255, 55), (255, 255, 155),
@@ -81,15 +81,15 @@ public final class Level150SubEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         rings.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let yawDegrees = Int(context.world.cameraYawDegrees)
 
         for index in rings.indices {
@@ -123,7 +123,7 @@ public final class Level150SubEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

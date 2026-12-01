@@ -11,29 +11,29 @@ import RagnarokRendering
 import simd
 
 /// Swirling windstorm and arrow barrage STR spawner scaled by skill level (`ef_gale_storm`).
-public final class GaleStormEffect: ParticleEffect {
+final class GaleStormEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
     private var cellCount: Int = 5
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         emitters.removeAll()
         let table = [5, 5, 5, 5, 7, 7, 7, 9, 9, 11]
         let clampedIndex = max(0, min(max(1, effectLevel) - 1, table.count - 1))
         cellCount = table[clampedIndex]
     }
 
-    public override func close() {
+    override func close() {
         emitters.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         if frame > effectLifetime && emitters.isEmpty {
             return false
         }
         return actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         if frame <= effectLifetime {
             let stormInterval = max(1, 100 / cellCount)
             if frame % stormInterval == 0 {
@@ -51,7 +51,7 @@ public final class GaleStormEffect: ParticleEffect {
         emitters.removeAll { $0.life < 0 }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

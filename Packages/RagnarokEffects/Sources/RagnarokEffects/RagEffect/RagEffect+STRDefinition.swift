@@ -11,26 +11,26 @@ import simd
 extension RagEffect {
     /// Declarative definition for pure-STR `CRagEffect` entries ported from
     /// `RagEffectInitialization.cpp` and `RagEffect.cpp`.
-    public struct STRDefinition: Sendable {
-        public enum TargetTint: Sendable, Equatable {
+    struct STRDefinition: Sendable {
+        enum TargetTint: Sendable, Equatable {
             case constant(SIMD4<Float>)
             case rejectSwordFlicker(durationTicks: Int)
         }
 
-        public let effectID: EffectID
-        public let strPath: String
-        public let minimalSTRPath: String?
-        public let randomPathRange: ClosedRange<Int>?
-        public let yOffset: Float
-        public let loopLimit: Int
-        public let restartsOnEnd: Bool
-        public let endsWhenSTRCompletes: Bool
-        public let usesTargetPosition: Bool
-        public let sounds: [EffectTimedSound]
-        public let cameraShakeTicks: [Int]
-        public let targetTint: TargetTint?
+        let effectID: EffectID
+        let strPath: String
+        let minimalSTRPath: String?
+        let randomPathRange: ClosedRange<Int>?
+        let yOffset: Float
+        let loopLimit: Int
+        let restartsOnEnd: Bool
+        let endsWhenSTRCompletes: Bool
+        let usesTargetPosition: Bool
+        let sounds: [EffectTimedSound]
+        let cameraShakeTicks: [Int]
+        let targetTint: TargetTint?
 
-        public init(
+        init(
             effectID: EffectID,
             strPath: String,
             minimalSTRPath: String? = nil,
@@ -58,7 +58,7 @@ extension RagEffect {
             self.targetTint = targetTint
         }
 
-        public func resolveSTRPath(
+        func resolveSTRPath(
             usesMinimalEffects: Bool = false,
             randomValue: ((ClosedRange<Int>) -> Int)? = nil
         ) -> String {
@@ -76,7 +76,7 @@ extension RagEffect {
 
 extension RagEffect.STRDefinition {
     /// All 199 pure-STR `CRagEffect` definitions (sorted by `EffectID.rawValue`).
-    public static let definitions: [RagEffect.STRDefinition] = [
+    static let definitions: [RagEffect.STRDefinition] = [
         RagEffect.STRDefinition(
             effectID: .ef_stonecurse,
             strPath: "StoneCurse.str"
@@ -1054,11 +1054,11 @@ extension RagEffect.STRDefinition {
         ),
     ]
 
-    public static let definitionsByEffectID: [EffectID : RagEffect.STRDefinition] = Dictionary(
+    static let definitionsByEffectID: [EffectID : RagEffect.STRDefinition] = Dictionary(
         uniqueKeysWithValues: definitions.map { ($0.effectID, $0) }
     )
 
-    public static func definition(for effectID: EffectID) -> RagEffect.STRDefinition? {
+    static func definition(for effectID: EffectID) -> RagEffect.STRDefinition? {
         definitionsByEffectID[effectID]
     }
 }

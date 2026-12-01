@@ -10,44 +10,44 @@ import RagnarokRendering
 import simd
 
 /// Screen/world STR particle effect runtime driven by `STRParticle` and `EZ2STRScreenEffectDefinition`.
-public final class EZ2STRScreenEffect: STREffectRenderable {
-    public let id: UUID
-    public let effectID: EffectID
+final class EZ2STRScreenEffect: STREffectRenderable {
+    let id: UUID
+    let effectID: EffectID
 
-    public let definition: EZ2STRScreenEffectDefinition
-    public let particle: STRParticle
+    let definition: EZ2STRScreenEffectDefinition
+    let particle: STRParticle
 
-    public let ownerObjectID: EffectTargetID?
-    public let targetObjectID: EffectTargetID?
-    public let sourceObjectID: EffectTargetID?
-    public let attachmentKey: EffectAttachmentKey
-    public let level: Int
+    let ownerObjectID: EffectTargetID?
+    let targetObjectID: EffectTargetID?
+    let sourceObjectID: EffectTargetID?
+    let attachmentKey: EffectAttachmentKey
+    let level: Int
 
-    public private(set) var worldPosition: SIMD3<Float>
-    public private(set) var elapsedTicks: Int = 0
-    public private(set) var isAlive: Bool = true
-    public private(set) var isFinished: Bool = false
+    private(set) var worldPosition: SIMD3<Float>
+    private(set) var elapsedTicks: Int = 0
+    private(set) var isAlive: Bool = true
+    private(set) var isFinished: Bool = false
 
-    public var lifetimeTicks: Int
+    var lifetimeTicks: Int
 
-    public var fadePulse: Bool = false
-    public var fadePulseScale: Float = 1.0
-    public var followCamera: Bool
-    public private(set) var overlayColor: UInt32 = 0
+    var fadePulse: Bool = false
+    var fadePulseScale: Float = 1.0
+    var followCamera: Bool
+    private(set) var overlayColor: UInt32 = 0
 
-    public var overlayAlpha: Float {
+    var overlayAlpha: Float {
         Float((overlayColor >> 24) & 0xFF) / 255.0
     }
 
-    public private(set) var windowOffset: SIMD3<Float> = .zero
-    public private(set) var isAttachedToWindow: Bool = false
-    public private(set) var windowID: Int = -1
-    public var isVisible: Bool = true
+    private(set) var windowOffset: SIMD3<Float> = .zero
+    private(set) var isAttachedToWindow: Bool = false
+    private(set) var windowID: Int = -1
+    var isVisible: Bool = true
 
     private var lastCameraYaw: Float?
     private var baseOffset: SIMD2<Float> = .zero
 
-    public init(
+    init(
         id: UUID = UUID(),
         request: EffectSpawnRequest,
         definition: EZ2STRScreenEffectDefinition
@@ -87,19 +87,19 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
         }
     }
 
-    public func setScale(_ scale: Float) {
+    func setScale(_ scale: Float) {
         particle.transform.scale = scale
     }
 
-    public func setAlpha(_ alpha: Float) {
+    func setAlpha(_ alpha: Float) {
         particle.transform.alpha = alpha
     }
 
-    public func setResourcePath(_ path: String) {
+    func setResourcePath(_ path: String) {
         particle.load(path)
     }
 
-    public func setRenderFlags(_ flags: UInt32) {
+    func setRenderFlags(_ flags: UInt32) {
         if (flags & 0x200) != 0 {
             particle.renderMode = .screen
         } else if (flags & 0x8) != 0 {
@@ -109,7 +109,7 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
         }
     }
 
-    public func tick(context: EffectTickContext) {
+    func tick(context: EffectTickContext) {
         guard isAlive else {
             return
         }
@@ -153,12 +153,12 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
         elapsedTicks += 1
     }
 
-    public func stop() {
+    func stop() {
         isAlive = false
         particle.stop()
     }
 
-    public func makeSTRRenderPayloads(
+    func makeSTRRenderPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext

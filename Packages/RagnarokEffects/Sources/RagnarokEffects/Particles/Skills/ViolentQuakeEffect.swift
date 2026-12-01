@@ -10,10 +10,10 @@ import RagnarokRendering
 import simd
 
 /// Ground-shaking STR eruptions for Violent Quake (`ef_violentquake`) and All Bloom (`ef_unk_1798`).
-public final class ViolentQuakeEffect: ParticleEffect {
+final class ViolentQuakeEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         emitters.removeAll()
 
         switch effectID {
@@ -47,15 +47,15 @@ public final class ViolentQuakeEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         emitters.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !emitters.isEmpty
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let viewOffset = (effectID == .ef_violentquake)
             ? ParticleMath.viewOffsetToEffectOffset(
                 SIMD3<Float>(0, -8.0, 0),
@@ -71,7 +71,7 @@ public final class ViolentQuakeEffect: ParticleEffect {
         emitters.removeAll { $0.life < 0 }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

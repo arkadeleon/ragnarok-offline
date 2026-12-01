@@ -10,51 +10,51 @@ import RagnarokRendering
 import simd
 
 /// Configurable quad particle emitter supporting pooled particle emission, velocity/acceleration, fade, and billboard/3D orientation.
-open class EmitterEffect: ParticleEffect {
-    public var velocityMin: SIMD3<Float> = SIMD3<Float>(-2, 2, -2)
-    public var velocityMax: SIMD3<Float> = SIMD3<Float>(2, -1, 2)
-    public var acceleration: SIMD3<Float> = SIMD3<Float>(0.7, -2, 1)
-    public var spread: SIMD3<Float> = SIMD3<Float>(-1, 2, -1)
+class EmitterEffect: ParticleEffect {
+    var velocityMin: SIMD3<Float> = SIMD3<Float>(-2, 2, -2)
+    var velocityMax: SIMD3<Float> = SIMD3<Float>(2, -1, 2)
+    var acceleration: SIMD3<Float> = SIMD3<Float>(0.7, -2, 1)
+    var spread: SIMD3<Float> = SIMD3<Float>(-1, 2, -1)
 
-    public var timeScale: Float = 1.0 / 60.0
-    public var scaleMin: Float = 3.0
-    public var scaleMax: Float = 8.0
-    public var lifeMin: Float = 5.0
-    public var lifeMax: Float = 10.0
-    public var rateMin: Float = 20.0
-    public var rateMax: Float = 100.0
+    var timeScale: Float = 1.0 / 60.0
+    var scaleMin: Float = 3.0
+    var scaleMax: Float = 8.0
+    var lifeMin: Float = 5.0
+    var lifeMax: Float = 10.0
+    var rateMin: Float = 20.0
+    var rateMax: Float = 100.0
 
-    public var width: Float = 1.0
-    public var height: Float = 1.0
-    public var red: UInt8 = 255
-    public var green: UInt8 = 255
-    public var blue: UInt8 = 255
-    public var alpha: UInt8 = 255
+    var width: Float = 1.0
+    var height: Float = 1.0
+    var red: UInt8 = 255
+    var green: UInt8 = 255
+    var blue: UInt8 = 255
+    var alpha: UInt8 = 255
 
-    public var texturePath: String = "effect\\smoke2.bmp"
-    public var sourceBlend: Int32 = EffectBlendFactor.sourceAlpha.rawValue
-    public var destinationBlend: Int32 = EffectBlendFactor.one.rawValue
-    public var count: Int = 40
-    public var particleSpeed: Float = 1.0
-    public var depthTest: Bool = true
-    public var usesWorldOrientation: Bool = false
-    public var rotation: SIMD3<Float> = .zero
-    public var fixedAlpha: Bool = false
-    public var duration: Int = -1
+    var texturePath: String = "effect\\smoke2.bmp"
+    var sourceBlend: Int32 = EffectBlendFactor.sourceAlpha.rawValue
+    var destinationBlend: Int32 = EffectBlendFactor.one.rawValue
+    var count: Int = 40
+    var particleSpeed: Float = 1.0
+    var depthTest: Bool = true
+    var usesWorldOrientation: Bool = false
+    var rotation: SIMD3<Float> = .zero
+    var fixedAlpha: Bool = false
+    var duration: Int = -1
 
-    public private(set) var emitCarry: Float = 0
-    public private(set) var particles: [Particle] = []
+    private(set) var emitCarry: Float = 0
+    private(set) var particles: [Particle] = []
 
     private var needsResetOnOpen: Bool = false
 
-    open override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         if duration > 0 && frame >= duration {
             return particles.contains(where: \.active)
         }
         return actorExists
     }
 
-    open override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         particles = (0..<max(0, count)).map { _ in
             let particle = Particle(position: position)
             particle.active = false
@@ -66,12 +66,12 @@ open class EmitterEffect: ParticleEffect {
         }
     }
 
-    open override func close() {
+    override func close() {
         needsResetOnOpen = false
         particles.removeAll()
     }
 
-    open override func checkRange(world: any EffectWorldContext) {
+    override func checkRange(world: any EffectWorldContext) {
         if world.isWithinRange(ofEffectPosition: position, maxDistance: range) {
             outsideRange = false
             emissionStopped = false
@@ -83,7 +83,7 @@ open class EmitterEffect: ParticleEffect {
         }
     }
 
-    public func setCount(_ newCount: Int) {
+    func setCount(_ newCount: Int) {
         let clamped = max(0, newCount)
         guard count != clamped else {
             return
@@ -98,7 +98,7 @@ open class EmitterEffect: ParticleEffect {
         }
     }
 
-    open override func resetParticles() {
+    override func resetParticles() {
         guard !particles.isEmpty else {
             needsResetOnOpen = true
             return
@@ -116,7 +116,7 @@ open class EmitterEffect: ParticleEffect {
         }
     }
 
-    open func initParticle(_ particle: Particle) {
+    func initParticle(_ particle: Particle) {
         particle.active = true
         particle.elapsedFrames = 0
         particle.position = SIMD3<Float>(
@@ -141,7 +141,7 @@ open class EmitterEffect: ParticleEffect {
         particle.setTexture(texturePath)
     }
 
-    open func updateParticle(_ particle: Particle, world: any EffectWorldContext) {
+    func updateParticle(_ particle: Particle, world: any EffectWorldContext) {
         if !fixedAlpha {
             let fade = timeScale * 255.0
             let currentAlpha = Float(particle.alpha)
@@ -174,7 +174,7 @@ open class EmitterEffect: ParticleEffect {
         }
     }
 
-    open override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let canEmit = !emissionStopped && (duration <= 0 || frame < duration)
         if canEmit {
             let sampledRate = Float(Int(ParticleMath.randomRange(rateMin, rateMax)))
@@ -200,7 +200,7 @@ open class EmitterEffect: ParticleEffect {
         }
     }
 
-    open override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

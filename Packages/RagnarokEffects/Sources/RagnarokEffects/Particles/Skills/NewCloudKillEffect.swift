@@ -11,7 +11,7 @@ import RagnarokRendering
 import simd
 
 /// Multi-layered toxic cloud field with ground circle, clouds, smoke, mist, and lightning (`ef_new_cloud_kill`).
-public final class NewCloudKillEffect: ParticleEffect {
+final class NewCloudKillEffect: ParticleEffect {
     private struct AtlasQuad {
         var offset: SIMD3<Float>
         var velocity: SIMD3<Float>
@@ -34,7 +34,7 @@ public final class NewCloudKillEffect: ParticleEffect {
     private var lightningAlpha: Int = 0
     private var lightningOffset: SIMD3<Float> = .zero
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         circleAlpha = 0
         circleCycleFrame = 0
         resetCloudLayer()
@@ -45,17 +45,17 @@ public final class NewCloudKillEffect: ParticleEffect {
         lightningOffset = .zero
     }
 
-    public override func close() {
+    override func close() {
         clouds.removeAll()
         smokes.removeAll()
         mists.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         circleCycleFrame = (circleCycleFrame + 1) % 300
         if circleCycleFrame < 60 {
             circleAlpha = min(255, circleCycleFrame * 4)
@@ -83,7 +83,7 @@ public final class NewCloudKillEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

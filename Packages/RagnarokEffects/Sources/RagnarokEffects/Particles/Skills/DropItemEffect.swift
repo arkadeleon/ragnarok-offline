@@ -10,10 +10,10 @@ import RagnarokRendering
 import simd
 
 /// Looping colored STR beacon marking dropped items on the ground.
-public final class DropItemEffect: ParticleEffect {
+final class DropItemEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         let (mainPath, bottomPath, soundName) = assetConfiguration(for: effectID)
 
         let mainEmitter = STRParticle(position: position)
@@ -30,22 +30,22 @@ public final class DropItemEffect: ParticleEffect {
         events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\\(soundName)"))
     }
 
-    public override func close() {
+    override func close() {
         emitters.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for emitter in emitters {
             emitter.position = position
             emitter.process(assets: context.assets)
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

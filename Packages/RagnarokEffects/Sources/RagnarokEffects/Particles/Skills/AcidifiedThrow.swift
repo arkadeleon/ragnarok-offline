@@ -10,14 +10,14 @@ import RagnarokRendering
 import simd
 
 /// Curved quadratic-Bezier elemental throw followed by a three-layer STR ground impact.
-public final class AcidifiedThrow: ParticleEffect {
+final class AcidifiedThrow: ParticleEffect {
     private var projectileEmitter: STRParticle?
     private var impactEmitters: [STRParticle?] = [nil, nil, nil]
     private var impactPosition: SIMD3<Float> = .zero
     private var trajectoryTime: Float = 1.0
     private var isActiveState: Bool = true
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         let paths = strPaths(for: effectID)
         let projectile = STRParticle(position: position)
         projectile.load(paths.projectile)
@@ -43,16 +43,16 @@ public final class AcidifiedThrow: ParticleEffect {
         isActiveState = true
     }
 
-    public override func close() {
+    override func close() {
         projectileEmitter = nil
         impactEmitters = [nil, nil, nil]
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         isActiveState
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard actorExists else {
             isActiveState = false
             return
@@ -139,7 +139,7 @@ public final class AcidifiedThrow: ParticleEffect {
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

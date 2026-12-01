@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// High-level aura (150 / 160 / 185 / 4th job) with animated bubble ribbons and pulsing ground shocks.
-public final class Level150Effect: ParticleEffect {
+final class Level150Effect: ParticleEffect {
     private struct BubbleSegmentState {
         let particle: Particle
         let speedParameter: Float
@@ -29,11 +29,11 @@ public final class Level150Effect: ParticleEffect {
     private var lastInnerPoint: SIMD3<Float> = .zero
     private var lastOuterPoint: SIMD3<Float> = .zero
 
-    public var isFourthJobEffect: Bool {
+    var isFourthJobEffect: Bool {
         effectID == .ef_level4th
     }
 
-    public func setDestinationBlend(_ blend: Int32) {
+    func setDestinationBlend(_ blend: Int32) {
         guard blend != -1 else {
             return
         }
@@ -45,7 +45,7 @@ public final class Level150Effect: ParticleEffect {
         }
     }
 
-    public func setColor(_ red: UInt8, _ green: UInt8, _ blue: UInt8) {
+    func setColor(_ red: UInt8, _ green: UInt8, _ blue: UInt8) {
         for bubble in bubbles {
             bubble.particle.setColor(red, green, blue)
         }
@@ -54,23 +54,23 @@ public final class Level150Effect: ParticleEffect {
         }
     }
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         addBubbleRing(alphaOffset: 45)
         addBubbleRing(alphaOffset: 25)
         addShock(kind: 2)
         addShock(kind: 3)
     }
 
-    public override func close() {
+    override func close() {
         bubbles.removeAll()
         shocks.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let yawDegrees = Int(context.world.cameraYawDegrees)
         let halfPi = EffectSpace.clientPi * 0.5
 
@@ -132,7 +132,7 @@ public final class Level150Effect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

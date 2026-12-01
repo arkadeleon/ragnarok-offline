@@ -11,7 +11,7 @@ import RagnarokRendering
 import simd
 
 /// Circular orbiting multi-trail hawk boomerang (`ef_hawk_boomerang`).
-public final class HawkVumerangEffect: ParticleEffect {
+final class HawkVumerangEffect: ParticleEffect {
     private let trailCount: Int = 10
     private let angularRange: Double = 6.283184051513672
     private let orbitOffset = SIMD3<Float>(0, -17.0, 0)
@@ -22,7 +22,7 @@ public final class HawkVumerangEffect: ParticleEffect {
     private var startAngle: Double = 0.0
     private var elapsedTicks: Int = 0
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         elapsedTicks = 0
         let targetPos = position
         let originPos = sourcePosition
@@ -53,15 +53,15 @@ public final class HawkVumerangEffect: ParticleEffect {
         events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\WH_HAWKBOOMERANG.wav"))
     }
 
-    public override func close() {
+    override func close() {
         emitters.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !emitters.isEmpty
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard !emitters.isEmpty else {
             return
         }
@@ -98,7 +98,7 @@ public final class HawkVumerangEffect: ParticleEffect {
         elapsedTicks += 1
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

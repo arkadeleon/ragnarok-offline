@@ -9,26 +9,26 @@ import RagnarokCore
 import simd
 
 /// Declarative definition for screen/world STR particle effects (`EZ2STRScreenEffect`).
-public struct EZ2STRScreenEffectDefinition: Sendable {
-    public struct PeriodicSound: Sendable, Equatable {
-        public let startTick: Int
-        public let intervalTicks: Int
-        public let name: String
+struct EZ2STRScreenEffectDefinition: Sendable {
+    struct PeriodicSound: Sendable, Equatable {
+        let startTick: Int
+        let intervalTicks: Int
+        let name: String
 
-        public init(startTick: Int, intervalTicks: Int, name: String) {
+        init(startTick: Int, intervalTicks: Int, name: String) {
             self.startTick = startTick
             self.intervalTicks = intervalTicks
             self.name = name
         }
     }
 
-    public enum AimMode: Sendable, Equatable {
+    enum AimMode: Sendable, Equatable {
         case none
         case towardSource
         case fromSource
         case fromSourceInverted
 
-        public func angle(from sourceWorldPosition: SIMD3<Float>, to targetWorldPosition: SIMD3<Float>) -> Float {
+        func angle(from sourceWorldPosition: SIMD3<Float>, to targetWorldPosition: SIMD3<Float>) -> Float {
             let dx = sourceWorldPosition.x - targetWorldPosition.x
             let dz = sourceWorldPosition.z - targetWorldPosition.z
             let length = hypot(dx, dz)
@@ -67,31 +67,31 @@ public struct EZ2STRScreenEffectDefinition: Sendable {
         }
     }
 
-    public let effectID: EffectID
-    public let strPath: String
-    public let randomPathRange: ClosedRange<Int>?
-    public let renderMode: STREffectRenderMode
-    public let isLooping: Bool
-    public let isRetained: Bool
-    public let isAttachedToHead: Bool
-    public let isHeadEffect: Bool
-    public let headOffsetX: Float
-    public let headOffsetYDelta: Float
-    public let ignoresRidingHeight: Bool
-    public let adjustsSizeWhenShrinkState: Bool
-    public let adjustsPositionWhenShrinkState: Bool
-    public let defaultScale: Float
-    public let levelScales: [Int : Float]
-    public let defaultRepeatCount: Int
-    public let defaultLifetimeTicks: Int?
-    public let overlayColorStep: UInt32
-    public let followCamera: Bool
-    public let aimMode: AimMode
-    public let sounds: [EffectTimedSound]
-    public let periodicSound: PeriodicSound?
-    public let cameraShakeTicks: [Int]
+    let effectID: EffectID
+    let strPath: String
+    let randomPathRange: ClosedRange<Int>?
+    let renderMode: STREffectRenderMode
+    let isLooping: Bool
+    let isRetained: Bool
+    let isAttachedToHead: Bool
+    let isHeadEffect: Bool
+    let headOffsetX: Float
+    let headOffsetYDelta: Float
+    let ignoresRidingHeight: Bool
+    let adjustsSizeWhenShrinkState: Bool
+    let adjustsPositionWhenShrinkState: Bool
+    let defaultScale: Float
+    let levelScales: [Int : Float]
+    let defaultRepeatCount: Int
+    let defaultLifetimeTicks: Int?
+    let overlayColorStep: UInt32
+    let followCamera: Bool
+    let aimMode: AimMode
+    let sounds: [EffectTimedSound]
+    let periodicSound: PeriodicSound?
+    let cameraShakeTicks: [Int]
 
-    public init(
+    init(
         effectID: EffectID,
         strPath: String,
         randomPathRange: ClosedRange<Int>? = nil,
@@ -141,7 +141,7 @@ public struct EZ2STRScreenEffectDefinition: Sendable {
         self.cameraShakeTicks = cameraShakeTicks
     }
 
-    public func expandedSTRPath(randomValue: ((ClosedRange<Int>) -> Int)? = nil) -> String {
+    func expandedSTRPath(randomValue: ((ClosedRange<Int>) -> Int)? = nil) -> String {
         guard let randomPathRange else {
             return strPath
         }
@@ -149,7 +149,7 @@ public struct EZ2STRScreenEffectDefinition: Sendable {
         return strPath.replacingOccurrences(of: "%d", with: "\(value)")
     }
 
-    public func candidateSTRPaths(usesMinimalEffects: Bool = false, randomValue: ((ClosedRange<Int>) -> Int)? = nil) -> [String] {
+    func candidateSTRPaths(usesMinimalEffects: Bool = false, randomValue: ((ClosedRange<Int>) -> Int)? = nil) -> [String] {
         let expandedPath = expandedSTRPath(randomValue: randomValue)
         let resolver = EffectResourcePathResolver(usesMinimalEffects: usesMinimalEffects)
         return resolver.candidateSTRPaths(forPath: expandedPath)
@@ -158,7 +158,7 @@ public struct EZ2STRScreenEffectDefinition: Sendable {
 
 extension EZ2STRScreenEffectDefinition {
     /// All 1047 screen/world STR particle effect definitions (sorted by `EffectID.rawValue`).
-    public static let definitions: [EZ2STRScreenEffectDefinition] = [
+    static let definitions: [EZ2STRScreenEffectDefinition] = [
         EZ2STRScreenEffectDefinition(
             effectID: .ef_pneuma,
             strPath: "Pneuma%d.str",
@@ -6387,11 +6387,11 @@ extension EZ2STRScreenEffectDefinition {
         ),
     ]
 
-    public static let definitionsByEffectID: [EffectID : EZ2STRScreenEffectDefinition] = Dictionary(
+    static let definitionsByEffectID: [EffectID : EZ2STRScreenEffectDefinition] = Dictionary(
         uniqueKeysWithValues: definitions.map { ($0.effectID, $0) }
     )
 
-    public static func definition(for effectID: EffectID) -> EZ2STRScreenEffectDefinition? {
+    static func definition(for effectID: EffectID) -> EZ2STRScreenEffectDefinition? {
         definitionsByEffectID[effectID]
     }
 }

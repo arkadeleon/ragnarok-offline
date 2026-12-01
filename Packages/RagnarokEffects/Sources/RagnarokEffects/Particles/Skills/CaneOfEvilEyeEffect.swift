@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Eight surrounding evil-eye STR emitters firing periodic light beams inward (`ef_unk_2307`).
-public final class CaneOfEvilEyeEffect: ParticleEffect {
+final class CaneOfEvilEyeEffect: ParticleEffect {
     private enum Phase {
         case start
         case loop
@@ -33,7 +33,7 @@ public final class CaneOfEvilEyeEffect: ParticleEffect {
     private var lights: [LightEntry] = []
     private var ticksSinceLastLightSpawn: Int = 0
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         retained = true
         eyes.removeAll()
         lights.removeAll()
@@ -56,12 +56,12 @@ public final class CaneOfEvilEyeEffect: ParticleEffect {
         spawnLights()
     }
 
-    public override func close() {
+    override func close() {
         eyes.removeAll()
         lights.removeAll()
     }
 
-    public func finish() {
+    func finish() {
         for index in eyes.indices {
             eyes[index].emitter = makeEyeEmitter(phase: .end)
             eyes[index].phase = .end
@@ -72,11 +72,11 @@ public final class CaneOfEvilEyeEffect: ParticleEffect {
         }
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists && (!eyes.isEmpty || !lights.isEmpty)
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         var nextEyes: [EyeEntry] = []
         nextEyes.reserveCapacity(eyes.count)
         for var entry in eyes {
@@ -132,7 +132,7 @@ public final class CaneOfEvilEyeEffect: ParticleEffect {
         lights = nextLights
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

@@ -10,13 +10,13 @@ import RagnarokRendering
 import simd
 
 /// Cycling electric plasma blast billboards (`ef_thunder_plazma_blast`).
-public final class JupitelThunderHitEffect: ParticleEffect {
+final class JupitelThunderHitEffect: ParticleEffect {
     private var textures: [String] = []
     private var sparkParticle: Particle?
     private var hitParticle: Particle?
     private var textureIndex: Int = 0
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 250
         textures.removeAll()
         sparkParticle = nil
@@ -44,19 +44,19 @@ public final class JupitelThunderHitEffect: ParticleEffect {
         hitParticle = hit
     }
 
-    public override func close() {
+    override func close() {
         sparkParticle = nil
         hitParticle = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         if effectID != .ef_thunder_plazma_blast {
             return ownerObjectID == nil || !isFinished
         }
         return actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let pitchRadians = context.world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
         let rotX = EffectSpace.rotationX(radians: pitchRadians)
         let elevated = SIMD3<Float>(position.x, position.y - 5.0, position.z)
@@ -86,7 +86,7 @@ public final class JupitelThunderHitEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

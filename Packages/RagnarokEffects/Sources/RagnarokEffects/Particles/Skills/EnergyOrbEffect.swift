@@ -10,9 +10,9 @@ import RagnarokRendering
 import simd
 
 /// Orbiting spirit sphere / elemental orb effect (`ef_chookgi*`, `ef_ob_gensou`).
-public final class EnergyOrbEffect: ParticleEffect {
-    public private(set) var count: Int = 0
-    public var mode: Int = 2
+final class EnergyOrbEffect: ParticleEffect {
+    private(set) var count: Int = 0
+    var mode: Int = 2
 
     private struct OrbParticle {
         let particle: Particle
@@ -26,15 +26,15 @@ public final class EnergyOrbEffect: ParticleEffect {
 
     private var orbs: [OrbParticle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         rebuildParticles()
     }
 
-    public override func close() {
+    override func close() {
         orbs.removeAll()
     }
 
-    public func setCount(_ value: Int) {
+    func setCount(_ value: Int) {
         guard count != value else {
             return
         }
@@ -42,11 +42,11 @@ public final class EnergyOrbEffect: ParticleEffect {
         rebuildParticles()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let pitchRadians = context.world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
         let rotX = EffectSpace.rotationX(radians: EffectSpace.clientPi) * EffectSpace.rotationX(radians: pitchRadians)
 
@@ -92,7 +92,7 @@ public final class EnergyOrbEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

@@ -7,11 +7,11 @@
 
 import Foundation
 
-public struct EffectTickContext {
-    public let world: any EffectWorldContext
-    public let assets: EffectAssetStore?
-    public let currentTick: Int
-    public let usesMinimalEffects: Bool
+struct EffectTickContext {
+    let world: any EffectWorldContext
+    let assets: EffectAssetStore?
+    let currentTick: Int
+    let usesMinimalEffects: Bool
 
     private let onSpawnChild: (EffectSpawnRequest) -> Void
 
@@ -29,7 +29,7 @@ public struct EffectTickContext {
         self.onSpawnChild = onSpawnChild
     }
 
-    public func spawnChildEffect(_ request: EffectSpawnRequest) {
+    func spawnChildEffect(_ request: EffectSpawnRequest) {
         onSpawnChild(request)
     }
 }

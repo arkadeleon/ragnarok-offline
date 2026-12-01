@@ -10,12 +10,12 @@ import RagnarokRendering
 import simd
 
 /// Flat ground-aligned square range indicator (`EF_KG_KAGEHUMI`).
-public final class SquareRangeEffect: ParticleEffect {
-    public var size: Float = 1.0
-    public var needsResize: Bool = false
-    public private(set) var particles: [Particle] = []
+final class SquareRangeEffect: ParticleEffect {
+    var size: Float = 1.0
+    var needsResize: Bool = false
+    private(set) var particles: [Particle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         if effectID == .ef_kg_kagehumi {
             size = 7.0
         }
@@ -36,18 +36,18 @@ public final class SquareRangeEffect: ParticleEffect {
         particles.append(particle)
     }
 
-    public override func close() {
+    override func close() {
         particles.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         if effectID == .ef_kg_kagehumi {
             return !isFinished
         }
         return true
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for particle in particles {
             particle.position = position
             if needsResize {
@@ -62,7 +62,7 @@ public final class SquareRangeEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

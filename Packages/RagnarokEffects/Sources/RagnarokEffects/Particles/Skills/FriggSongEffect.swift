@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Rising translucent green cylindrical ring aura (`ef_wm_frigg_song`).
-public final class FriggSongEffect: ParticleEffect {
+final class FriggSongEffect: ParticleEffect {
     private struct RingSegment {
         let particle: Particle
         var speedParameter: Float
@@ -18,7 +18,7 @@ public final class FriggSongEffect: ParticleEffect {
 
     private var segments: [RingSegment] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = EffectID.ef_wm_frigg_song.defaultLifetimeTicks
         segments.removeAll()
 
@@ -62,15 +62,15 @@ public final class FriggSongEffect: ParticleEffect {
         events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\wm_frigg_song.wav"))
     }
 
-    public override func close() {
+    override func close() {
         segments.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for index in segments.indices {
             let particle = segments[index].particle
             particle.position = position
@@ -96,7 +96,7 @@ public final class FriggSongEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

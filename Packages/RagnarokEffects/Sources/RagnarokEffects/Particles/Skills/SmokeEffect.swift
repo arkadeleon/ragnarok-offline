@@ -11,7 +11,7 @@ import RagnarokRendering
 import simd
 
 /// Rising chimney smoke effect rendered with rotating sprite puffs.
-public final class SmokeEffect: ParticleEffect {
+final class SmokeEffect: ParticleEffect {
     private struct PuffState {
         let particle: SpriteParticle
         var velocity: SIMD3<Float> = .zero
@@ -22,7 +22,7 @@ public final class SmokeEffect: ParticleEffect {
     private var puffs: [PuffState] = []
     private var visibleCount: Int = 1
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         for index in 0..<4 {
             let particle = SpriteParticle(position: position, renderOptions: 1)
             particle.effectID = effectID
@@ -33,22 +33,22 @@ public final class SmokeEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         puffs.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for index in puffs.indices {
             updatePuff(at: index, assets: context.assets)
             puffs[index].particle.elapsedFrames += 1
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

@@ -11,13 +11,13 @@ import RagnarokRendering
 import simd
 
 /// Gravity levitation effect with looping STR aura and target vertical lift (`ef_unk_1201`, `ef_unk_2400`).
-public final class GravityControlEffect: ParticleEffect {
+final class GravityControlEffect: ParticleEffect {
     private var emitter: STRParticle?
     private var heightOffset: Float = 0.0
     private let minimumHeightOffset: Float = -20.0
     private weak var lastWorld: (any EffectWorldContext)?
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         lastWorld = context.world
         heightOffset = 0.0
         emitter = nil
@@ -36,7 +36,7 @@ public final class GravityControlEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         emitter = nil
         if effectID == .ef_unk_1201, let world = lastWorld {
             world.playSound(
@@ -47,11 +47,11 @@ public final class GravityControlEffect: ParticleEffect {
         }
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         lastWorld = context.world
         heightOffset = max(heightOffset - 0.5, minimumHeightOffset)
 
@@ -68,7 +68,7 @@ public final class GravityControlEffect: ParticleEffect {
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

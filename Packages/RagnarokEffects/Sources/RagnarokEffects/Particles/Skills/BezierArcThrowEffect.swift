@@ -10,21 +10,21 @@ import RagnarokRendering
 import simd
 
 /// Base class for curved quadratic-Bezier STR projectile throws from `position` to `targetPosition`.
-open class BezierArcThrowEffect: ParticleEffect {
-    open var strPath: String {
+class BezierArcThrowEffect: ParticleEffect {
+    var strPath: String {
         ""
     }
 
     private var particle: STRParticle?
-    public var targetPosition: SIMD3<Float> = .zero
+    var targetPosition: SIMD3<Float> = .zero
     private var progress: Float = 1.0
     private var isActiveState: Bool = true
 
-    public func setTarget(_ target: SIMD3<Float>) {
+    func setTarget(_ target: SIMD3<Float>) {
         targetPosition = target
     }
 
-    open override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         let emitter = STRParticle(position: position)
         emitter.load(strPath)
         emitter.isLooping = true
@@ -36,15 +36,15 @@ open class BezierArcThrowEffect: ParticleEffect {
         isActiveState = true
     }
 
-    open override func close() {
+    override func close() {
         particle = nil
     }
 
-    open override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         isActiveState
     }
 
-    open override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard isActiveState else {
             return
         }
@@ -88,7 +88,7 @@ open class BezierArcThrowEffect: ParticleEffect {
         }
     }
 
-    open override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

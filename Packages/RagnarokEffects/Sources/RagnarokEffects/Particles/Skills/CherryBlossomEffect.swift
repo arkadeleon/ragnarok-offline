@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Drifting cherry blossom petal billboard cloud.
-public final class CherryBlossomEffect: ParticleEffect {
+final class CherryBlossomEffect: ParticleEffect {
     private struct PetalState {
         let particle: Particle
         var offset: SIMD3<Float>
@@ -22,7 +22,7 @@ public final class CherryBlossomEffect: ParticleEffect {
 
     private var petals: [PetalState] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         for row in 0..<4 {
             for column in 0..<4 {
                 let particle = Particle(position: position)
@@ -49,15 +49,15 @@ public final class CherryBlossomEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         petals.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let pitchRadians = context.world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
         let rotX = EffectSpace.rotationX(radians: EffectSpace.clientPi - pitchRadians)
 
@@ -107,7 +107,7 @@ public final class CherryBlossomEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

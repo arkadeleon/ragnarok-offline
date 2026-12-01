@@ -42,8 +42,8 @@ public final class EffectManager {
     public var usesMinimalEffects: Bool
 
     public private(set) var currentTick: Int = 0
-    public private(set) var activeEffects: [any EffectInstance] = []
-    public internal(set) var worldEffectMakers: [WorldEffectMaker] = []
+    private(set) var activeEffects: [any EffectInstance] = []
+    var worldEffectMakers: [WorldEffectMaker] = []
 
     private var pendingSpawns: [PendingSpawn] = []
 

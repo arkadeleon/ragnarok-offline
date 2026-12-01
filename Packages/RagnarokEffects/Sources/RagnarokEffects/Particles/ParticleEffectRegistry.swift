@@ -8,7 +8,7 @@
 import Foundation
 
 /// Static registry mapping built-in `EffectID`s to their `ParticleEffect` types.
-public enum ParticleEffectRegistry {
+enum ParticleEffectRegistry {
     private static let effectTypes: [EffectID : ParticleEffect.Type] = {
         var table: [EffectID : ParticleEffect.Type] = [
             // Core emitters & map script effects
@@ -220,16 +220,16 @@ public enum ParticleEffectRegistry {
         return table
     }()
 
-    public static let supportedEffectIDs: [EffectID] = {
+    static let supportedEffectIDs: [EffectID] = {
         effectTypes.keys.sorted()
     }()
 
-    public static func supports(_ effectID: EffectID) -> Bool {
+    static func supports(_ effectID: EffectID) -> Bool {
         effectTypes[effectID] != nil
     }
 
     @MainActor
-    public static func make(id: UUID = UUID(), request: EffectSpawnRequest) -> ParticleEffect? {
+    static func make(id: UUID = UUID(), request: EffectSpawnRequest) -> ParticleEffect? {
         effectTypes[request.effectID]?.init(id: id, request: request)
     }
 }

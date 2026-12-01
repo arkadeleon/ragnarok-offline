@@ -10,10 +10,10 @@ import RagnarokRendering
 import simd
 
 /// Rising blue protective barrier rings.
-public final class GlassWallEffect: ParticleEffect {
+final class GlassWallEffect: ParticleEffect {
     private var particles: [Particle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 9999
         particles.removeAll()
 
@@ -27,15 +27,15 @@ public final class GlassWallEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         particles.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished && actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let rotX = EffectSpace.rotationX(radians: EffectSpace.clientPi * 0.5)
         for particle in particles {
             particle.height = (particle.height + 0.3).truncatingRemainder(dividingBy: 25.0)
@@ -45,7 +45,7 @@ public final class GlassWallEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

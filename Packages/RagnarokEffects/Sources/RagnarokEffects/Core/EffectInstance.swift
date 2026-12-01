@@ -8,7 +8,7 @@
 import Foundation
 
 @MainActor
-public protocol EffectInstance: AnyObject {
+protocol EffectInstance: AnyObject {
     var id: UUID { get }
     var effectID: EffectID { get }
     var ownerObjectID: EffectTargetID? { get }

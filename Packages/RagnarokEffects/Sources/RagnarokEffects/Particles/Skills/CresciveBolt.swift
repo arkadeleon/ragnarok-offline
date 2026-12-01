@@ -10,10 +10,10 @@ import RagnarokRendering
 import simd
 
 /// Directional STR bolt aimed along the screen-plane vector from target to source (`ef_crescivebolt`).
-public final class CresciveBolt: ParticleEffect {
+final class CresciveBolt: ParticleEffect {
     private var particle: STRParticle?
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         let viewDelta = ParticleMath.effectDeltaToViewSpace(
             sourcePosition - position,
             cameraYawDegrees: context.world.cameraYawDegrees,
@@ -38,18 +38,18 @@ public final class CresciveBolt: ParticleEffect {
         events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\WH_CRESCIVE_BOLT.wav"))
     }
 
-    public override func close() {
+    override func close() {
         particle = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         guard let particle else {
             return false
         }
         return particle.life >= 0
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard let particle else {
             return
         }
@@ -57,7 +57,7 @@ public final class CresciveBolt: ParticleEffect {
         particle.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

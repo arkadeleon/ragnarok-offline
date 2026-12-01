@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Up to five level-driven orbiting shadow-ball STR emitters (`ef_unk_2109`).
-public final class FromTheAbyssEffect: ParticleEffect {
+final class FromTheAbyssEffect: ParticleEffect {
     private enum Phase {
         case inactive
         case create
@@ -36,21 +36,21 @@ public final class FromTheAbyssEffect: ParticleEffect {
         WaveConfig(scale: 0.4, offset: SIMD3<Float>(4.3, -10.0, 0.0)),
     ]
 
-    public private(set) var level: Int = 0
+    private(set) var level: Int = 0
     private var slots: [Slot] = Array(repeating: Slot(), count: 5)
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         retained = true
         slots = Array(repeating: Slot(), count: 5)
         level = 0
     }
 
-    public override func close() {
+    override func close() {
         slots = Array(repeating: Slot(), count: 5)
         level = 0
     }
 
-    public func setLevel(_ newLevel: Int) {
+    func setLevel(_ newLevel: Int) {
         guard (0...waves.count).contains(newLevel) else {
             return
         }
@@ -82,11 +82,11 @@ public final class FromTheAbyssEffect: ParticleEffect {
         level = newLevel
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for index in slots.indices {
             guard let emitter = slots[index].emitter else {
                 continue
@@ -121,7 +121,7 @@ public final class FromTheAbyssEffect: ParticleEffect {
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

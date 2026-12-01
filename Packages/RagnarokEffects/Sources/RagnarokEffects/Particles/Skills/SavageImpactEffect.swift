@@ -11,10 +11,10 @@ import RagnarokRendering
 import simd
 
 /// Screen-angle oriented STR slash dash (`ef_savage_impact`).
-public final class SavageImpactEffect: ParticleEffect {
+final class SavageImpactEffect: ParticleEffect {
     private var emitter: STRParticle?
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         let angle = ParticleMath.screenAngle(
             from: position,
             to: sourcePosition,
@@ -31,18 +31,18 @@ public final class SavageImpactEffect: ParticleEffect {
         events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\SHC_SAVAGE_IMPACT.wav"))
     }
 
-    public override func close() {
+    override func close() {
         emitter = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         guard let emitter else {
             return false
         }
         return emitter.life >= 0
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard let emitter else {
             return
         }
@@ -50,7 +50,7 @@ public final class SavageImpactEffect: ParticleEffect {
         emitter.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

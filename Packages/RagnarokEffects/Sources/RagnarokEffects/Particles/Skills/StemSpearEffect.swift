@@ -11,7 +11,7 @@ import RagnarokRendering
 import simd
 
 /// Four-wave staggered flying stem spear sprite volley (`ef_unk_1100`).
-public final class StemSpearEffect: ParticleEffect {
+final class StemSpearEffect: ParticleEffect {
     private struct SpearState {
         let particle: SpriteParticle
         let directionDegrees: Float
@@ -21,7 +21,7 @@ public final class StemSpearEffect: ParticleEffect {
 
     private var spears: [SpearState] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 16
         let dx = sourcePosition.x - position.x
         let dz = sourcePosition.z - position.z
@@ -55,15 +55,15 @@ public final class StemSpearEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         spears.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         spears.contains { $0.particle.elapsedFrames < effectLifetime }
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let yaw = context.world.cameraYawDegrees
 
         for index in spears.indices {
@@ -93,7 +93,7 @@ public final class StemSpearEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

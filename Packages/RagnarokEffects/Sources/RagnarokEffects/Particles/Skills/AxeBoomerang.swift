@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Two-phase curved boomerang projectile (`ef_new_axeboomerang` and `ef_shield_shooting`).
-public final class AxeBoomerang: ParticleEffect {
+final class AxeBoomerang: ParticleEffect {
     private var emitter: STRParticle?
     private var particlePosition: SIMD3<Float> = .zero
     private var launchPosition: SIMD3<Float> = .zero
@@ -18,7 +18,7 @@ public final class AxeBoomerang: ParticleEffect {
     private var isReturning: Bool = false
     private var isActiveState: Bool = true
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         let strPath: String
         switch effectID {
         case .ef_shield_shooting:
@@ -42,15 +42,15 @@ public final class AxeBoomerang: ParticleEffect {
         isActiveState = true
     }
 
-    public override func close() {
+    override func close() {
         emitter = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         isActiveState
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard let emitter else {
             return
         }
@@ -97,7 +97,7 @@ public final class AxeBoomerang: ParticleEffect {
         emitter.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

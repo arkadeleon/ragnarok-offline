@@ -10,19 +10,19 @@ import RagnarokRendering
 import simd
 
 /// Grid-cell ground effect spawning a `(2*range+1) x (2*range+1)` lattice of terrain-snapped particles.
-public final class CellRangeEffect: ParticleEffect {
-    public var cellSize: Float = 5.0
-    public var gridRange: Int = 1
-    public private(set) var particles: [Particle] = []
+final class CellRangeEffect: ParticleEffect {
+    var cellSize: Float = 5.0
+    var gridRange: Int = 1
+    private(set) var particles: [Particle] = []
 
-    public required init(id: UUID = UUID(), request: EffectSpawnRequest) {
+    required init(id: UUID = UUID(), request: EffectSpawnRequest) {
         super.init(id: id, request: request)
         if let firstParam = request.parameters.first, firstParam >= 0 {
             gridRange = Int(firstParam)
         }
     }
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         let clampedRange = max(0, min(gridRange, 10))
         for row in -clampedRange...clampedRange {
             for column in -clampedRange...clampedRange {
@@ -41,11 +41,11 @@ public final class CellRangeEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         particles.removeAll()
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for particle in particles {
             updateParticle(particle, world: context.world)
             applyCellTexture(particle)
@@ -53,7 +53,7 @@ public final class CellRangeEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

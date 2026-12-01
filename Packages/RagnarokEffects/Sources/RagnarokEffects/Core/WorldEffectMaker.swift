@@ -10,18 +10,18 @@ import RagnarokRenderAssets
 import simd
 
 /// Periodically spawns a world effect when the viewer is within range.
-public struct WorldEffectMaker: Sendable {
-    public static let activationRange: Float = 130.0
+struct WorldEffectMaker: Sendable {
+    static let activationRange: Float = 130.0
 
-    public let effectID: EffectID
-    public let worldPosition: SIMD3<Float>
-    public let effectPosition: SIMD3<Float>
-    public let parameters: [Float]
+    let effectID: EffectID
+    let worldPosition: SIMD3<Float>
+    let effectPosition: SIMD3<Float>
+    let parameters: [Float]
 
-    public private(set) var spawnInterval: Int
-    public private(set) var elapsedFrames: Int
+    private(set) var spawnInterval: Int
+    private(set) var elapsedFrames: Int
 
-    public init(worldEffect: WorldEffect) {
+    init(worldEffect: WorldEffect) {
         let effectID = EffectID(rawValue: worldEffect.effectID)
         let delay = worldEffect.delay
 

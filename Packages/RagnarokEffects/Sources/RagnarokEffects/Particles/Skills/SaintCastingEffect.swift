@@ -10,10 +10,10 @@ import RagnarokRendering
 import simd
 
 /// Multi-ring saint casting circle with selectable color theme.
-public final class SaintCastingEffect: ParticleEffect {
+final class SaintCastingEffect: ParticleEffect {
     private var rings: [Particle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 56
         rings.removeAll()
         events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\EF_BeginSpell.wav"))
@@ -31,15 +31,15 @@ public final class SaintCastingEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         rings.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let rotX = EffectSpace.rotationX(radians: EffectSpace.clientPi * 0.5)
         for (index, ring) in rings.enumerated() {
             ring.position = SIMD3<Float>(position.x, position.y - Float(index) * 2.0, position.z)
@@ -50,7 +50,7 @@ public final class SaintCastingEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

@@ -28,7 +28,7 @@ extension HatEffectTable.Entry {
         EffectID(rawValue: HatEffectTable.baseEffectID + hatEffectID)
     }
 
-    public var definition: EZ2STRScreenEffectDefinition {
+    var definition: EZ2STRScreenEffectDefinition {
         EZ2STRScreenEffectDefinition(
             effectID: effectID,
             strPath: resourceName,

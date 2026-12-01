@@ -10,12 +10,12 @@ import RagnarokRendering
 import simd
 
 /// Two-stage Shadow Cross Dancing Knife STR effect (`ef_dancing_knife`).
-public final class DancingKnifeEffect: ParticleEffect {
+final class DancingKnifeEffect: ParticleEffect {
     private var firstEmitters: [STRParticle] = []
     private var secondEmitters: [STRParticle] = []
     private var spawnedSecond: Bool = false
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         firstEmitters.removeAll()
         secondEmitters.removeAll()
         spawnedSecond = false
@@ -32,16 +32,16 @@ public final class DancingKnifeEffect: ParticleEffect {
         events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\SHC_DANCING_KNIFE.wav"))
     }
 
-    public override func close() {
+    override func close() {
         firstEmitters.removeAll()
         secondEmitters.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let shifted = SIMD3<Float>(position.x, position.y - 12.0, position.z)
 
         for emitter in firstEmitters {
@@ -71,7 +71,7 @@ public final class DancingKnifeEffect: ParticleEffect {
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

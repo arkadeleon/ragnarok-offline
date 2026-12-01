@@ -9,7 +9,7 @@ import Foundation
 import simd
 
 /// Rapid ring-distributed claw mark STR bursts around a target (`EF_KR_CHOP_CHOP`).
-public final class ChopChopClawMarksEffect: CharacterParticleBundle {
+final class ChopChopClawMarksEffect: CharacterParticleBundle {
     private static let ringPoints: [SIMD2<Float>] = {
         let outer = makeRadialGrid(center: SIMD2<Int>(0, 0), radius: 3)
         let inner = Set(makeRadialGrid(center: SIMD2<Int>(0, 1), radius: 1))
@@ -18,14 +18,14 @@ public final class ChopChopClawMarksEffect: CharacterParticleBundle {
             .map { SIMD2<Float>(Float($0.x), Float($0.y)) }
     }()
 
-    public var offsetX: Float = 0
-    public var offsetY: Float = 0
+    var offsetX: Float = 0
+    var offsetY: Float = 0
 
     /// Interval in 60Hz ticks between claw-mark bursts (~30ms = 2 ticks).
     private let spawnIntervalTicks: Int = 2
     private var lastSpawnTick: Int = -2
 
-    public required init(id: UUID = UUID(), request: EffectSpawnRequest) {
+    required init(id: UUID = UUID(), request: EffectSpawnRequest) {
         super.init(id: id, request: request)
         if request.duration == nil {
             effectLifetime = 2
@@ -34,21 +34,21 @@ public final class ChopChopClawMarksEffect: CharacterParticleBundle {
         }
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         guard actorExists else {
             return false
         }
         return elapsedFrames <= effectLifetime * Int(EffectManager.tickRate)
     }
 
-    public override func emitParticles(context: EffectTickContext) {
+    override func emitParticles(context: EffectTickContext) {
         if elapsedFrames >= lastSpawnTick + spawnIntervalTicks {
             spawnClawParticle()
             lastSpawnTick = elapsedFrames
         }
     }
 
-    public override func updateParticlePosition(_ particle: STRParticle, world: any EffectWorldContext) {
+    override func updateParticlePosition(_ particle: STRParticle, world: any EffectWorldContext) {
         let yawRadians = world.cameraYawDegrees / 180.0 * EffectSpace.clientPi
         let right = SIMD3<Float>(cosf(yawRadians), 0, -sinf(yawRadians))
         let up = SIMD3<Float>(0, -1, 0)

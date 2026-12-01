@@ -10,29 +10,29 @@ import RagnarokRendering
 import simd
 
 /// Terrain-conforming scrolling demonic ground grid (`ef_evilland`).
-public final class EvilLandEffect: ParticleEffect {
+final class EvilLandEffect: ParticleEffect {
     private var gridSize: Int = 1
     private var uvOffsetV: Float = 0.0
     private let baseTexturePath = "effect\\EVILLAND\\demonground.tga"
     private let alphaTexturePath = "effect\\EVILLAND\\demonground_alpha_translucent.tga"
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         gridSize = max(1, effectLevel)
         uvOffsetV = 0.0
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         uvOffsetV += 0.001
         if uvOffsetV >= 1.0 {
             uvOffsetV -= 1.0
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

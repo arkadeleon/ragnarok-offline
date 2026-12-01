@@ -8,7 +8,7 @@
 import Foundation
 
 /// Actor size-change sentinel effect (`EF_CHANGE_SIZE`).
-public final class ChangeSizeEffect: ParticleEffect {
-    public override func onProcess(context: EffectTickContext) {
+final class ChangeSizeEffect: ParticleEffect {
+    override func onProcess(context: EffectTickContext) {
     }
 }

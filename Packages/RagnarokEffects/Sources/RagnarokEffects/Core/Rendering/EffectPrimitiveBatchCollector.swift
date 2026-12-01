@@ -11,7 +11,7 @@ import RagnarokRendering
 import RagnarokShaders
 import simd
 
-public protocol EffectPrimitiveRenderable: EffectInstance {
+protocol EffectPrimitiveRenderable: EffectInstance {
     func collectPrimitiveBatches(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
@@ -20,18 +20,18 @@ public protocol EffectPrimitiveRenderable: EffectInstance {
     )
 }
 
-public struct EffectPrimitiveBatchCollector {
-    public let fog: Fog
-    public let modelMatrix: simd_float4x4
-    public private(set) var batches: [EffectPrimitiveBatchRenderer.RenderPayload] = []
+struct EffectPrimitiveBatchCollector {
+    let fog: Fog
+    let modelMatrix: simd_float4x4
+    private(set) var batches: [EffectPrimitiveBatchRenderer.RenderPayload] = []
 
-    public init(fog: Fog = Fog(), modelMatrix: simd_float4x4 = matrix_identity_float4x4) {
+    init(fog: Fog = Fog(), modelMatrix: simd_float4x4 = matrix_identity_float4x4) {
         self.fog = fog
         self.modelMatrix = modelMatrix
     }
 
     @inlinable
-    public static func unpackARGB(_ argb: UInt32) -> SIMD4<Float> {
+    static func unpackARGB(_ argb: UInt32) -> SIMD4<Float> {
         let a = Float((argb >> 24) & 0xFF) / 255.0
         let r = Float((argb >> 16) & 0xFF) / 255.0
         let g = Float((argb >> 8) & 0xFF) / 255.0
@@ -39,7 +39,7 @@ public struct EffectPrimitiveBatchCollector {
         return SIMD4<Float>(r, g, b, a)
     }
 
-    public mutating func appendWorldTriangle(
+    mutating func appendWorldTriangle(
         v0: SIMD3<Float>,
         v1: SIMD3<Float>,
         v2: SIMD3<Float>,
@@ -67,7 +67,7 @@ public struct EffectPrimitiveBatchCollector {
         )
     }
 
-    public mutating func appendEffectTriangle(
+    mutating func appendEffectTriangle(
         p0: SIMD3<Float>,
         p1: SIMD3<Float>,
         p2: SIMD3<Float>,
@@ -98,7 +98,7 @@ public struct EffectPrimitiveBatchCollector {
     }
 
     /// Appends a quad `(p0, p1, p2, p3)` in effect space as two triangles `(p0, p1, p2)` and `(p0, p2, p3)`.
-    public mutating func appendEffectQuad(
+    mutating func appendEffectQuad(
         p0: SIMD3<Float>,
         p1: SIMD3<Float>,
         p2: SIMD3<Float>,
@@ -138,7 +138,7 @@ public struct EffectPrimitiveBatchCollector {
         )
     }
 
-    public mutating func appendEffectBillboardQuad(
+    mutating func appendEffectBillboardQuad(
         anchorEffectPosition: SIMD3<Float>,
         sizeEffect: SIMD2<Float>,
         rotationRadians: Float = 0,
@@ -185,7 +185,7 @@ public struct EffectPrimitiveBatchCollector {
         )
     }
 
-    public mutating func appendBillboardQuad(
+    mutating func appendBillboardQuad(
         anchorEffectPosition: SIMD3<Float>,
         offset0: SIMD2<Float>,
         offset1: SIMD2<Float>,
@@ -217,7 +217,7 @@ public struct EffectPrimitiveBatchCollector {
         )
     }
 
-    public mutating func appendScreen2DTriangle(
+    mutating func appendScreen2DTriangle(
         anchorEffectPosition: SIMD3<Float>,
         offset0: SIMD2<Float>,
         offset1: SIMD2<Float>,
@@ -252,7 +252,7 @@ public struct EffectPrimitiveBatchCollector {
         )
     }
 
-    public mutating func appendScreen2DQuad(
+    mutating func appendScreen2DQuad(
         anchorEffectPosition: SIMD3<Float>,
         offset0: SIMD2<Float>,
         offset1: SIMD2<Float>,

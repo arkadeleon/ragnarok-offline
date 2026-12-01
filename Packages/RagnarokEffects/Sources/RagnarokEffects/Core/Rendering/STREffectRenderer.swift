@@ -13,7 +13,7 @@ import RagnarokRendering
 import RagnarokShaders
 import simd
 
-public protocol STREffectRenderable: EffectInstance {
+protocol STREffectRenderable: EffectInstance {
     func makeSTRRenderPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,

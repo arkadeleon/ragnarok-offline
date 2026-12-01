@@ -10,14 +10,14 @@ import RagnarokRendering
 import simd
 
 /// Flying shuriken STR projectile that transitions into a looping trap at its destination (`ef_ss_fuumashouaku`).
-public final class FuumaShouakuEffect: ParticleEffect {
+final class FuumaShouakuEffect: ParticleEffect {
     private var projectile: STRParticle?
     private var groundLoop: STRParticle?
     private var startPosition: SIMD3<Float> = .zero
     private var destinationPosition: SIMD3<Float> = .zero
     private var travelFrames: Int = 1
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         retained = true
         startPosition = position
         destinationPosition = sourcePosition
@@ -38,16 +38,16 @@ public final class FuumaShouakuEffect: ParticleEffect {
         projectile = flying
     }
 
-    public override func close() {
+    override func close() {
         projectile = nil
         groundLoop = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         if let projectile {
             let progress = min(1.0, Float(frame) / Float(travelFrames))
             projectile.position = simd_mix(startPosition, destinationPosition, SIMD3<Float>(repeating: progress))
@@ -79,7 +79,7 @@ public final class FuumaShouakuEffect: ParticleEffect {
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

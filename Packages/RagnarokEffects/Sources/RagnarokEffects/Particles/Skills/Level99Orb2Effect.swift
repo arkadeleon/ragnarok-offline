@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Rising white circle particles accompanying the level 99 aura (`ef_level99_orb2`).
-public final class Level99Orb2Effect: ParticleEffect {
+final class Level99Orb2Effect: ParticleEffect {
     private struct OrbState {
         let particle: Particle
         var offset: SIMD3<Float>
@@ -22,7 +22,7 @@ public final class Level99Orb2Effect: ParticleEffect {
 
     private var orbs: [OrbState] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         for row in 0..<4 {
             for column in 0..<4 {
                 let particle = Particle(position: position)
@@ -48,15 +48,15 @@ public final class Level99Orb2Effect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         orbs.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let pitchRadians = context.world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
         let rotX = EffectSpace.rotationX(radians: EffectSpace.clientPi - pitchRadians)
 
@@ -106,7 +106,7 @@ public final class Level99Orb2Effect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

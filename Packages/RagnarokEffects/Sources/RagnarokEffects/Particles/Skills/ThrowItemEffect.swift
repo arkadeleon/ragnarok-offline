@@ -11,7 +11,7 @@ import RagnarokRendering
 import simd
 
 /// Arced spinning item projectiles with multi-segment trails (`ef_throwitem` .. `ef_kaihou`).
-public final class ThrowItemEffect: ParticleEffect {
+final class ThrowItemEffect: ParticleEffect {
     private struct ProjectileParticleState {
         let particle: Particle
         var angle: Float
@@ -21,8 +21,8 @@ public final class ThrowItemEffect: ParticleEffect {
         var alphaValue: Int
     }
 
-    public var charmCount: Int = 1
-    public var charmType: Int = 0
+    var charmCount: Int = 1
+    var charmType: Int = 0
 
     private var projectiles: [ProjectileParticleState] = []
     private var travelFrames: Int = 1
@@ -35,7 +35,7 @@ public final class ThrowItemEffect: ParticleEffect {
     private var trailRotation: Float = 0.0
     private var trailAlpha: Int = 255
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         switch effectID {
         case .ef_throw_happokunai:
             projectileCount = 8
@@ -84,15 +84,15 @@ public final class ThrowItemEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         projectiles.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let pitchRadians = -context.world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
         let rotX = EffectSpace.rotationX(radians: pitchRadians)
 
@@ -153,7 +153,7 @@ public final class ThrowItemEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

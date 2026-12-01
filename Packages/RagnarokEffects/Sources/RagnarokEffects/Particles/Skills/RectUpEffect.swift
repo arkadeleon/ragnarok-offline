@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// 3x3 grid of rising, pulsing square light-wall columns (Power of Gaia).
-public final class RectUpEffect: ParticleEffect {
+final class RectUpEffect: ParticleEffect {
     private struct CornerState {
         let particle: Particle
         var cornerAngle: Int
@@ -23,7 +23,7 @@ public final class RectUpEffect: ParticleEffect {
     private var corners: [CornerState] = []
     private var particleLifetime: Int = 1880
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         if effectID == .ef_power_of_gaia {
             events.append(
                 ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\EF_FireWall.wav")
@@ -68,15 +68,15 @@ public final class RectUpEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         corners.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let cancelYaw = EffectSpace.rotationY(
             radians: -context.world.cameraYawDegrees / 180.0 * EffectSpace.clientPi
         )
@@ -136,7 +136,7 @@ public final class RectUpEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

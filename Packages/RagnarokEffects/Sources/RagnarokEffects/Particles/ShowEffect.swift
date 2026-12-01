@@ -8,14 +8,14 @@
 import Foundation
 
 /// Container effect tracking tagged child effects attached to an actor (`EF_SHOW_EFFECT` / 2375).
-public final class ShowEffect: ParticleEffect {
-    public private(set) var taggedEffects: [Int : EffectID] = [:]
+final class ShowEffect: ParticleEffect {
+    private(set) var taggedEffects: [Int : EffectID] = [:]
 
-    public var count: Int {
+    var count: Int {
         taggedEffects.count
     }
 
-    public func add(tag: Int, effectID: EffectID, context: EffectTickContext) {
+    func add(tag: Int, effectID: EffectID, context: EffectTickContext) {
         guard taggedEffects[tag] == nil else {
             return
         }
@@ -30,11 +30,11 @@ public final class ShowEffect: ParticleEffect {
         taggedEffects[tag] = effectID
     }
 
-    public func remove(tag: Int) {
+    func remove(tag: Int) {
         taggedEffects.removeValue(forKey: tag)
     }
 
-    public override func close() {
+    override func close() {
         taggedEffects.removeAll()
     }
 }

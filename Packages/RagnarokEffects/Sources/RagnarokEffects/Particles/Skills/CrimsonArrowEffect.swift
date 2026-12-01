@@ -11,10 +11,10 @@ import RagnarokRendering
 import simd
 
 /// Screen-angle oriented STR projectile shots (`ef_crimsonarrow`, `ef_rhythmshooting_shot`, `ef_frenzy_shot`, `ef_unlucky_rush`, `ef_judgement_cross_shot`).
-public final class CrimsonArrowEffect: ParticleEffect {
+final class CrimsonArrowEffect: ParticleEffect {
     private var emitter: STRParticle?
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         let angle = ParticleMath.screenAngle(
             from: position,
             to: sourcePosition,
@@ -55,18 +55,18 @@ public final class CrimsonArrowEffect: ParticleEffect {
         emitter = arrow
     }
 
-    public override func close() {
+    override func close() {
         emitter = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         guard let emitter else {
             return false
         }
         return emitter.life >= 0
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard let emitter else {
             return
         }
@@ -74,7 +74,7 @@ public final class CrimsonArrowEffect: ParticleEffect {
         emitter.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

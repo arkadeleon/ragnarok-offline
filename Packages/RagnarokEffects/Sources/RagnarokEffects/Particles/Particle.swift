@@ -9,53 +9,53 @@ import Foundation
 import simd
 
 /// Star/spark auxiliary motion state attached to a `Particle`.
-public struct StarParticleState: Sendable, Equatable {
-    public var angle: Float = 0
-    public var angleSpeed: Float = 0
-    public var radius: Float = 0
-    public var radiusSpeed: Float = 0
-    public var speed: Float = 0
-    public var targetPosition: SIMD3<Float> = .zero
+struct StarParticleState: Sendable, Equatable {
+    var angle: Float = 0
+    var angleSpeed: Float = 0
+    var radius: Float = 0
+    var radiusSpeed: Float = 0
+    var speed: Float = 0
+    var targetPosition: SIMD3<Float> = .zero
 
-    public init() {}
+    init() {}
 }
 
 /// Textured 3D quad particle submitted to `EffectPrimitiveBatchCollector`.
 @MainActor
-public final class Particle {
-    public var active: Bool = false
-    public var effectID: EffectID = .ef_none
-    public var groupIndex: Int = 0
-    public var columnIndex: Int = 0
-    public var rowIndex: Int = 0
+final class Particle {
+    var active: Bool = false
+    var effectID: EffectID = .ef_none
+    var groupIndex: Int = 0
+    var columnIndex: Int = 0
+    var rowIndex: Int = 0
 
-    public var position: SIMD3<Float> = .zero
-    public var velocity: SIMD3<Float> = .zero
-    public var acceleration: SIMD3<Float> = .zero
-    public var offset: SIMD3<Float> = .zero
+    var position: SIMD3<Float> = .zero
+    var velocity: SIMD3<Float> = .zero
+    var acceleration: SIMD3<Float> = .zero
+    var offset: SIMD3<Float> = .zero
 
-    public var scale: Float = 1.0
-    public var width: Float = 1.0
-    public var height: Float = 1.0
-    public var angleX: Float = 0
-    public var angleY: Float = 0
-    public var angleZ: Float = 0
-    public var animationParameter: Float = 0
+    var scale: Float = 1.0
+    var width: Float = 1.0
+    var height: Float = 1.0
+    var angleX: Float = 0
+    var angleY: Float = 0
+    var angleZ: Float = 0
+    var animationParameter: Float = 0
 
-    public var life: Float = 0
-    public var elapsedFrames: Int = 0
+    var life: Float = 0
+    var elapsedFrames: Int = 0
 
-    public var red: UInt8 = 255
-    public var green: UInt8 = 255
-    public var blue: UInt8 = 255
-    public var alpha: UInt8 = 255
+    var red: UInt8 = 255
+    var green: UInt8 = 255
+    var blue: UInt8 = 255
+    var alpha: UInt8 = 255
 
-    public var sourceBlend: Int32 = EffectBlendFactor.sourceAlpha.rawValue
-    public var destinationBlend: Int32 = EffectBlendFactor.one.rawValue
-    public var texturePath: String = ""
+    var sourceBlend: Int32 = EffectBlendFactor.sourceAlpha.rawValue
+    var destinationBlend: Int32 = EffectBlendFactor.one.rawValue
+    var texturePath: String = ""
 
     /// Local quad vertices matching the client's unit quad `(-1, 1, 1)...(1, -1, 1)`.
-    public var localVertices: (SIMD3<Float>, SIMD3<Float>, SIMD3<Float>, SIMD3<Float>) = (
+    var localVertices: (SIMD3<Float>, SIMD3<Float>, SIMD3<Float>, SIMD3<Float>) = (
         SIMD3<Float>(-1, 1, 1),
         SIMD3<Float>(1, 1, 1),
         SIMD3<Float>(-1, -1, 1),
@@ -63,15 +63,15 @@ public final class Particle {
     )
 
     /// Column-vector affine transform applied to `localVertices`.
-    public var transform: simd_float4x4 = matrix_identity_float4x4
+    var transform: simd_float4x4 = matrix_identity_float4x4
 
-    public var starState = StarParticleState()
+    var starState = StarParticleState()
 
-    public init(position: SIMD3<Float> = .zero) {
+    init(position: SIMD3<Float> = .zero) {
         self.position = position
     }
 
-    public func reset(position: SIMD3<Float> = .zero) {
+    func reset(position: SIMD3<Float> = .zero) {
         self.active = false
         self.position = position
         self.velocity = .zero
@@ -101,20 +101,20 @@ public final class Particle {
         )
     }
 
-    public func setColor(_ red: UInt8, _ green: UInt8, _ blue: UInt8) {
+    func setColor(_ red: UInt8, _ green: UInt8, _ blue: UInt8) {
         self.red = red
         self.green = green
         self.blue = blue
     }
 
-    public func setTexture(_ path: String) {
+    func setTexture(_ path: String) {
         self.texturePath = path
     }
 
     /// Submits the particle quad to `collector`.
     /// - Parameter usesTransformDirectly: When `false`, appends camera-yaw rotation and `position` translation
     ///   around `transform` (billboard placement). When `true`, uses `transform` directly in effect space.
-    public func render(
+    func render(
         into collector: inout EffectPrimitiveBatchCollector,
         world: any EffectWorldContext,
         assets: EffectAssetStore?,

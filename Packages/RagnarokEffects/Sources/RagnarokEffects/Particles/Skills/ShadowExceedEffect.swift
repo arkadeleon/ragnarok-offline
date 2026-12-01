@@ -10,11 +10,11 @@ import RagnarokRendering
 import simd
 
 /// Directional Shadow Exceed STR burst that spawns `ef_kagemusya` upon completion (`ef_shadow_exceed`).
-public final class ShadowExceedEffect: ParticleEffect {
+final class ShadowExceedEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
     private var hasSpawnedFinish: Bool = false
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         emitters.removeAll()
         hasSpawnedFinish = false
 
@@ -46,15 +46,15 @@ public final class ShadowExceedEffect: ParticleEffect {
         events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\SHC_SHADOW_EXCEED.wav"))
     }
 
-    public override func close() {
+    override func close() {
         emitters.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for emitter in emitters {
             let worldOffset = ParticleMath.viewOffsetToEffectOffset(
                 emitter.offset,
@@ -78,7 +78,7 @@ public final class ShadowExceedEffect: ParticleEffect {
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

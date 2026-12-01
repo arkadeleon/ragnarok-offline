@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Drifting ambient map cloud billboard with breathing scale and fade cycle.
-public final class CloudEffect: ParticleEffect {
+final class CloudEffect: ParticleEffect {
     private var particle: Particle?
     private var driftX: Float = 0
     private var driftZ: Float = 0
@@ -30,7 +30,7 @@ public final class CloudEffect: ParticleEffect {
         "effect\\cloud4.tga",
     ]
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         let particle = Particle(position: position)
         particle.effectID = effectID
         particle.columnIndex = 0
@@ -43,11 +43,11 @@ public final class CloudEffect: ParticleEffect {
         resetParticles()
     }
 
-    public override func close() {
+    override func close() {
         particle = nil
     }
 
-    public override func resetParticles() {
+    override func resetParticles() {
         guard let particle else {
             return
         }
@@ -66,11 +66,11 @@ public final class CloudEffect: ParticleEffect {
         cycleDuration = fadeOutStart + fadeInEnd
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard let particle else {
             return
         }
@@ -107,7 +107,7 @@ public final class CloudEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

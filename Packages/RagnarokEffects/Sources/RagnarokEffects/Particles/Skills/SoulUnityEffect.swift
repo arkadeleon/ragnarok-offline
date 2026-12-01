@@ -10,11 +10,11 @@ import RagnarokRendering
 import simd
 
 /// Floating overhead Soul Unity emblem billboard (`ef_soul_unity`).
-public final class SoulUnityEffect: ParticleEffect {
-    public var isRiding: Bool = false
+final class SoulUnityEffect: ParticleEffect {
+    var isRiding: Bool = false
     private var particle: Particle?
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         let quad = Particle(position: position)
         quad.setTexture("effect\\soul_unity\\soul_unity.bmp")
         quad.effectID = effectID
@@ -25,15 +25,15 @@ public final class SoulUnityEffect: ParticleEffect {
         particle = quad
     }
 
-    public override func close() {
+    override func close() {
         particle = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard let particle else {
             return
         }
@@ -51,7 +51,7 @@ public final class SoulUnityEffect: ParticleEffect {
         particle.transform = translation * billboard * scaleMatrix
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

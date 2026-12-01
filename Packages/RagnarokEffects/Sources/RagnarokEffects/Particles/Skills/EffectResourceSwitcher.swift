@@ -10,15 +10,15 @@ import RagnarokRendering
 import simd
 
 /// Switches a looping STR effect into its closing STR effect upon trigger (`ef_unk_2472`, `ef_unk_2473`).
-public final class EffectResourceSwitcher: ParticleEffect {
-    public private(set) var sourceName: String = ""
-    public private(set) var targetName: String = ""
-    public private(set) var isSwitching: Bool = false
+final class EffectResourceSwitcher: ParticleEffect {
+    private(set) var sourceName: String = ""
+    private(set) var targetName: String = ""
+    private(set) var isSwitching: Bool = false
 
     private var activeEmitter: STRParticle?
     private var pendingTargetSpawn: Bool = false
 
-    public func setNames(source: String, target: String) {
+    func setNames(source: String, target: String) {
         guard !source.isEmpty, !target.isEmpty else {
             return
         }
@@ -35,7 +35,7 @@ public final class EffectResourceSwitcher: ParticleEffect {
         retained = true
     }
 
-    public func startSwitch() {
+    func startSwitch() {
         guard let activeEmitter else {
             return
         }
@@ -45,24 +45,24 @@ public final class EffectResourceSwitcher: ParticleEffect {
         pendingTargetSpawn = true
     }
 
-    public func setDelay(_ milliseconds: Int) {
+    func setDelay(_ milliseconds: Int) {
         activeEmitter?.delayMilliseconds = milliseconds
     }
 
-    public override func close() {
+    override func close() {
         activeEmitter = nil
         isSwitching = false
         pendingTargetSpawn = false
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         guard let activeEmitter else {
             return false
         }
         return retained || activeEmitter.life >= 0
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard let emitter = activeEmitter else {
             return
         }
@@ -88,7 +88,7 @@ public final class EffectResourceSwitcher: ParticleEffect {
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

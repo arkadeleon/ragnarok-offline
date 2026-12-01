@@ -8,7 +8,7 @@
 import Metal
 
 /// Direct3D 9 blend factor (`D3DBLEND` `1...15`) mapped to Metal `MTLBlendFactor`.
-public enum EffectBlendFactor: Int32, Hashable, Sendable, CaseIterable {
+enum EffectBlendFactor: Int32, Hashable, Sendable, CaseIterable {
     case zero = 1
     case one = 2
     case sourceColor = 3
@@ -25,7 +25,7 @@ public enum EffectBlendFactor: Int32, Hashable, Sendable, CaseIterable {
     case blendFactor = 14
     case oneMinusBlendFactor = 15
 
-    public var mtlBlendFactor: MTLBlendFactor {
+    var mtlBlendFactor: MTLBlendFactor {
         switch self {
         case .zero: .zero
         case .one: .one
@@ -45,11 +45,11 @@ public enum EffectBlendFactor: Int32, Hashable, Sendable, CaseIterable {
         }
     }
 
-    public var isAdditiveDestination: Bool {
+    var isAdditiveDestination: Bool {
         self == .one
     }
 
-    public init(d3dBlend: Int32) {
+    init(d3dBlend: Int32) {
         self = Self(rawValue: d3dBlend) ?? .sourceAlpha
     }
 }

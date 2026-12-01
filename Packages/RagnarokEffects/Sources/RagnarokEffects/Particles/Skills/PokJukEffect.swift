@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Firework burst emitting radial colored spark quads.
-public final class PokJukEffect: ParticleEffect {
+final class PokJukEffect: ParticleEffect {
     private struct Spark {
         let particle: Particle
         var velocity: SIMD3<Float>
@@ -18,7 +18,7 @@ public final class PokJukEffect: ParticleEffect {
 
     private var sparks: [Spark] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         sparks.removeAll()
         let textures = ["effect\\pok1.tga", "effect\\pok2.tga", "effect\\pok3.tga"]
 
@@ -37,15 +37,15 @@ public final class PokJukEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         sparks.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists && sparks.contains { $0.particle.alpha > 0 }
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let pitchRadians = context.world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
         let rotX = EffectSpace.rotationX(radians: pitchRadians)
 
@@ -59,7 +59,7 @@ public final class PokJukEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

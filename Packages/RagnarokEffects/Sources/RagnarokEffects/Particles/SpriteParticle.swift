@@ -10,71 +10,71 @@ import simd
 
 /// ACT/SPR animated sprite particle rendered through `EffectPrimitiveBatchCollector`.
 @MainActor
-public final class SpriteParticle {
-    public enum LoopMode: Int, Sendable, Equatable {
+final class SpriteParticle {
+    enum LoopMode: Int, Sendable, Equatable {
         case loop = 0
         case oneTime = 1
         case staticFrame = 2
         case manual = 3
     }
 
-    public var effectID: EffectID = .ef_none
-    public var actorID: EffectTargetID?
-    public var groupIndex: Int = 0
-    public var columnIndex: Int = 0
-    public var rowIndex: Int = 0
+    var effectID: EffectID = .ef_none
+    var actorID: EffectTargetID?
+    var groupIndex: Int = 0
+    var columnIndex: Int = 0
+    var rowIndex: Int = 0
 
-    public var spritePath: String = ""
-    public var actionPath: String = ""
+    var spritePath: String = ""
+    var actionPath: String = ""
 
-    public var position: SIMD3<Float> = .zero
-    public var scale: Float = 1.0
-    public var angle: Float = 0.0
+    var position: SIMD3<Float> = .zero
+    var scale: Float = 1.0
+    var angle: Float = 0.0
 
-    public var red: UInt8 = 255
-    public var green: UInt8 = 255
-    public var blue: UInt8 = 255
-    public var alpha: UInt8 = 255
+    var red: UInt8 = 255
+    var green: UInt8 = 255
+    var blue: UInt8 = 255
+    var alpha: UInt8 = 255
 
-    public var animation: Int = 0
-    public var frame: Int = 0
-    public var frameDelay: Float = 2.0
-    public var elapsedFrames: Int = 0
+    var animation: Int = 0
+    var frame: Int = 0
+    var frameDelay: Float = 2.0
+    var elapsedFrames: Int = 0
 
     /// Lifetime in seconds (`0` = infinite, `< 0` = expired).
-    public var life: Float = 0.0
-    public var loopMode: LoopMode = .loop
+    var life: Float = 0.0
+    var loopMode: LoopMode = .loop
 
-    public var flags: UInt32 = 0
-    public var renderOptions: UInt32 = 0
-    public var depthOffset: Float = 0.0
-    public var screenOffsetX: Float = 0.0
-    public var screenOffsetY: Float = 0.0
-    public var applyActorExtent: Bool = false
-    public var applyActorLift: Bool = false
+    var flags: UInt32 = 0
+    var renderOptions: UInt32 = 0
+    var depthOffset: Float = 0.0
+    var screenOffsetX: Float = 0.0
+    var screenOffsetY: Float = 0.0
+    var applyActorExtent: Bool = false
+    var applyActorLift: Bool = false
 
-    public init(position: SIMD3<Float> = .zero, renderOptions: UInt32 = 0) {
+    init(position: SIMD3<Float> = .zero, renderOptions: UInt32 = 0) {
         self.position = position
         self.renderOptions = renderOptions
     }
 
-    public var isActive: Bool {
+    var isActive: Bool {
         if life == 0 {
             return true
         }
         return life * 60.0 > Float(elapsedFrames)
     }
 
-    public func setSprite(_ path: String) {
+    func setSprite(_ path: String) {
         self.spritePath = path
     }
 
-    public func setAction(_ path: String) {
+    func setAction(_ path: String) {
         self.actionPath = path
     }
 
     /// Advances the ACT frame index according to `frameDelay` and `loopMode`.
-    public func advanceFrame(assets: EffectAssetStore?) {
+    func advanceFrame(assets: EffectAssetStore?) {
         guard loopMode != .manual else {
             return
         }
@@ -108,7 +108,7 @@ public final class SpriteParticle {
     }
 
     /// Emits billboard quads for all cells in the current ACT frame.
-    public func render(
+    func render(
         into collector: inout EffectPrimitiveBatchCollector,
         assets: EffectAssetStore?
     ) {

@@ -10,8 +10,8 @@ import RagnarokRendering
 import simd
 
 /// Orbiting billboard Servant Weapon STR array with dynamic add/shoot controls (`ef_dk_servantweapon`).
-public final class ServantWeaponNewEffect: ParticleEffect {
-    public enum ShotKind: Sendable, Equatable {
+final class ServantWeaponNewEffect: ParticleEffect {
+    enum ShotKind: Sendable, Equatable {
         case attack
         case sign
         case phantom
@@ -27,22 +27,22 @@ public final class ServantWeaponNewEffect: ParticleEffect {
     private var weapons: [WeaponSlot] = []
     private var trails: [WeaponSlot] = []
 
-    public var weaponCount: Int {
+    var weaponCount: Int {
         weapons.count
     }
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         retained = true
         weapons.removeAll()
         trails.removeAll()
     }
 
-    public override func close() {
+    override func close() {
         weapons.removeAll()
         trails.removeAll()
     }
 
-    public func addWeapon() {
+    func addWeapon() {
         guard weapons.count < 5 else {
             return
         }
@@ -59,7 +59,7 @@ public final class ServantWeaponNewEffect: ParticleEffect {
         events.append(ParticleEffectEvent(kind: .sound, frame: frame, text: "effect\\DK_SERVANTWEAPON.wav"))
     }
 
-    public func shoot(_ kind: ShotKind = .attack) {
+    func shoot(_ kind: ShotKind = .attack) {
         guard let weapon = weapons.popLast() else {
             return
         }
@@ -83,11 +83,11 @@ public final class ServantWeaponNewEffect: ParticleEffect {
         events.append(ParticleEffectEvent(kind: .sound, frame: frame, text: "effect\\DK_SERVANTWEAPON.wav"))
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for index in weapons.indices {
             weapons[index].emitter.position = orbitPosition(angleDegrees: weapons[index].orbitAngleDegrees)
             weapons[index].emitter.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
@@ -110,7 +110,7 @@ public final class ServantWeaponNewEffect: ParticleEffect {
         trails.removeAll { $0.emitter.life < 0 }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

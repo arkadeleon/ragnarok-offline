@@ -13,34 +13,34 @@ import simd
 /// Base primitive runtime owned by a `RagEffect` host, executing 60Hz state updates
 /// and emitting batched vertices through `EffectPrimitiveBatchCollector`.
 @MainActor
-public final class EffectPrimitive {
-    public typealias TickHandler = (EffectPrimitive, EffectTickContext) -> Bool
-    public typealias RenderHandler = (EffectPrimitive, inout EffectPrimitiveBatchCollector, any EffectWorldContext, EffectAssetStore?) -> Void
+final class EffectPrimitive {
+    typealias TickHandler = (EffectPrimitive, EffectTickContext) -> Bool
+    typealias RenderHandler = (EffectPrimitive, inout EffectPrimitiveBatchCollector, any EffectWorldContext, EffectAssetStore?) -> Void
 
-    public weak var master: RagEffect?
-    public var id: EffectPrimitiveID
-    public var state: EffectPrimitiveState
+    weak var master: RagEffect?
+    var id: EffectPrimitiveID
+    var state: EffectPrimitiveState
 
-    public var position: SIMD3<Float> = .zero
-    public var angle: Float = 0
-    public var previousAnimation: Int = 0
-    public var currentMotion: Int = 0
-    public var spriteFrameCount: Int = 1
+    var position: SIMD3<Float> = .zero
+    var angle: Float = 0
+    var previousAnimation: Int = 0
+    var currentMotion: Int = 0
+    var spriteFrameCount: Int = 1
 
-    public private(set) var isAlive: Bool = true
+    private(set) var isAlive: Bool = true
 
     var customTick: TickHandler?
     var customRender: RenderHandler?
     private var lastUsesMinimalEffects: Bool = false
     var isAwaitingSpriteAsset: Bool = false
 
-    public init(id: EffectPrimitiveID = .pp_2dtexture) {
+    init(id: EffectPrimitiveID = .pp_2dtexture) {
         self.id = id
         self.state = EffectPrimitiveState()
         self.state.count = id.rawValue
     }
 
-    public func initialize(master: RagEffect, id: EffectPrimitiveID, deltaPos: SIMD3<Float>) {
+    func initialize(master: RagEffect, id: EffectPrimitiveID, deltaPos: SIMD3<Float>) {
         self.master = master
         self.id = id
         self.state.count = id.rawValue
@@ -51,18 +51,18 @@ public final class EffectPrimitive {
     }
 
     /// Detaches from the owning `RagEffect` when the host retires or requests separation.
-    public func detachMaster() {
+    func detachMaster() {
         master = nil
     }
 
-    public func stop() {
+    func stop() {
         detachMaster()
         isAlive = false
     }
 
     // MARK: - 60Hz Tick & Render Dispatch
 
-    public func tick(context: EffectTickContext) {
+    func tick(context: EffectTickContext) {
         guard isAlive, master != nil else {
             isAlive = false
             return
@@ -489,7 +489,7 @@ public final class EffectPrimitive {
         }
     }
 
-    public func collectBatches(
+    func collectBatches(
         into collector: inout EffectPrimitiveBatchCollector,
         world: any EffectWorldContext,
         assets: EffectAssetStore?
@@ -831,31 +831,31 @@ public final class EffectPrimitive {
 
     // MARK: - Master Following & Animation Helpers
 
-    public func followMaster() {
+    func followMaster() {
         if let master {
             position = master.position
         }
     }
 
-    public func tickLiveSlots() {
+    func tickLiveSlots() {
         for index in 0..<state.slots.count where state.slots[index].life == 1 {
             state.slots[index].process += 1
         }
     }
 
-    public func followMasterAndTickSlots() {
+    func followMasterAndTickSlots() {
         followMaster()
         tickLiveSlots()
     }
 
     @discardableResult
-    public func followMasterAndAdvance() -> Bool {
+    func followMasterAndAdvance() -> Bool {
         followMaster()
         return animMotion()
     }
 
     @discardableResult
-    public func animMotion() -> Bool {
+    func animMotion() -> Bool {
         if isAwaitingSpriteAsset {
             return true
         }
@@ -885,7 +885,7 @@ public final class EffectPrimitive {
 
     // MARK: - Trail Segments (`InitSegment` / `ShiftSegment`)
 
-    public func initSegment() {
+    func initSegment() {
         let count = min(max(0, state.numSegment), state.records.count)
         let color = Self.packARGB(
             alpha: Int(state.alpha),
@@ -911,7 +911,7 @@ public final class EffectPrimitive {
         }
     }
 
-    public func shiftSegment() {
+    func shiftSegment() {
         let count = min(max(1, state.numSegment), state.records.count)
 
         if count > 1 {
@@ -958,7 +958,7 @@ public final class EffectPrimitive {
 
     // MARK: - Alpha & Color Processing (`ProcessAlpha` / `GetColorOverride`)
 
-    public func processAlpha() {
+    func processAlpha() {
         if state.alphaCycle != 0 {
             if !state.chPoint.isEmpty {
                 var index = state.colorCycleIndex
@@ -1039,7 +1039,7 @@ public final class EffectPrimitive {
         }
     }
 
-    public func colorOverride(red: inout UInt8, green: inout UInt8, blue: inout UInt8) {
+    func colorOverride(red: inout UInt8, green: inout UInt8, blue: inout UInt8) {
         guard let master else {
             return
         }
@@ -1056,7 +1056,7 @@ public final class EffectPrimitive {
 
     // MARK: - Orientation & Camera-Facing Helpers (`Get_Angle` / `FaceCamera` / `Tei_TowardScreen`)
 
-    public static func angle(dx: Float, dy: Float) -> Int16 {
+    static func angle(dx: Float, dy: Float) -> Int16 {
         let length = sqrtf(dx * dx + dy * dy)
         guard length > 0 else {
             return 0
@@ -1074,7 +1074,7 @@ public final class EffectPrimitive {
         return 180
     }
 
-    public func faceCamera(world: any EffectWorldContext) {
+    func faceCamera(world: any EffectWorldContext) {
         let yaw = Int(world.cameraYawDegrees)
         let pitch = Int(world.cameraPitchDegrees)
 
@@ -1082,7 +1082,7 @@ public final class EffectPrimitive {
         state.slots[1].alphaT = Int16(((360 - pitch + 90) % 360 + 360) % 360)
     }
 
-    public static func towardScreen(
+    static func towardScreen(
         _ v1: inout SIMD3<Float>,
         _ v2: inout SIMD3<Float>,
         _ v3: inout SIMD3<Float>,
@@ -1121,7 +1121,7 @@ public final class EffectPrimitive {
     // MARK: - Core Quad Submission (`RenderTeiRect` Overloads)
 
     /// Full `RenderTeiRect` overload with explicit color, blend selector, texture index, UV bounds, and depth mode.
-    public func renderTeiRect(
+    func renderTeiRect(
         into collector: inout EffectPrimitiveBatchCollector,
         assets: EffectAssetStore?,
         alpha: Int16,
@@ -1198,7 +1198,7 @@ public final class EffectPrimitive {
     }
 
     /// Palette-driven `RenderTeiRect` overload mapping `state.size` to color/blend and slicing U horizontally by `texPart / 21`.
-    public func renderTeiRect(
+    func renderTeiRect(
         into collector: inout EffectPrimitiveBatchCollector,
         assets: EffectAssetStore?,
         texPart: Int,
@@ -1276,7 +1276,7 @@ public final class EffectPrimitive {
     }
 
     /// Custom-RGB `RenderTeiRect` overload slicing V vertically by `texPart / 21`.
-    public func renderTeiRect(
+    func renderTeiRect(
         into collector: inout EffectPrimitiveBatchCollector,
         assets: EffectAssetStore?,
         texPart: Int,
@@ -1338,7 +1338,7 @@ public final class EffectPrimitive {
         )
     }
 
-    public func resolveTexture(at index: Int, assets: EffectAssetStore?) -> (any MTLTexture)? {
+    func resolveTexture(at index: Int, assets: EffectAssetStore?) -> (any MTLTexture)? {
         guard let assets, index >= 0, index < state.texturePaths.count else {
             return nil
         }

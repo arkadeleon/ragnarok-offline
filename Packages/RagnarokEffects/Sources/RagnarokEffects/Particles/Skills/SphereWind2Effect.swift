@@ -11,10 +11,10 @@ import RagnarokRendering
 import simd
 
 /// Expanding pink spherical wind ribbon burst with fade-in and fade-out.
-public final class SphereWind2Effect: ParticleEffect {
+final class SphereWind2Effect: ParticleEffect {
     private var bands: [SphereWindBand] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 200
         bands.removeAll()
         events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\EF_Blessing.wav"))
@@ -38,15 +38,15 @@ public final class SphereWind2Effect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         bands.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for index in bands.indices {
             bands[index].elapsedFrames += 1
             guard bands[index].elapsedFrames >= 0 else {
@@ -62,7 +62,7 @@ public final class SphereWind2Effect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

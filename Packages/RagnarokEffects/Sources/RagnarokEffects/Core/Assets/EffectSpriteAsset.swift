@@ -10,29 +10,29 @@ import Metal
 import RagnarokFileFormats
 import simd
 
-public final class EffectSpriteAsset: @unchecked Sendable {
-    public struct SpriteImage: @unchecked Sendable {
-        public let texture: (any MTLTexture)?
-        public let width: Int
-        public let height: Int
+final class EffectSpriteAsset: @unchecked Sendable {
+    struct SpriteImage: @unchecked Sendable {
+        let texture: (any MTLTexture)?
+        let width: Int
+        let height: Int
 
-        public init(texture: (any MTLTexture)?, width: Int, height: Int) {
+        init(texture: (any MTLTexture)?, width: Int, height: Int) {
             self.texture = texture
             self.width = width
             self.height = height
         }
     }
 
-    public struct Cell: Sendable {
-        public let offset: SIMD2<Float>
-        public let spriteIndex: Int32
-        public let spriteType: Int32
-        public let isMirrored: Bool
-        public let scale: SIMD2<Float>
-        public let rotationDegrees: Float
-        public let color: SIMD4<Float>
+    struct Cell: Sendable {
+        let offset: SIMD2<Float>
+        let spriteIndex: Int32
+        let spriteType: Int32
+        let isMirrored: Bool
+        let scale: SIMD2<Float>
+        let rotationDegrees: Float
+        let color: SIMD4<Float>
 
-        public init(
+        init(
             offset: SIMD2<Float> = .zero,
             spriteIndex: Int32 = 0,
             spriteType: Int32 = 0,
@@ -50,7 +50,7 @@ public final class EffectSpriteAsset: @unchecked Sendable {
             self.color = color
         }
 
-        public init(layer: ACT.Layer) {
+        init(layer: ACT.Layer) {
             self.offset = SIMD2<Float>(Float(layer.offset.x), Float(layer.offset.y))
             self.spriteIndex = layer.spriteIndex
             self.spriteType = layer.spriteType
@@ -66,19 +66,19 @@ public final class EffectSpriteAsset: @unchecked Sendable {
         }
     }
 
-    public struct Frame: Sendable {
-        public let cells: [Cell]
+    struct Frame: Sendable {
+        let cells: [Cell]
 
-        public init(cells: [Cell]) {
+        init(cells: [Cell]) {
             self.cells = cells
         }
     }
 
-    public let actions: [[Frame]]
-    public let indexedSprites: [SpriteImage?]
-    public let rgbaSprites: [SpriteImage?]
+    let actions: [[Frame]]
+    let indexedSprites: [SpriteImage?]
+    let rgbaSprites: [SpriteImage?]
 
-    public init(
+    init(
         actions: [[Frame]],
         indexedSprites: [SpriteImage?],
         rgbaSprites: [SpriteImage?] = []
@@ -88,7 +88,7 @@ public final class EffectSpriteAsset: @unchecked Sendable {
         self.rgbaSprites = rgbaSprites
     }
 
-    public convenience init(
+    convenience init(
         act: ACT,
         indexedSprites: [SpriteImage?],
         rgbaSprites: [SpriteImage?]
@@ -101,7 +101,7 @@ public final class EffectSpriteAsset: @unchecked Sendable {
         self.init(actions: actions, indexedSprites: indexedSprites, rgbaSprites: rgbaSprites)
     }
 
-    public func frameCount(forAction actionIndex: Int) -> Int {
+    func frameCount(forAction actionIndex: Int) -> Int {
         guard !actions.isEmpty else {
             return 0
         }
@@ -109,7 +109,7 @@ public final class EffectSpriteAsset: @unchecked Sendable {
         return actions[resolvedAction].count
     }
 
-    public func frame(actionIndex: Int, frameIndex: Int) -> Frame? {
+    func frame(actionIndex: Int, frameIndex: Int) -> Frame? {
         guard !actions.isEmpty else {
             return nil
         }
@@ -122,7 +122,7 @@ public final class EffectSpriteAsset: @unchecked Sendable {
         return frames[resolvedFrame]
     }
 
-    public func spriteImage(spriteType: Int32, spriteIndex: Int32) -> SpriteImage? {
+    func spriteImage(spriteType: Int32, spriteIndex: Int32) -> SpriteImage? {
         guard spriteIndex >= 0 else {
             return nil
         }

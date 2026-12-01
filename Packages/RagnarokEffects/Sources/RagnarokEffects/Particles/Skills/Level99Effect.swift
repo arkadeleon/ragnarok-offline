@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Base level 99 blue aura with pulsing ground sparkles and three rotating rising ribbons.
-public final class Level99Effect: ParticleEffect {
+final class Level99Effect: ParticleEffect {
     private struct SparkleState {
         let particle: Particle
         var angle: Float
@@ -27,7 +27,7 @@ public final class Level99Effect: ParticleEffect {
     private var previousRingBottom: SIMD3<Float> = .zero
     private var previousRingTop: SIMD3<Float> = .zero
 
-    public func setColor(_ red: UInt8, _ green: UInt8, _ blue: UInt8) {
+    func setColor(_ red: UInt8, _ green: UInt8, _ blue: UInt8) {
         for sparkle in sparkles {
             sparkle.particle.setColor(red, green, blue)
         }
@@ -36,7 +36,7 @@ public final class Level99Effect: ParticleEffect {
         }
     }
 
-    public func setParticleTexture(_ path: String) {
+    func setParticleTexture(_ path: String) {
         for sparkle in sparkles {
             sparkle.particle.setTexture(path)
         }
@@ -45,21 +45,21 @@ public final class Level99Effect: ParticleEffect {
         }
     }
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         addSparkles()
         addRings()
     }
 
-    public override func close() {
+    override func close() {
         sparkles.removeAll()
         rings.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let halfPi = EffectSpace.clientPi * 0.5
 
         for index in sparkles.indices {
@@ -91,7 +91,7 @@ public final class Level99Effect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

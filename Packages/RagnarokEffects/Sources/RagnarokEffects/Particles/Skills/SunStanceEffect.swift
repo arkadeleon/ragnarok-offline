@@ -10,10 +10,10 @@ import RagnarokRendering
 import simd
 
 /// Three orbiting celestial stance icons around an actor (`ef_sun_stance`, `ef_lunar_stance`, `ef_star_stance`, `ef_universe_stance`).
-public final class SunStanceEffect: ParticleEffect {
+final class SunStanceEffect: ParticleEffect {
     private var particles: [Particle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         particles.removeAll()
 
         for index in 0..<3 {
@@ -49,15 +49,15 @@ public final class SunStanceEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         particles.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let pitchRadians = context.world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
         let rotX = EffectSpace.rotationX(radians: pitchRadians)
 
@@ -75,7 +75,7 @@ public final class SunStanceEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

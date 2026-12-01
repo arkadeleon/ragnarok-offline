@@ -10,11 +10,11 @@ import RagnarokRendering
 import simd
 
 /// Retained forge field alternating between a looping idle aura and a 1-second blast pair (`ef_blast_forge`).
-public final class BlastForgeEffect: ParticleEffect {
+final class BlastForgeEffect: ParticleEffect {
     private var loopEmitters: [STRParticle] = []
     private var blastEmitters: [STRParticle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         retained = true
         loopEmitters.removeAll()
         blastEmitters.removeAll()
@@ -33,16 +33,16 @@ public final class BlastForgeEffect: ParticleEffect {
         spawnBlastPair()
     }
 
-    public override func close() {
+    override func close() {
         loopEmitters.removeAll()
         blastEmitters.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         if frame > 0 && frame % 60 == 0 {
             spawnBlastPair()
         }
@@ -66,7 +66,7 @@ public final class BlastForgeEffect: ParticleEffect {
         blastEmitters.removeAll { $0.life < 0 }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

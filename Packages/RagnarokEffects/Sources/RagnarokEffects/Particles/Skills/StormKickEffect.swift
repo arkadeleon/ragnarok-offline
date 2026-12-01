@@ -11,11 +11,11 @@ import RagnarokRendering
 import simd
 
 /// Stacked rotating whirlwind quads and dual-layer cloud ribbons (`ef_stormkick`, `ef_stormkick8`).
-public final class StormKickEffect: ParticleEffect {
+final class StormKickEffect: ParticleEffect {
     private var stormParticles: [Particle] = []
     private var rings: [RotatingCloudRing] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         stormParticles.removeAll()
         rings.removeAll()
 
@@ -86,16 +86,16 @@ public final class StormKickEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         stormParticles.removeAll()
         rings.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let fadeOut = frame > max(0, effectLifetime - 25)
 
         for particle in stormParticles {
@@ -117,7 +117,7 @@ public final class StormKickEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

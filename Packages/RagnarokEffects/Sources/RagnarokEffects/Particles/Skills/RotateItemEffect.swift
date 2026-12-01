@@ -11,10 +11,10 @@ import RagnarokRendering
 import simd
 
 /// Orbiting kunai item trail (`ef_rotate_huumaranka`).
-public final class RotateItemEffect: ParticleEffect {
+final class RotateItemEffect: ParticleEffect {
     private var particles: [Particle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         particles.removeAll()
         let texturePath = K2L("유저인터페이스\\item\\쿠나이_독.bmp")
 
@@ -33,15 +33,15 @@ public final class RotateItemEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         particles.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard frame >= 5, !particles.isEmpty else {
             return
         }
@@ -76,7 +76,7 @@ public final class RotateItemEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

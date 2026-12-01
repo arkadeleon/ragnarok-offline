@@ -10,23 +10,23 @@ import RagnarokRendering
 import simd
 
 /// Ground-conforming alternating left/right textured footprint trail (`ef_unk_2411`).
-public final class FootprintEffect: ParticleEffect {
+final class FootprintEffect: ParticleEffect {
     private struct FootprintState {
         let particle: Particle
         var alphaValue: Float
         let fadePerTick: Float
     }
 
-    public var leftTexturePath: String = ""
-    public var rightTexturePath: String = ""
-    public var stepDistance: Double = 50.0
+    var leftTexturePath: String = ""
+    var rightTexturePath: String = ""
+    var stepDistance: Double = 50.0
 
     private var footprints: [FootprintState] = []
     private var leftFoot: Bool = true
     private var lastPosition: SIMD3<Float> = .zero
     private var lastGroundHeight: Float = -1000.0
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         if scaleParameter == 0 {
             scaleParameter = 5.0
         }
@@ -40,15 +40,15 @@ public final class FootprintEffect: ParticleEffect {
         lastGroundHeight = 0.0
     }
 
-    public override func close() {
+    override func close() {
         footprints.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let delta = position - lastPosition
         let distanceSquared = Double(simd_length_squared(delta))
         if distanceSquared > stepDistance {
@@ -73,7 +73,7 @@ public final class FootprintEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

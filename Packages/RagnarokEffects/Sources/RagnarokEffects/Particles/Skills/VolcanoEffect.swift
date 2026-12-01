@@ -11,7 +11,7 @@ import RagnarokRendering
 import simd
 
 /// Expanding four-ring elemental ground vortex (`ef_volcano`, `ef_deluge`, `ef_violentgale`, `ef_landprotector`, `ef_ganbantein`, `ef_gumgang2`..`9`).
-public final class VolcanoEffect: ParticleEffect {
+final class VolcanoEffect: ParticleEffect {
     private struct RingSegmentState {
         let particle: Particle
         var spin: Float
@@ -24,7 +24,7 @@ public final class VolcanoEffect: ParticleEffect {
     private var lastInner: SIMD3<Float> = .zero
     private var lastOuter: SIMD3<Float> = .zero
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         switch effectID {
         case .ef_ganbantein, .ef_volcano, .ef_deluge, .ef_violentgale, .ef_landprotector,
              .ef_gumgang2, .ef_gumgang3, .ef_gumgang4, .ef_gumgang5, .ef_gumgang6,
@@ -35,15 +35,15 @@ public final class VolcanoEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         rings.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         rings.contains { $0.alphaValue > 0 }
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let (fadeIn, fadeOut) = fadeRates(for: effectID)
         let scaleStep: Float = effectID == .ef_gumgang2 ? 0.1 : 0.3
         let minTilt = effectID == .ef_gumgang2 ? 30 : 40
@@ -101,7 +101,7 @@ public final class VolcanoEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

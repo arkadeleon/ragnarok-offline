@@ -10,10 +10,10 @@ import RagnarokRendering
 import simd
 
 /// Twinkling orbiting star sprites around an actor.
-public final class StarEffect: ParticleEffect {
+final class StarEffect: ParticleEffect {
     private var stars: [Particle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         stars.removeAll()
         for index in 0..<8 {
             let star = Particle(position: position)
@@ -25,15 +25,15 @@ public final class StarEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         stars.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let pitchRadians = context.world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
         let rotX = EffectSpace.rotationX(radians: pitchRadians)
         for star in stars {
@@ -49,7 +49,7 @@ public final class StarEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

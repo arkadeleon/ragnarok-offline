@@ -11,10 +11,10 @@ import RagnarokRendering
 import simd
 
 /// Expanding fiery shockwave ring and central blast.
-public final class MagnumBreakEffect: ParticleEffect {
+final class MagnumBreakEffect: ParticleEffect {
     private var particles: [Particle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 30
         particles.removeAll()
 
@@ -31,15 +31,15 @@ public final class MagnumBreakEffect: ParticleEffect {
         particles.append(blast)
     }
 
-    public override func close() {
+    override func close() {
         particles.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let rotX = EffectSpace.rotationX(radians: EffectSpace.clientPi * 0.5)
         for (index, particle) in particles.enumerated() {
             particle.position = position
@@ -50,7 +50,7 @@ public final class MagnumBreakEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

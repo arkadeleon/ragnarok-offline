@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Rotating magic circle ground zone with pulsing petals and spiraling ribbons.
-public final class MapMagicZoneEffect: ParticleEffect {
+final class MapMagicZoneEffect: ParticleEffect {
     private struct ZoneParticle {
         let particle: Particle
         var angle: Float = 0
@@ -24,7 +24,7 @@ public final class MapMagicZoneEffect: ParticleEffect {
     private var ribbon: [ZoneParticle] = []
     private var previousPoints: (SIMD3<Float>, SIMD3<Float>) = (.zero, .zero)
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         spinners.removeAll()
         petals.removeAll()
         ribbon.removeAll()
@@ -36,17 +36,17 @@ public final class MapMagicZoneEffect: ParticleEffect {
         addRibbon()
     }
 
-    public override func close() {
+    override func close() {
         spinners.removeAll()
         petals.removeAll()
         ribbon.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let translation = ParticleMath.makeTranslationMatrix(position)
 
         for index in spinners.indices {
@@ -71,7 +71,7 @@ public final class MapMagicZoneEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

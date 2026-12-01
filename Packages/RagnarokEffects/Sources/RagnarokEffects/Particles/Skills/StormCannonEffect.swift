@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Traveling dual-layer STR storm cannon blast that fades out after passing its destination (`ef_storm_cannon`).
-public final class StormCannonEffect: ParticleEffect {
+final class StormCannonEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
     private var moveDirection: SIMD3<Float> = .zero
     private var originPosition: SIMD3<Float> = .zero
@@ -18,7 +18,7 @@ public final class StormCannonEffect: ParticleEffect {
     private var alphaValue: Int = 255
     private let speed: Float = 1.7
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         let bottom = STRParticle(position: position)
         bottom.load("stormcannon\\stormcannon_bottom\\stormcannon_bottom.str")
         bottom.isLooping = true
@@ -40,15 +40,15 @@ public final class StormCannonEffect: ParticleEffect {
         events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\AG_STORM_CANNON.wav"))
     }
 
-    public override func close() {
+    override func close() {
         emitters.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         alphaValue > 0
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         position += moveDirection * speed
 
         let travelled = simd_distance(position, originPosition)
@@ -64,7 +64,7 @@ public final class StormCannonEffect: ParticleEffect {
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

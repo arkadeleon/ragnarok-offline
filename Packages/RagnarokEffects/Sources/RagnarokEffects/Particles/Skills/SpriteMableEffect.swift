@@ -11,7 +11,7 @@ import RagnarokRendering
 import simd
 
 /// Three bobbing and orbiting Doram sprite marbles (`ef_spritemable`).
-public final class SpriteMableEffect: ParticleEffect {
+final class SpriteMableEffect: ParticleEffect {
     private struct Marble {
         let particle: SpriteParticle
         var yaw: Float
@@ -20,7 +20,7 @@ public final class SpriteMableEffect: ParticleEffect {
 
     private var marbles: [Marble] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 9999
         marbles.removeAll()
 
@@ -45,15 +45,15 @@ public final class SpriteMableEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         marbles.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let cameraYaw = context.world.cameraYawDegrees
         for index in marbles.indices {
             marbles[index].yaw += 0.02
@@ -78,7 +78,7 @@ public final class SpriteMableEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

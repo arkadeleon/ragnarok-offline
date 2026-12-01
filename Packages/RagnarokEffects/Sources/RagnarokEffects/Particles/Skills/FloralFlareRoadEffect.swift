@@ -10,11 +10,11 @@ import RagnarokRendering
 import simd
 
 /// Ground floral base paired with 15 staggered flare bursts (`ef_floral_flare_road`).
-public final class FloralFlareRoadEffect: ParticleEffect {
+final class FloralFlareRoadEffect: ParticleEffect {
     private var baseEmitter: STRParticle?
     private var flareEmitters: [STRParticle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         flareEmitters.removeAll()
 
         let base = STRParticle(position: position)
@@ -45,16 +45,16 @@ public final class FloralFlareRoadEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         baseEmitter = nil
         flareEmitters.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         baseEmitter?.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
         for emitter in flareEmitters {
             emitter.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
@@ -62,7 +62,7 @@ public final class FloralFlareRoadEffect: ParticleEffect {
         flareEmitters.removeAll { $0.life < 0 }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

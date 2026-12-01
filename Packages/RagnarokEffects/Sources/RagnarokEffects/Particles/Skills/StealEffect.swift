@@ -11,7 +11,7 @@ import RagnarokRendering
 import simd
 
 /// Gravity-bouncing steal sparkle sprites.
-public final class StealEffect: ParticleEffect {
+final class StealEffect: ParticleEffect {
     private struct Spark {
         let particle: SpriteParticle
         var velocity: SIMD3<Float>
@@ -19,7 +19,7 @@ public final class StealEffect: ParticleEffect {
 
     private var sparks: [Spark] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 50
         sparks.removeAll()
 
@@ -39,15 +39,15 @@ public final class StealEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         sparks.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for index in sparks.indices {
             sparks[index].velocity.y += 0.08
             sparks[index].particle.position += sparks[index].velocity
@@ -57,7 +57,7 @@ public final class StealEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

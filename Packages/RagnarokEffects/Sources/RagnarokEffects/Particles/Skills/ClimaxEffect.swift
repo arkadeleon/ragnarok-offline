@@ -10,10 +10,10 @@ import RagnarokRendering
 import simd
 
 /// Looping Climax aura paired with a level-specific bottom STR (`ef_climax`).
-public final class ClimaxEffect: ParticleEffect {
+final class ClimaxEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         retained = true
         emitters.removeAll()
 
@@ -34,15 +34,15 @@ public final class ClimaxEffect: ParticleEffect {
         events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\AG_CLIMAX.wav"))
     }
 
-    public override func close() {
+    override func close() {
         emitters.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let viewOffset = ParticleMath.viewOffsetToEffectOffset(
             SIMD3<Float>(0, -10.0, 0),
             cameraYawDegrees: context.world.cameraYawDegrees,
@@ -56,7 +56,7 @@ public final class ClimaxEffect: ParticleEffect {
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

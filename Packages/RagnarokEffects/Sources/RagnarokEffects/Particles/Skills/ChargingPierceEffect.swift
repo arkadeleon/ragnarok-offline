@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Up to 10 floating charge orbs displayed above the caster (`ef_new_chargingpierce`).
-public final class ChargingPierceEffect: ParticleEffect {
+final class ChargingPierceEffect: ParticleEffect {
     private static let slotOffsets: [SIMD3<Float>] = [
         SIMD3<Float>(-5.0, -2.5, 0.0),
         SIMD3<Float>(-2.5, -2.5, 0.0),
@@ -27,13 +27,13 @@ public final class ChargingPierceEffect: ParticleEffect {
     private var sparks: [Particle?] = Array(repeating: nil, count: 10)
     private var emitters: [STRParticle?] = Array(repeating: nil, count: 10)
 
-    public var activeCount: Int {
+    var activeCount: Int {
         (0..<10).reduce(0) { count, index in
             count + ((sparks[index] != nil || emitters[index] != nil) ? 1 : 0)
         }
     }
 
-    public func setCount(_ count: Int) {
+    func setCount(_ count: Int) {
         guard count >= 0, count <= 10 else {
             return
         }
@@ -51,7 +51,7 @@ public final class ChargingPierceEffect: ParticleEffect {
         }
     }
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         retained = true
         sparks = Array(repeating: nil, count: 10)
         emitters = Array(repeating: nil, count: 10)
@@ -60,16 +60,16 @@ public final class ChargingPierceEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         sparks = Array(repeating: nil, count: 10)
         emitters = Array(repeating: nil, count: 10)
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let yaw = context.world.cameraYawDegrees
         let pitch = context.world.cameraPitchDegrees
         let yawRadians = yaw / 180.0 * EffectSpace.clientPi
@@ -116,7 +116,7 @@ public final class ChargingPierceEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,
@@ -138,7 +138,7 @@ public final class ChargingPierceEffect: ParticleEffect {
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

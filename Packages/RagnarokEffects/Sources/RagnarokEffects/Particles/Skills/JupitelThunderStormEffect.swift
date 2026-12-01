@@ -10,14 +10,14 @@ import RagnarokRendering
 import simd
 
 /// Projectile lightning orb followed by a staggered multi-quadrant thunderbolt storm (`ef_hn_jupitel_thunder_storm`).
-public final class JupitelThunderStormEffect: ParticleEffect {
+final class JupitelThunderStormEffect: ParticleEffect {
     private var ball: STRParticle?
     private var bolts: [STRParticle] = []
     private var startPosition: SIMD3<Float> = .zero
     private var destinationPosition: SIMD3<Float> = .zero
     private let travelDuration: Int = 10
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         startPosition = position
         destinationPosition = sourcePosition
         bolts.removeAll()
@@ -75,16 +75,16 @@ public final class JupitelThunderStormEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         ball = nil
         bolts.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         ball != nil || !bolts.isEmpty
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         if let ball {
             let progress = min(1.0, Float(frame) / Float(travelDuration))
             ball.position = simd_mix(startPosition, destinationPosition, SIMD3<Float>(repeating: progress))
@@ -106,7 +106,7 @@ public final class JupitelThunderStormEffect: ParticleEffect {
         bolts.removeAll { $0.life < 0 }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

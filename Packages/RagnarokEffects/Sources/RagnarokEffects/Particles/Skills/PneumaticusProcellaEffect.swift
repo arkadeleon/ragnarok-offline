@@ -10,11 +10,11 @@ import RagnarokRendering
 import simd
 
 /// Looping target ring paired with 40 staggered Cardinal storm strikes (`ef_pneumaticus_procella`).
-public final class PneumaticusProcellaEffect: ParticleEffect {
+final class PneumaticusProcellaEffect: ParticleEffect {
     private var targetEmitter: STRParticle?
     private var strikeEmitters: [STRParticle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         strikeEmitters.removeAll()
 
         let baseScale: Float
@@ -57,16 +57,16 @@ public final class PneumaticusProcellaEffect: ParticleEffect {
         events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\CD_PNEUMATICUS_PROCELLA.wav"))
     }
 
-    public override func close() {
+    override func close() {
         targetEmitter = nil
         strikeEmitters.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         targetEmitter?.position = position
         targetEmitter?.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
 
@@ -77,7 +77,7 @@ public final class PneumaticusProcellaEffect: ParticleEffect {
         strikeEmitters.removeAll { $0.life < 0 }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

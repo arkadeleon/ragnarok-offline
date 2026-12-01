@@ -10,32 +10,32 @@ import RagnarokRendering
 import simd
 
 /// Three-phase red/blue Curse of Cube STR controller (`ef_npc_curse_of_red_cube`, `ef_npc_curse_of_blue_cube`).
-public final class CurseOfCubeEffect: ParticleEffect {
+final class CurseOfCubeEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
     private var spawnPhase: Int = 0
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         retained = true
         emitters.removeAll()
         spawnStart()
         spawnPhase = emitters.isEmpty ? 0 : 1
     }
 
-    public override func close() {
+    override func close() {
         emitters.removeAll()
     }
 
-    public func restartWithShock() {
+    func restartWithShock() {
         emitters.removeAll()
         spawnShock()
         spawnPhase = 3
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists && !emitters.isEmpty
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let viewOffset = ParticleMath.viewOffsetToEffectOffset(
             SIMD3<Float>(0.0, -10.0, 0.0),
             cameraYawDegrees: context.world.cameraYawDegrees,
@@ -57,7 +57,7 @@ public final class CurseOfCubeEffect: ParticleEffect {
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

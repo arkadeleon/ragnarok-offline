@@ -10,11 +10,11 @@ import RagnarokRendering
 import simd
 
 /// Falling feather STR dash effect (`ef_fallen_angel`).
-public final class FallenAngelEffect: ParticleEffect {
+final class FallenAngelEffect: ParticleEffect {
     private var emitter: STRParticle?
     private var startPosition: SIMD3<Float> = .zero
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         startPosition = position
         let particle = STRParticle(position: position)
         particle.load("RL_fallen_angel\\Penne.str")
@@ -22,18 +22,18 @@ public final class FallenAngelEffect: ParticleEffect {
         emitter = particle
     }
 
-    public override func close() {
+    override func close() {
         emitter = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         guard let emitter else {
             return false
         }
         return emitter.life >= 0
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard let emitter else {
             return
         }
@@ -48,7 +48,7 @@ public final class FallenAngelEffect: ParticleEffect {
         emitter.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

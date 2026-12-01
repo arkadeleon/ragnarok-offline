@@ -20,15 +20,15 @@ struct EffectPrimitiveDepthStencilKey: Hashable, Sendable {
 
 public final class EffectPrimitiveBatchRenderer {
     public struct RenderPayload {
-        public let mode: EffectPrimitiveRenderMode
-        public let texture: (any MTLTexture)?
-        public let renderState: EffectPrimitiveRenderState
-        public let worldCenter: SIMD3<Float>
-        public let fog: Fog
-        public let modelMatrix: simd_float4x4
-        public var vertices: [EffectPrimitiveVertex]
+        let mode: EffectPrimitiveRenderMode
+        let texture: (any MTLTexture)?
+        let renderState: EffectPrimitiveRenderState
+        let worldCenter: SIMD3<Float>
+        let fog: Fog
+        let modelMatrix: simd_float4x4
+        var vertices: [EffectPrimitiveVertex]
 
-        public init(
+        init(
             mode: EffectPrimitiveRenderMode,
             texture: (any MTLTexture)?,
             renderState: EffectPrimitiveRenderState,

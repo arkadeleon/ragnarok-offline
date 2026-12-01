@@ -11,7 +11,7 @@ import RagnarokRendering
 import simd
 
 /// Expanding jagged 3-sided lightning bolt arcs radiating around a point.
-public final class ElectricEffect: ParticleEffect {
+final class ElectricEffect: ParticleEffect {
     private struct BoltArc {
         var baseAngleDegrees: Float
         var elevationDegrees: Float
@@ -23,21 +23,21 @@ public final class ElectricEffect: ParticleEffect {
 
     private var arcs: [BoltArc] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 300
         arcs.removeAll()
         events.append(ParticleEffectEvent(kind: .sound, frame: 25, text: K2L("effect\\T_전기.wav")))
     }
 
-    public override func close() {
+    override func close() {
         arcs.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         if frame >= 20 && frame < 24 {
             for _ in 0..<2 {
                 for branch in 0..<4 {
@@ -68,7 +68,7 @@ public final class ElectricEffect: ParticleEffect {
         arcs.removeAll { $0.alpha <= 0 && $0.elapsedFrames > 25 }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

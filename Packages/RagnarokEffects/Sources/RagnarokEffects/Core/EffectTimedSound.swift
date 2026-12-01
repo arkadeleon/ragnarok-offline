@@ -8,19 +8,19 @@
 import Foundation
 import simd
 
-public struct EffectTimedSound: Sendable, Equatable {
-    public let tick: Int
-    public let names: [String]
-    public let chanceDenominator: Int
+struct EffectTimedSound: Sendable, Equatable {
+    let tick: Int
+    let names: [String]
+    let chanceDenominator: Int
 
-    public init(tick: Int, names: [String], chanceDenominator: Int = 1) {
+    init(tick: Int, names: [String], chanceDenominator: Int = 1) {
         self.tick = tick
         self.names = names
         self.chanceDenominator = chanceDenominator
     }
 
     @MainActor
-    public func playIfMatching(
+    func playIfMatching(
         tick currentTick: Int,
         atWorldPosition worldPosition: SIMD3<Float>?,
         world: any EffectWorldContext

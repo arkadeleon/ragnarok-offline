@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Swirling multi-ring ribbon wind effect configurable by map effect scripts.
-public final class WindEffect: ParticleEffect {
+final class WindEffect: ParticleEffect {
     private enum FadeState {
         case fadeIn
         case fadeOut
@@ -23,42 +23,42 @@ public final class WindEffect: ParticleEffect {
         var fadeState: FadeState
     }
 
-    public var ringCount: UInt16 = 4
-    public var maxAlpha: UInt8 = 200
-    public var red: UInt8 = 255
-    public var green: UInt8 = 100
-    public var blue: UInt8 = 100
-    public var particleScale: Float = 12.0
-    public var width: Float = 0.5
-    public var height: Float = 50.0
-    public var angleSpeed: Float = 5.0
-    public var arcLength: UInt16 = 200
-    public var rotation: SIMD3<Float> = .zero
-    public var sourceBlend: Int32 = EffectBlendFactor.sourceAlpha.rawValue
-    public var destinationBlend: Int32 = EffectBlendFactor.one.rawValue
-    public var texturePath: String = "effect\\cloud11.tga"
+    var ringCount: UInt16 = 4
+    var maxAlpha: UInt8 = 200
+    var red: UInt8 = 255
+    var green: UInt8 = 100
+    var blue: UInt8 = 100
+    var particleScale: Float = 12.0
+    var width: Float = 0.5
+    var height: Float = 50.0
+    var angleSpeed: Float = 5.0
+    var arcLength: UInt16 = 200
+    var rotation: SIMD3<Float> = .zero
+    var sourceBlend: Int32 = EffectBlendFactor.sourceAlpha.rawValue
+    var destinationBlend: Int32 = EffectBlendFactor.one.rawValue
+    var texturePath: String = "effect\\cloud11.tga"
 
     private var segments: [RibbonSegment] = []
     private var lastPoints: (SIMD3<Float>, SIMD3<Float>) = (.zero, .zero)
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         initializeSegments()
     }
 
-    public override func close() {
+    override func close() {
         segments.removeAll()
     }
 
-    public override func resetParticles() {
+    override func resetParticles() {
         close()
         initializeSegments()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let rotX = EffectSpace.rotationX(radians: rotation.x / 180.0 * EffectSpace.clientPi)
         let rotZ = EffectSpace.rotationZ(radians: rotation.z / 180.0 * EffectSpace.clientPi)
         let translate = ParticleMath.makeTranslationMatrix(position)
@@ -111,7 +111,7 @@ public final class WindEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

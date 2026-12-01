@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Expanding textured sphere burst and ground shockwave ring (`ef_novaexplosing`, `ef_star_emperor`).
-public final class StarEmperorEffect: ParticleEffect {
+final class StarEmperorEffect: ParticleEffect {
     private struct SphereCell {
         let particle: Particle
         let u0: Float
@@ -22,7 +22,7 @@ public final class StarEmperorEffect: ParticleEffect {
     private var sphereCells: [SphereCell] = []
     private var rings: [Particle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = (effectID == .ef_star_emperor) ? 60 : 30
         sphereCells.removeAll()
         rings.removeAll()
@@ -36,16 +36,16 @@ public final class StarEmperorEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         sphereCells.removeAll()
         rings.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for cell in sphereCells {
             let particle = cell.particle
             let elapsed = particle.elapsedFrames
@@ -119,7 +119,7 @@ public final class StarEmperorEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

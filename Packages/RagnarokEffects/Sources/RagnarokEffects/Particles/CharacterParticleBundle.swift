@@ -10,34 +10,34 @@ import RagnarokRendering
 import simd
 
 /// Base effect managing a dynamic bundle of `STRParticle` instances attached to an actor.
-open class CharacterParticleBundle: ParticleEffect {
-    public var elapsedFrames: Int = 0
-    public var particles: [STRParticle] = []
+class CharacterParticleBundle: ParticleEffect {
+    var elapsedFrames: Int = 0
+    var particles: [STRParticle] = []
 
-    open func onInit(context: EffectTickContext) {
+    func onInit(context: EffectTickContext) {
     }
 
-    open func emitParticles(context: EffectTickContext) {
+    func emitParticles(context: EffectTickContext) {
     }
 
-    open func updateParticlePosition(_ particle: STRParticle, world: any EffectWorldContext) {
+    func updateParticlePosition(_ particle: STRParticle, world: any EffectWorldContext) {
         particle.position = position + particle.offset
     }
 
-    open func processParticle(_ particle: STRParticle, context: EffectTickContext) {
+    func processParticle(_ particle: STRParticle, context: EffectTickContext) {
         particle.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
     }
 
-    open override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         elapsedFrames = 0
         onInit(context: context)
     }
 
-    open override func close() {
+    override func close() {
         particles.removeAll()
     }
 
-    open override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         emitParticles(context: context)
         particles.removeAll { $0.life < 0 }
 
@@ -48,7 +48,7 @@ open class CharacterParticleBundle: ParticleEffect {
         elapsedFrames += 1
     }
 
-    open override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

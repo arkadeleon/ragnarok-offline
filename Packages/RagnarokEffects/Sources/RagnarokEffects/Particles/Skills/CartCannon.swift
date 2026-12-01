@@ -10,8 +10,8 @@ import RagnarokRendering
 import simd
 
 /// Linear fast-traveling STR shell (`ef_new_cart_cannon`).
-public final class CartCannon: ParticleEffect {
-    public var delayMilliseconds: Int = 0
+final class CartCannon: ParticleEffect {
+    var delayMilliseconds: Int = 0
 
     private var particle: STRParticle?
     private var currentPosition: SIMD3<Float> = .zero
@@ -20,7 +20,7 @@ public final class CartCannon: ParticleEffect {
     private var speed: Float = 1.0
     private var currentStep: Int = 0
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         currentPosition = position
         let strPath = context.usesMinimalEffects
             ? "mineffect\\new_cart_cannon\\new_cart_cannon\\new_cart_cannon.str"
@@ -66,15 +66,15 @@ public final class CartCannon: ParticleEffect {
         emitter.transform.angle = yaw
     }
 
-    public override func close() {
+    override func close() {
         particle = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         Float(currentStep) <= 10.0 / speed
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         if delayMilliseconds > 0 {
             delayMilliseconds -= 16
             return
@@ -90,7 +90,7 @@ public final class CartCannon: ParticleEffect {
         currentStep += 1
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

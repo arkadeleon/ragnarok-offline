@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Five-slot floating Dragon Knight Servant Weapon STR array (`ef_servantweapon`).
-public final class ServantWeaponEffect: ParticleEffect {
+final class ServantWeaponEffect: ParticleEffect {
     private let offsets: [SIMD3<Float>] = [
         SIMD3<Float>(-7.0, -2.0, 0.0),
         SIMD3<Float>(-10.0, -12.0, 0.0),
@@ -23,7 +23,7 @@ public final class ServantWeaponEffect: ParticleEffect {
     private var castEmitters: [STRParticle?] = Array(repeating: nil, count: 5)
     private var shotEmitters: [STRParticle?] = Array(repeating: nil, count: 5)
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         retained = true
         idleEmitters = Array(repeating: nil, count: 5)
         castEmitters = Array(repeating: nil, count: 5)
@@ -37,13 +37,13 @@ public final class ServantWeaponEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         idleEmitters = Array(repeating: nil, count: 5)
         castEmitters = Array(repeating: nil, count: 5)
         shotEmitters = Array(repeating: nil, count: 5)
     }
 
-    public func setShoot(column: Int) {
+    func setShoot(column: Int) {
         guard (0..<5).contains(column) else {
             return
         }
@@ -53,7 +53,7 @@ public final class ServantWeaponEffect: ParticleEffect {
         shotEmitters[column] = emitter
     }
 
-    public func setPhantomShot(column: Int) {
+    func setPhantomShot(column: Int) {
         guard (0..<5).contains(column) else {
             return
         }
@@ -63,7 +63,7 @@ public final class ServantWeaponEffect: ParticleEffect {
         shotEmitters[column] = emitter
     }
 
-    public func setSignShot(column: Int) {
+    func setSignShot(column: Int) {
         guard (0..<5).contains(column) else {
             return
         }
@@ -73,11 +73,11 @@ public final class ServantWeaponEffect: ParticleEffect {
         shotEmitters[column] = emitter
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for column in 0..<5 {
             let worldOffset = ParticleMath.viewOffsetToEffectOffset(
                 offsets[column],
@@ -116,7 +116,7 @@ public final class ServantWeaponEffect: ParticleEffect {
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

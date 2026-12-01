@@ -10,10 +10,10 @@ import RagnarokRendering
 import simd
 
 /// Rotating 21-segment tapered cast cylinder (`ef_unk_2077`).
-public final class CylinderEffect: ParticleEffect {
+final class CylinderEffect: ParticleEffect {
     private var segments: [Particle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         segments.removeAll()
         for col in 0..<21 {
             let particle = Particle(position: position)
@@ -33,15 +33,15 @@ public final class CylinderEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         segments.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let pitchRadians = Float(70.0) / 180.0 * EffectSpace.clientPi
         let stepAngle: Float = 0.29919925
 
@@ -71,7 +71,7 @@ public final class CylinderEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

@@ -11,11 +11,11 @@ import RagnarokRendering
 import simd
 
 /// Combined rotating storm-quad backdrop and multi-layer cloud ribbons.
-public final class RotateBgEffect: ParticleEffect {
+final class RotateBgEffect: ParticleEffect {
     private var stormParticles: [Particle] = []
     private var rings: [RotatingCloudRing] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         stormParticles.removeAll()
         rings.removeAll()
 
@@ -54,16 +54,16 @@ public final class RotateBgEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         stormParticles.removeAll()
         rings.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for particle in stormParticles {
             particle.position = position
             particle.angleY = Float((Int(particle.angleY) + 5) % 360)
@@ -86,7 +86,7 @@ public final class RotateBgEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

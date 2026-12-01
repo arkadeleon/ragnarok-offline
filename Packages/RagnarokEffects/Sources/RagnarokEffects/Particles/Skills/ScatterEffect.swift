@@ -11,7 +11,7 @@ import RagnarokRendering
 import simd
 
 /// Drifting cherry-blossom petal scatter burst (`ef_ko_huumaranka`).
-public final class ScatterEffect: ParticleEffect {
+final class ScatterEffect: ParticleEffect {
     private struct Petal {
         let particle: SpriteParticle
         let phaseDegrees: Int
@@ -20,7 +20,7 @@ public final class ScatterEffect: ParticleEffect {
 
     private var petals: [Petal] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 300
         petals.removeAll()
 
@@ -42,15 +42,15 @@ public final class ScatterEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         petals.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for index in petals.indices {
             let particle = petals[index].particle
             particle.elapsedFrames += 1
@@ -73,7 +73,7 @@ public final class ScatterEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

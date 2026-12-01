@@ -10,18 +10,18 @@ import RagnarokRendering
 import simd
 
 /// Timed audio or camera shake event fired on a specific frame of a `ParticleEffect`.
-public struct ParticleEffectEvent: Sendable, Equatable {
-    public enum Kind: Sendable, Equatable {
+struct ParticleEffectEvent: Sendable, Equatable {
+    enum Kind: Sendable, Equatable {
         case sound
         case quake
     }
 
-    public var kind: Kind
-    public var frame: Int
-    public var argument: Float
-    public var text: String
+    var kind: Kind
+    var frame: Int
+    var argument: Float
+    var text: String
 
-    public init(kind: Kind, frame: Int, argument: Float = 0, text: String = "") {
+    init(kind: Kind, frame: Int, argument: Float = 0, text: String = "") {
         self.kind = kind
         self.frame = frame
         self.argument = argument
@@ -30,49 +30,49 @@ public struct ParticleEffectEvent: Sendable, Equatable {
 }
 
 /// Base class for particle-driven effects supporting quad particles, sprite particles, and STR particles.
-open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
-    public let id: UUID
-    public let effectID: EffectID
-    public let ownerObjectID: EffectTargetID?
-    public let targetObjectID: EffectTargetID?
-    public let sourceObjectID: EffectTargetID?
-    public let attachmentKey: EffectAttachmentKey
-    public let spawnRequest: EffectSpawnRequest
+class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
+    let id: UUID
+    let effectID: EffectID
+    let ownerObjectID: EffectTargetID?
+    let targetObjectID: EffectTargetID?
+    let sourceObjectID: EffectTargetID?
+    let attachmentKey: EffectAttachmentKey
+    let spawnRequest: EffectSpawnRequest
 
     /// Effect-space position (`1 GAT cell = 5.0`, Y-down, Z-inverted).
-    public var position: SIMD3<Float>
+    var position: SIMD3<Float>
 
     /// Effect-space source position synced from `sourceObjectID` or `spawnRequest.sourceWorldPosition`.
-    public var sourcePosition: SIMD3<Float>
+    var sourcePosition: SIMD3<Float>
 
     /// Effect-space direction vector.
-    public var direction: SIMD3<Float>
+    var direction: SIMD3<Float>
 
-    public var frame: Int = 0
-    public var effectLifetime: Int = 60
-    public var effectArgument: Int = 1
-    public var effectLevel: Int = -1
-    public var range: Float = 130
-    public var outsideRange: Bool = false
-    public var retained: Bool = false
-    public var emissionStopped: Bool = false
-    public var forceRender: Bool = false
-    public var headAttached: Bool = false
-    public var areaSize: Float = 0
-    public var scaleParameter: Float = 0
-    public var baseAngle: Double = 0
-    public var rotationParameter: Float = 0
-    public var baseAlpha: Double = 0
-    public var fadeAlpha: Double = 0
-    public var heights: [Float] = Array(repeating: 0, count: 21)
-    public var events: [ParticleEffectEvent] = []
+    var frame: Int = 0
+    var effectLifetime: Int = 60
+    var effectArgument: Int = 1
+    var effectLevel: Int = -1
+    var range: Float = 130
+    var outsideRange: Bool = false
+    var retained: Bool = false
+    var emissionStopped: Bool = false
+    var forceRender: Bool = false
+    var headAttached: Bool = false
+    var areaSize: Float = 0
+    var scaleParameter: Float = 0
+    var baseAngle: Double = 0
+    var rotationParameter: Float = 0
+    var baseAlpha: Double = 0
+    var fadeAlpha: Double = 0
+    var heights: [Float] = Array(repeating: 0, count: 21)
+    var events: [ParticleEffectEvent] = []
 
     private var hasOpened: Bool = false
     private var isStopped: Bool = false
     private var lastActorExists: Bool = true
     private weak var lastAssets: EffectAssetStore?
 
-    public required init(id: UUID = UUID(), request: EffectSpawnRequest) {
+    required init(id: UUID = UUID(), request: EffectSpawnRequest) {
         self.id = id
         self.effectID = request.effectID
         self.ownerObjectID = request.ownerObjectID
@@ -91,35 +91,35 @@ open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
         }
     }
 
-    public var isFinished: Bool {
+    var isFinished: Bool {
         frame >= effectLifetime
     }
 
-    public var actorExists: Bool {
+    var actorExists: Bool {
         ownerObjectID == nil || lastActorExists
     }
 
-    public var isAlive: Bool {
+    var isAlive: Bool {
         !isStopped && (!hasOpened || evaluateIsAlive())
     }
 
-    open func evaluateIsAlive() -> Bool {
+    func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    open func open(context: EffectTickContext) {
+    func open(context: EffectTickContext) {
     }
 
-    open func close() {
+    func close() {
     }
 
-    open func resetParticles() {
+    func resetParticles() {
     }
 
-    open func onProcess(context: EffectTickContext) {
+    func onProcess(context: EffectTickContext) {
     }
 
-    open func collectParticles(
+    func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,
@@ -128,7 +128,7 @@ open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
     ) {
     }
 
-    open func collectSTRPayloads(
+    func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,
@@ -137,7 +137,7 @@ open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
         []
     }
 
-    public func tick(context: EffectTickContext) {
+    func tick(context: EffectTickContext) {
         guard !isStopped else {
             return
         }
@@ -163,7 +163,7 @@ open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
         frame += 1
     }
 
-    public func stop() {
+    func stop() {
         guard !isStopped else {
             return
         }
@@ -171,7 +171,7 @@ open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
         close()
     }
 
-    public func collectPrimitiveBatches(
+    func collectPrimitiveBatches(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,
@@ -189,7 +189,7 @@ open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
         )
     }
 
-    public func makeSTRRenderPayloads(
+    func makeSTRRenderPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext
@@ -205,7 +205,7 @@ open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
         )
     }
 
-    public func syncSourcePosition(world: any EffectWorldContext) {
+    func syncSourcePosition(world: any EffectWorldContext) {
         guard let sourceObjectID else {
             return
         }
@@ -227,7 +227,7 @@ open class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
         }
     }
 
-    open func checkRange(world: any EffectWorldContext) {
+    func checkRange(world: any EffectWorldContext) {
         outsideRange = !world.isWithinRange(ofEffectPosition: position, maxDistance: range)
     }
 

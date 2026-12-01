@@ -10,10 +10,10 @@ import RagnarokRendering
 import simd
 
 /// Seven-band arching rainbow light ribbon.
-public final class RainbowEffect: ParticleEffect {
+final class RainbowEffect: ParticleEffect {
     private var bands: [Particle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 300
         bands.removeAll()
 
@@ -37,15 +37,15 @@ public final class RainbowEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         bands.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let fadeOut = frame > effectLifetime - 40
         for (index, band) in bands.enumerated() {
             band.position = SIMD3<Float>(position.x, position.y - 12.0 - Float(index) * 1.2, position.z)
@@ -57,7 +57,7 @@ public final class RainbowEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

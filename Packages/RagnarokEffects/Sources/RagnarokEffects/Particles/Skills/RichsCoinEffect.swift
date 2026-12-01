@@ -10,22 +10,22 @@ import RagnarokRendering
 import simd
 
 /// Orbiting Rebellion coins with additional glow halos when `coinCount > 5` (`ef_rl_b_trap`).
-public final class RichsCoinEffect: ParticleEffect {
-    public var coinCount: Int = 0
+final class RichsCoinEffect: ParticleEffect {
+    var coinCount: Int = 0
 
     private var coins: [Particle] = []
     private var lights: [Particle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         rebuildParticles()
     }
 
-    public override func close() {
+    override func close() {
         coins.removeAll()
         lights.removeAll()
     }
 
-    public func setCoinCount(_ count: Int) {
+    func setCoinCount(_ count: Int) {
         guard coinCount != count else {
             return
         }
@@ -33,11 +33,11 @@ public final class RichsCoinEffect: ParticleEffect {
         rebuildParticles()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let cameraYaw = context.world.cameraYawDegrees
 
         for particle in coins {
@@ -74,7 +74,7 @@ public final class RichsCoinEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

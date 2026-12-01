@@ -10,10 +10,10 @@ import RagnarokRendering
 import simd
 
 /// Animated 20-frame billboard effect configurable by map effect scripts.
-public final class EvilsPawEffect: ParticleEffect {
-    public var offset: SIMD3<Float> = SIMD3<Float>(0, -40, 0)
-    public var size: Int = 50
-    public var frameDelay: Int = 5
+final class EvilsPawEffect: ParticleEffect {
+    var offset: SIMD3<Float> = SIMD3<Float>(0, -40, 0)
+    var size: Int = 50
+    var frameDelay: Int = 5
 
     private var particle: Particle?
     private var textureIndex: Int = 0
@@ -42,7 +42,7 @@ public final class EvilsPawEffect: ParticleEffect {
         "effect\\2-10.tga",
     ]
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         let particle = Particle(position: position + offset)
         particle.effectID = effectID
         particle.columnIndex = 0
@@ -59,11 +59,11 @@ public final class EvilsPawEffect: ParticleEffect {
         delayCounter = frameDelay
     }
 
-    public override func close() {
+    override func close() {
         particle = nil
     }
 
-    public override func resetParticles() {
+    override func resetParticles() {
         textureIndex = 0
         delayCounter = frameDelay
         guard let particle else {
@@ -75,11 +75,11 @@ public final class EvilsPawEffect: ParticleEffect {
         particle.elapsedFrames = 0
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         true
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard let particle else {
             return
         }
@@ -102,7 +102,7 @@ public final class EvilsPawEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

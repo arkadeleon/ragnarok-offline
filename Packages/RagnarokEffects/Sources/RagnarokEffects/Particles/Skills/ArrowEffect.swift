@@ -11,10 +11,10 @@ import RagnarokRendering
 import simd
 
 /// ACT/SPR arrow and monster bullet projectile flying from origin to target.
-public final class ArrowEffect: ParticleEffect {
-    public var startFrame: Float = 0.0
-    public var targetPosition: SIMD3<Float> = .zero
-    public var sourceJobID: Int = 0
+final class ArrowEffect: ParticleEffect {
+    var startFrame: Float = 0.0
+    var targetPosition: SIMD3<Float> = .zero
+    var sourceJobID: Int = 0
 
     private var spriteParticle: SpriteParticle?
     private var startPosition: SIMD3<Float> = .zero
@@ -26,7 +26,7 @@ public final class ArrowEffect: ParticleEffect {
     private var elapsedTicks: Int = 0
     private var frameCount: Int = 0
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         startPosition = SIMD3<Float>(position.x, position.y - 10.0, position.z)
         targetPosition = sourcePosition
         launched = false
@@ -44,15 +44,15 @@ public final class ArrowEffect: ParticleEffect {
         spriteParticle = particle
     }
 
-    public override func close() {
+    override func close() {
         spriteParticle = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         isActiveState
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard let spriteParticle else {
             return
         }
@@ -111,7 +111,7 @@ public final class ArrowEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

@@ -11,10 +11,10 @@ import RagnarokRendering
 import simd
 
 /// Snaring root-twist sprite attached to an actor (`ef_su_sv_roottwist`).
-public final class RootTwistEffect: ParticleEffect {
+final class RootTwistEffect: ParticleEffect {
     private var particle: SpriteParticle?
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 9999
 
         let sprite = SpriteParticle(position: position, renderOptions: 0x301)
@@ -33,15 +33,15 @@ public final class RootTwistEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         particle = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard let particle else {
             return
         }
@@ -50,7 +50,7 @@ public final class RootTwistEffect: ParticleEffect {
         particle.advanceFrame(assets: context.assets)
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

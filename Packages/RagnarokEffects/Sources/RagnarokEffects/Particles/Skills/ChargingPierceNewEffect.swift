@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Fourth-job Dragon Knight charging pierce floating STR counters (`ef_dk_chargingpierce`).
-public final class ChargingPierceNewEffect: ParticleEffect {
+final class ChargingPierceNewEffect: ParticleEffect {
     private static let slotOffsets: [SIMD3<Float>] = [
         SIMD3<Float>(-7.5, -23.45, 0.0),
         SIMD3<Float>(-3.75, -23.45, 0.0),
@@ -26,7 +26,7 @@ public final class ChargingPierceNewEffect: ParticleEffect {
 
     private var emitters: [STRParticle] = []
 
-    public func setCount(_ count: Int) {
+    func setCount(_ count: Int) {
         guard count >= 0, count <= 10 else {
             return
         }
@@ -45,22 +45,22 @@ public final class ChargingPierceNewEffect: ParticleEffect {
         }
     }
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         retained = true
         if effectLevel > 0 {
             setCount(min(effectLevel, 10))
         }
     }
 
-    public override func close() {
+    override func close() {
         emitters.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let yaw = context.world.cameraYawDegrees
         let pitch = context.world.cameraPitchDegrees
 
@@ -74,7 +74,7 @@ public final class ChargingPierceNewEffect: ParticleEffect {
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

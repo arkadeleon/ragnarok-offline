@@ -10,10 +10,10 @@ import RagnarokRendering
 import simd
 
 /// Ground-aligned trap marker quad scaled by trap tier (`ef_bind_trap1`, `ef_bind_trap2`, `ef_bind_trap3`).
-public final class BindTrapEffect: ParticleEffect {
+final class BindTrapEffect: ParticleEffect {
     private var particle: Particle?
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 8000
 
         let tierIndex: Float
@@ -37,15 +37,15 @@ public final class BindTrapEffect: ParticleEffect {
         particle = quad
     }
 
-    public override func close() {
+    override func close() {
         particle = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard let particle else {
             return
         }
@@ -59,7 +59,7 @@ public final class BindTrapEffect: ParticleEffect {
         particle.transform = offsetMatrix * rotY * rotX * scaleMatrix
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

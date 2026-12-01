@@ -11,10 +11,10 @@ import RagnarokRendering
 import simd
 
 /// Layered blooming blue ring casting aura.
-public final class FlowerCastingEffect: ParticleEffect {
+final class FlowerCastingEffect: ParticleEffect {
     private var rings: [Particle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         effectLifetime = 400
         rings.removeAll()
         events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: K2L("effect\\T_안락한마법.wav")))
@@ -29,15 +29,15 @@ public final class FlowerCastingEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         rings.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         !isFinished
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let rotX = EffectSpace.rotationX(radians: EffectSpace.clientPi * 0.5)
         for ring in rings {
             ring.position = position
@@ -48,7 +48,7 @@ public final class FlowerCastingEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

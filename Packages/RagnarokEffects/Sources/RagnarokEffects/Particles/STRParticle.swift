@@ -11,8 +11,8 @@ import simd
 
 /// STR particle playback instance embedded inside `ParticleEffect` subclasses.
 @MainActor
-public final class STRParticle {
-    public enum ProcessResult: Sendable, Equatable {
+final class STRParticle {
+    enum ProcessResult: Sendable, Equatable {
         case delayed
         case pending
         case playing
@@ -23,27 +23,27 @@ public final class STRParticle {
         case failed
     }
 
-    public var strPath: String = ""
-    public var position: SIMD3<Float>
-    public var offset: SIMD3<Float> = .zero
-    public var transform = STREffectTransform()
+    var strPath: String = ""
+    var position: SIMD3<Float>
+    var offset: SIMD3<Float> = .zero
+    var transform = STREffectTransform()
 
-    public var life: Float = 1.0
-    public var isLooping: Bool = false
-    public var holdLastFrame: Bool = false
-    public var repeatCount: Int = 0
-    public var delayMilliseconds: Int = 0
-    public var renderMode: STREffectRenderMode = .screen
+    var life: Float = 1.0
+    var isLooping: Bool = false
+    var holdLastFrame: Bool = false
+    var repeatCount: Int = 0
+    var delayMilliseconds: Int = 0
+    var renderMode: STREffectRenderMode = .screen
 
-    public private(set) var playbackState = STREffectPlaybackState()
+    private(set) var playbackState = STREffectPlaybackState()
     private var loadedAsset: STREffectAsset?
     private var currentFrame: STREffectAsset.Frame?
 
-    public init(position: SIMD3<Float> = .zero) {
+    init(position: SIMD3<Float> = .zero) {
         self.position = position
     }
 
-    public func load(_ path: String) {
+    func load(_ path: String) {
         strPath = path
         loadedAsset = nil
         currentFrame = nil
@@ -51,13 +51,13 @@ public final class STRParticle {
         life = 1.0
     }
 
-    public func stop() {
+    func stop() {
         life = -1.0
         currentFrame = nil
     }
 
     @discardableResult
-    public func process(assets: EffectAssetStore?, usesMinimalEffects: Bool = false) -> ProcessResult {
+    func process(assets: EffectAssetStore?, usesMinimalEffects: Bool = false) -> ProcessResult {
         guard life >= 0, !strPath.isEmpty else {
             return .completed
         }
@@ -106,7 +106,7 @@ public final class STRParticle {
         }
     }
 
-    public func makeRenderPayload(
+    func makeRenderPayload(
         worldPosition: SIMD3<Float>? = nil,
         fog: Fog,
         modelMatrix: simd_float4x4,

@@ -10,35 +10,35 @@ import RagnarokRendering
 import simd
 
 /// STR-based alternating left/right footprint trail with ground bottom and billboard top layers (`ef_unk_2412`).
-public final class FootprintStrEffect: ParticleEffect {
-    public var bottomFiles: (left: String, right: String) = ("", "")
-    public var topFiles: (left: String, right: String) = ("", "")
-    public var bottomScale: Double = 1.0
-    public var topScale: Double = 1.0
-    public var topHeight: Double = 0.0
-    public var stepDistance: Double = 50.0
-    public var footGap: Double = 2.0
-    public var adjustAngle: Bool = false
+final class FootprintStrEffect: ParticleEffect {
+    var bottomFiles: (left: String, right: String) = ("", "")
+    var topFiles: (left: String, right: String) = ("", "")
+    var bottomScale: Double = 1.0
+    var topScale: Double = 1.0
+    var topHeight: Double = 0.0
+    var stepDistance: Double = 50.0
+    var footGap: Double = 2.0
+    var adjustAngle: Bool = false
 
     private var bottomEmitters: [STRParticle] = []
     private var topEmitters: [STRParticle] = []
     private var leftFoot: Bool = true
     private var lastPosition: SIMD3<Float> = .zero
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         lastPosition = position
     }
 
-    public override func close() {
+    override func close() {
         bottomEmitters.removeAll()
         topEmitters.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let delta = position - lastPosition
         let distanceSquared = Double(simd_length_squared(delta))
         if distanceSquared > stepDistance {
@@ -68,7 +68,7 @@ public final class FootprintStrEffect: ParticleEffect {
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

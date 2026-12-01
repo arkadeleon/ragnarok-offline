@@ -11,8 +11,8 @@ import RagnarokRendering
 import simd
 
 /// ACT/SPR-based particle effect supporting aura, immune property, costume, and burst sprite effects.
-public final class SpriteEffect: ParticleEffect {
-    public private(set) var particles: [SpriteParticle] = []
+final class SpriteEffect: ParticleEffect {
+    private(set) var particles: [SpriteParticle] = []
 
     /// Render flags matching `RSF_*` bitmasks used by `SpriteParticle`.
     private enum RenderFlag {
@@ -22,7 +22,7 @@ public final class SpriteEffect: ParticleEffect {
         static let topmost: UInt32 = 0x40
     }
 
-    public nonisolated static let supportedEffectIDs: [EffectID] = [
+    nonisolated static let supportedEffectIDs: [EffectID] = [
         .ef_ground_explosion,
         .ef_bakuretsu_hadou,
         .ef_popcorn,
@@ -64,7 +64,7 @@ public final class SpriteEffect: ParticleEffect {
         .ef_c_2025rosfesta,
     ]
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         let particle = SpriteParticle(position: position, renderOptions: 0x200)
         particle.effectID = effectID
         particle.groupIndex = 1
@@ -75,11 +75,11 @@ public final class SpriteEffect: ParticleEffect {
         particles.append(particle)
     }
 
-    public override func close() {
+    override func close() {
         particles.removeAll()
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         switch effectID {
         case .ef_ground_explosion:
             return !isFinished
@@ -118,7 +118,7 @@ public final class SpriteEffect: ParticleEffect {
         }
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let ownerState = ownerObjectID.flatMap { context.world.targetState(for: $0) }
         let nameOffset = ownerState.map { $0.headHeight * EffectSpace.worldToEffectScale }
 
@@ -194,7 +194,7 @@ public final class SpriteEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

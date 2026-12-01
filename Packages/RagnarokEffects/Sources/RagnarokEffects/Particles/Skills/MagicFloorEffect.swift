@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// Rotating multi-layer magic circle with rising cloud ribbons.
-public final class MagicFloorEffect: ParticleEffect {
+final class MagicFloorEffect: ParticleEffect {
     private struct CloudState {
         let particle: Particle
         var angle: Float
@@ -39,7 +39,7 @@ public final class MagicFloorEffect: ParticleEffect {
         "effect\\hero_003.tga",
     ]
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         addFloors()
         addClouds(layer: 0)
         addClouds(layer: 1)
@@ -49,12 +49,12 @@ public final class MagicFloorEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         floors.removeAll()
         clouds.removeAll()
     }
 
-    public override func resetParticles() {
+    override func resetParticles() {
         guard !floors.isEmpty else {
             needsResetOnOpen = true
             return
@@ -78,11 +78,11 @@ public final class MagicFloorEffect: ParticleEffect {
         }
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for index in floors.indices {
             floors[index].particle.position = position
             updateFloor(at: index)
@@ -96,7 +96,7 @@ public final class MagicFloorEffect: ParticleEffect {
         }
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

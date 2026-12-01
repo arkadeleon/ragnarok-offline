@@ -10,24 +10,24 @@ import RagnarokRendering
 import simd
 
 /// Up to five looping elemental Tetra Vortex STR orbs (`ef_tetra_vortex_ball_1`...`4`).
-public final class TetraBallEffect: ParticleEffect {
+final class TetraBallEffect: ParticleEffect {
     private var balls: [STRParticle?] = Array(repeating: nil, count: 5)
 
-    public var activeCount: Int {
+    var activeCount: Int {
         balls.compactMap(\.self).count
     }
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         retained = true
         balls = Array(repeating: nil, count: 5)
         addBall(effectID: effectID, at: 0)
     }
 
-    public override func close() {
+    override func close() {
         balls = Array(repeating: nil, count: 5)
     }
 
-    public func addBall(effectID: EffectID, at index: Int) {
+    func addBall(effectID: EffectID, at index: Int) {
         guard balls.indices.contains(index) else {
             return
         }
@@ -51,14 +51,14 @@ public final class TetraBallEffect: ParticleEffect {
         balls[index] = ball
     }
 
-    public func removeBall(at index: Int) {
+    func removeBall(at index: Int) {
         guard balls.indices.contains(index) else {
             return
         }
         balls[index] = nil
     }
 
-    public func moveFirst(to index: Int) {
+    func moveFirst(to index: Int) {
         guard index != 0, balls.indices.contains(index) else {
             return
         }
@@ -66,11 +66,11 @@ public final class TetraBallEffect: ParticleEffect {
         balls[0] = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         for ball in balls {
             guard let ball else {
                 continue
@@ -80,7 +80,7 @@ public final class TetraBallEffect: ParticleEffect {
         }
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

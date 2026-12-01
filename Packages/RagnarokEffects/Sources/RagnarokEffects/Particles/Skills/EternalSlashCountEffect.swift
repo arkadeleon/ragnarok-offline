@@ -10,10 +10,10 @@ import RagnarokRendering
 import simd
 
 /// Overhead Eternal Slash combo counter STR (`ef_eternal_slash_count`).
-public final class EternalSlashCountEffect: ParticleEffect {
+final class EternalSlashCountEffect: ParticleEffect {
     private var emitter: STRParticle?
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         emitter = nil
         guard (1...5).contains(effectLevel) else {
             return
@@ -26,18 +26,18 @@ public final class EternalSlashCountEffect: ParticleEffect {
         emitter = particle
     }
 
-    public override func close() {
+    override func close() {
         emitter = nil
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         guard let emitter else {
             return false
         }
         return emitter.life >= 0
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         guard let emitter else {
             return
         }
@@ -45,7 +45,7 @@ public final class EternalSlashCountEffect: ParticleEffect {
         emitter.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
     }
 
-    public override func collectSTRPayloads(
+    override func collectSTRPayloads(
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext,

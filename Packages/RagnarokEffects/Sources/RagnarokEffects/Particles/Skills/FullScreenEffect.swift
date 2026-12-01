@@ -10,11 +10,11 @@ import RagnarokRendering
 import simd
 
 /// Full-viewport four-quadrant mirrored screen overlay (`ef_frostbite_screen`).
-public final class FullScreenEffect: ParticleEffect {
+final class FullScreenEffect: ParticleEffect {
     private var texturePath: String = ""
     private var isLoaded: Bool = false
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         if effectID == .ef_frostbite_screen {
             texturePath = "effect\\state_effect\\frostbite\\frostbite_screen\\frostbite_screen.tga"
             retained = true
@@ -25,15 +25,15 @@ public final class FullScreenEffect: ParticleEffect {
         }
     }
 
-    public override func close() {
+    override func close() {
         isLoaded = false
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         isLoaded && actorExists
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

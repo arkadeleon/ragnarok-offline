@@ -10,19 +10,19 @@ import RagnarokRendering
 import simd
 
 /// Orbiting soul-energy pairs scaled and colored by collected count (`ef_soul_collect`).
-public final class SoulCollectEffect: ParticleEffect {
+final class SoulCollectEffect: ParticleEffect {
     private var particles: [Particle] = []
 
-    public override func open(context: EffectTickContext) {
+    override func open(context: EffectTickContext) {
         rotationParameter = 0
         syncPairCount(to: effectLevel)
     }
 
-    public override func close() {
+    override func close() {
         particles.removeAll()
     }
 
-    public func syncPairCount(to targetCount: Int) {
+    func syncPairCount(to targetCount: Int) {
         guard targetCount >= 0 else {
             return
         }
@@ -37,11 +37,11 @@ public final class SoulCollectEffect: ParticleEffect {
         }
     }
 
-    public override func evaluateIsAlive() -> Bool {
+    override func evaluateIsAlive() -> Bool {
         actorExists
     }
 
-    public override func onProcess(context: EffectTickContext) {
+    override func onProcess(context: EffectTickContext) {
         let pairs = particles.count / 2
         guard pairs > 0 else {
             return
@@ -108,7 +108,7 @@ public final class SoulCollectEffect: ParticleEffect {
         rotationParameter = nextRotation
     }
 
-    public override func collectParticles(
+    override func collectParticles(
         into collector: inout EffectPrimitiveBatchCollector,
         fog: Fog,
         modelMatrix: simd_float4x4,

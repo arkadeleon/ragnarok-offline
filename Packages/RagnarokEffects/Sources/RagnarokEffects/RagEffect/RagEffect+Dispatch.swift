@@ -23,11 +23,11 @@ extension RagEffect {
 
     private nonisolated static let proceduralEffectIDSet: Set<EffectID> = Set(proceduralEffectIDs)
 
-    public nonisolated static let supportedEffectIDs: [EffectID] = Array(
+    nonisolated static let supportedEffectIDs: [EffectID] = Array(
         proceduralEffectIDSet.union(STRDefinition.definitions.map(\.effectID))
     ).sorted()
 
-    public nonisolated static func supports(_ effectID: EffectID) -> Bool {
+    nonisolated static func supports(_ effectID: EffectID) -> Bool {
         proceduralEffectIDSet.contains(effectID) || STRDefinition.definition(for: effectID) != nil
     }
 
