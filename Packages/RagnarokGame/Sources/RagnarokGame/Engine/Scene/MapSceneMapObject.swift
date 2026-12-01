@@ -86,6 +86,8 @@ final class MapSceneMapObject {
     var death: MapObjectDeath?
     var cast: MapObjectCast?
     var effectModifiers = MapObjectEffectModifiers()
+    var activeStatusTints: [Int : SIMD3<Float>] = [:]
+    var activeStatusFreezes: Set<Int> = []
     private var angelusBlurTimer: TimeInterval = 0
 
     /// How long one attack takes.
@@ -99,10 +101,13 @@ final class MapSceneMapObject {
     }
 
     var isMotionFrozen: Bool {
-        !isDead && (bodyState == .freeze || bodyState == .stone)
+        !isDead && (bodyState == .freeze || bodyState == .stone || !activeStatusFreezes.isEmpty)
     }
 
     var statusTintColor: SIMD3<Float> {
+        if let tint = activeStatusTints.values.first {
+            return tint
+        }
         if healthState.contains(.curse) {
             return [200.0 / 255.0, 50.0 / 255.0, 50.0 / 255.0]
         }

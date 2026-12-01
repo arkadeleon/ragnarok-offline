@@ -231,6 +231,8 @@ extension MapScene {
         object.bodyState = .none
         object.healthState = []
         object.effectModifiers = MapObjectEffectModifiers()
+        object.activeStatusTints.removeAll()
+        object.activeStatusFreezes.removeAll()
         object.perform(.die, completion: .indefinite)
         removeEffects(ownedBy: objectID)
         if wasFrozen {
@@ -290,6 +292,108 @@ extension MapScene {
             previousEffectState: previousEffectState,
             notify: true
         )
+    }
+
+    public func onMapObjectStatusChange(
+        objectID: GameObjectID,
+        statusID: Int,
+        isActive: Bool,
+        values: (Int, Int, Int) = (0, 0, 0),
+        isEnter: Bool = false
+    ) {
+        guard let mapObject = world.objects[objectID],
+              let status = OfficialStatusChangeID(rawValue: statusID) else {
+            return
+        }
+
+        let isPlayer = objectID == world.player.objectID
+        let isPlayerJob = SpriteJob(rawValue: mapObject.job).isPlayer
+        let isMonster = mapObject.type == .monster
+        let statusInfo = StatusEffectInfo.info(
+            for: status,
+            isActive: isActive,
+            values: values,
+            isPlayer: isPlayer,
+            isPlayerJob: isPlayerJob,
+            isMonster: isMonster
+        )
+
+        if statusInfo.delegatesToSkillActionHook {
+            let attachmentKey = EffectAttachmentKey.status(statusID)
+            removeEffects(ownedBy: objectID, key: attachmentKey)
+            for additionalStatus in SkillActionHook.additionalStatusIDsToClearOnEnd(for: status) {
+                removeEffects(ownedBy: objectID, key: .status(additionalStatus.rawValue))
+            }
+            if isActive {
+                let hook = SkillActionHook.statusBeginHook(for: status, value1: values.0)
+                if !hook.isEmpty {
+                    spawnSkillActionHook(
+                        hook,
+                        sourceObject: mapObject,
+                        targetObject: mapObject,
+                        attachmentKey: attachmentKey,
+                        currentTime: CACurrentMediaTime()
+                    )
+                }
+            }
+            return
+        }
+
+        if statusInfo.removesExistingStatusEffects {
+            removeEffects(ownedBy: objectID, key: .status(statusID))
+        }
+        for additionalStatus in statusInfo.additionalStatusIDsToClear {
+            removeEffects(ownedBy: objectID, key: .status(additionalStatus.rawValue))
+        }
+
+        if let tint = statusInfo.targetTint {
+            switch tint {
+            case .set(let color):
+                mapObject.activeStatusTints[statusID] = color
+            case .clear:
+                mapObject.activeStatusTints.removeValue(forKey: statusID)
+            }
+        }
+
+        if let freezesMotion = statusInfo.freezesMotion {
+            if freezesMotion {
+                mapObject.activeStatusFreezes.insert(statusID)
+            } else {
+                mapObject.activeStatusFreezes.remove(statusID)
+            }
+        }
+
+        if !isEnter {
+            let soundSource = GameAudio.Source(position: mapObject.worldPosition, range: .infinity)
+            for sound in statusInfo.sounds {
+                audioPlayer.playSoundEffect(named: sound.name, from: soundSource)
+            }
+        }
+
+        for spriteKind in statusInfo.statusSprites {
+            spawnStatusSprite(
+                spriteKind,
+                worldPosition: mapObject.worldPosition,
+                ownerObjectID: objectID,
+                attachmentKey: .status(statusID)
+            )
+        }
+
+        for effectSpawn in statusInfo.effects {
+            let request = EffectSpawnRequest(
+                effectID: effectSpawn.effectID,
+                worldPosition: mapObject.worldPosition,
+                ownerObjectID: effectSpawn.attachesToStatusSlot ? objectID : nil,
+                targetObjectID: objectID,
+                sourceObjectID: objectID,
+                attachmentKey: effectSpawn.attachesToStatusSlot ? .status(statusID) : .untagged,
+                level: effectSpawn.level,
+                delay: effectSpawn.delay,
+                duration: effectSpawn.duration,
+                extraParams: effectSpawn.extraParams
+            )
+            spawnEffect(request)
+        }
     }
 
     public func onMapObjectSpriteChanged(objectID: GameObjectID, look: Look, value: Int, value2: Int) {
@@ -1511,6 +1615,7 @@ extension MapScene {
                     targetObjectID: sourceObject.objectID,
                     sourceObjectID: sourceObject.objectID,
                     attachmentKey: attachmentKey,
+                    level: effectSpawn.level,
                     delay: totalDelay,
                     duration: effectSpawn.duration,
                     strTransform: strTransform,

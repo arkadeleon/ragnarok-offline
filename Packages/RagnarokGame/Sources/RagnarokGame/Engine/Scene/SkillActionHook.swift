@@ -45,6 +45,7 @@ struct SkillActionHook: Sendable, Equatable {
     struct EffectSpawn: Sendable, Equatable {
         var target: EffectTarget
         var anchor: EffectAnchor
+        var level: Int = 0
         var delay: TimeInterval = 0
         var duration: TimeInterval? = nil
         var angleMode: AngleMode = .none

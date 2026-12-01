@@ -519,6 +519,12 @@ final class PlaySession {
                     removeStatusChange(statusID: Int(packet.index))
                 }
             }
+            mapScene?.onMapObjectStatusChange(
+                objectID: packet.AID,
+                statusID: Int(packet.index),
+                isActive: packet.state != 0,
+                isEnter: false
+            )
         case let packet as PACKET_ZC_MSG_STATE_CHANGE3:
             if packet.AID == account.accountID {
                 let currentTime = CACurrentMediaTime()
@@ -534,8 +540,31 @@ final class PlaySession {
                 if packet.state != 0 {
                     let statusChange = StatusChange(from: packet, startTime: currentTime)
                     setStatusChange(statusChange)
+                } else {
+                    removeStatusChange(statusID: Int(packet.index))
                 }
             }
+            mapScene?.onMapObjectStatusChange(
+                objectID: packet.AID,
+                statusID: Int(packet.index),
+                isActive: packet.state != 0,
+                values: (Int(packet.val1), Int(packet.val2), Int(packet.val3)),
+                isEnter: false
+            )
+        case let packet as PACKET_ZC_EFST_SET_ENTER:
+            if packet.targetID == account.accountID {
+                let currentTime = CACurrentMediaTime()
+                let duration: TimeInterval? = packet.duration2 == 9999 ? nil : TimeInterval(packet.duration2) / 1000
+                let statusChange = StatusChange(statusID: Int(packet.type), startTime: currentTime, duration: duration)
+                setStatusChange(statusChange)
+            }
+            mapScene?.onMapObjectStatusChange(
+                objectID: packet.targetID,
+                statusID: Int(packet.type),
+                isActive: true,
+                values: (Int(packet.val1), Int(packet.val2), Int(packet.val3)),
+                isEnter: true
+            )
         case let packet as PACKET_ZC_NOTIFY_EFFECT:
             if let effect = NotifyEffect(rawValue: Int(packet.effectId)) {
                 mapScene?.onSpecialEffectSpawned(effect: effect, objectID: packet.aid)
