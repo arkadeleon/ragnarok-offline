@@ -20,7 +20,7 @@ public class STRFilePreviewRenderer: Renderer {
     public let configuration: RenderConfiguration
 
     let effectRenderer: STREffectRenderer
-    let effectResource: STREffectRenderResource
+    let effectAsset: STREffectAsset
     let creationTime: TimeInterval
     let fog: Fog
 
@@ -31,7 +31,7 @@ public class STRFilePreviewRenderer: Renderer {
         self.configuration = configuration
 
         effectRenderer = try STREffectRenderer(device: device, configuration: configuration)
-        effectResource = STREffectRenderResource(device: device, animation: animation)
+        effectAsset = STREffectAsset(device: device, animation: animation)
         creationTime = CACurrentMediaTime()
         fog = Fog()
 
@@ -67,18 +67,23 @@ public class STRFilePreviewRenderer: Renderer {
             return
         }
 
-        for view in frame.views {
-            renderCommandEncoder.setViewport(view.viewport)
+        if let animationFrame = effectAsset.animation.frame(atElapsedTime: frame.time - creationTime) {
+            for view in frame.views {
+                renderCommandEncoder.setViewport(view.viewport)
 
-            effectRenderer.render(
-                resource: effectResource,
-                elapsedTime: frame.time - creationTime,
-                spritePosition: .zero,
-                fog: fog,
-                modelMatrix: modelMatrix,
-                camera: view.camera,
-                renderCommandEncoder: renderCommandEncoder
-            )
+                effectRenderer.render(
+                    frame: animationFrame,
+                    textures: effectAsset.textures,
+                    mode: .billboard,
+                    worldPosition: .zero,
+                    transform: STREffectTransform(offset: [0, -80]),
+                    fog: fog,
+                    modelMatrix: modelMatrix,
+                    terrainHeight: nil,
+                    camera: view.camera,
+                    renderCommandEncoder: renderCommandEncoder
+                )
+            }
         }
 
         renderCommandEncoder.endEncoding()

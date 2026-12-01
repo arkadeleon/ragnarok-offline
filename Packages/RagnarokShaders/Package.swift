@@ -15,10 +15,6 @@ let package = Package(
         .target(
             name: "RagnarokShaders",
             resources: [
-                .process("Effect/TwoDEffectShaders.metal"),
-                .process("Effect/ThreeDEffectShaders.metal"),
-                .process("Effect/CylinderEffectShaders.metal"),
-                .process("Effect/SPREffectShaders.metal"),
                 .process("Effect/STREffectShaders.metal"),
                 .process("Effect/EffectPrimitiveShaders.metal"),
                 .process("Ground/GroundShaders.metal"),

@@ -6,10 +6,6 @@
 //
 
 #include "../ShadersLibrary.h"
-#include "../Effect/TwoDEffectShaderTypes.h"
-#include "../Effect/ThreeDEffectShaderTypes.h"
-#include "../Effect/CylinderEffectShaderTypes.h"
-#include "../Effect/SPREffectShaderTypes.h"
 #include "../Effect/STREffectShaderTypes.h"
 #include "../Effect/EffectPrimitiveShaderTypes.h"
 #include "../Ground/GroundShaderTypes.h"

@@ -128,7 +128,7 @@ public final class STREffectRenderer {
         renderPipelineStates[commonBlendKey] = try makeRenderPipelineState(for: commonBlendKey)
     }
 
-    // MARK: - RenderQueue Submission (New Dual-Path Engine)
+    // MARK: - RenderQueue Submission
 
     public func submit<Payload>(
         asset: STREffectAsset,
@@ -198,36 +198,7 @@ public final class STREffectRenderer {
         )
     }
 
-    // MARK: - Legacy Compatibility Entry Point
-
-    public func render(
-        resource: STREffectRenderResource,
-        elapsedTime: TimeInterval,
-        spritePosition: SIMD3<Float>,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        camera: RenderCamera,
-        renderCommandEncoder: any MTLRenderCommandEncoder
-    ) {
-        guard let frame = resource.animation.frame(atElapsedTime: elapsedTime) else {
-            return
-        }
-
-        render(
-            frame: frame,
-            textures: resource.textures,
-            mode: .billboard,
-            worldPosition: spritePosition,
-            transform: STREffectTransform(offset: SIMD2<Float>(0, -80)),
-            fog: fog,
-            modelMatrix: modelMatrix,
-            terrainHeight: nil,
-            camera: camera,
-            renderCommandEncoder: renderCommandEncoder
-        )
-    }
-
-    // MARK: - Core 3-Mode Rendering
+    // MARK: - Rendering
 
     public func render(
         frame: STREffectAnimation.Frame,
