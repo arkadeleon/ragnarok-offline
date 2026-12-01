@@ -65,14 +65,13 @@ extension EffectManager {
     }
 
     private func spawnsDirectWorldEffect(_ effectID: EffectID) -> Bool {
-        particleEffectBuilders[effectID] != nil
-            || ParticleEffectRegistry.supports(effectID)
+        ParticleEffectRegistry.supports(effectID)
             || ez2strEffectTable?.entry(for: effectID) != nil
             || EZ2STRScreenEffectDefinition.definition(for: effectID) != nil
     }
 
     private func usesWorldEffectMaker(_ effectID: EffectID) -> Bool {
-        ragEffectBuilders[effectID] != nil || RagEffect.supports(effectID)
+        RagEffect.supports(effectID)
     }
 
     private func applyMapEffectScript(

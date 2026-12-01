@@ -290,53 +290,26 @@ struct EffectPrimitiveTests {
         let world = RecordingWorldContext(cameraWorldPosition: SIMD3<Float>(0, 10, 20))
         let manager = EffectManager()
 
-        manager.registerRagEffect(for: .ef_heal) { id, request in
-            RagEffect(id: id, request: request, duration: 3) { effect, _ in
-                if effect.stateCnt == 0 {
-                    let prim = effect.launchPrimitive(.pp_particle_up)
-                    prim.state.duration = 5
-                    prim.customRender = { primitive, collector, _, assets in
-                        primitive.renderTeiRect(
-                            into: &collector,
-                            assets: assets,
-                            alpha: 255,
-                            v1: SIMD3<Float>(0, 0, 0),
-                            v2: SIMD3<Float>(5, 0, 0),
-                            v3: SIMD3<Float>(5, -5, 0),
-                            v4: SIMD3<Float>(0, -5, 0),
-                            blendSelector: 0,
-                            textureIndex: 0,
-                            isWorldPosition: false,
-                            red: 255,
-                            green: 255,
-                            blue: 255
-                        )
-                    }
-                }
-                return true
-            }
-        }
-
-        let spawnID = manager.spawn(EffectSpawnRequest(effectID: .ef_heal, worldPosition: .zero))
+        let spawnID = manager.spawn(EffectSpawnRequest(effectID: .ef_bash, worldPosition: .zero, duration: 3.0 / 60.0))
         #expect(spawnID != nil)
         #expect(manager.hasEffects)
 
-        // Tick 1: host launches primitive (prim.stateCnt becomes 1).
+        // Tick 1: host launches primitives (pp_2dcircle + 20 pp_2dflash).
         manager.stepOneTick(world: world)
         let payloads = manager.collectPrimitivePayloads(fog: Fog(), world: world)
-        #expect(payloads.count == 1)
-        #expect(payloads[0].vertices.count == 6)
+        #expect(!payloads.isEmpty)
+        #expect(payloads.reduce(0) { $0 + $1.vertices.count } > 0)
 
-        // Tick 2: host and primitive remain active.
+        // Tick 2: host and primitives remain active.
         manager.stepOneTick(world: world)
         let ragEffect = manager.activeEffects.first as? RagEffect
         #expect(ragEffect != nil)
         #expect(ragEffect?.isMasterAlive == true)
-        #expect(ragEffect?.primitives.count == 1)
-        #expect(ragEffect?.primitives.first?.master === ragEffect)
+        #expect(ragEffect?.primitives.isEmpty == false)
+        #expect(ragEffect?.primitives.allSatisfy { $0.master === ragEffect } == true)
         #expect(manager.hasEffects)
 
-        // Tick 3: host retires at stateCnt == 3, detaching primitive, which retires on the same tick.
+        // Tick 3: host retires at stateCnt == 3, detaching primitives, which retire on the same tick.
         manager.stepOneTick(world: world)
         #expect(ragEffect?.isMasterAlive == false)
         #expect(ragEffect?.primitives.isEmpty == true)

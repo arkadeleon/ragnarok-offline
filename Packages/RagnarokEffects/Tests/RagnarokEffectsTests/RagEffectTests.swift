@@ -170,51 +170,55 @@ struct RagEffectTests {
         }
 
         let world = RecordingWorldContext()
-        let manager = EffectManager(assetStore: assets)
-        let testID = EffectID(rawValue: 99_531)
-
-        manager.registerRagEffect(for: testID) { id, request in
-            let effect = RagEffect(id: id, request: request, duration: 10) { effect, context in
-                if effect.stateCnt == 0 {
-                    effect.configureSTR(path: "hybrid.str")
-                    let prim = effect.launchPrimitive(.pp_particle_up)
-                    prim.state.duration = 5
-                    prim.state.slots[0].life = 1
-                }
-                return effect.processEZ2STR(
-                    offset: SIMD3<Float>(12, -40, 5),
-                    atEffectPosition: SIMD3<Float>(10, -5, -15),
-                    context: context
-                )
+        let request = EffectSpawnRequest(effectID: .ef_stormgust, worldPosition: .zero)
+        let ragEffect = RagEffect(id: UUID(), request: request, duration: 10) { effect, context in
+            if effect.stateCnt == 0 {
+                effect.configureSTR(path: "hybrid.str")
+                let prim = effect.launchPrimitive(.pp_particle_up)
+                prim.state.duration = 5
+                prim.state.slots[0].life = 1
             }
-            return effect
+            return effect.processEZ2STR(
+                offset: SIMD3<Float>(12, -40, 5),
+                atEffectPosition: SIMD3<Float>(10, -5, -15),
+                context: context
+            )
         }
 
-        manager.spawn(EffectSpawnRequest(effectID: testID, worldPosition: .zero))
+        func stepTick(_ tick: Int) {
+            let context = EffectTickContext(
+                world: world,
+                assets: assets,
+                currentTick: tick,
+                usesMinimalEffects: false,
+                onSpawnChild: { _ in }
+            )
+            ragEffect.tick(context: context)
+        }
 
         // Tick 1: frame 0 of STR is active and primitive 59 is active.
-        manager.stepOneTick(world: world)
-        let ragEffect = manager.activeEffects.compactMap { $0 as? RagEffect }.first
-        #expect(ragEffect?.defZ == 1)
-        #expect(ragEffect?.primitives.count == 1)
+        stepTick(1)
+        #expect(ragEffect.defZ == 1)
+        #expect(ragEffect.primitives.count == 1)
 
-        let strPayloads = manager.collectSTRPayloads(fog: Fog(), world: world)
+        let strPayloads = ragEffect.makeSTRRenderPayloads(fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
         #expect(strPayloads.count == 1)
         #expect(strPayloads[0].transform.offset == SIMD2<Float>(12, -40))
         #expect(strPayloads[0].worldPosition == EffectSpace.toWorldPosition(SIMD3<Float>(10, -5, -15)))
 
-        let primPayloads = manager.collectPrimitivePayloads(fog: Fog(), world: world)
-        #expect(!primPayloads.isEmpty || ragEffect?.primitives.isEmpty == false)
+        var collector = EffectPrimitiveBatchCollector(fog: Fog(), modelMatrix: matrix_identity_float4x4)
+        ragEffect.collectPrimitiveBatches(into: &collector, fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
+        #expect(!collector.batches.isEmpty || !ragEffect.primitives.isEmpty)
 
         // Tick 2: frame 1, Tick 3: frame 2 (final keyframe), Tick 4: STR finishes and retires master & child primitive.
-        manager.stepOneTick(world: world)
-        manager.stepOneTick(world: world)
-        manager.stepOneTick(world: world)
+        stepTick(2)
+        stepTick(3)
+        stepTick(4)
 
-        #expect(ragEffect?.isMasterAlive == false)
-        #expect(ragEffect?.primitives.isEmpty == true)
-        #expect(manager.collectSTRPayloads(fog: Fog(), world: world).isEmpty)
-        #expect(!manager.hasEffects)
+        #expect(ragEffect.isMasterAlive == false)
+        #expect(ragEffect.primitives.isEmpty)
+        #expect(ragEffect.makeSTRRenderPayloads(fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world).isEmpty)
+        #expect(!ragEffect.isAlive)
     }
 
     @Test("RagEffect configureSTRFromDefinition resolves minimal STR paths and default defZ")

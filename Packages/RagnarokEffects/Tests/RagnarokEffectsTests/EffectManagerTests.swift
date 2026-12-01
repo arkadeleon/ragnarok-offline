@@ -16,35 +16,6 @@ import Testing
 @MainActor
 @Suite("EffectManager & EffectAssetStore")
 struct EffectManagerTests {
-    private final class MockEffect: EffectInstance {
-        let id: UUID
-        let effectID: EffectID
-        let ownerObjectID: EffectTargetID?
-        let attachmentKey: EffectAttachmentKey
-        var isAlive = true
-        var tickCount = 0
-        let lifetimeTicks: Int
-
-        init(id: UUID, request: EffectSpawnRequest, lifetimeTicks: Int) {
-            self.id = id
-            self.effectID = request.effectID
-            self.ownerObjectID = request.ownerObjectID
-            self.attachmentKey = request.attachmentKey
-            self.lifetimeTicks = lifetimeTicks
-        }
-
-        func tick(context: EffectTickContext) {
-            tickCount += 1
-            if tickCount >= lifetimeTicks {
-                isAlive = false
-            }
-        }
-
-        func stop() {
-            isAlive = false
-        }
-    }
-
     @Test("60Hz fixed-tick accumulator steps accurately and clamps frame spikes")
     func fixedTickAccumulationAndClamp() {
         let manager = EffectManager()
@@ -70,48 +41,37 @@ struct EffectManagerTests {
     }
 
     @Test("Particle effect takes priority over RagEffect and supports query")
-    func dualFactoryRouting() {
+    func builtInEffectRoutingPriority() {
         let manager = EffectManager()
         let world = RecordingWorldContext()
 
-        manager.registerParticleEffect(for: .ef_stormgust) { id, request in
-            MockEffect(id: id, request: request, lifetimeTicks: 2)
-        }
-        manager.registerRagEffect(for: .ef_stormgust) { id, request in
-            MockEffect(id: id, request: request, lifetimeTicks: 5)
-        }
-        manager.registerRagEffect(for: .ef_fireball) { id, request in
-            MockEffect(id: id, request: request, lifetimeTicks: 3)
-        }
+        #expect(ParticleEffectRegistry.supports(.ef_heal))
+        #expect(RagEffect.supports(.ef_heal))
+        #expect(!ParticleEffectRegistry.supports(.ef_fireball))
+        #expect(RagEffect.supports(.ef_fireball))
 
-        #expect(manager.supports(.ef_stormgust))
+        #expect(manager.supports(.ef_heal))
         #expect(manager.supports(.ef_fireball))
         #expect(!manager.supports(EffectID(rawValue: 999_999)))
+        #expect(manager.supportedEffectIDs.contains(.ef_heal))
         #expect(manager.supportedEffectIDs.contains(.ef_fireball))
-        #expect(manager.supportedEffectIDs.contains(.ef_stormgust))
 
-        #expect(manager.spawn(EffectSpawnRequest(effectID: .ef_stormgust, worldPosition: .zero)) != nil)
-        #expect(manager.spawn(EffectSpawnRequest(effectID: .ef_fireball, worldPosition: .zero)) != nil)
+        #expect(manager.spawn(EffectSpawnRequest(effectID: .ef_heal, worldPosition: .zero, duration: 2.0 / 60.0)) != nil)
+        #expect(manager.spawn(EffectSpawnRequest(effectID: .ef_fireball, worldPosition: .zero, duration: 3.0 / 60.0)) != nil)
         #expect(manager.activeEffects.count == 2)
-
-        // Particle effect (2 ticks) expires before RagEffect (3 ticks), proving particle priority
-        manager.stepOneTick(world: world)
-        manager.stepOneTick(world: world)
-        #expect(manager.activeEffects.count == 1)
-        #expect(manager.activeEffects.first?.effectID == .ef_fireball)
+        #expect(manager.activeEffects[0] is HealEffect)
+        #expect(manager.activeEffects[1] is RagEffect)
 
         manager.stepOneTick(world: world)
-        #expect(!manager.hasEffects)
+        manager.stepOneTick(world: world)
+        manager.stepOneTick(world: world)
+        #expect(!manager.activeEffects.contains { $0.effectID == .ef_fireball })
     }
 
     @Test("Owner/attachmentKey removal and delayed spawn handle stability")
     func ownerAttachmentRemovalAndDelay() {
         let manager = EffectManager()
         let world = RecordingWorldContext()
-
-        manager.registerParticleEffect(for: .ef_blessing) { id, request in
-            MockEffect(id: id, request: request, lifetimeTicks: 100)
-        }
 
         let ownerA: EffectTargetID = 1001
         let ownerB: EffectTargetID = 2002
@@ -165,66 +125,18 @@ struct EffectManagerTests {
 
     @Test("collectPrimitivePayloads keeps batches separate per effect instance for depth sorting")
     func collectPrimitivePayloadsSeparatesEffects() {
-        final class StubPrimitiveEffect: EffectPrimitiveRenderable {
-            let id: UUID
-            let effectID: EffectID
-            let ownerObjectID: EffectTargetID?
-            let attachmentKey: EffectAttachmentKey
-            let worldPosition: SIMD3<Float>
-            var isAlive: Bool = true
-
-            init(id: UUID, request: EffectSpawnRequest) {
-                self.id = id
-                self.effectID = request.effectID
-                self.ownerObjectID = request.ownerObjectID
-                self.attachmentKey = request.attachmentKey
-                self.worldPosition = request.worldPosition
-            }
-
-            func tick(context: EffectTickContext) {}
-            func stop() {
-                isAlive = false
-            }
-
-            func collectPrimitiveBatches(
-                into collector: inout EffectPrimitiveBatchCollector,
-                fog: Fog,
-                modelMatrix: simd_float4x4,
-                world: any EffectWorldContext
-            ) {
-                let white = SIMD4<Float>(1, 1, 1, 1)
-                let center = EffectSpace.toEffectPosition(worldPosition)
-                collector.appendEffectBillboardQuad(
-                    anchorEffectPosition: center,
-                    sizeEffect: SIMD2<Float>(5, 5),
-                    color: white,
-                    texture: nil,
-                    renderState: .alpha
-                )
-                collector.appendEffectBillboardQuad(
-                    anchorEffectPosition: center,
-                    sizeEffect: SIMD2<Float>(5, 5),
-                    color: white,
-                    texture: nil,
-                    renderState: .alpha
-                )
-            }
-        }
-
         let manager = EffectManager()
         let world = RecordingWorldContext()
-        manager.registerRagEffect(for: .ef_hit1) { id, request in
-            StubPrimitiveEffect(id: id, request: request)
-        }
 
-        manager.spawn(EffectSpawnRequest(effectID: .ef_hit1, worldPosition: [0, 0, 0]))
-        manager.spawn(EffectSpawnRequest(effectID: .ef_hit1, worldPosition: [20, 0, -10]))
+        manager.spawn(EffectSpawnRequest(effectID: .ef_kg_kagehumi, worldPosition: [0, 0, 0]))
+        manager.spawn(EffectSpawnRequest(effectID: .ef_kg_kagehumi, worldPosition: [20, 0, -10]))
+        manager.stepOneTick(world: world)
 
         let payloads = manager.collectPrimitivePayloads(fog: Fog(), world: world)
         #expect(payloads.count == 2)
-        #expect(payloads[0].vertices.count == 12)
-        #expect(payloads[1].vertices.count == 12)
-        #expect(payloads[0].worldCenter == SIMD3<Float>(0, 0, 0))
-        #expect(payloads[1].worldCenter == SIMD3<Float>(20, 0, -10))
+        #expect(payloads[0].vertices.count == 6)
+        #expect(payloads[1].vertices.count == 6)
+        #expect(payloads[0].worldCenter.x == 0 && payloads[0].worldCenter.z == 0)
+        #expect(payloads[1].worldCenter.x == 20 && payloads[1].worldCenter.z == -10)
     }
 }

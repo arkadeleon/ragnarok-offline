@@ -13,8 +13,6 @@ import simd
 
 @MainActor
 public final class EffectManager {
-    public typealias EffectBuilder = (UUID, EffectSpawnRequest) -> any EffectInstance
-
     private struct PendingSpawn {
         let id: UUID
         let instances: [any EffectInstance]
@@ -48,8 +46,6 @@ public final class EffectManager {
     public internal(set) var worldEffectMakers: [WorldEffectMaker] = []
 
     private var pendingSpawns: [PendingSpawn] = []
-    private(set) var particleEffectBuilders: [EffectID : EffectBuilder] = [:]
-    private(set) var ragEffectBuilders: [EffectID : EffectBuilder] = [:]
 
     private var lastUpdateTime: TimeInterval?
     private var tickAccumulator: TimeInterval = 0
@@ -66,26 +62,14 @@ public final class EffectManager {
         self.usesMinimalEffects = usesMinimalEffects
     }
 
-    func registerParticleEffect(for effectID: EffectID, builder: @escaping EffectBuilder) {
-        particleEffectBuilders[effectID] = builder
-    }
-
-    func registerRagEffect(for effectID: EffectID, builder: @escaping EffectBuilder) {
-        ragEffectBuilders[effectID] = builder
-    }
-
     public func supports(_ effectID: EffectID) -> Bool {
-        particleEffectBuilders[effectID] != nil
-            || ragEffectBuilders[effectID] != nil
-            || Self.hasBuiltInDefinition(for: effectID)
+        Self.hasBuiltInDefinition(for: effectID)
             || ez2strEffectTable?.entry(for: effectID) != nil
             || hatEffectTable?.entry(for: effectID) != nil
     }
 
     public var supportedEffectIDs: [EffectID] {
         Set(Self.builtInEffectIDs)
-            .union(particleEffectBuilders.keys)
-            .union(ragEffectBuilders.keys)
             .union(ez2strEffectTable?.effectIDs ?? [])
             .union(hatEffectTable?.effectIDs ?? [])
             .sorted()
@@ -283,9 +267,7 @@ public final class EffectManager {
     }
 
     private func makeInstances(id: UUID, request: EffectSpawnRequest) -> [any EffectInstance] {
-        if let builder = particleEffectBuilders[request.effectID] {
-            return [builder(id, request)]
-        } else if let particleEffect = ParticleEffectRegistry.make(id: id, request: request) {
+        if let particleEffect = ParticleEffectRegistry.make(id: id, request: request) {
             return [particleEffect]
         } else if let entry = ez2strEffectTable?.entry(for: request.effectID) {
             return [EZ2STREffect(id: id, request: request, entry: entry)]
@@ -299,8 +281,6 @@ public final class EffectManager {
                 instances.append(ragEffect)
             }
             return instances
-        } else if let builder = ragEffectBuilders[request.effectID] {
-            return [builder(id, request)]
         } else if let ragEffect = RagEffect.make(id: id, request: request, usesMinimalEffects: usesMinimalEffects) {
             return [ragEffect]
         } else {
