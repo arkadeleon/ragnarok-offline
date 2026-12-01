@@ -1,6 +1,6 @@
 //
 //  STREffectShaders.metal
-//  RagnarokShaders
+//  RagnarokEffects
 //
 //  Created by Leon Li on 2023/11/24.
 //
@@ -8,15 +8,40 @@
 #include <metal_stdlib>
 using namespace metal;
 
-#include "STREffectShaderTypes.h"
+struct STREffectVertex {
+    float3 position;
+    float2 textureCoordinate;
+};
 
-typedef struct {
+struct STREffectVertexUniforms {
+    float4x4 modelMatrix;
+    float4x4 viewMatrix;
+    float4x4 projectionMatrix;
+
+    float4x4 spriteAngle;
+    float3 spritePosition;
+    float2 spriteOffset;
+    float2 screenScale;
+    float depthBias;
+    int renderMode;
+};
+
+struct STREffectFragmentUniforms {
+    float4 spriteColor;
+
+    int fogUse;
+    float fogNear;
+    float fogFar;
+    float3 fogColor;
+};
+
+struct STREffectRasterizerData {
     float4 position [[position]];
     float2 textureCoordinate;
     float fogDepth;
-} RasterizerData;
+};
 
-float4x4 project(float4x4 matrix, float3 position) {
+static float4x4 strEffectProject(float4x4 matrix, float3 position) {
     // Matrix translation
     matrix[3].x += matrix[0].x * position.x + matrix[1].x * position.y + matrix[2].x * position.z;
     matrix[3].y += matrix[0].y * position.x + matrix[1].y * position.y + matrix[2].y * position.z;
@@ -31,7 +56,7 @@ float4x4 project(float4x4 matrix, float3 position) {
     return matrix;
 }
 
-vertex RasterizerData
+vertex STREffectRasterizerData
 strEffectVertexShader(const device STREffectVertex *vertices [[buffer(0)]],
                       unsigned int vertexIndex [[vertex_id]],
                       constant STREffectVertexUniforms &uniforms [[buffer(1)]])
@@ -39,7 +64,7 @@ strEffectVertexShader(const device STREffectVertex *vertices [[buffer(0)]],
     const float pixelRatio = 1.0 / 35.0;
 
     STREffectVertex in = vertices[vertexIndex];
-    RasterizerData out;
+    STREffectRasterizerData out;
     out.textureCoordinate = in.textureCoordinate;
 
     if (uniforms.renderMode == 1) {
@@ -76,7 +101,7 @@ strEffectVertexShader(const device STREffectVertex *vertices [[buffer(0)]],
     position.x += uniforms.spriteOffset.x * pixelRatio;
     position.y -= uniforms.spriteOffset.y * pixelRatio;
 
-    float4 viewPosition = project(uniforms.viewMatrix * uniforms.modelMatrix, uniforms.spritePosition) * position;
+    float4 viewPosition = strEffectProject(uniforms.viewMatrix * uniforms.modelMatrix, uniforms.spritePosition) * position;
     viewPosition.z += uniforms.depthBias;
     position = uniforms.projectionMatrix * viewPosition;
 
@@ -86,7 +111,7 @@ strEffectVertexShader(const device STREffectVertex *vertices [[buffer(0)]],
 }
 
 fragment float4
-strEffectFragmentShader(RasterizerData in [[stage_in]],
+strEffectFragmentShader(STREffectRasterizerData in [[stage_in]],
                         constant STREffectFragmentUniforms &uniforms [[buffer(0)]],
                         texture2d<float> colorTexture [[texture(0)]])
 {

@@ -8,8 +8,31 @@
 import Foundation
 import Metal
 import RagnarokRendering
-import RagnarokShaders
 import simd
+
+struct EffectPrimitiveVertex {
+    var position: SIMD3<Float>
+    var billboardOffset: SIMD2<Float>
+    var textureCoordinate: SIMD2<Float>
+    var color: SIMD4<Float>
+}
+
+struct EffectPrimitiveVertexUniforms {
+    var modelMatrix: simd_float4x4
+    var viewMatrix: simd_float4x4
+    var projectionMatrix: simd_float4x4
+    var depthBias: Float
+    var renderMode: Int32
+    var viewportSize: SIMD2<Float>
+}
+
+struct EffectPrimitiveFragmentUniforms {
+    var fogUse: Int32
+    var fogNear: Float
+    var fogFar: Float
+    var alphaTestThreshold: Float
+    var fogColor: SIMD3<Float>
+}
 
 typealias EffectPrimitivePipelineKey = EffectBlendKey
 
@@ -52,6 +75,7 @@ public final class EffectPrimitiveBatchRenderer {
     public let device: any MTLDevice
     public let configuration: RenderConfiguration
 
+    private let library: any MTLLibrary
     private var renderPipelineStates: [EffectPrimitivePipelineKey : any MTLRenderPipelineState] = [:]
     private var depthStencilStates: [EffectPrimitiveDepthStencilKey : any MTLDepthStencilState] = [:]
     let fallbackWhiteTexture: any MTLTexture
@@ -64,9 +88,14 @@ public final class EffectPrimitiveBatchRenderer {
         depthStencilStates.count
     }
 
+    static func makeShaderLibrary(device: any MTLDevice) throws -> any MTLLibrary {
+        try device.makeDefaultLibrary(bundle: .module)
+    }
+
     public init(device: any MTLDevice, configuration: RenderConfiguration) throws {
         self.device = device
         self.configuration = configuration
+        self.library = try Self.makeShaderLibrary(device: device)
         self.fallbackWhiteTexture = try Self.makeFallbackWhiteTexture(device: device)
 
         // Pre-warm common alpha & additive pipelines and default depth state.
@@ -223,14 +252,6 @@ public final class EffectPrimitiveBatchRenderer {
     }
 
     private func makeRenderPipelineState(for key: EffectPrimitivePipelineKey) throws -> any MTLRenderPipelineState {
-        guard let library = RagnarokShadersLibrary(device) else {
-            throw NSError(
-                domain: "RagnarokEffects.EffectPrimitiveBatchRenderer",
-                code: -2,
-                userInfo: [NSLocalizedDescriptionKey: "Failed to load RagnarokShaders Metal library"]
-            )
-        }
-
         let descriptor = MTLRenderPipelineDescriptor()
         descriptor.vertexFunction = library.makeFunction(name: "effectPrimitiveVertexShader")
         descriptor.fragmentFunction = library.makeFunction(name: "effectPrimitiveFragmentShader")

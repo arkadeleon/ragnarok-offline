@@ -8,7 +8,6 @@
 import Foundation
 import Metal
 import RagnarokRendering
-import RagnarokShaders
 import simd
 
 protocol EffectPrimitiveRenderable: EffectInstance {

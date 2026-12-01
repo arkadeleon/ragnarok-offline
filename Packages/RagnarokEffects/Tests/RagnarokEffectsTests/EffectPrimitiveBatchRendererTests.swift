@@ -8,7 +8,6 @@
 import Foundation
 import Metal
 import RagnarokRendering
-import RagnarokShaders
 import simd
 import Testing
 @testable import RagnarokEffects
@@ -176,7 +175,7 @@ struct EffectPrimitiveBatchRendererTests {
     @Test("Renderer initializes fallback texture and caches pipeline/depth states on Metal device")
     func rendererPipelineAndDepthCache() throws {
         guard let device = MTLCreateSystemDefaultDevice(),
-              RagnarokShadersLibrary(device) != nil else {
+              (try? EffectPrimitiveBatchRenderer.makeShaderLibrary(device: device)) != nil else {
             return
         }
 

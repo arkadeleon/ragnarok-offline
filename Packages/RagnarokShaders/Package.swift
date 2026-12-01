@@ -15,8 +15,6 @@ let package = Package(
         .target(
             name: "RagnarokShaders",
             resources: [
-                .process("Effect/STREffectShaders.metal"),
-                .process("Effect/EffectPrimitiveShaders.metal"),
                 .process("Ground/GroundShaders.metal"),
                 .process("Model/ModelShaders.metal"),
                 .process("Sprite/SpriteShaders.metal"),

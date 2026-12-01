@@ -10,8 +10,32 @@ import Metal
 import RagnarokCore
 import RagnarokRenderAssets
 import RagnarokRendering
-import RagnarokShaders
 import simd
+
+struct STREffectVertex {
+    var position: SIMD3<Float>
+    var textureCoordinate: SIMD2<Float>
+}
+
+struct STREffectVertexUniforms {
+    var modelMatrix: simd_float4x4
+    var viewMatrix: simd_float4x4
+    var projectionMatrix: simd_float4x4
+    var spriteAngle: simd_float4x4
+    var spritePosition: SIMD3<Float>
+    var spriteOffset: SIMD2<Float>
+    var screenScale: SIMD2<Float>
+    var depthBias: Float
+    var renderMode: Int32
+}
+
+struct STREffectFragmentUniforms {
+    var spriteColor: SIMD4<Float>
+    var fogUse: Int32
+    var fogNear: Float
+    var fogFar: Float
+    var fogColor: SIMD3<Float>
+}
 
 protocol STREffectRenderable: EffectInstance {
     func makeSTRRenderPayloads(
@@ -103,6 +127,7 @@ public final class STREffectRenderer {
     public let device: any MTLDevice
     public let configuration: RenderConfiguration
 
+    private let library: any MTLLibrary
     private var renderPipelineStates: [EffectBlendKey : any MTLRenderPipelineState] = [:]
     private let depthStencilState: (any MTLDepthStencilState)?
     private let screenDepthStencilState: (any MTLDepthStencilState)?
@@ -110,6 +135,7 @@ public final class STREffectRenderer {
     public init(device: any MTLDevice, configuration: RenderConfiguration) throws {
         self.device = device
         self.configuration = configuration
+        self.library = try device.makeDefaultLibrary(bundle: .module)
 
         let depthStencilDescriptor = MTLDepthStencilDescriptor()
         depthStencilDescriptor.depthCompareFunction = configuration.depthCompareFunction
@@ -376,8 +402,6 @@ public final class STREffectRenderer {
     }
 
     private func makeRenderPipelineState(for blendKey: EffectBlendKey) throws -> any MTLRenderPipelineState {
-        let library = RagnarokShadersLibrary(device)!
-
         let renderPipelineDescriptor = MTLRenderPipelineDescriptor()
         renderPipelineDescriptor.vertexFunction = library.makeFunction(name: "strEffectVertexShader")
         renderPipelineDescriptor.fragmentFunction = library.makeFunction(name: "strEffectFragmentShader")

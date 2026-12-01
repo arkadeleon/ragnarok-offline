@@ -1,6 +1,6 @@
 //
 //  EffectPrimitiveShaders.metal
-//  RagnarokShaders
+//  RagnarokEffects
 //
 //  Created by Leon Li on 2026/11/24.
 //
@@ -8,14 +8,36 @@
 #include <metal_stdlib>
 using namespace metal;
 
-#include "EffectPrimitiveShaderTypes.h"
+struct EffectPrimitiveVertex {
+    float3 position;
+    float2 billboardOffset;
+    float2 textureCoordinate;
+    float4 color;
+};
 
-typedef struct {
+struct EffectPrimitiveVertexUniforms {
+    float4x4 modelMatrix;
+    float4x4 viewMatrix;
+    float4x4 projectionMatrix;
+    float depthBias;
+    int renderMode; // 0 = world3D, 1 = billboard3D, 2 = screen2D (world-anchored), 3 = screen2DAbsolute
+    float2 viewportSize;
+};
+
+struct EffectPrimitiveFragmentUniforms {
+    int fogUse;
+    float fogNear;
+    float fogFar;
+    float alphaTestThreshold;
+    float3 fogColor;
+};
+
+struct EffectPrimitiveRasterizerData {
     float4 position [[position]];
     float2 textureCoordinate;
     float4 color;
     float fogDepth;
-} EffectPrimitiveRasterizerData;
+};
 
 vertex EffectPrimitiveRasterizerData
 effectPrimitiveVertexShader(const device EffectPrimitiveVertex *vertices [[buffer(0)]],
@@ -26,7 +48,7 @@ effectPrimitiveVertexShader(const device EffectPrimitiveVertex *vertices [[buffe
     EffectPrimitiveRasterizerData out;
 
     if (uniforms.renderMode == 3) {
-        // Screen2DAbsolute: classic 640x480 top-left pixel coordinates mapped directly to Metal NDC.
+        // Screen2DAbsolute: 640x480 top-left pixel coordinates mapped directly to Metal NDC.
         float2 pixel = in.position.xy + in.billboardOffset;
         float2 ndc = float2(pixel.x / 320.0 - 1.0, 1.0 - pixel.y / 240.0);
         out.position = float4(ndc, 0.5, 1.0);
