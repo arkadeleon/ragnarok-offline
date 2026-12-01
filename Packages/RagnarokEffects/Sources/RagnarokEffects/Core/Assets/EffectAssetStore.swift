@@ -365,7 +365,6 @@ public final class EffectAssetStore {
             return nil
         }
 
-        var textureImages: [String : CGImage] = [:]
         var textures: [String : any MTLTexture] = [:]
         for textureName in Set(str.layers.flatMap(\.textures)) {
             guard !Task.isCancelled else {
@@ -376,7 +375,6 @@ public final class EffectAssetStore {
             let removesMagentaPixels = fileName.lowercased().hasSuffix(".bmp")
             if let image = try? await resourceManager.image(at: texturePath, removesMagentaPixels: removesMagentaPixels) {
                 let straightImage = image.cgImage.unpremultiplyingAlpha() ?? image.cgImage
-                textureImages[textureName] = straightImage
                 if let texture = MetalTextureFactory.makeTexture(from: straightImage, device: device, label: textureName) {
                     textures[textureName] = texture
                 }
@@ -387,7 +385,6 @@ public final class EffectAssetStore {
             return nil
         }
 
-        let animation = STREffectAnimation(str: str, textureImages: textureImages)
-        return STREffectAsset(animation: animation, textures: textures)
+        return STREffectAsset(str: str, textures: textures)
     }
 }

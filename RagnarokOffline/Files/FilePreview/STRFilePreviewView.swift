@@ -88,8 +88,8 @@ struct STRFileEffectView: View {
         }
 
         let device = MTLCreateSystemDefaultDevice()!
-        let animation = STREffectAnimation(str: str, textureImages: textureImages)
-        let renderer = try STRFilePreviewRenderer(device: device, configuration: .default, animation: animation)
+        let asset = STREffectAsset(device: device, str: str, textureImages: textureImages)
+        let renderer = try STRFilePreviewRenderer(device: device, configuration: .default, asset: asset)
         return renderer
     }
 }

@@ -45,7 +45,7 @@ public final class EZ2STREffect: STREffectRenderable {
     private var quakeTriggered: Bool = false
 
     private var loadedAsset: STREffectAsset?
-    private var currentFrame: STREffectAnimation.Frame?
+    private var currentFrame: STREffectAsset.Frame?
 
     public init(
         id: UUID = UUID(),
@@ -150,7 +150,7 @@ public final class EZ2STREffect: STREffectRenderable {
         }
 
         if let asset = loadedAsset {
-            let str = asset.animation.str
+            let str = asset.str
             let stillPlaying = playbackState.step(str: str)
             if stillPlaying {
                 currentFrame = playbackState.makeFrame(for: str)
@@ -204,7 +204,6 @@ public final class EZ2STREffect: STREffectRenderable {
 
         let payload = STREffectRenderer.RenderPayload(
             asset: asset,
-            frameIndex: max(0, playbackState.frameCounter - 1),
             frame: frame,
             mode: renderMode,
             worldPosition: worldPosition,

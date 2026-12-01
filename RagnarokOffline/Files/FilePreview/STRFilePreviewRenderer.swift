@@ -21,18 +21,21 @@ public class STRFilePreviewRenderer: Renderer {
 
     let effectRenderer: STREffectRenderer
     let effectAsset: STREffectAsset
-    let creationTime: TimeInterval
     let fog: Fog
+
+    private var playbackState = STREffectPlaybackState()
+    private var currentFrame: STREffectAsset.Frame?
+    private var lastRenderTime: TimeInterval?
+    private var tickAccumulator: TimeInterval = 0
 
     public let camera: Camera
 
-    public init(device: any MTLDevice, configuration: RenderConfiguration, animation: STREffectAnimation) throws {
+    public init(device: any MTLDevice, configuration: RenderConfiguration, asset: STREffectAsset) throws {
         self.device = device
         self.configuration = configuration
 
         effectRenderer = try STREffectRenderer(device: device, configuration: configuration)
-        effectAsset = STREffectAsset(device: device, animation: animation)
-        creationTime = CACurrentMediaTime()
+        effectAsset = asset
         fog = Fog()
 
         camera = Camera()
@@ -42,6 +45,8 @@ public class STRFilePreviewRenderer: Renderer {
         camera.defaultDistance = 75
         camera.minimumDistance = 50
         camera.maximumDistance = 100
+
+        stepPlayback()
     }
 
     public func makeCamera(atTime time: TimeInterval, viewport: MTLViewport) -> RenderCamera {
@@ -54,6 +59,8 @@ public class STRFilePreviewRenderer: Renderer {
     }
 
     public func render(frame: RenderFrame) {
+        advancePlayback(atTime: frame.time)
+
         let renderPassDescriptor = frame.renderPassDescriptor
         renderPassDescriptor.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
         renderPassDescriptor.colorAttachments[0].loadAction = .clear
@@ -67,12 +74,12 @@ public class STRFilePreviewRenderer: Renderer {
             return
         }
 
-        if let animationFrame = effectAsset.animation.frame(atElapsedTime: frame.time - creationTime) {
+        if let currentFrame {
             for view in frame.views {
                 renderCommandEncoder.setViewport(view.viewport)
 
                 effectRenderer.render(
-                    frame: animationFrame,
+                    frame: currentFrame,
                     textures: effectAsset.textures,
                     mode: .billboard,
                     worldPosition: .zero,
@@ -87,5 +94,46 @@ public class STRFilePreviewRenderer: Renderer {
         }
 
         renderCommandEncoder.endEncoding()
+    }
+
+    private func advancePlayback(atTime time: TimeInterval) {
+        guard let previousTime = lastRenderTime else {
+            lastRenderTime = time
+            return
+        }
+        lastRenderTime = time
+
+        let deltaTime = max(0, time - previousTime)
+        guard deltaTime > 0 else {
+            return
+        }
+
+        let epsilon: TimeInterval = 1e-9
+        tickAccumulator += deltaTime
+
+        var ticks = 0
+        while tickAccumulator + epsilon >= EffectManager.tickDuration && ticks < EffectManager.maxTicksPerUpdate {
+            tickAccumulator = max(0, tickAccumulator - EffectManager.tickDuration)
+            stepPlayback()
+            ticks += 1
+        }
+
+        if ticks == EffectManager.maxTicksPerUpdate && tickAccumulator + epsilon >= EffectManager.tickDuration {
+            tickAccumulator = tickAccumulator.truncatingRemainder(dividingBy: EffectManager.tickDuration)
+        }
+    }
+
+    private func stepPlayback() {
+        let str = effectAsset.str
+        if playbackState.step(str: str) {
+            currentFrame = playbackState.makeFrame(for: str)
+        } else {
+            playbackState.reset(for: str)
+            if playbackState.step(str: str) {
+                currentFrame = playbackState.makeFrame(for: str)
+            } else {
+                currentFrame = nil
+            }
+        }
     }
 }

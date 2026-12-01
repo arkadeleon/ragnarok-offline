@@ -67,8 +67,7 @@ public struct STREffectTransform: Sendable, Equatable {
 public final class STREffectRenderer {
     public struct RenderPayload {
         public let asset: STREffectAsset
-        public let frameIndex: Int
-        public let frame: STREffectAnimation.Frame?
+        public let frame: STREffectAsset.Frame
         public let mode: STREffectRenderMode
         public let worldPosition: SIMD3<Float>
         public let transform: STREffectTransform
@@ -78,8 +77,7 @@ public final class STREffectRenderer {
 
         public init(
             asset: STREffectAsset,
-            frameIndex: Int = 0,
-            frame: STREffectAnimation.Frame? = nil,
+            frame: STREffectAsset.Frame,
             mode: STREffectRenderMode = .billboard,
             worldPosition: SIMD3<Float>,
             transform: STREffectTransform = .identity,
@@ -88,7 +86,6 @@ public final class STREffectRenderer {
             terrainHeight: ((_ worldX: Float, _ worldZ: Float) -> Float)? = nil
         ) {
             self.asset = asset
-            self.frameIndex = frameIndex
             self.frame = frame
             self.mode = mode
             self.worldPosition = worldPosition
@@ -131,32 +128,6 @@ public final class STREffectRenderer {
     // MARK: - RenderQueue Submission
 
     public func submit<Payload>(
-        asset: STREffectAsset,
-        frameIndex: Int,
-        mode: STREffectRenderMode = .billboard,
-        worldPosition: SIMD3<Float>,
-        transform: STREffectTransform = .identity,
-        fog: Fog,
-        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
-        terrainHeight: ((_ worldX: Float, _ worldZ: Float) -> Float)? = nil,
-        into queue: RenderQueue<Payload>,
-        transformPayload: (RenderPayload) -> Payload
-    ) {
-        let payload = RenderPayload(
-            asset: asset,
-            frameIndex: frameIndex,
-            mode: mode,
-            worldPosition: worldPosition,
-            transform: transform,
-            fog: fog,
-            modelMatrix: modelMatrix,
-            terrainHeight: terrainHeight
-        )
-
-        submit(payload: payload, into: queue, transformPayload: transformPayload)
-    }
-
-    public func submit<Payload>(
         payload: RenderPayload,
         into queue: RenderQueue<Payload>,
         transformPayload: (RenderPayload) -> Payload
@@ -183,9 +154,8 @@ public final class STREffectRenderer {
         camera: RenderCamera,
         renderCommandEncoder: any MTLRenderCommandEncoder
     ) {
-        let frame = payload.frame ?? payload.asset.animation.frame(atFrameIndex: payload.frameIndex)
         render(
-            frame: frame,
+            frame: payload.frame,
             textures: payload.asset.textures,
             mode: payload.mode,
             worldPosition: payload.worldPosition,
@@ -201,7 +171,7 @@ public final class STREffectRenderer {
     // MARK: - Rendering
 
     public func render(
-        frame: STREffectAnimation.Frame,
+        frame: STREffectAsset.Frame,
         textures: [String : any MTLTexture],
         mode: STREffectRenderMode,
         worldPosition: SIMD3<Float>,
@@ -299,7 +269,7 @@ public final class STREffectRenderer {
     // MARK: - Geometry & Pipeline Helpers
 
     func makeGroundVertices(
-        for sprite: STREffectAnimation.Sprite,
+        for sprite: STREffectAsset.Sprite,
         worldPosition: SIMD3<Float>,
         transform: STREffectTransform,
         cameraAzimuth: Float = 0,
@@ -365,20 +335,20 @@ public final class STREffectRenderer {
     }
 
     func makeSpriteOffset(
-        for sprite: STREffectAnimation.Sprite,
+        for sprite: STREffectAsset.Sprite,
         transform: STREffectTransform
     ) -> SIMD2<Float> {
         let localOffset = (sprite.position - SIMD2<Float>(320, 240)) * transform.scale + transform.offset
         return SIMD2<Float>(localOffset.x, localOffset.y - transform.lift)
     }
 
-    func makeQuadVertices(for sprite: STREffectAnimation.Sprite) -> [STREffectVertex] {
+    func makeQuadVertices(for sprite: STREffectAsset.Sprite) -> [STREffectVertex] {
         clipCorners(for: sprite).map { corner, uv in
             STREffectVertex(position: [corner.x, corner.y, 0], textureCoordinate: uv)
         }
     }
 
-    private func clipCorners(for sprite: STREffectAnimation.Sprite) -> [(SIMD2<Float>, SIMD2<Float>)] {
+    private func clipCorners(for sprite: STREffectAsset.Sprite) -> [(SIMD2<Float>, SIMD2<Float>)] {
         let xy = sprite.xy
         let u0 = sprite.uv[0]
         let v0 = sprite.uv[1]

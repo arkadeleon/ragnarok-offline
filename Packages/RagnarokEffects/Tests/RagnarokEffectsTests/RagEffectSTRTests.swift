@@ -308,7 +308,7 @@ struct RagEffectSTRTests {
         }
 
         let renderer = try STREffectRenderer(device: device, configuration: .default)
-        let sprite = STREffectAnimation.Sprite(
+        let sprite = STREffectAsset.Sprite(
             uv: [0.5, 0.0, 0.5, 1.0, 0.0, 0.0, 0.0, 0.0],
             xy: [-180, 180, 180, -180, -180, -180, 180, 180],
             textureName: "split.bmp",
@@ -339,7 +339,7 @@ struct RagEffectSTRTests {
         #expect(groundVertices.map(\.textureCoordinate) == expectedUVs)
 
         // Verify scrolled UV offset (u + us > 1.0) is emitted verbatim
-        let scrolledSprite = STREffectAnimation.Sprite(
+        let scrolledSprite = STREffectAsset.Sprite(
             uv: [0.75, 0.25, 0.5, 0.5, 0.0, 0.0, 0.0, 0.0],
             xy: sprite.xy,
             textureName: "split.bmp",
@@ -444,7 +444,7 @@ struct RagEffectSTRTests {
             (.screen, screenCamera),
         ]
 
-        let frame = STREffectAnimation.Frame(sprites: [sprite])
+        let frame = STREffectAsset.Frame(sprites: [sprite])
         let textures: [String : any MTLTexture] = ["split.bmp": splitTexture]
         let fog = Fog()
 
@@ -502,7 +502,7 @@ struct RagEffectSTRTests {
         }
 
         let renderer = try STREffectRenderer(device: device, configuration: .default)
-        let centeredSprite = STREffectAnimation.Sprite(
+        let centeredSprite = STREffectAsset.Sprite(
             uv: [0, 0, 1, 1, 0, 0, 1, 1],
             xy: [-16, 16, 16, -16, -16, -16, 16, 16],
             textureName: "white.bmp",
@@ -577,7 +577,7 @@ struct RagEffectSTRTests {
         let commandBuffer = try #require(commandQueue.makeCommandBuffer())
         let encoder = try #require(commandBuffer.makeRenderCommandEncoder(descriptor: passDescriptor))
         renderer.render(
-            frame: STREffectAnimation.Frame(sprites: [centeredSprite]),
+            frame: STREffectAsset.Frame(sprites: [centeredSprite]),
             textures: ["white.bmp": whiteTexture],
             mode: .screen,
             worldPosition: .zero,
@@ -609,7 +609,7 @@ struct RagEffectSTRTests {
         }
 
         let renderer = try STREffectRenderer(device: device, configuration: .default)
-        let sprite = STREffectAnimation.Sprite(
+        let sprite = STREffectAsset.Sprite(
             uv: [0, 0, 1, 1, 0, 0, 0, 0],
             xy: [-35, 35, 35, -35, -35, -35, 35, 35],
             textureName: "ground.bmp",
@@ -650,7 +650,7 @@ struct RagEffectSTRTests {
         }
 
         let renderer = try STREffectRenderer(device: device, configuration: .default)
-        let sprite = STREffectAnimation.Sprite(
+        let sprite = STREffectAsset.Sprite(
             uv: [0, 0, 1, 1, 0, 0, 1, 1],
             xy: [35, 35, 35, 35, 0, 0, 0, 0],
             textureName: "ground.bmp",

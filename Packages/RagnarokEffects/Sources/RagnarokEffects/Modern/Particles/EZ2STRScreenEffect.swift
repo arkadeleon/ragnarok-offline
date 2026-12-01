@@ -54,7 +54,7 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
     private var lastCameraYaw: Float?
     private var baseOffset: SIMD2<Float> = .zero
     private var loadedAsset: STREffectAsset?
-    private var currentFrame: STREffectAnimation.Frame?
+    private var currentFrame: STREffectAsset.Frame?
 
     public init(
         id: UUID = UUID(),
@@ -148,7 +148,7 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
         guard let asset = loadedAsset else {
             return
         }
-        let str = asset.animation.str
+        let str = asset.str
         let count = Int(Float(str.maxKeyframeIndex) * fraction)
         guard count > 0 else {
             return
@@ -205,7 +205,7 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
         }
 
         if let asset = loadedAsset {
-            let str = asset.animation.str
+            let str = asset.str
             let stillPlaying = playbackState.step(str: str)
             if stillPlaying {
                 currentFrame = playbackState.makeFrame(for: str)
@@ -250,7 +250,6 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
 
         let payload = STREffectRenderer.RenderPayload(
             asset: asset,
-            frameIndex: max(0, playbackState.frameCounter - 1),
             frame: frame,
             mode: renderMode,
             worldPosition: worldPosition,

@@ -27,7 +27,7 @@ public final class STRParticle {
 
     public private(set) var playbackState = STREffectPlaybackState()
     private var loadedAsset: STREffectAsset?
-    private var currentFrame: STREffectAnimation.Frame?
+    private var currentFrame: STREffectAsset.Frame?
 
     public init(position: SIMD3<Float> = .zero) {
         self.position = position
@@ -64,7 +64,7 @@ public final class STRParticle {
             return
         }
 
-        let str = asset.animation.str
+        let str = asset.str
         if playbackState.step(str: str) {
             currentFrame = playbackState.makeFrame(for: str)
         } else if holdLastFrame {
@@ -101,7 +101,6 @@ public final class STRParticle {
 
         return STREffectRenderer.RenderPayload(
             asset: asset,
-            frameIndex: max(0, playbackState.frameCounter - 1),
             frame: frame,
             mode: renderMode,
             worldPosition: worldPosition,

@@ -60,7 +60,7 @@ public final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
     private weak var lastAssets: EffectAssetStore?
     private var hasSyncedInitialTargetFacing: Bool = false
     private var loadedSTRAsset: STREffectAsset?
-    private var currentSTRFrame: STREffectAnimation.Frame?
+    private var currentSTRFrame: STREffectAsset.Frame?
     private var currentSTROffset: SIMD2<Float> = SIMD2<Float>(0, -80)
     private var currentSTRWorldPosition: SIMD3<Float>?
 
@@ -236,15 +236,15 @@ public final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
         }
 
         var playbackState = strPlaybackState ?? STREffectPlaybackState()
-        var stillPlaying = playbackState.step(str: asset.animation.str)
+        var stillPlaying = playbackState.step(str: asset.str)
         if !stillPlaying && restartsOnEnd {
-            playbackState.reset(for: asset.animation.str)
-            stillPlaying = playbackState.step(str: asset.animation.str)
+            playbackState.reset(for: asset.str)
+            stillPlaying = playbackState.step(str: asset.str)
         }
         strPlaybackState = playbackState
 
         if stillPlaying {
-            currentSTRFrame = playbackState.makeFrame(for: asset.animation.str)
+            currentSTRFrame = playbackState.makeFrame(for: asset.str)
             currentSTROffset = SIMD2<Float>(offset.x, offset.y)
             currentSTRWorldPosition = EffectSpace.toWorldPosition(effectPosition ?? position)
             defZ = (offset.x == 0 && offset.y == -80 && offset.z == 0) ? 0 : 1
@@ -329,14 +329,12 @@ public final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
         guard isAlive,
               let asset = loadedSTRAsset,
               let frame = currentSTRFrame,
-              !frame.sprites.isEmpty,
-              let playbackState = strPlaybackState else {
+              !frame.sprites.isEmpty else {
             return []
         }
 
         let payload = STREffectRenderer.RenderPayload(
             asset: asset,
-            frameIndex: max(0, playbackState.frameCounter - 1),
             frame: frame,
             mode: .billboard,
             worldPosition: currentSTRWorldPosition ?? EffectSpace.toWorldPosition(position),

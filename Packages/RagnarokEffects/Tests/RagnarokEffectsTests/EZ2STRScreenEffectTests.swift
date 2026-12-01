@@ -527,9 +527,9 @@ struct EZ2STRScreenEffectTests {
         let normalMeteor = await store.preloadSTRAsset(atPath: meteorPath, usesMinimalEffects: false)
         let minimalMeteor = await store.preloadSTRAsset(atPath: meteorPath, usesMinimalEffects: true)
         let fallbackAsset = await store.preloadSTRAsset(atPath: fallbackPath, usesMinimalEffects: true)
-        #expect(normalMeteor?.animation.str.maxKeyframeIndex == 5)
-        #expect(minimalMeteor?.animation.str.maxKeyframeIndex == 2)
-        #expect(fallbackAsset?.animation.str.maxKeyframeIndex == 5)
+        #expect(normalMeteor?.str.maxKeyframeIndex == 5)
+        #expect(minimalMeteor?.str.maxKeyframeIndex == 2)
+        #expect(fallbackAsset?.str.maxKeyframeIndex == 5)
     }
 
     @Test("HatEffectTable loads Lua hat effects and spawns looping head-attached EZ2STRScreenEffect")

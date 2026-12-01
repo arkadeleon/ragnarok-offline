@@ -206,13 +206,13 @@ public struct STREffectPlaybackState: Sendable {
         return true
     }
 
-    /// Converts the currently drawn layers into a `STREffectAnimation.Frame` for `STREffectRenderer`.
-    public func makeFrame(for str: STR) -> STREffectAnimation.Frame {
+    /// Converts the currently drawn layers into a `STREffectAsset.Frame` for `STREffectRenderer`.
+    public func makeFrame(for str: STR) -> STREffectAsset.Frame {
         guard isInitialized else {
-            return STREffectAnimation.Frame(sprites: [])
+            return STREffectAsset.Frame(sprites: [])
         }
 
-        var sprites: [STREffectAnimation.Sprite] = []
+        var sprites: [STREffectAsset.Sprite] = []
         sprites.reserveCapacity(str.layers.count)
 
         for layerIndex in 0..<min(str.layers.count, layerDrawn.count) {
@@ -231,7 +231,7 @@ public struct STREffectPlaybackState: Sendable {
             let textureName = layer.textures[clampedIndex]
 
             sprites.append(
-                STREffectAnimation.Sprite(
+                STREffectAsset.Sprite(
                     uv: transform.uv,
                     xy: transform.xy,
                     textureName: textureName,
@@ -245,6 +245,6 @@ public struct STREffectPlaybackState: Sendable {
             )
         }
 
-        return STREffectAnimation.Frame(sprites: sprites)
+        return STREffectAsset.Frame(sprites: sprites)
     }
 }
