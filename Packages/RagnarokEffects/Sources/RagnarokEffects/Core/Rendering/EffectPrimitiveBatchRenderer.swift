@@ -259,9 +259,9 @@ public final class EffectPrimitiveBatchRenderer {
         descriptor.colorAttachments[0].pixelFormat = configuration.colorPixelFormat
         descriptor.colorAttachments[0].isBlendingEnabled = true
         descriptor.colorAttachments[0].sourceRGBBlendFactor = key.srcBlend.mtlBlendFactor
-        descriptor.colorAttachments[0].sourceAlphaBlendFactor = key.srcBlend.mtlBlendFactor
+        descriptor.colorAttachments[0].sourceAlphaBlendFactor = .one
         descriptor.colorAttachments[0].destinationRGBBlendFactor = key.dstBlend.mtlBlendFactor
-        descriptor.colorAttachments[0].destinationAlphaBlendFactor = key.dstBlend.mtlBlendFactor
+        descriptor.colorAttachments[0].destinationAlphaBlendFactor = .oneMinusSourceAlpha
         descriptor.depthAttachmentPixelFormat = configuration.depthStencilPixelFormat
 
         return try device.makeRenderPipelineState(descriptor: descriptor)

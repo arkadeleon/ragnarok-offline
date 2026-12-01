@@ -54,7 +54,7 @@ final class EffectViewerStageRenderer {
         gridDescriptor.colorAttachments[0].pixelFormat = configuration.colorPixelFormat
         gridDescriptor.colorAttachments[0].isBlendingEnabled = true
         gridDescriptor.colorAttachments[0].sourceRGBBlendFactor = .sourceAlpha
-        gridDescriptor.colorAttachments[0].sourceAlphaBlendFactor = .sourceAlpha
+        gridDescriptor.colorAttachments[0].sourceAlphaBlendFactor = .one
         gridDescriptor.colorAttachments[0].destinationRGBBlendFactor = .oneMinusSourceAlpha
         gridDescriptor.colorAttachments[0].destinationAlphaBlendFactor = .oneMinusSourceAlpha
         gridDescriptor.depthAttachmentPixelFormat = configuration.depthStencilPixelFormat

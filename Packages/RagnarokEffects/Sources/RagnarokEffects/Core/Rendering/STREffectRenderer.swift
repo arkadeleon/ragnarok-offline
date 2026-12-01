@@ -256,8 +256,8 @@ public final class STREffectRenderer {
                 renderMode: mode.rawValue
             )
 
-            // D3DBLEND_ONE as destination is additive; blending fog color in would brighten it.
-            let isAdditive = blendKey.isAdditive
+            // D3DBLEND_ONE and classic D3DBLEND_DESTALPHA as destination are additive; blending fog color in would brighten them.
+            let isAdditive = blendKey.isAdditive || blendKey.dstBlend == .destinationAlpha
             let modulatedColor = SIMD4<Float>(
                 sprite.color.x,
                 sprite.color.y,
@@ -409,9 +409,9 @@ public final class STREffectRenderer {
         renderPipelineDescriptor.colorAttachments[0].pixelFormat = configuration.colorPixelFormat
         renderPipelineDescriptor.colorAttachments[0].isBlendingEnabled = true
         renderPipelineDescriptor.colorAttachments[0].sourceRGBBlendFactor = blendKey.srcBlend.mtlBlendFactor
-        renderPipelineDescriptor.colorAttachments[0].sourceAlphaBlendFactor = blendKey.srcBlend.mtlBlendFactor
+        renderPipelineDescriptor.colorAttachments[0].sourceAlphaBlendFactor = .one
         renderPipelineDescriptor.colorAttachments[0].destinationRGBBlendFactor = blendKey.dstBlend.mtlBlendFactor
-        renderPipelineDescriptor.colorAttachments[0].destinationAlphaBlendFactor = blendKey.dstBlend.mtlBlendFactor
+        renderPipelineDescriptor.colorAttachments[0].destinationAlphaBlendFactor = .oneMinusSourceAlpha
         renderPipelineDescriptor.depthAttachmentPixelFormat = configuration.depthStencilPixelFormat
 
         return try device.makeRenderPipelineState(descriptor: renderPipelineDescriptor)
