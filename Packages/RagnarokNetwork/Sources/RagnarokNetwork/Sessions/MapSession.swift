@@ -343,8 +343,8 @@ final public class MapSession: SessionProtocol, @unchecked Sendable {
             let event = MapSession.Event.mapObjectStateChanged(
                 objectID: packet.AID,
                 bodyState: StatusChangeOption1(rawValue: Int(packet.bodyState)) ?? .none,
-                healthState: StatusChangeOption2(rawValue: Int(packet.healthState)) ?? .none,
-                effectState: StatusChangeOption(rawValue: Int(packet.effectState)) ?? .nothing
+                healthState: StatusChangeOption2(rawValue: Int(packet.healthState)),
+                effectState: StatusChangeOption(rawValue: Int(packet.effectState))
             )
             self.postEvent(event)
         }

@@ -6,17 +6,23 @@
 //
 
 /// Converted from `e_sc_opt2` in `map/status.hpp`.
-public enum StatusChangeOption2: Int, CaseIterable, Sendable {
-    case none = 0x0
-    case poison = 0x1
-    case curse = 0x2
-    case silence = 0x4
-    case confusion = 0x8
-    case blind = 0x10
-    case angelus = 0x20
-    case bleeding = 0x40
-    case dpoison = 0x80
-    case fear = 0x100
+public struct StatusChangeOption2: OptionSet, Hashable, Sendable {
+    public static let none: StatusChangeOption2 = []
+    public static let poison = StatusChangeOption2(rawValue: 0x1)
+    public static let curse = StatusChangeOption2(rawValue: 0x2)
+    public static let silence = StatusChangeOption2(rawValue: 0x4)
+    public static let confusion = StatusChangeOption2(rawValue: 0x8)
+    public static let blind = StatusChangeOption2(rawValue: 0x10)
+    public static let angelus = StatusChangeOption2(rawValue: 0x20)
+    public static let bleeding = StatusChangeOption2(rawValue: 0x40)
+    public static let dpoison = StatusChangeOption2(rawValue: 0x80)
+    public static let fear = StatusChangeOption2(rawValue: 0x100)
+
+    public let rawValue: Int
+
+    public init(rawValue: Int) {
+        self.rawValue = rawValue
+    }
 }
 
 extension StatusChangeOption2: CodingKey {
@@ -32,6 +38,7 @@ extension StatusChangeOption2: CodingKey {
         case .bleeding: "BLEEDING"
         case .dpoison: "DPOISON"
         case .fear: "FEAR"
+        default: ""
         }
     }
 
@@ -60,24 +67,27 @@ extension StatusChangeOption2: CodingKey {
     }
 }
 
-extension StatusChangeOption2: CodingKeyRepresentable {
-    public var codingKey: any CodingKey {
-        self
-    }
-
-    public init?<T>(codingKey: T) where T: CodingKey {
-        self.init(stringValue: codingKey.stringValue)
-    }
-}
-
 extension StatusChangeOption2: Decodable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
-        let stringValue = try container.decode(String.self)
-        if let value = Self.init(stringValue: stringValue) {
-            self = value
-        } else {
-            throw DecodingError.dataCorruptedError(in: container, debugDescription: "Could not initialize \(Self.self) from invalid string value \(stringValue)")
+        let dictionary = try container.decode([String : Bool].self)
+        let trueKeys = dictionary.compactMap {
+            $0.value ? $0.key : nil
+        }
+        let falseKeys = dictionary.compactMap {
+            !$0.value ? $0.key : nil
+        }
+
+        self.rawValue = 0
+        for trueKey in trueKeys {
+            if let member = StatusChangeOption2(stringValue: trueKey) {
+                self.insert(member)
+            }
+        }
+        for falseKey in falseKeys {
+            if let member = StatusChangeOption2(stringValue: falseKey) {
+                self.remove(member)
+            }
         }
     }
 }

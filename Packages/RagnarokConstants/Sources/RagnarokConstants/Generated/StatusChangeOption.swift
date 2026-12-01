@@ -6,41 +6,47 @@
 //
 
 /// Converted from `e_option` in `map/status.hpp`.
-public enum StatusChangeOption: Int, CaseIterable, Sendable {
-    case nothing = 0x0
-    case sight = 0x1
-    case hide = 0x2
-    case cloak = 0x4
-    case cart1 = 0x8
-    case falcon = 0x10
-    case riding = 0x20
-    case invisible = 0x40
-    case cart2 = 0x80
-    case cart3 = 0x100
-    case cart4 = 0x200
-    case cart5 = 0x400
-    case orcish = 0x800
-    case wedding = 0x1000
-    case ruwach = 0x2000
-    case chasewalk = 0x4000
-    case flying = 0x8000
-    case xmas = 0x10000
-    case transform = 0x20000
-    case summer = 0x40000
-    case dragon1 = 0x80000
-    case wug = 0x100000
-    case wugrider = 0x200000
-    case madogear = 0x400000
-    case dragon2 = 0x800000
-    case dragon3 = 0x1000000
-    case dragon4 = 0x2000000
-    case dragon5 = 0x4000000
-    case hanbok = 0x8000000
-    case oktoberfest = 0x10000000
-    case summer2 = 0x20000000
-    case cart = 0x788
-    case dragon = 0x7880000
-    case costume = 0x38051000
+public struct StatusChangeOption: OptionSet, Hashable, Sendable {
+    public static let nothing: StatusChangeOption = []
+    public static let sight = StatusChangeOption(rawValue: 0x1)
+    public static let hide = StatusChangeOption(rawValue: 0x2)
+    public static let cloak = StatusChangeOption(rawValue: 0x4)
+    public static let cart1 = StatusChangeOption(rawValue: 0x8)
+    public static let falcon = StatusChangeOption(rawValue: 0x10)
+    public static let riding = StatusChangeOption(rawValue: 0x20)
+    public static let invisible = StatusChangeOption(rawValue: 0x40)
+    public static let cart2 = StatusChangeOption(rawValue: 0x80)
+    public static let cart3 = StatusChangeOption(rawValue: 0x100)
+    public static let cart4 = StatusChangeOption(rawValue: 0x200)
+    public static let cart5 = StatusChangeOption(rawValue: 0x400)
+    public static let orcish = StatusChangeOption(rawValue: 0x800)
+    public static let wedding = StatusChangeOption(rawValue: 0x1000)
+    public static let ruwach = StatusChangeOption(rawValue: 0x2000)
+    public static let chasewalk = StatusChangeOption(rawValue: 0x4000)
+    public static let flying = StatusChangeOption(rawValue: 0x8000)
+    public static let xmas = StatusChangeOption(rawValue: 0x10000)
+    public static let transform = StatusChangeOption(rawValue: 0x20000)
+    public static let summer = StatusChangeOption(rawValue: 0x40000)
+    public static let dragon1 = StatusChangeOption(rawValue: 0x80000)
+    public static let wug = StatusChangeOption(rawValue: 0x100000)
+    public static let wugrider = StatusChangeOption(rawValue: 0x200000)
+    public static let madogear = StatusChangeOption(rawValue: 0x400000)
+    public static let dragon2 = StatusChangeOption(rawValue: 0x800000)
+    public static let dragon3 = StatusChangeOption(rawValue: 0x1000000)
+    public static let dragon4 = StatusChangeOption(rawValue: 0x2000000)
+    public static let dragon5 = StatusChangeOption(rawValue: 0x4000000)
+    public static let hanbok = StatusChangeOption(rawValue: 0x8000000)
+    public static let oktoberfest = StatusChangeOption(rawValue: 0x10000000)
+    public static let summer2 = StatusChangeOption(rawValue: 0x20000000)
+    public static let cart = StatusChangeOption(rawValue: 0x788)
+    public static let dragon = StatusChangeOption(rawValue: 0x7880000)
+    public static let costume = StatusChangeOption(rawValue: 0x38051000)
+
+    public let rawValue: Int
+
+    public init(rawValue: Int) {
+        self.rawValue = rawValue
+    }
 }
 
 extension StatusChangeOption: CodingKey {
@@ -80,6 +86,7 @@ extension StatusChangeOption: CodingKey {
         case .cart: "CART"
         case .dragon: "DRAGON"
         case .costume: "COSTUME"
+        default: ""
         }
     }
 
@@ -132,24 +139,27 @@ extension StatusChangeOption: CodingKey {
     }
 }
 
-extension StatusChangeOption: CodingKeyRepresentable {
-    public var codingKey: any CodingKey {
-        self
-    }
-
-    public init?<T>(codingKey: T) where T: CodingKey {
-        self.init(stringValue: codingKey.stringValue)
-    }
-}
-
 extension StatusChangeOption: Decodable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
-        let stringValue = try container.decode(String.self)
-        if let value = Self.init(stringValue: stringValue) {
-            self = value
-        } else {
-            throw DecodingError.dataCorruptedError(in: container, debugDescription: "Could not initialize \(Self.self) from invalid string value \(stringValue)")
+        let dictionary = try container.decode([String : Bool].self)
+        let trueKeys = dictionary.compactMap {
+            $0.value ? $0.key : nil
+        }
+        let falseKeys = dictionary.compactMap {
+            !$0.value ? $0.key : nil
+        }
+
+        self.rawValue = 0
+        for trueKey in trueKeys {
+            if let member = StatusChangeOption(stringValue: trueKey) {
+                self.insert(member)
+            }
+        }
+        for falseKey in falseKeys {
+            if let member = StatusChangeOption(stringValue: falseKey) {
+                self.remove(member)
+            }
         }
     }
 }

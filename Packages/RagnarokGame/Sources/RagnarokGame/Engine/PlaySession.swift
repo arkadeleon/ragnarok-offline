@@ -500,8 +500,8 @@ final class PlaySession {
             }
         case let packet as PACKET_ZC_STATE_CHANGE:
             let bodyState = StatusChangeOption1(rawValue: Int(packet.bodyState)) ?? .none
-            let healthState = StatusChangeOption2(rawValue: Int(packet.healthState)) ?? .none
-            let effectState = StatusChangeOption(rawValue: Int(packet.effectState)) ?? .nothing
+            let healthState = StatusChangeOption2(rawValue: Int(packet.healthState))
+            let effectState = StatusChangeOption(rawValue: Int(packet.effectState))
             mapScene?.onMapObjectStateChanged(objectID: packet.AID, bodyState: bodyState, healthState: healthState, effectState: effectState)
         case let packet as PACKET_ZC_NOTIFY_ACT:
             let objectAction = MapObjectAction(from: packet)

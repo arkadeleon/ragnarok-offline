@@ -287,8 +287,12 @@ class ConstantConverter {
 
             let casesContents = outputConstants
                 .map {
-                    let value = "0x" + String($0.intValue, radix: 16)
-                    return "    public static let \($0.outputName) = \(conversion.outputType)(rawValue: \(value))"
+                    if $0.intValue == 0 {
+                        return "    public static let \($0.outputName): \(conversion.outputType) = []"
+                    } else {
+                        let value = "0x" + String($0.intValue, radix: 16)
+                        return "    public static let \($0.outputName) = \(conversion.outputType)(rawValue: \(value))"
+                    }
                 }
                 .joined(separator: "\n")
 

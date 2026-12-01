@@ -198,7 +198,7 @@ struct SpriteFrameResolver {
             objectID: object.objectID,
             worldPosition: worldPosition + modifiers.effectiveWorldOffset + [0, 0.2, 0], // Lifted slightly so uneven ground doesn't clip the sprite.
             shadow: shadow,
-            isVisible: object.effectState != .cloak || modifiers.cloakingAlpha != nil,
+            isVisible: !object.effectState.contains(.cloak) || modifiers.cloakingAlpha != nil,
             layers: finalLayers
         )
     }

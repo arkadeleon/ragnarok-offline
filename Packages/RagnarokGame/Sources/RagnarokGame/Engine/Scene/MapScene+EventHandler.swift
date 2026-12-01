@@ -190,7 +190,7 @@ extension MapScene {
     public func onMapObjectVanished(objectID: GameObjectID, type: UnitClearType) {
         guard type == .dead, let object = world.objects[objectID] else {
             if type == .respawn || type == .teleport,
-               let object = world.objects[objectID], object.effectState != .invisible {
+               let object = world.objects[objectID], !object.effectState.contains(.invisible) {
                 let request = EffectSpawnRequest(
                     effectID: .ef_teleportation2,
                     worldPosition: object.worldPosition

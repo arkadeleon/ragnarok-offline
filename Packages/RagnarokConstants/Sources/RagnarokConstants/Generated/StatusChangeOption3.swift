@@ -6,26 +6,32 @@
 //
 
 /// Converted from `e_sc_opt3` in `map/status.hpp`.
-public enum StatusChangeOption3: Int, CaseIterable, Sendable {
-    case normal = 0x0
-    case quicken = 0x1
-    case overthrust = 0x2
-    case energycoat = 0x4
-    case explosionspirits = 0x8
-    case steelbody = 0x10
-    case bladestop = 0x20
-    case aurablade = 0x40
-    case berserk = 0x80
-    case lightblade = 0x100
-    case moonlit = 0x200
-    case marionette = 0x400
-    case assumptio = 0x800
-    case warm = 0x1000
-    case kaite = 0x2000
-    case bunsin = 0x4000
-    case soullink = 0x8000
-    case undead = 0x10000
-    case contract = 0x20000
+public struct StatusChangeOption3: OptionSet, Hashable, Sendable {
+    public static let normal: StatusChangeOption3 = []
+    public static let quicken = StatusChangeOption3(rawValue: 0x1)
+    public static let overthrust = StatusChangeOption3(rawValue: 0x2)
+    public static let energycoat = StatusChangeOption3(rawValue: 0x4)
+    public static let explosionspirits = StatusChangeOption3(rawValue: 0x8)
+    public static let steelbody = StatusChangeOption3(rawValue: 0x10)
+    public static let bladestop = StatusChangeOption3(rawValue: 0x20)
+    public static let aurablade = StatusChangeOption3(rawValue: 0x40)
+    public static let berserk = StatusChangeOption3(rawValue: 0x80)
+    public static let lightblade = StatusChangeOption3(rawValue: 0x100)
+    public static let moonlit = StatusChangeOption3(rawValue: 0x200)
+    public static let marionette = StatusChangeOption3(rawValue: 0x400)
+    public static let assumptio = StatusChangeOption3(rawValue: 0x800)
+    public static let warm = StatusChangeOption3(rawValue: 0x1000)
+    public static let kaite = StatusChangeOption3(rawValue: 0x2000)
+    public static let bunsin = StatusChangeOption3(rawValue: 0x4000)
+    public static let soullink = StatusChangeOption3(rawValue: 0x8000)
+    public static let undead = StatusChangeOption3(rawValue: 0x10000)
+    public static let contract = StatusChangeOption3(rawValue: 0x20000)
+
+    public let rawValue: Int
+
+    public init(rawValue: Int) {
+        self.rawValue = rawValue
+    }
 }
 
 extension StatusChangeOption3: CodingKey {
@@ -50,6 +56,7 @@ extension StatusChangeOption3: CodingKey {
         case .soullink: "SOULLINK"
         case .undead: "UNDEAD"
         case .contract: "CONTRACT"
+        default: ""
         }
     }
 
@@ -87,24 +94,27 @@ extension StatusChangeOption3: CodingKey {
     }
 }
 
-extension StatusChangeOption3: CodingKeyRepresentable {
-    public var codingKey: any CodingKey {
-        self
-    }
-
-    public init?<T>(codingKey: T) where T: CodingKey {
-        self.init(stringValue: codingKey.stringValue)
-    }
-}
-
 extension StatusChangeOption3: Decodable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
-        let stringValue = try container.decode(String.self)
-        if let value = Self.init(stringValue: stringValue) {
-            self = value
-        } else {
-            throw DecodingError.dataCorruptedError(in: container, debugDescription: "Could not initialize \(Self.self) from invalid string value \(stringValue)")
+        let dictionary = try container.decode([String : Bool].self)
+        let trueKeys = dictionary.compactMap {
+            $0.value ? $0.key : nil
+        }
+        let falseKeys = dictionary.compactMap {
+            !$0.value ? $0.key : nil
+        }
+
+        self.rawValue = 0
+        for trueKey in trueKeys {
+            if let member = StatusChangeOption3(stringValue: trueKey) {
+                self.insert(member)
+            }
+        }
+        for falseKey in falseKeys {
+            if let member = StatusChangeOption3(stringValue: falseKey) {
+                self.remove(member)
+            }
         }
     }
 }

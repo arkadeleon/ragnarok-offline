@@ -535,7 +535,7 @@ let allConstantConversions: [ConstantConversion] = [
         outputType: "StatusChangeOption1",
         extensions: [.decodable]
     ),
-    .cEnum(
+    .optionSet(
         source: "map/status.hpp",
         type: "e_sc_opt2",
         prefix: "OPT2_",
@@ -543,10 +543,9 @@ let allConstantConversions: [ConstantConversion] = [
             "OPT2_MAX",
         ],
         outputType: "StatusChangeOption2",
-        outputFormat: .hex,
         extensions: [.decodable]
     ),
-    .cEnum(
+    .optionSet(
         source: "map/status.hpp",
         type: "e_sc_opt3",
         prefix: "OPT3_",
@@ -554,10 +553,9 @@ let allConstantConversions: [ConstantConversion] = [
             "OPT3_MAX",
         ],
         outputType: "StatusChangeOption3",
-        outputFormat: .hex,
         extensions: [.decodable]
     ),
-    .cEnum(
+    .optionSet(
         source: "map/status.hpp",
         type: "e_option",
         prefix: "OPTION_",
@@ -565,7 +563,6 @@ let allConstantConversions: [ConstantConversion] = [
             "OPTION_MAX",
         ],
         outputType: "StatusChangeOption",
-        outputFormat: .hex,
         extensions: [.decodable]
     ),
     .cEnum(

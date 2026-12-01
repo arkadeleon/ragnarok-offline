@@ -85,8 +85,8 @@ public struct MapObject: Sendable {
         self.deadSitState = .standing
 
         self.bodyState = StatusChangeOption1(rawValue: Int(packet.bodyState)) ?? .none
-        self.healthState = StatusChangeOption2(rawValue: Int(packet.healthState)) ?? .none
-        self.effectState = StatusChangeOption(rawValue: Int(packet.effectState)) ?? .nothing
+        self.healthState = StatusChangeOption2(rawValue: Int(packet.healthState))
+        self.effectState = StatusChangeOption(rawValue: Int(packet.effectState))
     }
 
     public init(from packet: packet_idle_unit) {
@@ -113,8 +113,8 @@ public struct MapObject: Sendable {
         self.deadSitState = MapObjectDeadSitState(rawValue: Int(packet.state)) ?? .standing
 
         self.bodyState = StatusChangeOption1(rawValue: Int(packet.bodyState)) ?? .none
-        self.healthState = StatusChangeOption2(rawValue: Int(packet.healthState)) ?? .none
-        self.effectState = StatusChangeOption(rawValue: Int(packet.effectState)) ?? .nothing
+        self.healthState = StatusChangeOption2(rawValue: Int(packet.healthState))
+        self.effectState = StatusChangeOption(rawValue: Int(packet.effectState))
     }
 
     public init(from packet: packet_unit_walking) {
@@ -141,7 +141,7 @@ public struct MapObject: Sendable {
         self.deadSitState = .standing
 
         self.bodyState = StatusChangeOption1(rawValue: Int(packet.bodyState)) ?? .none
-        self.healthState = StatusChangeOption2(rawValue: Int(packet.healthState)) ?? .none
-        self.effectState = StatusChangeOption(rawValue: Int(packet.effectState)) ?? .nothing
+        self.healthState = StatusChangeOption2(rawValue: Int(packet.healthState))
+        self.effectState = StatusChangeOption(rawValue: Int(packet.effectState))
     }
 }

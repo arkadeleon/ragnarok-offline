@@ -130,8 +130,8 @@ final class MapSceneMapObject {
         sp = character.sp
         maxSp = character.maxSp
         bodyState = StatusChangeOption1(rawValue: character.bodyState) ?? .none
-        healthState = StatusChangeOption2(rawValue: character.healthState) ?? .none
-        effectState = StatusChangeOption(rawValue: character.effectState) ?? .nothing
+        healthState = StatusChangeOption2(rawValue: character.healthState)
+        effectState = StatusChangeOption(rawValue: character.effectState)
 
         self.gridPosition = gridPosition
         self.worldPosition = worldPosition

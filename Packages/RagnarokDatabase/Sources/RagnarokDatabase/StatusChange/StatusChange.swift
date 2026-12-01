@@ -28,13 +28,13 @@ public struct StatusChange: Decodable, Equatable, Hashable, Identifiable, Sendab
     public var opt1: StatusChangeOption1?
 
     /// Special options/client effects when a status change is active. (Default: None)
-    public var opt2: Set<StatusChangeOption2>?
+    public var opt2: StatusChangeOption2?
 
     /// Special options/client effects when a status change is active. (Default: Normal)
-    public var opt3: Set<StatusChangeOption3>?
+    public var opt3: StatusChangeOption3?
 
     /// Special options/client effects when a status change is active. (Default: Nothing)
-    public var options: Set<StatusChangeOption>?
+    public var options: StatusChangeOption?
 
     /// Special flags which trigger during certain events.  (Default: None)
     public var flags: Set<String>?
@@ -92,9 +92,9 @@ public struct StatusChange: Decodable, Equatable, Hashable, Identifiable, Sendab
         self.states = try container.decodeIfPresent([StatusChangeStateFlag : Bool].self, forKey: .states)?.unorderedKeys
         self.calcFlags = try container.decodeIfPresent([String : Bool].self, forKey: .calcFlags).flatMap({ Set<String>($0.keys) })
         self.opt1 = try container.decodeIfPresent(StatusChangeOption1.self, forKey: .opt1)
-        self.opt2 = try container.decodeIfPresent([StatusChangeOption2 : Bool].self, forKey: .opt2)?.unorderedKeys
-        self.opt3 = try container.decodeIfPresent([StatusChangeOption3 : Bool].self, forKey: .opt3)?.unorderedKeys
-        self.options = try container.decodeIfPresent([StatusChangeOption : Bool].self, forKey: .options)?.unorderedKeys
+        self.opt2 = try container.decodeIfPresent(StatusChangeOption2.self, forKey: .opt2)
+        self.opt3 = try container.decodeIfPresent(StatusChangeOption3.self, forKey: .opt3)
+        self.options = try container.decodeIfPresent(StatusChangeOption.self, forKey: .options)
         self.flags = try container.decodeIfPresent([String : Bool].self, forKey: .flags).flatMap({ Set<String>($0.keys) })
         self.minRate = try container.decodeIfPresent(Int.self, forKey: .minRate) ?? 0
         self.minDuration = try container.decodeIfPresent(Int.self, forKey: .minDuration) ?? 1

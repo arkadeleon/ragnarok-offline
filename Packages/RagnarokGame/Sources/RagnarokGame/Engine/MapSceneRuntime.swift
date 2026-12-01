@@ -160,7 +160,7 @@ final class MapSceneRuntime {
     private func makeTargetSelector(atTime currentTime: TimeInterval) -> MapSceneRenderSnapshot.TargetSelector? {
         guard let targetSelector = scene.targetSelector,
               let object = scene.world.objects[targetSelector.objectID],
-              object.effectState != .cloak,
+              !object.effectState.contains(.cloak),
               let drawable = renderResources.spriteDrawables.first(where: { $0.objectID == targetSelector.objectID && !$0.isAfterimage }) else {
             return nil
         }
@@ -179,7 +179,7 @@ final class MapSceneRuntime {
 
     private func makeBars(atTime currentTime: TimeInterval) -> [MapSceneRenderSnapshot.Bar] {
         let hpspBars = scene.world.objects.values.compactMap { object -> MapSceneRenderSnapshot.Bar? in
-            guard object.showsHPSPBar, object.effectState != .cloak else {
+            guard object.showsHPSPBar, !object.effectState.contains(.cloak) else {
                 return nil
             }
             let mesh = BarMesh.mesh(
@@ -199,7 +199,7 @@ final class MapSceneRuntime {
         }
 
         let castBars = scene.world.objects.values.compactMap { object -> MapSceneRenderSnapshot.Bar? in
-            guard let cast = object.cast, object.effectState != .cloak else {
+            guard let cast = object.cast, !object.effectState.contains(.cloak) else {
                 return nil
             }
             let mesh = BarMesh.mesh(cast: cast, atTime: currentTime)
@@ -217,7 +217,7 @@ final class MapSceneRuntime {
     private func makeTexts() -> [MapSceneRenderSnapshot.Text] {
         guard let targetSelector = scene.targetSelector,
               let target = scene.world.objects[targetSelector.objectID],
-              target.effectState != .cloak else {
+              !target.effectState.contains(.cloak) else {
             return []
         }
 
