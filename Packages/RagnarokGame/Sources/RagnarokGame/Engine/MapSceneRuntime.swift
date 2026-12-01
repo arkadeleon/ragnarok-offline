@@ -50,9 +50,7 @@ final class MapSceneRuntime {
 
         renderResources.prepareSprites(shadowmap: GroundShadowmap(gnd: world.gnd))
         await renderResources.prepareCombatTexts(resourceManager: scene.resourceManager)
-        await renderResources.prepareEffects(resourceManager: scene.resourceManager) { [audioPlayer = scene.audioPlayer] soundName, delay in
-            audioPlayer.playSoundEffect(named: soundName, afterDelay: delay)
-        }
+        await renderResources.prepareEffects(resourceManager: scene.resourceManager)
         await renderResources.loadWorldEffects(
             worldAsset.effects,
             mapEffectScript: mapEffectScript,
@@ -78,7 +76,7 @@ final class MapSceneRuntime {
         scene.update(atTime: worldTime)
         renderResources.updateEffects(atTime: currentTime, world: scene)
 
-        for instanceID in renderResources.expiredEffectInstanceIDs(atTime: currentTime) {
+        for instanceID in renderResources.expiredEffectInstanceIDs() {
             scene.removeEffect(instanceID: instanceID)
         }
 
@@ -185,7 +183,7 @@ final class MapSceneRuntime {
     }
 
     private func makeEffects(atTime currentTime: TimeInterval) -> [MapSceneRenderSnapshot.Effect] {
-        let worldEffects: [MapSceneRenderSnapshot.Effect] = renderResources.worldEffectResources.map { resourceGroup in
+        renderResources.worldEffectResources.map { resourceGroup in
             if resourceGroup.isExpired(atTime: currentTime) {
                 resourceGroup.restart(atTime: currentTime)
             }
@@ -194,22 +192,6 @@ final class MapSceneRuntime {
                 attachedWorldPosition: nil
             )
         }
-
-        let sceneEffects: [MapSceneRenderSnapshot.Effect] = scene.world.effects.values
-            .compactMap { effect -> MapSceneRenderSnapshot.Effect? in
-                guard let resourceGroup = renderResources.effectResource(for: effect.id) else {
-                    return nil
-                }
-                return MapSceneRenderSnapshot.Effect(
-                    resourceGroup: resourceGroup,
-                    attachedWorldPosition: effect.targetObjectID.flatMap { scene.world.objects[$0]?.worldPosition }
-                )
-            }
-            .sorted {
-                $0.resourceGroup.creationTime < $1.resourceGroup.creationTime
-            }
-
-        return worldEffects + sceneEffects
     }
 
     private func makeBars(atTime currentTime: TimeInterval) -> [MapSceneRenderSnapshot.Bar] {

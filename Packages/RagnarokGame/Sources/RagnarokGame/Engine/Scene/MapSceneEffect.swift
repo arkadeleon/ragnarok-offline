@@ -11,7 +11,7 @@ import simd
 
 final class MapSceneEffect: Identifiable {
     enum Kind {
-        case effect(EffectReference)
+        case effect(EffectID)
         case arrowProjectile(sourceJobID: Int)
     }
 

@@ -135,7 +135,7 @@ extension MapScene {
 
         if object.job == 45 { // JT_WARPNPC
             let effect = MapSceneEffect(
-                kind: .effect(.id(.ef_warpzone2)),
+                kind: .effect(.ef_warpzone2),
                 creationTime: CACurrentMediaTime(),
                 gridPosition: position,
                 worldPosition: mapObject.worldPosition,
@@ -194,7 +194,7 @@ extension MapScene {
             if type == .respawn || type == .teleport,
                let object = world.objects[objectID], object.effectState != .invisible {
                 let effect = MapSceneEffect(
-                    kind: .effect(.id(.ef_teleportation2)),
+                    kind: .effect(.ef_teleportation2),
                     creationTime: CACurrentMediaTime(),
                     gridPosition: object.gridPosition,
                     worldPosition: object.worldPosition,
@@ -551,7 +551,7 @@ extension MapScene {
         }
 
         let effect = MapSceneEffect(
-            kind: .effect(.id(effectID)),
+            kind: .effect(effectID),
             creationTime: CACurrentMediaTime(),
             gridPosition: object.gridPosition,
             worldPosition: object.worldPosition,
@@ -590,7 +590,7 @@ extension MapScene {
         }
 
         let effect = MapSceneEffect(
-            kind: .effect(.id(effectID)),
+            kind: .effect(effectID),
             creationTime: CACurrentMediaTime(),
             gridPosition: object.gridPosition,
             worldPosition: object.worldPosition,
@@ -623,7 +623,7 @@ extension MapScene {
         }
 
         let effect = MapSceneEffect(
-            kind: .effect(.id(effectID)),
+            kind: .effect(effectID),
             creationTime: currentTime,
             gridPosition: object.gridPosition,
             worldPosition: object.worldPosition,
@@ -732,7 +732,7 @@ extension MapScene {
         }
 
         let effect = MapSceneEffect(
-            kind: .effect(.id(.ef_hit1)),
+            kind: .effect(.ef_hit1),
             creationTime: CACurrentMediaTime(),
             gridPosition: targetObject.gridPosition,
             worldPosition: targetObject.worldPosition,
@@ -827,7 +827,7 @@ extension MapScene {
         // Non-hook path (SkillActionInfo / Lua beginEffectID)
         if castEffectID != .ef_none {
             let castEffect = MapSceneEffect(
-                kind: .effect(.id(castEffectID)),
+                kind: .effect(castEffectID),
                 creationTime: currentTime,
                 gridPosition: sourceObject.gridPosition,
                 worldPosition: sourceObject.worldPosition,
@@ -874,7 +874,7 @@ extension MapScene {
                     let effectTargetID: GameObjectID? = sourceObjectID != targetObjectID ? targetObjectID : nil
                     for rawEffectID in entry.effectIDs {
                         let effect = MapSceneEffect(
-                            kind: .effect(.id(EffectID(rawValue: rawEffectID))),
+                            kind: .effect(EffectID(rawValue: rawEffectID)),
                             creationTime: currentTime,
                             gridPosition: anchorObject.gridPosition,
                             worldPosition: anchorObject.worldPosition,
@@ -894,7 +894,7 @@ extension MapScene {
                     }
                     for rawEffectID in entry.targetEffectIDs {
                         let effect = MapSceneEffect(
-                            kind: .effect(.id(EffectID(rawValue: rawEffectID))),
+                            kind: .effect(EffectID(rawValue: rawEffectID)),
                             creationTime: currentTime,
                             gridPosition: targetObject.gridPosition,
                             worldPosition: targetObject.worldPosition,
@@ -974,7 +974,7 @@ extension MapScene {
                     continue
                 }
                 let effect = MapSceneEffect(
-                    kind: .effect(.id(effectSpawn.effectID)),
+                    kind: .effect(effectSpawn.effectID),
                     creationTime: currentTime,
                     gridPosition: targetObject.gridPosition,
                     worldPosition: targetObject.worldPosition,
@@ -991,7 +991,7 @@ extension MapScene {
                     continue
                 }
                 let effect = MapSceneEffect(
-                    kind: .effect(.id(effectSpawn.effectID)),
+                    kind: .effect(effectSpawn.effectID),
                     creationTime: currentTime,
                     gridPosition: sourceObject.gridPosition,
                     worldPosition: sourceObject.worldPosition,
@@ -1008,7 +1008,7 @@ extension MapScene {
                     continue
                 }
                 let effect = MapSceneEffect(
-                    kind: .effect(.id(effectSpawn.effectID)),
+                    kind: .effect(effectSpawn.effectID),
                     creationTime: currentTime,
                     gridPosition: sourceObject.gridPosition,
                     worldPosition: sourceObject.worldPosition,
@@ -1025,7 +1025,7 @@ extension MapScene {
                     continue
                 }
                 let effect = MapSceneEffect(
-                    kind: .effect(.id(effectSpawn.effectID)),
+                    kind: .effect(effectSpawn.effectID),
                     creationTime: currentTime,
                     gridPosition: targetObject.gridPosition,
                     worldPosition: targetObject.worldPosition,
@@ -1145,7 +1145,7 @@ extension MapScene {
 
             for rawEffectID in entry.groundEffectIDs {
                 let effect = MapSceneEffect(
-                    kind: .effect(.id(EffectID(rawValue: rawEffectID))),
+                    kind: .effect(EffectID(rawValue: rawEffectID)),
                     creationTime: currentTime,
                     gridPosition: position,
                     worldPosition: worldPosition,
@@ -1173,7 +1173,7 @@ extension MapScene {
             switch effectSpawn.anchor {
             case .ground:
                 let effect = MapSceneEffect(
-                    kind: .effect(.id(effectSpawn.effectID)),
+                    kind: .effect(effectSpawn.effectID),
                     creationTime: currentTime,
                     gridPosition: position,
                     worldPosition: worldPosition,
@@ -1188,7 +1188,7 @@ extension MapScene {
                 addEffect(effect)
             case .groundOffset(let offset):
                 let effect = MapSceneEffect(
-                    kind: .effect(.id(effectSpawn.effectID)),
+                    kind: .effect(effectSpawn.effectID),
                     creationTime: currentTime,
                     gridPosition: position,
                     worldPosition: worldPosition + offset,
@@ -1206,7 +1206,7 @@ extension MapScene {
                     continue
                 }
                 let effect = MapSceneEffect(
-                    kind: .effect(.id(effectSpawn.effectID)),
+                    kind: .effect(effectSpawn.effectID),
                     creationTime: currentTime,
                     gridPosition: sourceObject.gridPosition,
                     worldPosition: sourceObject.worldPosition,
@@ -1224,7 +1224,7 @@ extension MapScene {
                     continue
                 }
                 let effect = MapSceneEffect(
-                    kind: .effect(.id(effectSpawn.effectID)),
+                    kind: .effect(effectSpawn.effectID),
                     creationTime: currentTime,
                     gridPosition: sourceObject.gridPosition,
                     worldPosition: sourceObject.worldPosition,
@@ -1263,7 +1263,7 @@ extension MapScene {
                 : nil
             for rawEffectID in entry.effectIDs {
                 let effect = MapSceneEffect(
-                    kind: .effect(.id(EffectID(rawValue: rawEffectID))),
+                    kind: .effect(EffectID(rawValue: rawEffectID)),
                     creationTime: currentTime,
                     gridPosition: anchorObject.gridPosition,
                     worldPosition: anchorObject.worldPosition,
@@ -1286,7 +1286,7 @@ extension MapScene {
 
             for rawEffectID in entry.targetEffectIDs {
                 let effect = MapSceneEffect(
-                    kind: .effect(.id(EffectID(rawValue: rawEffectID))),
+                    kind: .effect(EffectID(rawValue: rawEffectID)),
                     creationTime: currentTime,
                     gridPosition: targetObject.gridPosition,
                     worldPosition: targetObject.worldPosition,
@@ -1364,7 +1364,7 @@ extension MapScene {
                     continue
                 }
                 let effect = MapSceneEffect(
-                    kind: .effect(.id(effectSpawn.effectID)),
+                    kind: .effect(effectSpawn.effectID),
                     creationTime: currentTime,
                     gridPosition: targetObject.gridPosition,
                     worldPosition: targetObject.worldPosition,
@@ -1381,7 +1381,7 @@ extension MapScene {
                     continue
                 }
                 let effect = MapSceneEffect(
-                    kind: .effect(.id(effectSpawn.effectID)),
+                    kind: .effect(effectSpawn.effectID),
                     creationTime: currentTime,
                     gridPosition: sourceObject.gridPosition,
                     worldPosition: sourceObject.worldPosition,
@@ -1398,7 +1398,7 @@ extension MapScene {
                     continue
                 }
                 let effect = MapSceneEffect(
-                    kind: .effect(.id(effectSpawn.effectID)),
+                    kind: .effect(effectSpawn.effectID),
                     creationTime: currentTime,
                     gridPosition: sourceObject.gridPosition,
                     worldPosition: sourceObject.worldPosition,
@@ -1415,7 +1415,7 @@ extension MapScene {
                     continue
                 }
                 let effect = MapSceneEffect(
-                    kind: .effect(.id(effectSpawn.effectID)),
+                    kind: .effect(effectSpawn.effectID),
                     creationTime: currentTime,
                     gridPosition: targetObject.gridPosition,
                     worldPosition: targetObject.worldPosition,
@@ -1534,7 +1534,7 @@ extension MapScene {
             case .source:
                 guard let sourceObject else { continue }
                 addEffect(MapSceneEffect(
-                    kind: .effect(.id(effectID)),
+                    kind: .effect(effectID),
                     creationTime: currentTime,
                     gridPosition: sourceObject.gridPosition,
                     worldPosition: sourceObject.worldPosition,
@@ -1551,7 +1551,7 @@ extension MapScene {
             case .target:
                 guard let targetObject else { continue }
                 addEffect(MapSceneEffect(
-                    kind: .effect(.id(effectID)),
+                    kind: .effect(effectID),
                     creationTime: currentTime,
                     gridPosition: targetObject.gridPosition,
                     worldPosition: targetObject.worldPosition,
@@ -1568,7 +1568,7 @@ extension MapScene {
             case .sourceWorld:
                 guard let sourceObject else { continue }
                 addEffect(MapSceneEffect(
-                    kind: .effect(.id(effectID)),
+                    kind: .effect(effectID),
                     creationTime: currentTime,
                     gridPosition: sourceObject.gridPosition,
                     worldPosition: sourceObject.worldPosition,
@@ -1584,7 +1584,7 @@ extension MapScene {
             case .targetWorld:
                 guard let targetObject else { continue }
                 addEffect(MapSceneEffect(
-                    kind: .effect(.id(effectID)),
+                    kind: .effect(effectID),
                     creationTime: currentTime,
                     gridPosition: targetObject.gridPosition,
                     worldPosition: targetObject.worldPosition,
@@ -1600,7 +1600,7 @@ extension MapScene {
             case .ground:
                 guard let groundGridPosition, let groundWorldPosition else { continue }
                 addEffect(MapSceneEffect(
-                    kind: .effect(.id(effectID)),
+                    kind: .effect(effectID),
                     creationTime: currentTime,
                     gridPosition: groundGridPosition,
                     worldPosition: groundWorldPosition,
@@ -1616,7 +1616,7 @@ extension MapScene {
             case .sourceToTarget:
                 guard let sourceObject, let targetObject else { continue }
                 addEffect(MapSceneEffect(
-                    kind: .effect(.id(effectID)),
+                    kind: .effect(effectID),
                     creationTime: currentTime,
                     gridPosition: sourceObject.gridPosition,
                     worldPosition: sourceObject.worldPosition,
@@ -1632,7 +1632,7 @@ extension MapScene {
             case .sourceOffset(let offset):
                 guard let sourceObject else { continue }
                 addEffect(MapSceneEffect(
-                    kind: .effect(.id(effectID)),
+                    kind: .effect(effectID),
                     creationTime: currentTime,
                     gridPosition: sourceObject.gridPosition,
                     worldPosition: sourceObject.worldPosition + offset,
@@ -1648,7 +1648,7 @@ extension MapScene {
             case .targetOffset(let offset):
                 guard let targetObject else { continue }
                 addEffect(MapSceneEffect(
-                    kind: .effect(.id(effectID)),
+                    kind: .effect(effectID),
                     creationTime: currentTime,
                     gridPosition: targetObject.gridPosition,
                     worldPosition: targetObject.worldPosition + offset,
@@ -1664,7 +1664,7 @@ extension MapScene {
             case .groundOffset(let offset):
                 guard let groundGridPosition, let groundWorldPosition else { continue }
                 addEffect(MapSceneEffect(
-                    kind: .effect(.id(effectID)),
+                    kind: .effect(effectID),
                     creationTime: currentTime,
                     gridPosition: groundGridPosition,
                     worldPosition: groundWorldPosition + offset,

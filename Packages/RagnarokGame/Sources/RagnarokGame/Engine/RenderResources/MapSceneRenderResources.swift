@@ -30,10 +30,7 @@ final class MapSceneRenderResources {
     private var effectAssetStore: EffectAssetStore?
     private(set) var effectManager = EffectManager()
     private(set) var worldEffectResources: [EffectRenderResourceGroup] = []
-    private var effectResources: [UUID : EffectRenderResourceGroup] = [:]
     private var managedEffectIDs: Set<UUID> = []
-    private var effectLoadTasks: [UUID : Task<Void, Never>] = [:]
-    private var onEffectSound: (@MainActor (_ name: String, _ delay: TimeInterval) -> Void)?
 
     let textTextureCache: TextTextureCache
 
@@ -76,11 +73,7 @@ final class MapSceneRenderResources {
         }
     }
 
-    func prepareEffects(
-        resourceManager: ResourceManager,
-        onSound: @escaping @MainActor (_ name: String, _ delay: TimeInterval) -> Void
-    ) async {
-        cancelEffectLoads()
+    func prepareEffects(resourceManager: ResourceManager) async {
         effectAssetLoader = EffectAssetLoader(resourceManager: resourceManager)
         let assetStore = EffectAssetStore(device: device, resourceManager: resourceManager)
         async let ez2strEffectTable = resourceManager.ez2strEffectTable()
@@ -92,9 +85,7 @@ final class MapSceneRenderResources {
             hatEffectTable: hatEffectTable
         )
         worldEffectResources.removeAll()
-        effectResources.removeAll()
         managedEffectIDs.removeAll()
-        onEffectSound = onSound
     }
 
     func updateEffects(atTime currentTime: TimeInterval, world: any EffectWorldContext) {
@@ -148,74 +139,13 @@ final class MapSceneRenderResources {
         worldEffectResources = resources
     }
 
-    private func loadEffect(_ effect: MapSceneEffect, reference: EffectReference) {
-        let instanceID = effect.id
-        effectLoadTasks.removeValue(forKey: instanceID)?.cancel()
-        effectResources.removeValue(forKey: instanceID)
-
-        effectLoadTasks[instanceID] = Task { [weak self] in
-            guard let self else {
-                return
-            }
-            defer {
-                self.effectLoadTasks[instanceID] = nil
-            }
-
-            do {
-                guard let effectAssetLoader else {
-                    return
-                }
-
-                let definitions = EffectTable.definitions(for: reference)
-                let assetGroup = try await effectAssetLoader.loadAssetGroup(with: definitions)
-                guard !Task.isCancelled else {
-                    return
-                }
-
-                guard effectLoadTasks[instanceID] != nil else {
-                    return
-                }
-
-                let resourceGroup = EffectRenderResourceGroup(
-                    device: device,
-                    assetGroup: assetGroup,
-                    creationTime: effect.creationTime,
-                    delay: effect.delay,
-                    duration: effect.duration,
-                    worldPosition: effect.worldPosition,
-                    sourceWorldPosition: effect.sourceWorldPosition
-                )
-
-                for sound in resourceGroup.sounds {
-                    onEffectSound?(sound.name, effect.delay + sound.delay)
-                }
-
-                effectResources[instanceID] = resourceGroup
-            } catch {
-                logger.warning("Map scene failed to load effect \(reference): \(error)")
-            }
-        }
-    }
-
-    func effectResource(for instanceID: UUID) -> EffectRenderResourceGroup? {
-        effectResources[instanceID]
-    }
-
-    func expiredEffectInstanceIDs(atTime time: TimeInterval) -> [UUID] {
-        var expiredIDs = effectResources.compactMap { instanceID, resourceGroup in
-            resourceGroup.isExpired(atTime: time) ? instanceID : nil
-        }
-        for instanceID in managedEffectIDs where !effectManager.contains(instanceID: instanceID) {
-            expiredIDs.append(instanceID)
-        }
-        return expiredIDs
+    func expiredEffectInstanceIDs() -> [UUID] {
+        managedEffectIDs.filter { !effectManager.contains(instanceID: $0) }
     }
 
     private func removeEffect(instanceID: UUID) {
         managedEffectIDs.remove(instanceID)
         effectManager.removeEffect(instanceID: instanceID)
-        effectResources.removeValue(forKey: instanceID)
-        effectLoadTasks.removeValue(forKey: instanceID)?.cancel()
     }
 
     func removeAll() {
@@ -225,26 +155,16 @@ final class MapSceneRenderResources {
         combatTextGlyphSet = nil
         combatTextTexture = nil
 
-        cancelEffectLoads()
         effectManager.removeAll()
         effectAssetStore?.removeAll()
         effectAssetStore = nil
         effectAssetLoader = nil
         worldEffectResources.removeAll()
-        effectResources.removeAll()
         managedEffectIDs.removeAll()
-        onEffectSound = nil
 
         textTextureCache.removeAll()
 
         world = nil
-    }
-
-    private func cancelEffectLoads() {
-        for task in effectLoadTasks.values {
-            task.cancel()
-        }
-        effectLoadTasks.removeAll()
     }
 }
 
@@ -268,29 +188,27 @@ extension MapSceneRenderResources: MapSceneObserver {
 
     func mapSceneDidAddEffect(_ effect: MapSceneEffect) {
         switch effect.kind {
-        case .effect(let reference):
-            if case .id(let effectID) = reference, effectManager.supports(effectID) {
-                let request = EffectSpawnRequest(
-                    effectID: effectID,
-                    worldPosition: effect.worldPosition,
-                    sourceWorldPosition: effect.sourceWorldPosition,
-                    ownerObjectID: effect.ownerObjectID,
-                    targetObjectID: effect.targetObjectID,
-                    sourceObjectID: effect.sourceObjectID,
-                    attachmentKey: effect.attachmentKey,
-                    level: effect.level,
-                    delay: effect.delay,
-                    duration: effect.duration,
-                    strTransform: effect.strTransform,
-                    strRenderMode: effect.strRenderMode
-                )
-                if effectManager.spawn(request, id: effect.id) != nil {
-                    managedEffectIDs.insert(effect.id)
-                    return
-                }
+        case .effect(let effectID):
+            guard effectManager.supports(effectID) else {
+                return
             }
-
-            loadEffect(effect, reference: reference)
+            let request = EffectSpawnRequest(
+                effectID: effectID,
+                worldPosition: effect.worldPosition,
+                sourceWorldPosition: effect.sourceWorldPosition,
+                ownerObjectID: effect.ownerObjectID,
+                targetObjectID: effect.targetObjectID,
+                sourceObjectID: effect.sourceObjectID,
+                attachmentKey: effect.attachmentKey,
+                level: effect.level,
+                delay: effect.delay,
+                duration: effect.duration,
+                strTransform: effect.strTransform,
+                strRenderMode: effect.strRenderMode
+            )
+            if effectManager.spawn(request, id: effect.id) != nil {
+                managedEffectIDs.insert(effect.id)
+            }
         case .arrowProjectile(let sourceJobID):
             effectManager.spawnArrowProjectile(
                 from: effect.sourceWorldPosition ?? effect.worldPosition,
@@ -312,11 +230,9 @@ extension MapSceneRenderResources: MapSceneObserver {
     func mapSceneDidClear() {
         spriteAssetStore?.removeAll()
         spriteDrawables.removeAll()
-        cancelEffectLoads()
         for instanceID in managedEffectIDs {
             effectManager.removeEffect(instanceID: instanceID)
         }
-        effectResources.removeAll()
         managedEffectIDs.removeAll()
     }
 }

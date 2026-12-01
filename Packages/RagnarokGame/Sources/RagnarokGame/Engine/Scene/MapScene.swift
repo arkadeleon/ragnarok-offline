@@ -890,7 +890,7 @@ extension MapScene: EffectWorldContext {
 
     public func spawnChildEffect(_ request: EffectSpawnRequest) {
         let effect = MapSceneEffect(
-            kind: .effect(.id(request.effectID)),
+            kind: .effect(request.effectID),
             creationTime: CACurrentMediaTime(),
             gridPosition: [Int(request.worldPosition.x), Int(-request.worldPosition.z)],
             worldPosition: request.worldPosition,
