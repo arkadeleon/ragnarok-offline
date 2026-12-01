@@ -28,7 +28,6 @@ final class MapSceneRenderResources {
 
     private var effectAssetStore: EffectAssetStore?
     private(set) var effectManager = EffectManager()
-    private var managedEffectIDs: Set<UUID> = []
 
     let textTextureCache: TextTextureCache
 
@@ -81,7 +80,6 @@ final class MapSceneRenderResources {
             ez2strEffectTable: ez2strEffectTable,
             hatEffectTable: hatEffectTable
         )
-        managedEffectIDs.removeAll()
     }
 
     func updateEffects(atTime currentTime: TimeInterval, world: any EffectWorldContext) {
@@ -110,15 +108,6 @@ final class MapSceneRenderResources {
         )
     }
 
-    func expiredEffectInstanceIDs() -> [UUID] {
-        managedEffectIDs.filter { !effectManager.contains(instanceID: $0) }
-    }
-
-    private func removeEffect(instanceID: UUID) {
-        managedEffectIDs.remove(instanceID)
-        effectManager.removeEffect(instanceID: instanceID)
-    }
-
     func removeAll() {
         spriteAssetStore = nil
         spriteDrawables.removeAll()
@@ -129,7 +118,6 @@ final class MapSceneRenderResources {
         effectManager.removeAll()
         effectAssetStore?.removeAll()
         effectAssetStore = nil
-        managedEffectIDs.removeAll()
 
         textTextureCache.removeAll()
 
@@ -155,53 +143,35 @@ extension MapSceneRenderResources: MapSceneObserver {
         spriteAssetStore?.removeItemTextures(forItemID: objectID)
     }
 
-    func mapSceneDidAddEffect(_ effect: MapSceneEffect) {
-        switch effect.kind {
-        case .effect(let effectID):
-            guard effectManager.supports(effectID) else {
-                return
-            }
-            let request = EffectSpawnRequest(
-                effectID: effectID,
-                worldPosition: effect.worldPosition,
-                sourceWorldPosition: effect.sourceWorldPosition,
-                ownerObjectID: effect.ownerObjectID,
-                targetObjectID: effect.targetObjectID,
-                sourceObjectID: effect.sourceObjectID,
-                attachmentKey: effect.attachmentKey,
-                level: effect.level,
-                delay: effect.delay,
-                duration: effect.duration,
-                strTransform: effect.strTransform,
-                strRenderMode: effect.strRenderMode
-            )
-            if effectManager.spawn(request, id: effect.id) != nil {
-                managedEffectIDs.insert(effect.id)
-            }
-        case .arrowProjectile(let sourceJobID):
-            effectManager.spawnArrowProjectile(
-                from: effect.sourceWorldPosition ?? effect.worldPosition,
-                to: effect.worldPosition,
-                targetObjectID: effect.targetObjectID,
-                sourceObjectID: effect.sourceObjectID,
-                sourceJobID: sourceJobID,
-                delay: effect.delay,
-                id: effect.id
-            )
-            managedEffectIDs.insert(effect.id)
-        }
+    func mapSceneDidSpawnEffect(_ request: EffectSpawnRequest) {
+        effectManager.spawn(request)
     }
 
-    func mapSceneDidRemoveEffect(instanceID: UUID) {
-        removeEffect(instanceID: instanceID)
+    func mapSceneDidSpawnArrowProjectile(
+        from sourceWorldPosition: SIMD3<Float>,
+        to targetWorldPosition: SIMD3<Float>,
+        targetObjectID: GameObjectID?,
+        sourceObjectID: GameObjectID?,
+        sourceJobID: Int,
+        delay: TimeInterval
+    ) {
+        effectManager.spawnArrowProjectile(
+            from: sourceWorldPosition,
+            to: targetWorldPosition,
+            targetObjectID: targetObjectID,
+            sourceObjectID: sourceObjectID,
+            sourceJobID: sourceJobID,
+            delay: delay
+        )
+    }
+
+    func mapSceneDidRemoveEffects(ownedBy ownerObjectID: GameObjectID, key: EffectAttachmentKey?) {
+        effectManager.removeEffects(ownedBy: ownerObjectID, key: key)
     }
 
     func mapSceneDidClear() {
         spriteAssetStore?.removeAll()
         spriteDrawables.removeAll()
-        for instanceID in managedEffectIDs {
-            effectManager.removeEffect(instanceID: instanceID)
-        }
-        managedEffectIDs.removeAll()
+        effectManager.removeDynamicEffects()
     }
 }

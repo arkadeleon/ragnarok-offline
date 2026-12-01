@@ -27,8 +27,16 @@ protocol MapSceneObserver: AnyObject {
     func mapSceneDidRemoveObject(objectID: GameObjectID)
     func mapSceneDidAddItem(_ item: MapSceneDroppedItem)
     func mapSceneDidRemoveItem(objectID: GameObjectID)
-    func mapSceneDidAddEffect(_ effect: MapSceneEffect)
-    func mapSceneDidRemoveEffect(instanceID: UUID)
+    func mapSceneDidSpawnEffect(_ request: EffectSpawnRequest)
+    func mapSceneDidSpawnArrowProjectile(
+        from sourceWorldPosition: SIMD3<Float>,
+        to targetWorldPosition: SIMD3<Float>,
+        targetObjectID: GameObjectID?,
+        sourceObjectID: GameObjectID?,
+        sourceJobID: Int,
+        delay: TimeInterval
+    )
+    func mapSceneDidRemoveEffects(ownedBy ownerObjectID: GameObjectID, key: EffectAttachmentKey?)
     func mapSceneDidClear()
 }
 
@@ -373,24 +381,30 @@ extension MapScene {
         observer?.mapSceneDidRemoveItem(objectID: objectID)
     }
 
-    func addEffect(_ effect: MapSceneEffect) {
-        world.addEffect(effect)
-
-        observer?.mapSceneDidAddEffect(effect)
+    func spawnEffect(_ request: EffectSpawnRequest) {
+        observer?.mapSceneDidSpawnEffect(request)
     }
 
-    func removeEffect(instanceID: UUID) {
-        guard world.removeEffect(instanceID: instanceID) != nil else {
-            return
-        }
-
-        observer?.mapSceneDidRemoveEffect(instanceID: instanceID)
+    func spawnArrowProjectile(
+        from sourceWorldPosition: SIMD3<Float>,
+        to targetWorldPosition: SIMD3<Float>,
+        targetObjectID: GameObjectID? = nil,
+        sourceObjectID: GameObjectID? = nil,
+        sourceJobID: Int = 0,
+        delay: TimeInterval = 0
+    ) {
+        observer?.mapSceneDidSpawnArrowProjectile(
+            from: sourceWorldPosition,
+            to: targetWorldPosition,
+            targetObjectID: targetObjectID,
+            sourceObjectID: sourceObjectID,
+            sourceJobID: sourceJobID,
+            delay: delay
+        )
     }
 
     func removeEffects(ownedBy ownerObjectID: GameObjectID, key: EffectAttachmentKey? = nil) {
-        for instanceID in world.removeEffects(ownedBy: ownerObjectID, key: key) {
-            observer?.mapSceneDidRemoveEffect(instanceID: instanceID)
-        }
+        observer?.mapSceneDidRemoveEffects(ownedBy: ownerObjectID, key: key)
     }
 }
 
@@ -889,20 +903,6 @@ extension MapScene: EffectWorldContext {
     }
 
     public func spawnChildEffect(_ request: EffectSpawnRequest) {
-        let effect = MapSceneEffect(
-            kind: .effect(request.effectID),
-            creationTime: CACurrentMediaTime(),
-            gridPosition: [Int(request.worldPosition.x), Int(-request.worldPosition.z)],
-            worldPosition: request.worldPosition,
-            sourceWorldPosition: request.sourceWorldPosition,
-            targetObjectID: request.targetObjectID,
-            sourceObjectID: request.sourceObjectID,
-            ownerObjectID: request.ownerObjectID,
-            attachmentKey: request.attachmentKey,
-            level: request.level,
-            delay: request.delay,
-            duration: request.duration
-        )
-        addEffect(effect)
+        spawnEffect(request)
     }
 }

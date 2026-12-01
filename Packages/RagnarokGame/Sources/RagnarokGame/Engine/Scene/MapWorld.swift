@@ -7,7 +7,6 @@
 
 import Foundation
 import RagnarokCore
-import RagnarokEffects
 import RagnarokModels
 import RagnarokRenderAssets
 import RagnarokRendering
@@ -26,8 +25,6 @@ final class MapWorld {
     var objects: [GameObjectID : MapSceneMapObject] = [:]
     var items: [GameObjectID : MapSceneDroppedItem] = [:]
 
-    var effects: [UUID : MapSceneEffect] = [:]
-    var effectInstanceIDsByOwner: [GameObjectID : Set<UUID>] = [:]
     var combatTexts: [CombatText] = []
 
     init(
@@ -66,54 +63,12 @@ final class MapWorld {
         }
     }
 
-    func addEffect(_ effect: MapSceneEffect) {
-        effects[effect.id] = effect
-        if let ownerObjectID = effect.ownerObjectID {
-            effectInstanceIDsByOwner[ownerObjectID, default: []].insert(effect.id)
-        }
-    }
-
-    @discardableResult
-    func removeEffect(instanceID: UUID) -> MapSceneEffect? {
-        guard let effect = effects.removeValue(forKey: instanceID) else {
-            return nil
-        }
-
-        if let ownerObjectID = effect.ownerObjectID {
-            effectInstanceIDsByOwner[ownerObjectID]?.remove(instanceID)
-            if effectInstanceIDsByOwner[ownerObjectID]?.isEmpty == true {
-                effectInstanceIDsByOwner.removeValue(forKey: ownerObjectID)
-            }
-        }
-
-        return effect
-    }
-
-    func removeEffects(ownedBy ownerObjectID: GameObjectID, key: EffectAttachmentKey? = nil) -> [UUID] {
-        guard let ownedInstanceIDs = effectInstanceIDsByOwner[ownerObjectID] else {
-            return []
-        }
-
-        var removedInstanceIDs: [UUID] = []
-        for instanceID in ownedInstanceIDs {
-            if let key, effects[instanceID]?.attachmentKey != key {
-                continue
-            }
-            if removeEffect(instanceID: instanceID) != nil {
-                removedInstanceIDs.append(instanceID)
-            }
-        }
-        return removedInstanceIDs
-    }
-
     func clear(includingSounds: Bool) {
         if includingSounds {
             sounds.removeAll()
         }
         objects.removeAll()
         items.removeAll()
-        effects.removeAll()
-        effectInstanceIDsByOwner.removeAll()
         combatTexts.removeAll()
     }
 }

@@ -100,6 +100,12 @@ struct EffectManagerTests {
         manager.removeEffects(ownedBy: ownerA)
         #expect(manager.activeEffects.count == 1)
         #expect(manager.activeEffects.first?.ownerObjectID == ownerB)
+
+        manager.spawn(EffectSpawnRequest(effectID: .ef_emitter, worldPosition: .zero, attachmentKey: .world))
+        #expect(manager.activeEffects.count == 2)
+        manager.removeDynamicEffects()
+        #expect(manager.activeEffects.count == 1)
+        #expect(manager.activeEffects.first?.attachmentKey == .world)
     }
 
     @Test("EffectAssetStore shares in-flight load and handles missing preload")

@@ -30,6 +30,7 @@ extension EffectManager {
                 let request = EffectSpawnRequest(
                     effectID: effectID,
                     worldPosition: worldEffect.position,
+                    attachmentKey: .world,
                     parameters: [
                         worldEffect.parameters.x,
                         worldEffect.parameters.y,

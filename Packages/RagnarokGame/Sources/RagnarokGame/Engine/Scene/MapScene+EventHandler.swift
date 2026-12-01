@@ -134,15 +134,13 @@ extension MapScene {
         }
 
         if object.job == 45 { // JT_WARPNPC
-            let effect = MapSceneEffect(
-                kind: .effect(.ef_warpzone2),
-                creationTime: CACurrentMediaTime(),
-                gridPosition: position,
+            let request = EffectSpawnRequest(
+                effectID: .ef_warpzone2,
                 worldPosition: mapObject.worldPosition,
-                targetObjectID: object.objectID,
-                ownerObjectID: object.objectID
+                ownerObjectID: object.objectID,
+                targetObjectID: object.objectID
             )
-            addEffect(effect)
+            spawnEffect(request)
         }
     }
 
@@ -193,15 +191,11 @@ extension MapScene {
         guard type == .dead, let object = world.objects[objectID] else {
             if type == .respawn || type == .teleport,
                let object = world.objects[objectID], object.effectState != .invisible {
-                let effect = MapSceneEffect(
-                    kind: .effect(.ef_teleportation2),
-                    creationTime: CACurrentMediaTime(),
-                    gridPosition: object.gridPosition,
-                    worldPosition: object.worldPosition,
-                    targetObjectID: nil,
-                    ownerObjectID: nil
+                let request = EffectSpawnRequest(
+                    effectID: .ef_teleportation2,
+                    worldPosition: object.worldPosition
                 )
-                addEffect(effect)
+                spawnEffect(request)
             }
 
             removeObject(objectID: objectID)
@@ -550,15 +544,13 @@ extension MapScene {
             return
         }
 
-        let effect = MapSceneEffect(
-            kind: .effect(effectID),
-            creationTime: CACurrentMediaTime(),
-            gridPosition: object.gridPosition,
+        let request = EffectSpawnRequest(
+            effectID: effectID,
             worldPosition: object.worldPosition,
-            targetObjectID: objectID,
-            ownerObjectID: objectID
+            ownerObjectID: objectID,
+            targetObjectID: objectID
         )
-        addEffect(effect)
+        spawnEffect(request)
     }
 
     public func onSpecialEffectSpawned(effect: NotifyEffect, objectID: GameObjectID) {
@@ -589,15 +581,13 @@ extension MapScene {
             .ef_angel3
         }
 
-        let effect = MapSceneEffect(
-            kind: .effect(effectID),
-            creationTime: CACurrentMediaTime(),
-            gridPosition: object.gridPosition,
+        let request = EffectSpawnRequest(
+            effectID: effectID,
             worldPosition: object.worldPosition,
-            targetObjectID: objectID,
-            ownerObjectID: objectID
+            ownerObjectID: objectID,
+            targetObjectID: objectID
         )
-        addEffect(effect)
+        spawnEffect(request)
     }
 
     public func onVisualEffectSpawned(effectID: EffectID, objectID: GameObjectID, amount: Int) {
@@ -622,15 +612,13 @@ extension MapScene {
             world.combatTexts.append(combatText)
         }
 
-        let effect = MapSceneEffect(
-            kind: .effect(effectID),
-            creationTime: currentTime,
-            gridPosition: object.gridPosition,
+        let request = EffectSpawnRequest(
+            effectID: effectID,
             worldPosition: object.worldPosition,
-            targetObjectID: objectID,
-            ownerObjectID: objectID
+            ownerObjectID: objectID,
+            targetObjectID: objectID
         )
-        addEffect(effect)
+        spawnEffect(request)
     }
 
     // MARK: - Other
@@ -731,16 +719,13 @@ extension MapScene {
             return
         }
 
-        let effect = MapSceneEffect(
-            kind: .effect(.ef_hit1),
-            creationTime: CACurrentMediaTime(),
-            gridPosition: targetObject.gridPosition,
+        let request = EffectSpawnRequest(
+            effectID: .ef_hit1,
             worldPosition: targetObject.worldPosition,
             targetObjectID: targetObject.objectID,
-            ownerObjectID: nil,
             delay: TimeInterval(objectAction.sourceSpeed) / 1000
         )
-        addEffect(effect)
+        spawnEffect(request)
     }
 
     private func addArrowProjectileEffect(for objectAction: MapObjectAction) {
@@ -759,18 +744,14 @@ extension MapScene {
             return
         }
 
-        let effect = MapSceneEffect(
-            kind: .arrowProjectile(sourceJobID: sourceObject.job),
-            creationTime: CACurrentMediaTime(),
-            gridPosition: targetObject.gridPosition,
-            worldPosition: targetObject.worldPosition,
-            sourceWorldPosition: sourceObject.worldPosition,
+        spawnArrowProjectile(
+            from: sourceObject.worldPosition,
+            to: targetObject.worldPosition,
             targetObjectID: targetObject.objectID,
             sourceObjectID: objectAction.sourceObjectID,
-            ownerObjectID: nil,
+            sourceJobID: sourceObject.job,
             delay: TimeInterval(objectAction.sourceSpeed) / 1000
         )
-        addEffect(effect)
     }
 
     private func addSkillCastEffects(
@@ -797,7 +778,6 @@ extension MapScene {
                     castHook,
                     sourceObject: sourceObject,
                     targetObject: targetObject,
-                    groundGridPosition: gridPosition,
                     groundWorldPosition: gridPosition.map { world.mapGrid.worldPosition(for: $0) },
                     attachmentKey: .cast,
                     currentTime: currentTime
@@ -816,7 +796,6 @@ extension MapScene {
                     groundCastHook,
                     sourceObject: sourceObject,
                     targetObject: nil,
-                    groundGridPosition: gridPosition,
                     groundWorldPosition: world.mapGrid.worldPosition(for: gridPosition),
                     currentTime: currentTime
                 )
@@ -826,17 +805,15 @@ extension MapScene {
 
         // Non-hook path (SkillActionInfo / Lua beginEffectID)
         if castEffectID != .ef_none {
-            let castEffect = MapSceneEffect(
-                kind: .effect(castEffectID),
-                creationTime: currentTime,
-                gridPosition: sourceObject.gridPosition,
+            let request = EffectSpawnRequest(
+                effectID: castEffectID,
                 worldPosition: sourceObject.worldPosition,
-                targetObjectID: sourceObject.objectID,
                 ownerObjectID: sourceObject.objectID,
+                targetObjectID: sourceObject.objectID,
                 attachmentKey: .cast,
                 duration: castTime > 0 ? castTime : nil
             )
-            addEffect(castEffect)
+            spawnEffect(request)
         }
     }
 
@@ -873,18 +850,16 @@ extension MapScene {
                     }
                     let effectTargetID: GameObjectID? = sourceObjectID != targetObjectID ? targetObjectID : nil
                     for rawEffectID in entry.effectIDs {
-                        let effect = MapSceneEffect(
-                            kind: .effect(EffectID(rawValue: rawEffectID)),
-                            creationTime: currentTime,
-                            gridPosition: anchorObject.gridPosition,
+                        let request = EffectSpawnRequest(
+                            effectID: EffectID(rawValue: rawEffectID),
                             worldPosition: anchorObject.worldPosition,
                             sourceWorldPosition: sourceObject?.worldPosition,
+                            ownerObjectID: anchorObject.objectID,
                             targetObjectID: effectTargetID,
                             sourceObjectID: sourceObjectID,
-                            ownerObjectID: anchorObject.objectID,
                             level: level
                         )
-                        addEffect(effect)
+                        spawnEffect(request)
                     }
                 }
                 if let targetObject {
@@ -893,18 +868,16 @@ extension MapScene {
                         audioPlayer.playSoundEffect(named: targetWaveFileName, from: source)
                     }
                     for rawEffectID in entry.targetEffectIDs {
-                        let effect = MapSceneEffect(
-                            kind: .effect(EffectID(rawValue: rawEffectID)),
-                            creationTime: currentTime,
-                            gridPosition: targetObject.gridPosition,
+                        let request = EffectSpawnRequest(
+                            effectID: EffectID(rawValue: rawEffectID),
                             worldPosition: targetObject.worldPosition,
                             sourceWorldPosition: sourceObject?.worldPosition,
+                            ownerObjectID: targetObjectID,
                             targetObjectID: targetObjectID,
                             sourceObjectID: sourceObjectID,
-                            ownerObjectID: targetObjectID,
                             level: level
                         )
-                        addEffect(effect)
+                        spawnEffect(request)
                     }
                 }
             }
@@ -973,70 +946,62 @@ extension MapScene {
                 if effectSpawn.requiresPlayerTarget && !SpriteJob(rawValue: targetObject.job).isPlayer {
                     continue
                 }
-                let effect = MapSceneEffect(
-                    kind: .effect(effectSpawn.effectID),
-                    creationTime: currentTime,
-                    gridPosition: targetObject.gridPosition,
+                let request = EffectSpawnRequest(
+                    effectID: effectSpawn.effectID,
                     worldPosition: targetObject.worldPosition,
                     sourceWorldPosition: sourceObject?.worldPosition,
+                    ownerObjectID: targetObjectID,
                     targetObjectID: targetObjectID,
                     sourceObjectID: sourceObjectID,
-                    ownerObjectID: targetObjectID,
                     level: effectLevel,
                     delay: effectSpawn.delay
                 )
-                addEffect(effect)
+                spawnEffect(request)
             case .source:
                 guard let sourceObject else {
                     continue
                 }
-                let effect = MapSceneEffect(
-                    kind: .effect(effectSpawn.effectID),
-                    creationTime: currentTime,
-                    gridPosition: sourceObject.gridPosition,
+                let request = EffectSpawnRequest(
+                    effectID: effectSpawn.effectID,
                     worldPosition: sourceObject.worldPosition,
                     sourceWorldPosition: sourceObject.worldPosition,
+                    ownerObjectID: sourceObjectID,
                     targetObjectID: sourceObjectID,
                     sourceObjectID: sourceObjectID,
-                    ownerObjectID: sourceObjectID,
                     level: effectLevel,
                     delay: effectSpawn.delay
                 )
-                addEffect(effect)
+                spawnEffect(request)
             case .sourceToTarget:
                 guard let sourceObject, let targetObject else {
                     continue
                 }
-                let effect = MapSceneEffect(
-                    kind: .effect(effectSpawn.effectID),
-                    creationTime: currentTime,
-                    gridPosition: sourceObject.gridPosition,
+                let request = EffectSpawnRequest(
+                    effectID: effectSpawn.effectID,
                     worldPosition: sourceObject.worldPosition,
                     sourceWorldPosition: targetObject.worldPosition,
+                    ownerObjectID: sourceObjectID,
                     targetObjectID: targetObjectID,
                     sourceObjectID: sourceObjectID,
-                    ownerObjectID: sourceObjectID,
                     level: effectLevel,
                     delay: effectSpawn.delay
                 )
-                addEffect(effect)
+                spawnEffect(request)
             case .targetToSource:
                 guard let sourceObject, let targetObject else {
                     continue
                 }
-                let effect = MapSceneEffect(
-                    kind: .effect(effectSpawn.effectID),
-                    creationTime: currentTime,
-                    gridPosition: targetObject.gridPosition,
+                let request = EffectSpawnRequest(
+                    effectID: effectSpawn.effectID,
                     worldPosition: targetObject.worldPosition,
                     sourceWorldPosition: sourceObject.worldPosition,
+                    ownerObjectID: targetObjectID,
                     targetObjectID: targetObjectID,
                     sourceObjectID: sourceObjectID,
-                    ownerObjectID: targetObjectID,
                     level: effectLevel,
                     delay: effectSpawn.delay
                 )
-                addEffect(effect)
+                spawnEffect(request)
             }
         }
     }
@@ -1128,7 +1093,6 @@ extension MapScene {
                 groundEffectHook,
                 sourceObject: sourceObject,
                 targetObject: nil,
-                groundGridPosition: position,
                 groundWorldPosition: worldPosition,
                 currentTime: currentTime
             )
@@ -1144,23 +1108,19 @@ extension MapScene {
             }
 
             for rawEffectID in entry.groundEffectIDs {
-                let effect = MapSceneEffect(
-                    kind: .effect(EffectID(rawValue: rawEffectID)),
-                    creationTime: currentTime,
-                    gridPosition: position,
+                let request = EffectSpawnRequest(
+                    effectID: EffectID(rawValue: rawEffectID),
                     worldPosition: worldPosition,
                     sourceWorldPosition: sourceObject?.worldPosition,
-                    targetObjectID: nil,
                     sourceObjectID: sourceObjectID,
-                    ownerObjectID: nil,
                     level: level
                 )
-                addEffect(effect)
+                spawnEffect(request)
             }
             return
         }
 
-        // Non-hook path (classic GroundSkillEffectInfo)
+        // Non-hook path (GroundSkillEffectInfo)
         for soundName in groundInfo.soundNames {
             let source = GameAudio.Source(position: worldPosition, range: .infinity)
             audioPlayer.playSoundEffect(named: soundName, from: source)
@@ -1172,71 +1132,59 @@ extension MapScene {
 
             switch effectSpawn.anchor {
             case .ground:
-                let effect = MapSceneEffect(
-                    kind: .effect(effectSpawn.effectID),
-                    creationTime: currentTime,
-                    gridPosition: position,
+                let request = EffectSpawnRequest(
+                    effectID: effectSpawn.effectID,
                     worldPosition: worldPosition,
                     sourceWorldPosition: sourceObject?.worldPosition,
-                    targetObjectID: nil,
                     sourceObjectID: sourceObjectID,
-                    ownerObjectID: nil,
                     level: effectLevel,
                     delay: effectSpawn.delay,
                     duration: effectDuration
                 )
-                addEffect(effect)
+                spawnEffect(request)
             case .groundOffset(let offset):
-                let effect = MapSceneEffect(
-                    kind: .effect(effectSpawn.effectID),
-                    creationTime: currentTime,
-                    gridPosition: position,
+                let request = EffectSpawnRequest(
+                    effectID: effectSpawn.effectID,
                     worldPosition: worldPosition + offset,
                     sourceWorldPosition: sourceObject?.worldPosition,
-                    targetObjectID: nil,
                     sourceObjectID: sourceObjectID,
-                    ownerObjectID: nil,
                     level: effectLevel,
                     delay: effectSpawn.delay,
                     duration: effectDuration
                 )
-                addEffect(effect)
+                spawnEffect(request)
             case .caster:
                 guard let sourceObject else {
                     continue
                 }
-                let effect = MapSceneEffect(
-                    kind: .effect(effectSpawn.effectID),
-                    creationTime: currentTime,
-                    gridPosition: sourceObject.gridPosition,
+                let request = EffectSpawnRequest(
+                    effectID: effectSpawn.effectID,
                     worldPosition: sourceObject.worldPosition,
                     sourceWorldPosition: sourceObject.worldPosition,
+                    ownerObjectID: sourceObjectID,
                     targetObjectID: sourceObjectID,
                     sourceObjectID: sourceObjectID,
-                    ownerObjectID: sourceObjectID,
                     level: effectLevel,
                     delay: effectSpawn.delay,
                     duration: effectDuration
                 )
-                addEffect(effect)
+                spawnEffect(request)
             case .casterWithGroundTarget:
                 guard let sourceObject else {
                     continue
                 }
-                let effect = MapSceneEffect(
-                    kind: .effect(effectSpawn.effectID),
-                    creationTime: currentTime,
-                    gridPosition: sourceObject.gridPosition,
+                let request = EffectSpawnRequest(
+                    effectID: effectSpawn.effectID,
                     worldPosition: sourceObject.worldPosition,
                     sourceWorldPosition: worldPosition,
+                    ownerObjectID: sourceObjectID,
                     targetObjectID: sourceObjectID,
                     sourceObjectID: sourceObjectID,
-                    ownerObjectID: sourceObjectID,
                     level: effectLevel,
                     delay: effectSpawn.delay,
                     duration: effectDuration
                 )
-                addEffect(effect)
+                spawnEffect(request)
             }
         }
     }
@@ -1262,18 +1210,16 @@ extension MapScene {
                 ? objectSkill.targetObjectID
                 : nil
             for rawEffectID in entry.effectIDs {
-                let effect = MapSceneEffect(
-                    kind: .effect(EffectID(rawValue: rawEffectID)),
-                    creationTime: currentTime,
-                    gridPosition: anchorObject.gridPosition,
+                let request = EffectSpawnRequest(
+                    effectID: EffectID(rawValue: rawEffectID),
                     worldPosition: anchorObject.worldPosition,
                     sourceWorldPosition: sourceObject.worldPosition,
+                    ownerObjectID: anchorObject.objectID,
                     targetObjectID: targetID,
                     sourceObjectID: objectSkill.sourceObjectID,
-                    ownerObjectID: anchorObject.objectID,
                     level: objectSkill.level
                 )
-                addEffect(effect)
+                spawnEffect(request)
             }
         }
 
@@ -1285,19 +1231,16 @@ extension MapScene {
             }
 
             for rawEffectID in entry.targetEffectIDs {
-                let effect = MapSceneEffect(
-                    kind: .effect(EffectID(rawValue: rawEffectID)),
-                    creationTime: currentTime,
-                    gridPosition: targetObject.gridPosition,
+                let request = EffectSpawnRequest(
+                    effectID: EffectID(rawValue: rawEffectID),
                     worldPosition: targetObject.worldPosition,
                     sourceWorldPosition: sourceObject?.worldPosition,
                     targetObjectID: objectSkill.targetObjectID,
                     sourceObjectID: objectSkill.sourceObjectID,
-                    ownerObjectID: nil,
                     level: objectSkill.level,
                     delay: targetDelay
                 )
-                addEffect(effect)
+                spawnEffect(request)
             }
         }
     }
@@ -1343,17 +1286,13 @@ extension MapScene {
                 guard world.mapGrid.contains(gridPosition) else {
                     continue
                 }
-                let effect = MapSceneEffect(
-                    kind: .arrowProjectile(sourceJobID: sourceObject.job),
-                    creationTime: currentTime,
-                    gridPosition: gridPosition,
-                    worldPosition: world.mapGrid.worldPosition(for: gridPosition),
-                    sourceWorldPosition: sourceObject.worldPosition,
+                spawnArrowProjectile(
+                    from: sourceObject.worldPosition,
+                    to: world.mapGrid.worldPosition(for: gridPosition),
                     targetObjectID: offset == .zero ? objectSkill.targetObjectID : nil,
                     sourceObjectID: objectSkill.sourceObjectID,
-                    ownerObjectID: nil
+                    sourceJobID: sourceObject.job
                 )
-                addEffect(effect)
             }
         }
 
@@ -1363,70 +1302,60 @@ extension MapScene {
                 guard let targetObject else {
                     continue
                 }
-                let effect = MapSceneEffect(
-                    kind: .effect(effectSpawn.effectID),
-                    creationTime: currentTime,
-                    gridPosition: targetObject.gridPosition,
+                let request = EffectSpawnRequest(
+                    effectID: effectSpawn.effectID,
                     worldPosition: targetObject.worldPosition,
                     sourceWorldPosition: sourceObject?.worldPosition,
                     targetObjectID: objectSkill.targetObjectID,
                     sourceObjectID: objectSkill.sourceObjectID,
-                    ownerObjectID: nil,
                     level: effectSpawn.count > 0 ? effectSpawn.count : objectSkill.level,
                     delay: effectSpawn.delay
                 )
-                addEffect(effect)
+                spawnEffect(request)
             case .source:
                 guard let sourceObject else {
                     continue
                 }
-                let effect = MapSceneEffect(
-                    kind: .effect(effectSpawn.effectID),
-                    creationTime: currentTime,
-                    gridPosition: sourceObject.gridPosition,
+                let request = EffectSpawnRequest(
+                    effectID: effectSpawn.effectID,
                     worldPosition: sourceObject.worldPosition,
                     sourceWorldPosition: sourceObject.worldPosition,
+                    ownerObjectID: objectSkill.sourceObjectID,
                     targetObjectID: objectSkill.sourceObjectID,
                     sourceObjectID: objectSkill.sourceObjectID,
-                    ownerObjectID: objectSkill.sourceObjectID,
                     level: effectSpawn.count > 0 ? effectSpawn.count : objectSkill.level,
                     delay: effectSpawn.delay
                 )
-                addEffect(effect)
+                spawnEffect(request)
             case .sourceToTarget:
                 guard let sourceObject, let targetObject else {
                     continue
                 }
-                let effect = MapSceneEffect(
-                    kind: .effect(effectSpawn.effectID),
-                    creationTime: currentTime,
-                    gridPosition: sourceObject.gridPosition,
+                let request = EffectSpawnRequest(
+                    effectID: effectSpawn.effectID,
                     worldPosition: sourceObject.worldPosition,
                     sourceWorldPosition: targetObject.worldPosition,
+                    ownerObjectID: objectSkill.sourceObjectID,
                     targetObjectID: objectSkill.targetObjectID,
                     sourceObjectID: objectSkill.sourceObjectID,
-                    ownerObjectID: objectSkill.sourceObjectID,
                     level: effectSpawn.count > 0 ? effectSpawn.count : objectSkill.level,
                     delay: effectSpawn.delay
                 )
-                addEffect(effect)
+                spawnEffect(request)
             case .targetToSource:
                 guard let sourceObject, let targetObject else {
                     continue
                 }
-                let effect = MapSceneEffect(
-                    kind: .effect(effectSpawn.effectID),
-                    creationTime: currentTime,
-                    gridPosition: targetObject.gridPosition,
+                let request = EffectSpawnRequest(
+                    effectID: effectSpawn.effectID,
                     worldPosition: targetObject.worldPosition,
                     sourceWorldPosition: sourceObject.worldPosition,
                     targetObjectID: objectSkill.targetObjectID,
                     sourceObjectID: objectSkill.sourceObjectID,
-                    ownerObjectID: nil,
                     level: effectSpawn.count > 0 ? effectSpawn.count : objectSkill.level,
                     delay: effectSpawn.delay
                 )
-                addEffect(effect)
+                spawnEffect(request)
             }
         }
     }
@@ -1435,7 +1364,6 @@ extension MapScene {
         _ hook: SkillActionHook,
         sourceObject: MapSceneMapObject?,
         targetObject: MapSceneMapObject?,
-        groundGridPosition: SIMD2<Int>? = nil,
         groundWorldPosition: SIMD3<Float>? = nil,
         attachmentKey: EffectAttachmentKey = .untagged,
         extraDelay: TimeInterval = 0,
@@ -1532,151 +1460,148 @@ extension MapScene {
 
             switch effectSpawn.anchor {
             case .source:
-                guard let sourceObject else { continue }
-                addEffect(MapSceneEffect(
-                    kind: .effect(effectID),
-                    creationTime: currentTime,
-                    gridPosition: sourceObject.gridPosition,
+                guard let sourceObject else {
+                    continue
+                }
+                let request = EffectSpawnRequest(
+                    effectID: effectID,
                     worldPosition: sourceObject.worldPosition,
                     sourceWorldPosition: sourceObject.worldPosition,
+                    ownerObjectID: sourceObject.objectID,
                     targetObjectID: sourceObject.objectID,
                     sourceObjectID: sourceObject.objectID,
-                    ownerObjectID: sourceObject.objectID,
                     attachmentKey: attachmentKey,
                     delay: totalDelay,
                     duration: effectSpawn.duration,
                     strTransform: strTransform,
                     strRenderMode: renderMode
-                ))
+                )
+                spawnEffect(request)
             case .target:
-                guard let targetObject else { continue }
-                addEffect(MapSceneEffect(
-                    kind: .effect(effectID),
-                    creationTime: currentTime,
-                    gridPosition: targetObject.gridPosition,
+                guard let targetObject else {
+                    continue
+                }
+                let request = EffectSpawnRequest(
+                    effectID: effectID,
                     worldPosition: targetObject.worldPosition,
                     sourceWorldPosition: sourceObject?.worldPosition,
+                    ownerObjectID: targetObject.objectID,
                     targetObjectID: targetObject.objectID,
                     sourceObjectID: sourceObject?.objectID,
-                    ownerObjectID: targetObject.objectID,
                     attachmentKey: attachmentKey,
                     delay: totalDelay,
                     duration: effectSpawn.duration,
                     strTransform: strTransform,
                     strRenderMode: renderMode
-                ))
+                )
+                spawnEffect(request)
             case .sourceWorld:
-                guard let sourceObject else { continue }
-                addEffect(MapSceneEffect(
-                    kind: .effect(effectID),
-                    creationTime: currentTime,
-                    gridPosition: sourceObject.gridPosition,
+                guard let sourceObject else {
+                    continue
+                }
+                let request = EffectSpawnRequest(
+                    effectID: effectID,
                     worldPosition: sourceObject.worldPosition,
                     sourceWorldPosition: sourceObject.worldPosition,
-                    targetObjectID: nil,
                     sourceObjectID: sourceObject.objectID,
-                    ownerObjectID: nil,
                     delay: totalDelay,
                     duration: effectSpawn.duration,
                     strTransform: strTransform,
                     strRenderMode: renderMode
-                ))
+                )
+                spawnEffect(request)
             case .targetWorld:
-                guard let targetObject else { continue }
-                addEffect(MapSceneEffect(
-                    kind: .effect(effectID),
-                    creationTime: currentTime,
-                    gridPosition: targetObject.gridPosition,
+                guard let targetObject else {
+                    continue
+                }
+                let request = EffectSpawnRequest(
+                    effectID: effectID,
                     worldPosition: targetObject.worldPosition,
                     sourceWorldPosition: sourceObject?.worldPosition,
-                    targetObjectID: nil,
                     sourceObjectID: sourceObject?.objectID,
-                    ownerObjectID: nil,
                     delay: totalDelay,
                     duration: effectSpawn.duration,
                     strTransform: strTransform,
                     strRenderMode: renderMode
-                ))
+                )
+                spawnEffect(request)
             case .ground:
-                guard let groundGridPosition, let groundWorldPosition else { continue }
-                addEffect(MapSceneEffect(
-                    kind: .effect(effectID),
-                    creationTime: currentTime,
-                    gridPosition: groundGridPosition,
+                guard let groundWorldPosition else {
+                    continue
+                }
+                let request = EffectSpawnRequest(
+                    effectID: effectID,
                     worldPosition: groundWorldPosition,
                     sourceWorldPosition: sourceObject?.worldPosition,
-                    targetObjectID: nil,
                     sourceObjectID: sourceObject?.objectID,
-                    ownerObjectID: nil,
                     delay: totalDelay,
                     duration: effectSpawn.duration,
                     strTransform: strTransform,
                     strRenderMode: renderMode
-                ))
+                )
+                spawnEffect(request)
             case .sourceToTarget:
-                guard let sourceObject, let targetObject else { continue }
-                addEffect(MapSceneEffect(
-                    kind: .effect(effectID),
-                    creationTime: currentTime,
-                    gridPosition: sourceObject.gridPosition,
+                guard let sourceObject, let targetObject else {
+                    continue
+                }
+                let request = EffectSpawnRequest(
+                    effectID: effectID,
                     worldPosition: sourceObject.worldPosition,
                     sourceWorldPosition: targetObject.worldPosition,
+                    ownerObjectID: sourceObject.objectID,
                     targetObjectID: targetObject.objectID,
                     sourceObjectID: sourceObject.objectID,
-                    ownerObjectID: sourceObject.objectID,
                     delay: totalDelay,
                     duration: effectSpawn.duration,
                     strTransform: strTransform,
                     strRenderMode: renderMode
-                ))
+                )
+                spawnEffect(request)
             case .sourceOffset(let offset):
-                guard let sourceObject else { continue }
-                addEffect(MapSceneEffect(
-                    kind: .effect(effectID),
-                    creationTime: currentTime,
-                    gridPosition: sourceObject.gridPosition,
+                guard let sourceObject else {
+                    continue
+                }
+                let request = EffectSpawnRequest(
+                    effectID: effectID,
                     worldPosition: sourceObject.worldPosition + offset,
                     sourceWorldPosition: sourceObject.worldPosition,
-                    targetObjectID: nil,
                     sourceObjectID: sourceObject.objectID,
-                    ownerObjectID: nil,
                     delay: totalDelay,
                     duration: effectSpawn.duration,
                     strTransform: strTransform,
                     strRenderMode: renderMode
-                ))
+                )
+                spawnEffect(request)
             case .targetOffset(let offset):
-                guard let targetObject else { continue }
-                addEffect(MapSceneEffect(
-                    kind: .effect(effectID),
-                    creationTime: currentTime,
-                    gridPosition: targetObject.gridPosition,
+                guard let targetObject else {
+                    continue
+                }
+                let request = EffectSpawnRequest(
+                    effectID: effectID,
                     worldPosition: targetObject.worldPosition + offset,
                     sourceWorldPosition: sourceObject?.worldPosition,
-                    targetObjectID: nil,
                     sourceObjectID: sourceObject?.objectID,
-                    ownerObjectID: nil,
                     delay: totalDelay,
                     duration: effectSpawn.duration,
                     strTransform: strTransform,
                     strRenderMode: renderMode
-                ))
+                )
+                spawnEffect(request)
             case .groundOffset(let offset):
-                guard let groundGridPosition, let groundWorldPosition else { continue }
-                addEffect(MapSceneEffect(
-                    kind: .effect(effectID),
-                    creationTime: currentTime,
-                    gridPosition: groundGridPosition,
+                guard let groundWorldPosition else {
+                    continue
+                }
+                let request = EffectSpawnRequest(
+                    effectID: effectID,
                     worldPosition: groundWorldPosition + offset,
                     sourceWorldPosition: sourceObject?.worldPosition,
-                    targetObjectID: nil,
                     sourceObjectID: sourceObject?.objectID,
-                    ownerObjectID: nil,
                     delay: totalDelay,
                     duration: effectSpawn.duration,
                     strTransform: strTransform,
                     strRenderMode: renderMode
-                ))
+                )
+                spawnEffect(request)
             }
         }
     }

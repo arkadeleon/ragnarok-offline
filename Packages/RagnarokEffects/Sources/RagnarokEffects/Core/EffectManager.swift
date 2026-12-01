@@ -152,6 +152,17 @@ public final class EffectManager {
         }
     }
 
+    public func removeDynamicEffects() {
+        pendingSpawns.removeAll()
+        activeEffects.removeAll { effect in
+            guard effect.attachmentKey != .world else {
+                return false
+            }
+            effect.stop()
+            return true
+        }
+    }
+
     public func removeAll() {
         pendingSpawns.removeAll()
         worldEffectMakers.removeAll()

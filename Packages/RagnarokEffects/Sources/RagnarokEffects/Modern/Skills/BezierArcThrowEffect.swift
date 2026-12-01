@@ -11,7 +11,9 @@ import simd
 
 /// Base class for curved quadratic-Bezier STR projectile throws from `position` to `targetPosition`.
 open class BezierArcThrowEffect: ParticleEffect {
-    open var strPath: String { "" }
+    open var strPath: String {
+        ""
+    }
 
     private var particle: STRParticle?
     public var targetPosition: SIMD3<Float> = .zero

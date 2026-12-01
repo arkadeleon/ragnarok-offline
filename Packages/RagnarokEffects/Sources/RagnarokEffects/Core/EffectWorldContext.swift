@@ -17,6 +17,7 @@ public enum EffectAttachmentKey: Hashable, Sendable {
     case cast
     case status(Int)
     case skillUnit(EffectTargetID)
+    case world
 }
 
 /// Read-only spatial state of a world object exposed to running effects.

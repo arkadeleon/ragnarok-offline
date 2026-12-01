@@ -76,10 +76,6 @@ final class MapSceneRuntime {
         scene.update(atTime: worldTime)
         renderResources.updateEffects(atTime: currentTime, world: scene)
 
-        for instanceID in renderResources.expiredEffectInstanceIDs() {
-            scene.removeEffect(instanceID: instanceID)
-        }
-
         renderResources.synchronizeSprites(objects: scene.world.objects, items: scene.world.items, deltaTime: deltaTime)
     }
 
@@ -180,7 +176,6 @@ final class MapSceneRuntime {
             gemTopHeight: ringCenterHeight + 10 + 11 + 10 - targetSelector.gemDrop(atTime: currentTime)
         )
     }
-
 
     private func makeBars(atTime currentTime: TimeInterval) -> [MapSceneRenderSnapshot.Bar] {
         let hpspBars = scene.world.objects.values.compactMap { object -> MapSceneRenderSnapshot.Bar? in

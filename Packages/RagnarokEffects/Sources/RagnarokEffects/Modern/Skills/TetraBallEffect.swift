@@ -14,7 +14,7 @@ public final class TetraBallEffect: ParticleEffect {
     private var balls: [STRParticle?] = Array(repeating: nil, count: 5)
 
     public var activeCount: Int {
-        balls.compactMap { $0 }.count
+        balls.compactMap(\.self).count
     }
 
     public override func open(context: EffectTickContext) {
