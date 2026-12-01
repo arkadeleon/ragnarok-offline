@@ -70,7 +70,7 @@ struct EZ2STREffectTests {
             request: EffectSpawnRequest(effectID: entry.effectID, worldPosition: .zero),
             entry: entry
         )
-        fadingEffect.enableTimeLimit()
+        fadingEffect.isFadingOut = true
         for _ in 0..<20 {
             fadingEffect.tick(context: context)
         }

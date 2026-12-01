@@ -24,7 +24,7 @@ public final class SavageImpactEffect: ParticleEffect {
 
         let slash = STRParticle(position: position)
         slash.load("savage_impact\\savage_impact\\savage_impact.str")
-        slash.angle = angle
+        slash.transform.angle = angle
         slash.renderMode = .screen
         emitter = slash
 

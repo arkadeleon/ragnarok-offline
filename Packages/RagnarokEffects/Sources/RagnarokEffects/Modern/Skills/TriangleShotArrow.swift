@@ -58,7 +58,7 @@ public final class TriangleShotArrow: ParticleEffect {
         if yaw < 0 {
             yaw += 360.0
         }
-        emitter.angle = 360.0 - yaw
+        emitter.transform.angle = 360.0 - yaw
     }
 
     public override func close() {

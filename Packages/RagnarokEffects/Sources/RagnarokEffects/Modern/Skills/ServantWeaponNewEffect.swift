@@ -53,7 +53,7 @@ public final class ServantWeaponNewEffect: ParticleEffect {
 
         let emitter = STRParticle(position: position)
         emitter.load("DRAGON_KNIGHT\\DK_SERVANTWEAPON\\servantweapon_cast\\servantweapon_cast.str")
-        emitter.scale = 0.12
+        emitter.transform.scale = 0.12
         emitter.renderMode = .billboard
         weapons.append(WeaponSlot(emitter: emitter, orbitAngleDegrees: angle, isCastPhase: true))
         events.append(ParticleEffectEvent(kind: .sound, frame: frame, text: "effect\\DK_SERVANTWEAPON.wav"))
@@ -77,7 +77,7 @@ public final class ServantWeaponNewEffect: ParticleEffect {
 
         let shot = STRParticle(position: position)
         shot.load(path)
-        shot.scale = 0.12
+        shot.transform.scale = 0.12
         shot.renderMode = .billboard
         trails.append(WeaponSlot(emitter: shot, orbitAngleDegrees: weapon.orbitAngleDegrees, isCastPhase: false))
         events.append(ParticleEffectEvent(kind: .sound, frame: frame, text: "effect\\DK_SERVANTWEAPON.wav"))
@@ -96,7 +96,7 @@ public final class ServantWeaponNewEffect: ParticleEffect {
                 let loopEmitter = STRParticle(position: orbitPosition(angleDegrees: weapons[index].orbitAngleDegrees))
                 loopEmitter.load("DRAGON_KNIGHT\\DK_SERVANTWEAPON\\servantweapon\\servantweapon.str")
                 loopEmitter.isLooping = true
-                loopEmitter.scale = 0.12
+                loopEmitter.transform.scale = 0.12
                 loopEmitter.renderMode = .billboard
                 weapons[index].emitter = loopEmitter
                 weapons[index].isCastPhase = false

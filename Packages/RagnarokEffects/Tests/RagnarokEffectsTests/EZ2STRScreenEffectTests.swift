@@ -273,9 +273,9 @@ struct EZ2STRScreenEffectTests {
             definition: screenDef
         )
 
-        #expect(billboard.renderMode == .billboard)
-        #expect(ground.renderMode == .ground)
-        #expect(screen.renderMode == .screen)
+        #expect(billboard.particle.renderMode == .billboard)
+        #expect(ground.particle.renderMode == .ground)
+        #expect(screen.particle.renderMode == .screen)
 
         let context = EffectTickContext(
             world: world,
@@ -298,7 +298,7 @@ struct EZ2STRScreenEffectTests {
         }
 
         // 0x0200_0000 per tick reaches 0xAA00_0000 at tick 85 and clamps thereafter
-        screen.holdsFinalFrame = true
+        screen.particle.holdLastFrame = true
         for _ in 0..<90 {
             screen.tick(context: context)
         }
@@ -321,7 +321,7 @@ struct EZ2STRScreenEffectTests {
             request: EffectSpawnRequest(effectID: .ef_strangelights, worldPosition: .zero, ownerObjectID: ownerID),
             definition: def
         )
-        #expect(effect.isLooping)
+        #expect(effect.particle.isLooping)
 
         let context = EffectTickContext(
             world: world,
@@ -337,13 +337,13 @@ struct EZ2STRScreenEffectTests {
         #expect(abs(effect.worldPosition.x - 1.0) < 0.001)
         #expect(abs(effect.worldPosition.y - 1.6) < 0.001)
         #expect(abs(effect.worldPosition.z - (-2.0)) < 0.001)
-        #expect(abs(effect.transform.offset.x - 5.0) < 0.001)
+        #expect(abs(effect.particle.transform.offset.x - 5.0) < 0.001)
 
         effect.fadePulse = true
         effect.fadePulseScale = 0.5
         effect.tick(context: context)
         #expect(abs(effect.worldPosition.y - 0.8) < 0.001)
-        #expect(abs(effect.transform.offset.x - 2.5) < 0.001)
+        #expect(abs(effect.particle.transform.offset.x - 2.5) < 0.001)
 
         // Removing owner target stops retained/head-attached effect
         world.targets.removeValue(forKey: ownerID)
@@ -365,7 +365,7 @@ struct EZ2STRScreenEffectTests {
             request: EffectSpawnRequest(effectID: .ef_new_meteorstorm, worldPosition: .zero),
             definition: def
         )
-        effect.setAngle(10)
+        effect.particle.transform.angle = 10
 
         let context = EffectTickContext(
             world: world,
@@ -377,17 +377,17 @@ struct EZ2STRScreenEffectTests {
 
         // First tick anchors lastCameraYaw = 30
         effect.tick(context: context)
-        #expect(effect.transform.angle == 10)
+        #expect(effect.particle.transform.angle == 10)
 
         // Yaw increases from 30 to 50 -> angle = 30 - 50 + 10 = -10 -> wraps to 350
         world.cameraYawDegrees = 50
         effect.tick(context: context)
-        #expect(abs(effect.transform.angle - 350) < 0.001)
+        #expect(abs(effect.particle.transform.angle - 350) < 0.001)
 
         // Yaw decreases from 50 to 20 -> angle = 50 - 20 + 350 = 380 -> wraps to 20
         world.cameraYawDegrees = 20
         effect.tick(context: context)
-        #expect(abs(effect.transform.angle - 20) < 0.001)
+        #expect(abs(effect.particle.transform.angle - 20) < 0.001)
     }
 
     @Test("Supports delay, repeat, lifetime, timed/periodic sounds, camera shakes, and level scales")
@@ -416,11 +416,11 @@ struct EZ2STRScreenEffectTests {
             request: EffectSpawnRequest(effectID: .ef_new_meteorstorm, worldPosition: .zero, level: 3),
             definition: def
         )
-        #expect(effect.transform.scale == 1.25)
+        #expect(effect.particle.transform.scale == 1.25)
 
-        effect.setDelayMilliseconds(32)
-        effect.setRepeat(2)
-        effect.setLifetime(ticks: 8)
+        effect.particle.delayMilliseconds = 32
+        effect.particle.repeatCount = 1
+        effect.lifetimeTicks = 8
 
         for _ in 0..<8 {
             effect.tick(context: context)
@@ -559,7 +559,7 @@ struct EZ2STRScreenEffectTests {
         #expect(spawned != nil)
         #expect(spawned?.definition.isHeadEffect == true)
         #expect(spawned?.definition.isRetained == true)
-        #expect(spawned?.isLooping == true)
-        #expect(spawned?.strPath == firstEntry.resourceName)
+        #expect(spawned?.particle.isLooping == true)
+        #expect(spawned?.particle.strPath == firstEntry.resourceName)
     }
 }

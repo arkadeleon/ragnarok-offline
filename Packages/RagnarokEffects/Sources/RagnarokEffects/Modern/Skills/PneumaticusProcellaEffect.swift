@@ -32,7 +32,7 @@ public final class PneumaticusProcellaEffect: ParticleEffect {
         let target = STRParticle(position: position)
         target.load("pneumaticusprocella\\pneumaticusprocella_target\\pneumaticusprocella_target.str")
         target.isLooping = true
-        target.scale = baseScale
+        target.transform.scale = baseScale
         target.renderMode = .screen
         targetEmitter = target
 

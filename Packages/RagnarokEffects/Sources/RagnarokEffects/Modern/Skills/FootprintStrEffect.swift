@@ -116,12 +116,12 @@ public final class FootprintStrEffect: ParticleEffect {
             let emitter = STRParticle(position: groundPoint)
             emitter.load(bottomPath)
             emitter.renderMode = .ground
-            emitter.scale = Float(bottomScale)
+            emitter.transform.scale = Float(bottomScale)
             if adjustAngle {
                 let headingDegrees = atan2f(spawnX - lastPosition.x, spawnZ - lastPosition.z) / EffectSpace.clientPi * 180.0
-                emitter.angle = headingDegrees - world.cameraYawDegrees
+                emitter.transform.angle = headingDegrees - world.cameraYawDegrees
             } else {
-                emitter.angle = 0.0
+                emitter.transform.angle = 0.0
             }
             bottomEmitters.append(emitter)
         }
@@ -132,7 +132,7 @@ public final class FootprintStrEffect: ParticleEffect {
             let emitter = STRParticle(position: topPoint)
             emitter.load(topPath)
             emitter.renderMode = .billboard
-            emitter.scale = Float(topScale)
+            emitter.transform.scale = Float(topScale)
             topEmitters.append(emitter)
         }
 

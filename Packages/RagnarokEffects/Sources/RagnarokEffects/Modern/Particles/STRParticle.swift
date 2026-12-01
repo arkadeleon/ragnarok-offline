@@ -12,16 +12,26 @@ import simd
 /// STR particle playback instance embedded inside `ParticleEffect` subclasses.
 @MainActor
 public final class STRParticle {
+    public enum ProcessResult: Sendable, Equatable {
+        case delayed
+        case pending
+        case playing
+        case restartedLoop
+        case restartedRepeat
+        case holdingFinalFrame
+        case completed
+        case failed
+    }
+
     public var strPath: String = ""
     public var position: SIMD3<Float>
     public var offset: SIMD3<Float> = .zero
+    public var transform = STREffectTransform()
 
-    public var scale: Float = 1.0
-    public var angle: Float = 0.0
-    public var alpha: Float = 1.0
     public var life: Float = 1.0
     public var isLooping: Bool = false
     public var holdLastFrame: Bool = false
+    public var repeatCount: Int = 0
     public var delayMilliseconds: Int = 0
     public var renderMode: STREffectRenderMode = .screen
 
@@ -41,14 +51,20 @@ public final class STRParticle {
         life = 1.0
     }
 
-    public func process(assets: EffectAssetStore?, usesMinimalEffects: Bool = false) {
+    public func stop() {
+        life = -1.0
+        currentFrame = nil
+    }
+
+    @discardableResult
+    public func process(assets: EffectAssetStore?, usesMinimalEffects: Bool = false) -> ProcessResult {
         guard life >= 0, !strPath.isEmpty else {
-            return
+            return .completed
         }
 
         if delayMilliseconds > 0 {
             delayMilliseconds -= 16
-            return
+            return .delayed
         }
 
         if loadedAsset == nil, let assets {
@@ -56,31 +72,42 @@ public final class STRParticle {
                 loadedAsset = asset
             } else if assets.hasFailedSTRAsset(atPath: strPath, usesMinimalEffects: usesMinimalEffects) {
                 life = -1.0
-                return
+                return .failed
             }
         }
 
         guard let asset = loadedAsset else {
-            return
+            return .pending
         }
 
         let str = asset.str
         if playbackState.step(str: str) {
             currentFrame = playbackState.makeFrame(for: str)
+            return .playing
         } else if holdLastFrame {
-            return
+            return .holdingFinalFrame
         } else if isLooping {
             playbackState.reset(for: str)
             if playbackState.step(str: str) {
                 currentFrame = playbackState.makeFrame(for: str)
             }
+            return .restartedLoop
+        } else if repeatCount > 0 {
+            repeatCount -= 1
+            playbackState.reset(for: str)
+            if playbackState.step(str: str) {
+                currentFrame = playbackState.makeFrame(for: str)
+            }
+            return .restartedRepeat
         } else {
             life = -1.0
             currentFrame = nil
+            return .completed
         }
     }
 
     public func makeRenderPayload(
+        worldPosition: SIMD3<Float>? = nil,
         fog: Fog,
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext
@@ -92,18 +119,13 @@ public final class STRParticle {
             return nil
         }
 
-        let worldPosition = EffectSpace.toWorldPosition(position)
-        let transform = STREffectTransform(
-            scale: scale,
-            alpha: alpha,
-            angle: angle
-        )
+        let resolvedWorldPosition = worldPosition ?? EffectSpace.toWorldPosition(position)
 
         return STREffectRenderer.RenderPayload(
             asset: asset,
             frame: frame,
             mode: renderMode,
-            worldPosition: worldPosition,
+            worldPosition: resolvedWorldPosition,
             transform: transform,
             fog: fog,
             modelMatrix: modelMatrix,

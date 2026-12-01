@@ -9,13 +9,13 @@ import Foundation
 import RagnarokRendering
 import simd
 
-/// Screen/world STR particle effect runtime driven by `STREffectPlaybackState` and `EZ2STRScreenEffectDefinition`.
+/// Screen/world STR particle effect runtime driven by `STRParticle` and `EZ2STRScreenEffectDefinition`.
 public final class EZ2STRScreenEffect: STREffectRenderable {
     public let id: UUID
     public let effectID: EffectID
 
     public let definition: EZ2STRScreenEffectDefinition
-    public private(set) var strPath: String
+    public let particle: STRParticle
 
     public let ownerObjectID: EffectTargetID?
     public let targetObjectID: EffectTargetID?
@@ -24,18 +24,11 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
     public let level: Int
 
     public private(set) var worldPosition: SIMD3<Float>
-    public private(set) var playbackState = STREffectPlaybackState()
     public private(set) var elapsedTicks: Int = 0
     public private(set) var isAlive: Bool = true
     public private(set) var isFinished: Bool = false
 
-    public var transform: STREffectTransform
-    public var renderMode: STREffectRenderMode
-    public var isLooping: Bool
-    public var holdsFinalFrame: Bool = false
-    public var repeatCount: Int
     public var lifetimeTicks: Int
-    public private(set) var remainingDelayMs: Int = 0
 
     public var fadePulse: Bool = false
     public var fadePulseScale: Float = 1.0
@@ -53,8 +46,6 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
 
     private var lastCameraYaw: Float?
     private var baseOffset: SIMD2<Float> = .zero
-    private var loadedAsset: STREffectAsset?
-    private var currentFrame: STREffectAsset.Frame?
 
     public init(
         id: UUID = UUID(),
@@ -64,7 +55,6 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
         self.id = id
         self.effectID = definition.effectID
         self.definition = definition
-        self.strPath = definition.expandedSTRPath()
 
         self.ownerObjectID = request.ownerObjectID
         self.targetObjectID = request.targetObjectID
@@ -73,9 +63,6 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
         self.level = request.level
         self.worldPosition = request.worldPosition
 
-        self.renderMode = definition.renderMode
-        self.isLooping = definition.isLooping || definition.isHeadEffect
-        self.repeatCount = definition.defaultRepeatCount
         self.fadePulse = definition.adjustsPositionWhenShrinkState
         self.followCamera = definition.followCamera
 
@@ -84,7 +71,14 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
         if definition.aimMode != .none, let sourceWorldPosition = request.sourceWorldPosition {
             initialAngle = definition.aimMode.angle(from: sourceWorldPosition, to: request.worldPosition)
         }
-        self.transform = STREffectTransform(scale: initialScale, angle: initialAngle)
+
+        let particle = STRParticle()
+        particle.load(definition.expandedSTRPath())
+        particle.renderMode = definition.renderMode
+        particle.isLooping = definition.isLooping || definition.isHeadEffect
+        particle.repeatCount = definition.defaultRepeatCount
+        particle.transform = STREffectTransform(scale: initialScale, angle: initialAngle)
+        self.particle = particle
 
         if let duration = request.duration, duration > 0 {
             self.lifetimeTicks = max(1, Int((duration * EffectManager.tickRate).rounded()))
@@ -93,72 +87,25 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
         }
     }
 
-    public func setLifetime(ticks: Int) {
-        lifetimeTicks = max(0, ticks)
-    }
-
-    public func setRepeat(_ count: Int) {
-        repeatCount = max(0, count - 1)
-    }
-
-    public func setDelayMilliseconds(_ delayMs: Int) {
-        remainingDelayMs = max(0, delayMs)
-    }
-
-    public func setAngle(_ angle: Float) {
-        transform.angle = angle
-    }
-
     public func setScale(_ scale: Float) {
-        transform.scale = scale
+        particle.transform.scale = scale
     }
 
     public func setAlpha(_ alpha: Float) {
-        transform.alpha = alpha
+        particle.transform.alpha = alpha
     }
 
     public func setResourcePath(_ path: String) {
-        strPath = path
-        loadedAsset = nil
-        currentFrame = nil
-        playbackState = STREffectPlaybackState()
+        particle.load(path)
     }
 
     public func setRenderFlags(_ flags: UInt32) {
         if (flags & 0x200) != 0 {
-            renderMode = .screen
+            particle.renderMode = .screen
         } else if (flags & 0x8) != 0 {
-            renderMode = .ground
+            particle.renderMode = .ground
         } else {
-            renderMode = .billboard
-        }
-    }
-
-    public func setWindowOffset(_ offset: SIMD3<Float>, attachToWindow: Bool, windowID: Int = -1) {
-        windowOffset = offset
-        baseOffset = SIMD2<Float>(offset.x, offset.y)
-        transform.offset = baseOffset
-        if attachToWindow {
-            isAttachedToWindow = true
-            self.windowID = windowID
-        }
-    }
-
-    public func advanceFrame(fraction: Float) {
-        guard let asset = loadedAsset else {
-            return
-        }
-        let str = asset.str
-        let count = Int(Float(str.maxKeyframeIndex) * fraction)
-        guard count > 0 else {
-            return
-        }
-        for _ in 0..<count {
-            if playbackState.step(str: str) {
-                currentFrame = playbackState.makeFrame(for: str)
-            } else {
-                break
-            }
+            particle.renderMode = .billboard
         }
     }
 
@@ -189,46 +136,18 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
             overlayColor = UInt32(min(UInt64(0xAA00_0000), nextColor))
         }
 
-        if remainingDelayMs > 0 {
-            remainingDelayMs -= 16
-            elapsedTicks += 1
+        switch particle.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects) {
+        case .delayed, .pending, .playing:
+            break
+        case .restartedLoop, .restartedRepeat, .holdingFinalFrame:
+            isFinished = true
+        case .completed:
+            isFinished = true
+            stop()
             return
-        }
-
-        if loadedAsset == nil, let assets = context.assets {
-            if let asset = assets.strAsset(atPath: strPath, usesMinimalEffects: context.usesMinimalEffects) {
-                loadedAsset = asset
-            } else if assets.hasFailedSTRAsset(atPath: strPath, usesMinimalEffects: context.usesMinimalEffects) {
-                stop()
-                return
-            }
-        }
-
-        if let asset = loadedAsset {
-            let str = asset.str
-            let stillPlaying = playbackState.step(str: str)
-            if stillPlaying {
-                currentFrame = playbackState.makeFrame(for: str)
-            } else {
-                isFinished = true
-                if holdsFinalFrame {
-                    // Hold current frame until caller stops.
-                } else if isLooping {
-                    playbackState.reset(for: str)
-                    if playbackState.step(str: str) {
-                        currentFrame = playbackState.makeFrame(for: str)
-                    }
-                } else if repeatCount > 0 {
-                    repeatCount -= 1
-                    playbackState.reset(for: str)
-                    if playbackState.step(str: str) {
-                        currentFrame = playbackState.makeFrame(for: str)
-                    }
-                } else {
-                    stop()
-                    return
-                }
-            }
+        case .failed:
+            stop()
+            return
         }
 
         elapsedTicks += 1
@@ -236,7 +155,7 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
 
     public func stop() {
         isAlive = false
-        currentFrame = nil
+        particle.stop()
     }
 
     public func makeSTRRenderPayloads(
@@ -244,20 +163,15 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext
     ) -> [STREffectRenderer.RenderPayload] {
-        guard isAlive, isVisible, let asset = loadedAsset, let frame = currentFrame, !frame.sprites.isEmpty else {
+        guard isAlive, isVisible,
+              let payload = particle.makeRenderPayload(
+                  worldPosition: worldPosition,
+                  fog: fog,
+                  modelMatrix: modelMatrix,
+                  world: world
+              ) else {
             return []
         }
-
-        let payload = STREffectRenderer.RenderPayload(
-            asset: asset,
-            frame: frame,
-            mode: renderMode,
-            worldPosition: worldPosition,
-            transform: transform,
-            fog: fog,
-            modelMatrix: modelMatrix,
-            terrainHeight: renderMode == .ground ? { world.worldTerrainHeight(atWorldX: $0, worldZ: $1) } : nil
-        )
         return [payload]
     }
 
@@ -271,13 +185,13 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
             return
         }
 
-        var angle = previousYaw - yaw + transform.angle
+        var angle = previousYaw - yaw + particle.transform.angle
         if angle < 0 {
             angle += 360
         } else if angle > 360 {
             angle -= 360
         }
-        transform.angle = angle
+        particle.transform.angle = angle
         lastCameraYaw = yaw
     }
 
@@ -305,8 +219,8 @@ public final class EZ2STRScreenEffect: STREffectRenderable {
             let effectOffsetY = baseHeight + definition.headOffsetYDelta - 7.0
             let factor: Float = fadePulse ? fadePulseScale : 1.0
             worldPosition.y += EffectSpace.toWorldHeight(-effectOffsetY * factor)
-            transform.offset.x = baseOffset.x + definition.headOffsetX * factor
-            transform.offset.y = baseOffset.y
+            particle.transform.offset.x = baseOffset.x + definition.headOffsetX * factor
+            particle.transform.offset.y = baseOffset.y
         }
     }
 

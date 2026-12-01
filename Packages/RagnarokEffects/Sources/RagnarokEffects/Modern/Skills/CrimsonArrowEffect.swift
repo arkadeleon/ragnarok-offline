@@ -29,27 +29,27 @@ public final class CrimsonArrowEffect: ParticleEffect {
         case .ef_crimsonarrow:
             arrow.load("crimsonarrow\\crimsonarrow\\crimsonarrow.str")
             arrow.offset = SIMD3<Float>(0, -13.0, 0)
-            arrow.angle = angle
+            arrow.transform.angle = angle
             events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\AG_CRIMSON_ARROW1.wav"))
         case .ef_rhythmshooting_shot:
             arrow.load("rhythmshooting\\rhythmshooting_shot\\rhythmshooting_shot.str")
             arrow.offset = SIMD3<Float>(0, -8.0, 0)
-            arrow.angle = angle + 180.0
+            arrow.transform.angle = angle + 180.0
             events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\TR_RHYTHMSHOOTING.wav"))
         case .ef_unlucky_rush:
             arrow.load("unlucky_rush\\unlucky_rush\\unlucky_rush.str")
-            arrow.angle = angle
+            arrow.transform.angle = angle
         case .ef_judgement_cross_shot:
             arrow.load("judgement_cross\\judgement_cross_shot\\judgement_cross_shot.str")
-            arrow.angle = angle + 180.0
+            arrow.transform.angle = angle + 180.0
         case .ef_frenzy_shot:
             arrow.load("frenzy_shot\\frenzy_shot\\frenzy_shot.str")
             arrow.offset = SIMD3<Float>(0, -4.0, 0)
-            arrow.angle = angle
+            arrow.transform.angle = angle
             events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\ABC_FRENZY_SHOT.wav"))
         default:
             arrow.load("crimsonarrow\\crimsonarrow\\crimsonarrow.str")
-            arrow.angle = angle
+            arrow.transform.angle = angle
         }
 
         emitter = arrow

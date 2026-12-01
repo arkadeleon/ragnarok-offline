@@ -34,7 +34,7 @@ public final class RandomHitEffect: ParticleEffect {
 
         let particle = STRParticle(position: position)
         particle.load(path)
-        particle.angle = angles[index]
+        particle.transform.angle = angles[index]
         particle.offset = SIMD3<Float>(offsetsX[index], offsetsY[index], 0.0)
         particle.delayMilliseconds = index * 200
         particle.renderMode = .screen

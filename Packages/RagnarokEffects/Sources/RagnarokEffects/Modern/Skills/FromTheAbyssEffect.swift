@@ -60,7 +60,7 @@ public final class FromTheAbyssEffect: ParticleEffect {
                 let config = waves[index]
                 let emitter = STRParticle(position: position)
                 emitter.load("from_the_abyss\\from_the_abyss_shadowball_create\\from_the_abyss_shadowball_create.str")
-                emitter.scale = config.scale
+                emitter.transform.scale = config.scale
                 emitter.offset = config.offset
                 emitter.renderMode = .screen
                 slots[index] = Slot(emitter: emitter, phase: .create)
@@ -72,7 +72,7 @@ public final class FromTheAbyssEffect: ParticleEffect {
                 }
                 let dying = STRParticle(position: position)
                 dying.load("from_the_abyss\\from_the_abyss_shadowball_die\\from_the_abyss_shadowball_die.str")
-                dying.scale = previous.scale
+                dying.transform.scale = previous.transform.scale
                 dying.offset = previous.offset
                 dying.renderMode = .screen
                 slots[index] = Slot(emitter: dying, phase: .die)
@@ -110,7 +110,7 @@ public final class FromTheAbyssEffect: ParticleEffect {
                     let loopEmitter = STRParticle(position: position + worldOffset)
                     loopEmitter.load("from_the_abyss\\from_the_abyss_shadowball\\from_the_abyss_shadowball.str")
                     loopEmitter.isLooping = true
-                    loopEmitter.scale = emitter.scale
+                    loopEmitter.transform.scale = emitter.transform.scale
                     loopEmitter.offset = emitter.offset
                     loopEmitter.renderMode = .screen
                     slots[index] = Slot(emitter: loopEmitter, phase: .loop)

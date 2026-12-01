@@ -292,7 +292,7 @@ public final class SevereRainStormEffect: ParticleEffect {
 
             let hit = STRParticle(position: spawnPos)
             hit.load("NIGHT_WATCH\\NW_MISSION_BOMBARD\\mission_bombard\\mission_bombard_hit.str")
-            hit.scale = Float(Int.random(in: 0..<51) + 50) * 0.01
+            hit.transform.scale = Float(Int.random(in: 0..<51) + 50) * 0.01
             hit.renderMode = .screen
             emitters.append(hit)
         }

@@ -14,6 +14,7 @@ import simd
 public final class EZ2STREffect: STREffectRenderable {
     public let id: UUID
     public let entry: EZ2STREffectTable.Entry
+    public let particle: STRParticle
 
     public var effectID: EffectID {
         entry.effectID
@@ -24,28 +25,17 @@ public final class EZ2STREffect: STREffectRenderable {
     public let attachmentKey: EffectAttachmentKey
 
     public private(set) var worldPosition: SIMD3<Float>
-    public private(set) var playbackState = STREffectPlaybackState()
     public private(set) var elapsedTicks: Int = 0
     public private(set) var isAlive: Bool = true
     public private(set) var isFinished: Bool = false
 
-    public var transform: STREffectTransform
-    public var renderMode: STREffectRenderMode
-
-    public private(set) var isLooping: Bool
-    public private(set) var holdsFinalFrame: Bool = false
-    public private(set) var isFadingOut: Bool = false
-    public var repeatCount: Int = 0
+    public var isFadingOut: Bool = false
     public var lifetimeTicks: Int = 0
 
-    private var remainingDelayMs: Int
     private var delayTicks: Int
     private var eventTick: Int = 0
     private var soundTriggered: Bool = false
     private var quakeTriggered: Bool = false
-
-    private var loadedAsset: STREffectAsset?
-    private var currentFrame: STREffectAsset.Frame?
 
     public init(
         id: UUID = UUID(),
@@ -58,9 +48,13 @@ public final class EZ2STREffect: STREffectRenderable {
         self.targetObjectID = request.targetObjectID
         self.attachmentKey = request.attachmentKey
         self.worldPosition = request.worldPosition
-        self.isLooping = entry.isInfinite
-        self.remainingDelayMs = entry.startDelayTime
         self.delayTicks = entry.startDelayTime / 16
+
+        let particle = STRParticle()
+        particle.load(entry.filePath)
+        particle.isLooping = entry.isInfinite
+        particle.delayMilliseconds = entry.startDelayTime
+
         let effectUnitToPixels: Float = EffectSpace.effectToWorldScale * 35.0
         var transform = STREffectTransform(
             offset: SIMD2<Float>(entry.offsetX * effectUnitToPixels, -entry.offsetY * effectUnitToPixels)
@@ -78,37 +72,20 @@ public final class EZ2STREffect: STREffectRenderable {
                 transform.offset = strTransform.offset
             }
         }
-        self.transform = transform
+        particle.transform = transform
 
         if let strRenderMode = request.strRenderMode {
-            self.renderMode = strRenderMode
+            particle.renderMode = strRenderMode
         } else if entry.isAboveUI {
-            self.renderMode = .screen
+            particle.renderMode = .screen
         } else {
-            self.renderMode = .billboard
+            particle.renderMode = .billboard
         }
+        self.particle = particle
 
         if let duration = request.duration, duration > 0 {
             self.lifetimeTicks = max(1, Int((duration * EffectManager.tickRate).rounded()))
         }
-    }
-
-    public func setDelayMilliseconds(_ delayMs: Int) {
-        remainingDelayMs = delayMs
-        delayTicks = delayMs / 16
-    }
-
-    public func endLoop(hold: Bool) {
-        isLooping = false
-        holdsFinalFrame = hold
-    }
-
-    public func enableTimeLimit() {
-        isFadingOut = true
-    }
-
-    public func enableGroundRender() {
-        renderMode = .ground
     }
 
     public func tick(context: EffectTickContext) {
@@ -123,65 +100,43 @@ public final class EZ2STREffect: STREffectRenderable {
         }
 
         if isFadingOut {
-            transform.alpha -= 0.05
-            if transform.alpha <= 0 {
+            particle.transform.alpha -= 0.05
+            if particle.transform.alpha <= 0 {
                 stop()
                 return
             }
         }
 
         updateWorldPosition(world: context.world)
-        triggerTimedEvents(world: context.world)
-
-        if remainingDelayMs > 0 {
-            remainingDelayMs -= 16
-            eventTick += 1
-            elapsedTicks += 1
+        guard isAlive else {
             return
         }
 
-        if loadedAsset == nil, let assets = context.assets {
-            if let asset = assets.strAsset(atPath: entry.filePath, usesMinimalEffects: context.usesMinimalEffects) {
-                loadedAsset = asset
-            } else if assets.hasFailedSTRAsset(atPath: entry.filePath, usesMinimalEffects: context.usesMinimalEffects) {
-                stop()
-                return
-            }
-        }
+        triggerTimedEvents(world: context.world)
 
-        if let asset = loadedAsset {
-            let str = asset.str
-            let stillPlaying = playbackState.step(str: str)
-            if stillPlaying {
-                currentFrame = playbackState.makeFrame(for: str)
-                if entry.isSoundLoop && playbackState.frameCounter == 1 {
-                    soundTriggered = false
-                    eventTick = delayTicks
-                }
-            } else {
-                isFinished = true
-                if holdsFinalFrame {
-                    // Hold current state until caller switches or stops.
-                } else if isLooping {
-                    playbackState.reset(for: str)
-                    if playbackState.step(str: str) {
-                        currentFrame = playbackState.makeFrame(for: str)
-                        if entry.isSoundLoop {
-                            soundTriggered = false
-                            eventTick = delayTicks
-                        }
-                    }
-                } else if repeatCount > 0 {
-                    repeatCount -= 1
-                    playbackState.reset(for: str)
-                    if playbackState.step(str: str) {
-                        currentFrame = playbackState.makeFrame(for: str)
-                    }
-                } else {
-                    stop()
-                    return
-                }
+        switch particle.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects) {
+        case .delayed, .pending:
+            break
+        case .playing:
+            if entry.isSoundLoop && particle.playbackState.frameCounter == 1 {
+                soundTriggered = false
+                eventTick = delayTicks
             }
+        case .restartedLoop:
+            isFinished = true
+            if entry.isSoundLoop {
+                soundTriggered = false
+                eventTick = delayTicks
+            }
+        case .restartedRepeat, .holdingFinalFrame:
+            isFinished = true
+        case .completed:
+            isFinished = true
+            stop()
+            return
+        case .failed:
+            stop()
+            return
         }
 
         eventTick += 1
@@ -190,7 +145,7 @@ public final class EZ2STREffect: STREffectRenderable {
 
     public func stop() {
         isAlive = false
-        currentFrame = nil
+        particle.stop()
     }
 
     public func makeSTRRenderPayloads(
@@ -198,20 +153,15 @@ public final class EZ2STREffect: STREffectRenderable {
         modelMatrix: simd_float4x4,
         world: any EffectWorldContext
     ) -> [STREffectRenderer.RenderPayload] {
-        guard isAlive, let asset = loadedAsset, let frame = currentFrame, !frame.sprites.isEmpty else {
+        guard isAlive,
+              let payload = particle.makeRenderPayload(
+                  worldPosition: worldPosition,
+                  fog: fog,
+                  modelMatrix: modelMatrix,
+                  world: world
+              ) else {
             return []
         }
-
-        let payload = STREffectRenderer.RenderPayload(
-            asset: asset,
-            frame: frame,
-            mode: renderMode,
-            worldPosition: worldPosition,
-            transform: transform,
-            fog: fog,
-            modelMatrix: modelMatrix,
-            terrainHeight: renderMode == .ground ? { world.worldTerrainHeight(atWorldX: $0, worldZ: $1) } : nil
-        )
         return [payload]
     }
 
@@ -219,7 +169,7 @@ public final class EZ2STREffect: STREffectRenderable {
         if let trackedID = ownerObjectID ?? targetObjectID,
            let targetState = world.targetState(for: trackedID) {
             worldPosition = targetState.worldPosition
-        } else if isLooping, let ownerObjectID, world.targetState(for: ownerObjectID) == nil {
+        } else if particle.isLooping, let ownerObjectID, world.targetState(for: ownerObjectID) == nil {
             stop()
             return
         }

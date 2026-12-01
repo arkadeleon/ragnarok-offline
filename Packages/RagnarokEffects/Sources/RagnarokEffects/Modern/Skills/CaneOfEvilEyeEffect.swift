@@ -113,7 +113,7 @@ public final class CaneOfEvilEyeEffect: ParticleEffect {
             }
 
             let from = position + entry.originOffset
-            entry.emitter.angle = ParticleMath.screenAngle(
+            entry.emitter.transform.angle = ParticleMath.screenAngle(
                 from: from,
                 to: position,
                 cameraYawDegrees: context.world.cameraYawDegrees,
@@ -124,7 +124,7 @@ public final class CaneOfEvilEyeEffect: ParticleEffect {
                 cameraYawDegrees: context.world.cameraYawDegrees,
                 cameraPitchDegrees: context.world.cameraPitchDegrees
             )
-            entry.emitter.scale = max(0.1, hypotf(viewDelta.x, viewDelta.y) * 0.04)
+            entry.emitter.transform.scale = max(0.1, hypotf(viewDelta.x, viewDelta.y) * 0.04)
             entry.emitter.position = position
             entry.emitter.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
             nextLights.append(entry)

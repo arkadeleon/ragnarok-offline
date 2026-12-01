@@ -39,7 +39,7 @@ public final class ChargingPierceNewEffect: ParticleEffect {
             emitter.load("DRAGON_KNIGHT\\DK_CHARGINGPIERCE\\chargingpierce_cast2\\chargingpierce_cast2.str")
             emitter.offset = offset
             emitter.holdLastFrame = true
-            emitter.scale = 0.75
+            emitter.transform.scale = 0.75
             emitter.renderMode = .screen
             emitters.append(emitter)
         }

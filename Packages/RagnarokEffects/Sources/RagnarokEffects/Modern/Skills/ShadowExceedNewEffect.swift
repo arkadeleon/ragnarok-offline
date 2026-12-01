@@ -28,13 +28,13 @@ public final class ShadowExceedNewEffect: ParticleEffect {
         let frontBottom = STRParticle(position: position)
         frontBottom.load("SHADOW_CROSS\\SHC_SHADOW_EXCEED\\shadow_exceed\\shadow_exceed_f_shadow_bottom.str")
         frontBottom.offset = SIMD3<Float>(0.0, -12.0, 0.0)
-        frontBottom.scale = 0.14
+        frontBottom.transform.scale = 0.14
         frontBottom.renderMode = .billboard
 
         let frontMain = STRParticle(position: position)
         frontMain.load("SHADOW_CROSS\\SHC_SHADOW_EXCEED\\shadow_exceed\\shadow_exceed_f_shadow.str")
         frontMain.offset = SIMD3<Float>(0.0, -10.0, 0.0)
-        frontMain.scale = 0.14
+        frontMain.transform.scale = 0.14
         frontMain.renderMode = .billboard
 
         frontEmitters = [frontBottom, frontMain]
@@ -42,13 +42,13 @@ public final class ShadowExceedNewEffect: ParticleEffect {
         let backBottom = STRParticle(position: position)
         backBottom.load("SHADOW_CROSS\\SHC_SHADOW_EXCEED\\shadow_exceed\\shadow_exceed_b_shadow_bottom.str")
         backBottom.offset = SIMD3<Float>(0.0, -12.0, 0.0)
-        backBottom.scale = 0.14
+        backBottom.transform.scale = 0.14
         backBottom.renderMode = .billboard
 
         let backMain = STRParticle(position: position)
         backMain.load("SHADOW_CROSS\\SHC_SHADOW_EXCEED\\shadow_exceed\\shadow_exceed_b_shadow.str")
         backMain.offset = SIMD3<Float>(0.0, -10.0, 0.0)
-        backMain.scale = 0.14
+        backMain.transform.scale = 0.14
         backMain.renderMode = .billboard
 
         backEmitters = [backBottom, backMain]

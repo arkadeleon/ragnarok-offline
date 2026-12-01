@@ -31,7 +31,7 @@ public final class CresciveBolt: ParticleEffect {
 
         let bolt = STRParticle(position: position)
         bolt.load("crescivebolt\\crescivebolt\\crescivebolt.str")
-        bolt.angle = angle
+        bolt.transform.angle = angle
         bolt.renderMode = .screen
         particle = bolt
 

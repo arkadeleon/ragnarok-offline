@@ -65,7 +65,7 @@ public final class ChopChopClawMarksEffect: CharacterParticleBundle {
         let particle = STRParticle(position: position)
         particle.load("DRUID\\KR_CHOP_CHOP\\chop_chop\\chop_chop.str")
         particle.offset = SIMD3<Float>(point.x * 5.0, point.y * 5.0, 0)
-        particle.angle = Float(Int.random(in: 0..<360))
+        particle.transform.angle = Float(Int.random(in: 0..<360))
         particles.append(particle)
     }
 

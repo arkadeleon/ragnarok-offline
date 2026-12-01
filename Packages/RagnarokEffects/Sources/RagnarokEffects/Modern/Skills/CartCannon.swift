@@ -63,7 +63,7 @@ public final class CartCannon: ParticleEffect {
         if yaw < 0 {
             yaw += 360.0
         }
-        emitter.angle = yaw
+        emitter.transform.angle = yaw
     }
 
     public override func close() {

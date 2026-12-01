@@ -25,7 +25,7 @@ public final class JupitelThunderStormEffect: ParticleEffect {
         let ballParticle = STRParticle(position: startPosition)
         ballParticle.load("HYPER_NOVICE\\HN_JUPITEL_THUNDER_STORM\\jupitel_thunder_storm_ball\\jupitel_thunder_storm_ball.str")
         ballParticle.renderMode = .screen
-        ballParticle.angle = ParticleMath.screenAngle(
+        ballParticle.transform.angle = ParticleMath.screenAngle(
             from: startPosition,
             to: destinationPosition,
             cameraYawDegrees: context.world.cameraYawDegrees,
@@ -88,7 +88,7 @@ public final class JupitelThunderStormEffect: ParticleEffect {
         if let ball {
             let progress = min(1.0, Float(frame) / Float(travelDuration))
             ball.position = simd_mix(startPosition, destinationPosition, SIMD3<Float>(repeating: progress))
-            ball.angle = ParticleMath.screenAngle(
+            ball.transform.angle = ParticleMath.screenAngle(
                 from: startPosition,
                 to: destinationPosition,
                 cameraYawDegrees: context.world.cameraYawDegrees,

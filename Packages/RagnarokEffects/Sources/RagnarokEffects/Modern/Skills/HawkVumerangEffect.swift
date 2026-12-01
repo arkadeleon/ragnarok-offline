@@ -44,7 +44,7 @@ public final class HawkVumerangEffect: ParticleEffect {
         for _ in 0..<trailCount {
             let particle = STRParticle(position: position)
             particle.load("hawkvumerang\\hawkvumerang\\hawkvumerang.str")
-            particle.angle = initialDegrees
+            particle.transform.angle = initialDegrees
             particle.isLooping = true
             particle.renderMode = .screen
             emitters.append(particle)
@@ -76,7 +76,7 @@ public final class HawkVumerangEffect: ParticleEffect {
             if angle > 6.283184 {
                 angle -= 6.283184
             }
-            particle.angle = 360.0 - Float(angle) / EffectSpace.clientPi * 180.0
+            particle.transform.angle = 360.0 - Float(angle) / EffectSpace.clientPi * 180.0
             let orbit = orbitCenter + SIMD3<Float>(
                 cosf(Float(angle)) * orbitRadius,
                 0.0,
@@ -90,8 +90,8 @@ public final class HawkVumerangEffect: ParticleEffect {
         for (offsetIndex, current) in emitters.enumerated() {
             let index = startIndex + offsetIndex
             let alpha = max(0.0, 1.0 - Float(index) / Float(trailCount))
-            current.scale = alpha
-            current.alpha = alpha
+            current.transform.scale = alpha
+            current.transform.alpha = alpha
             current.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
         }
 
