@@ -153,6 +153,7 @@ public final class MapScene {
             previousEffectState: [],
             notify: false
         )
+        syncLevelAura(for: world.player)
 
         await audioPlayer.playBGM(forMapName: mapName)
     }
@@ -165,6 +166,7 @@ public final class MapScene {
 
         camera.reset()
 
+        world.player.activeLevelAura = nil
         world.clear(includingSounds: true)
 
         tileSelector = nil
@@ -189,6 +191,7 @@ public final class MapScene {
 
         world.player.movement = nil
         world.player.cast = nil
+        world.player.activeLevelAura = nil
         world.player.gridPosition = position
         world.player.worldPosition = world.mapGrid.worldPosition(for: position)
         world.player.showsHPSPBar = true
@@ -201,6 +204,7 @@ public final class MapScene {
             previousEffectState: [],
             notify: false
         )
+        syncLevelAura(for: world.player)
 
         cancelArrivalAction()
     }

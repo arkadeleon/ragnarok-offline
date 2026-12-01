@@ -22,6 +22,7 @@ extension SpriteJob {
         switch rawValue {
         case 0..<45: true
         case 4001...4316: true
+        case 4332...4344: true
         default: false
         }
     }
@@ -71,7 +72,7 @@ extension SpriteJob {
 
     public var isHomunculus: Bool {
         switch rawValue {
-        case 6001...6052: true
+        case 6001...6016, 6048...6052: true
         default: false
         }
     }

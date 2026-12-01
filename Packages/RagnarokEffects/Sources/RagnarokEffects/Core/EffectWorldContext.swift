@@ -18,6 +18,7 @@ public enum EffectAttachmentKey: Hashable, Sendable {
     case bodyState(Int)
     case healthState(Int)
     case status(Int)
+    case levelAura
     case skillUnit(EffectTargetID)
     case world
 }

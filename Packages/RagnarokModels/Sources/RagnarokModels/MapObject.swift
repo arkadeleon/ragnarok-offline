@@ -52,6 +52,7 @@ public struct MapObject: Sendable {
     public let headBottom: Int
     public let garment: Int
 
+    public let baseLevel: Int
     public let hp: Int
     public let maxHp: Int
 
@@ -79,6 +80,7 @@ public struct MapObject: Sendable {
         self.headBottom = Int(packet.accessory)
         self.garment = Int(packet.robe)
 
+        self.baseLevel = Int(packet.clevel)
         self.hp = Int(packet.HP)
         self.maxHp = Int(packet.maxHP)
 
@@ -107,6 +109,7 @@ public struct MapObject: Sendable {
         self.headBottom = Int(packet.accessory)
         self.garment = Int(packet.robe)
 
+        self.baseLevel = Int(packet.clevel)
         self.hp = Int(packet.HP)
         self.maxHp = Int(packet.maxHP)
 
@@ -135,6 +138,7 @@ public struct MapObject: Sendable {
         self.headBottom = Int(packet.accessory)
         self.garment = Int(packet.robe)
 
+        self.baseLevel = Int(packet.clevel)
         self.hp = Int(packet.HP)
         self.maxHp = Int(packet.maxHP)
 

@@ -63,6 +63,7 @@ final class MapSceneMapObject {
         didSet { spriteVersion &+= 1 }
     }
 
+    var baseLevel: Int
     var hp: Int
     var maxHp: Int
     var sp: Int
@@ -88,6 +89,7 @@ final class MapSceneMapObject {
     var effectModifiers = MapObjectEffectModifiers()
     var activeStatusTints: [Int : SIMD3<Float>] = [:]
     var activeStatusFreezes: Set<Int> = []
+    var activeLevelAura: LevelAura?
     private var angelusBlurTimer: TimeInterval = 0
 
     /// How long one attack takes.
@@ -157,6 +159,7 @@ final class MapSceneMapObject {
         headMid = character.accessory3
         headBottom = character.accessory
         garment = character.robePalette
+        baseLevel = character.level
         hp = character.hp
         maxHp = character.maxHp
         sp = character.sp
@@ -204,6 +207,7 @@ final class MapSceneMapObject {
         headMid = object.headMid
         headBottom = object.headBottom
         garment = object.garment
+        baseLevel = object.baseLevel
         self.hp = hp
         self.maxHp = maxHp
         self.sp = sp

@@ -31,6 +31,9 @@ extension MapScene {
             world.player.sp = value
         case .maxsp:
             world.player.maxSp = value
+        case .baselevel:
+            world.player.baseLevel = value
+            syncLevelAura(for: world.player)
         default:
             break
         }
@@ -151,6 +154,7 @@ extension MapScene {
                 previousEffectState: [],
                 notify: false
             )
+            syncLevelAura(for: mapObject)
         }
     }
 
@@ -183,8 +187,13 @@ extension MapScene {
                 previousEffectState: [],
                 notify: false
             )
-        } else {
-            world.objects[object.objectID]?.speed = object.speed
+            syncLevelAura(for: mapObject)
+        } else if let existingObject = world.objects[object.objectID] {
+            existingObject.speed = object.speed
+            if object.baseLevel > 0, existingObject.baseLevel != object.baseLevel {
+                existingObject.baseLevel = object.baseLevel
+                syncLevelAura(for: existingObject)
+            }
         }
 
         moveObject(
@@ -233,6 +242,7 @@ extension MapScene {
         object.effectModifiers = MapObjectEffectModifiers()
         object.activeStatusTints.removeAll()
         object.activeStatusFreezes.removeAll()
+        object.activeLevelAura = nil
         object.perform(.die, completion: .indefinite)
         removeEffects(ownedBy: objectID)
         if wasFrozen {
@@ -255,6 +265,7 @@ extension MapScene {
             if objectID == world.player.objectID {
                 object.showsHPSPBar = true
             }
+            syncLevelAura(for: object)
         }
 
         if objectID == world.player.objectID {
@@ -404,6 +415,7 @@ extension MapScene {
         switch look {
         case .base:
             mapObject.job = value
+            syncLevelAura(for: mapObject)
         case .hair:
             mapObject.hairStyle = value
         case .weapon:
@@ -1867,6 +1879,12 @@ extension MapScene {
             }
         }
 
+        let wasConcealed = previousEffectState.contains(.hide) || previousEffectState.contains(.cloak) || previousEffectState.contains(.invisible)
+        let isConcealed = effectState.contains(.hide) || effectState.contains(.cloak) || effectState.contains(.invisible)
+        if isConcealed != wasConcealed {
+            syncLevelAura(for: object)
+        }
+
         // MARK: Body State (OPT1_*)
 
         let bodyState = object.bodyState
@@ -2031,6 +2049,42 @@ extension MapScene {
             if isPlayer {
                 removeEffects(ownedBy: objectID, key: .healthState(StatusChangeOption2.blind.rawValue))
             }
+        }
+    }
+
+    func syncLevelAura(for object: MapSceneMapObject) {
+        let desiredAura = LevelAura.aura(
+            forJob: object.job,
+            objectType: object.type,
+            baseLevel: object.baseLevel,
+            isDead: object.isDead,
+            effectState: object.effectState
+        )
+        guard desiredAura != object.activeLevelAura else {
+            return
+        }
+
+        if object.activeLevelAura != nil {
+            removeEffects(ownedBy: object.objectID, key: .levelAura)
+        }
+
+        object.activeLevelAura = desiredAura
+
+        guard let desiredAura else {
+            return
+        }
+
+        let (primaryEffectID, secondaryEffectID) = desiredAura.effectIDs
+        for effectID in [primaryEffectID, secondaryEffectID] {
+            let request = EffectSpawnRequest(
+                effectID: effectID,
+                worldPosition: object.worldPosition,
+                ownerObjectID: object.objectID,
+                targetObjectID: object.objectID,
+                sourceObjectID: object.objectID,
+                attachmentKey: .levelAura
+            )
+            spawnEffect(request)
         }
     }
 }
