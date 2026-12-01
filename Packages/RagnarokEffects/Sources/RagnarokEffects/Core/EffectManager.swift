@@ -39,6 +39,7 @@ public final class EffectManager {
     public let assetStore: EffectAssetStore?
     public var ez2strEffectTable: EZ2STREffectTable?
     public var hatEffectTable: HatEffectTable?
+    public var forceRenderEffectTable: ForceRenderEffectTable?
     public var usesMinimalEffects: Bool
 
     public private(set) var currentTick: Int = 0
@@ -54,11 +55,13 @@ public final class EffectManager {
         assetStore: EffectAssetStore? = nil,
         ez2strEffectTable: EZ2STREffectTable? = nil,
         hatEffectTable: HatEffectTable? = nil,
+        forceRenderEffectTable: ForceRenderEffectTable? = nil,
         usesMinimalEffects: Bool = false
     ) {
         self.assetStore = assetStore
         self.ez2strEffectTable = ez2strEffectTable
         self.hatEffectTable = hatEffectTable
+        self.forceRenderEffectTable = forceRenderEffectTable
         self.usesMinimalEffects = usesMinimalEffects
     }
 
@@ -120,6 +123,26 @@ public final class EffectManager {
         let effect = ArrowEffect(id: id, request: request)
         effect.sourceJobID = sourceJobID
 
+        enqueue([effect], id: id, delay: delay)
+        return id
+    }
+
+    @discardableResult
+    public func spawnStatusSprite(
+        _ kind: StatusSpriteEffectKind,
+        worldPosition: SIMD3<Float>,
+        ownerObjectID: EffectTargetID? = nil,
+        attachmentKey: EffectAttachmentKey = .untagged,
+        delay: TimeInterval = 0,
+        id: UUID = UUID()
+    ) -> UUID {
+        let effect = StatusSpriteEffect(
+            id: id,
+            kind: kind,
+            worldPosition: worldPosition,
+            ownerObjectID: ownerObjectID,
+            attachmentKey: attachmentKey
+        )
         enqueue([effect], id: id, delay: delay)
         return id
     }
@@ -278,25 +301,33 @@ public final class EffectManager {
     }
 
     private func makeInstances(id: UUID, request: EffectSpawnRequest) -> [any EffectInstance] {
+        var instances: [any EffectInstance] = []
         if let particleEffect = ParticleEffectRegistry.make(id: id, request: request) {
-            return [particleEffect]
+            instances.append(particleEffect)
         } else if let entry = ez2strEffectTable?.entry(for: request.effectID) {
-            return [EZ2STREffect(id: id, request: request, entry: entry)]
+            instances.append(EZ2STREffect(id: id, request: request, entry: entry))
         } else if let entry = hatEffectTable?.entry(for: request.effectID) {
-            return [EZ2STRScreenEffect(id: id, request: request, definition: entry.definition)]
+            instances.append(EZ2STRScreenEffect(id: id, request: request, definition: entry.definition))
         } else if let definition = EZ2STRScreenEffectDefinition.definition(for: request.effectID) {
-            var instances: [any EffectInstance] = [
-                EZ2STRScreenEffect(id: id, request: request, definition: definition)
-            ]
+            instances.append(EZ2STRScreenEffect(id: id, request: request, definition: definition))
             if let ragEffect = RagEffect.makeProcedural(id: id, request: request) {
                 instances.append(ragEffect)
             }
-            return instances
         } else if let ragEffect = RagEffect.make(id: id, request: request, usesMinimalEffects: usesMinimalEffects) {
-            return [ragEffect]
-        } else {
-            return []
+            instances.append(ragEffect)
         }
+
+        if forceRenderEffectTable?.isForceRenderEffect(request.effectID.rawValue) == true {
+            for instance in instances {
+                if let particleEffect = instance as? ParticleEffect {
+                    particleEffect.forceRender = true
+                } else if let ragEffect = instance as? RagEffect {
+                    ragEffect.forceRender = true
+                }
+            }
+        }
+
+        return instances
     }
 
     private func processPendingSpawns() {

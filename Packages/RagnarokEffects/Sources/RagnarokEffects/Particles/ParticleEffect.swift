@@ -147,7 +147,7 @@ class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
         }
 
         checkRange(world: context.world)
-        guard !outsideRange else {
+        guard !outsideRange || forceRender else {
             return
         }
 

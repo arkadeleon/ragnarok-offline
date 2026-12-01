@@ -97,6 +97,32 @@ final class MapSceneMapObject {
         death != nil
     }
 
+    var isMotionFrozen: Bool {
+        !isDead && (bodyState == .freeze || bodyState == .stone)
+    }
+
+    var statusTintColor: SIMD3<Float> {
+        if healthState.contains(.curse) {
+            return [200.0 / 255.0, 50.0 / 255.0, 50.0 / 255.0]
+        }
+        if healthState.contains(.dpoison) {
+            return [1.0, 50.0 / 255.0, 1.0]
+        }
+        if healthState.contains(.poison) {
+            return [1.0, 128.0 / 255.0, 1.0]
+        }
+        switch bodyState {
+        case .freeze:
+            return [0.0, 128.0 / 255.0, 1.0]
+        case .stone:
+            return [64.0 / 255.0, 64.0 / 255.0, 64.0 / 255.0]
+        case .stonewait:
+            return [128.0 / 255.0, 128.0 / 255.0, 128.0 / 255.0]
+        default:
+            return .one
+        }
+    }
+
     var opacity: Float {
         (death?.opacity ?? 1) * effectModifiers.effectiveAlphaMultiplier
     }
@@ -300,19 +326,21 @@ final class MapSceneMapObject {
     func update(atTime currentTime: TimeInterval, deltaTime: TimeInterval = 0, mapGrid: MapGrid) {
         effectModifiers.update(deltaTime: deltaTime)
 
-        let onceDuration: TimeInterval?
-        if case .once = action.completion {
-            onceDuration = composedSprite?.duration(
-                forActionType: action.actionType,
-                direction: action.direction,
-                headDirection: action.headDirection,
-                attackDelay: attackDelay
-            )
-        } else {
-            onceDuration = nil
-        }
+        if !isMotionFrozen {
+            let onceDuration: TimeInterval?
+            if case .once = action.completion {
+                onceDuration = composedSprite?.duration(
+                    forActionType: action.actionType,
+                    direction: action.direction,
+                    headDirection: action.headDirection,
+                    attackDelay: attackDelay
+                )
+            } else {
+                onceDuration = nil
+            }
 
-        action.update(atTime: currentTime, onceDuration: onceDuration)
+            action.update(atTime: currentTime, onceDuration: onceDuration)
+        }
         movement?.update(atTime: currentTime)
         if let movement {
             gridPosition = movement.currentLocation.position
@@ -336,7 +364,7 @@ final class MapSceneMapObject {
 
         var action = action
 
-        if let movement, movement.isMoving {
+        if !isMotionFrozen, let movement, movement.isMoving {
             action.actionType = .walk
             action.direction = movement.direction ?? action.direction
             action.elapsedTime = movement.animationElapsedTime

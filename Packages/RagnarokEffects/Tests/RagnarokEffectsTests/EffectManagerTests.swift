@@ -9,6 +9,7 @@ import Foundation
 import Metal
 import RagnarokRendering
 import RagnarokResources
+import RagnarokScript
 import simd
 import Testing
 @testable import RagnarokEffects
@@ -144,5 +145,119 @@ struct EffectManagerTests {
         #expect(payloads[1].vertices.count == 6)
         #expect(payloads[0].worldCenter.x == 0 && payloads[0].worldCenter.z == 0)
         #expect(payloads[1].worldCenter.x == 20 && payloads[1].worldCenter.z == -10)
+    }
+
+    @Test("ForceRenderEffectTable sets forceRender on spawned ParticleEffect and RagEffect")
+    func forceRenderEffectTableAppliesForceRender() {
+        let forceTable = ForceRenderEffectTable(effectIDs: [
+            EffectID.ef_kg_kagehumi.rawValue,
+            EffectID.ef_fireball.rawValue,
+        ])
+        let manager = EffectManager(forceRenderEffectTable: forceTable)
+        let world = RecordingWorldContext()
+        world.cameraWorldPosition = [1000, 0, 1000]
+
+        manager.spawn(EffectSpawnRequest(effectID: .ef_kg_kagehumi, worldPosition: .zero))
+        manager.spawn(EffectSpawnRequest(effectID: .ef_fireball, worldPosition: .zero))
+
+        let particleEffect = manager.activeEffects[0] as? ParticleEffect
+        let ragEffect = manager.activeEffects[1] as? RagEffect
+        #expect(particleEffect?.forceRender == true)
+        #expect(ragEffect?.forceRender == true)
+
+        manager.stepOneTick(world: world)
+        #expect(particleEffect?.outsideRange == true)
+        #expect(particleEffect?.frame == 1)
+
+        let payloads = manager.collectPrimitivePayloads(fog: Fog(), world: world)
+        #expect(!payloads.isEmpty)
+    }
+
+    @Test("EffectAttachmentKey isolates bodyState, healthState, and status slots on the same owner")
+    func attachmentKeyIsolatesStatusSlots() {
+        let manager = EffectManager()
+        let owner: EffectTargetID = 42
+
+        manager.spawn(EffectSpawnRequest(effectID: .ef_blessing, worldPosition: .zero, ownerObjectID: owner, attachmentKey: .bodyState(1)))
+        manager.spawn(EffectSpawnRequest(effectID: .ef_blessing, worldPosition: .zero, ownerObjectID: owner, attachmentKey: .healthState(1)))
+        manager.spawn(EffectSpawnRequest(effectID: .ef_blessing, worldPosition: .zero, ownerObjectID: owner, attachmentKey: .healthState(2)))
+        manager.spawn(EffectSpawnRequest(effectID: .ef_blessing, worldPosition: .zero, ownerObjectID: owner, attachmentKey: .status(1)))
+
+        manager.removeEffects(ownedBy: owner, key: .healthState(1))
+        #expect(manager.activeEffects.count == 3)
+        #expect(manager.activeEffects.contains { $0.attachmentKey == .bodyState(1) })
+        #expect(manager.activeEffects.contains { $0.attachmentKey == .healthState(2) })
+        #expect(manager.activeEffects.contains { $0.attachmentKey == .status(1) })
+
+        manager.removeEffects(ownedBy: owner, key: .bodyState(1))
+        #expect(manager.activeEffects.count == 2)
+        #expect(manager.activeEffects.contains { $0.attachmentKey == .healthState(2) })
+        #expect(manager.activeEffects.contains { $0.attachmentKey == .status(1) })
+    }
+
+    @Test("StatusSpriteEffect follows owner, updates curse direction, and retires on owner disappearance")
+    func statusSpriteEffectLifecycleAndDirection() {
+        let manager = EffectManager()
+        let world = RecordingWorldContext()
+        let owner: EffectTargetID = 77
+        world.targets[owner] = EffectTargetState(
+            objectID: owner,
+            worldPosition: [2, 0, -4],
+            facingAngle: 90
+        )
+        world.cameraYawDegrees = 0
+
+        let stunID = manager.spawnStatusSprite(
+            .stun,
+            worldPosition: .zero,
+            ownerObjectID: owner,
+            attachmentKey: .bodyState(3)
+        )
+        let curseID = manager.spawnStatusSprite(
+            .curse,
+            worldPosition: .zero,
+            ownerObjectID: owner,
+            attachmentKey: .healthState(16)
+        )
+        let smokeID = manager.spawnStatusSprite(
+            .smoke,
+            worldPosition: [1, 0, 1],
+            ownerObjectID: owner
+        )
+
+        manager.stepOneTick(world: world)
+
+        let stun = manager.activeEffects.first { $0.id == stunID } as? StatusSpriteEffect
+        let curse = manager.activeEffects.first { $0.id == curseID } as? StatusSpriteEffect
+        let smoke = manager.activeEffects.first { $0.id == smokeID } as? StatusSpriteEffect
+
+        #expect(stun != nil)
+        #expect(stun?.particle.position == [10, -20, 20])
+
+        #expect(curse != nil)
+        #expect(curse?.particle.position == [10, -15, 20])
+        #expect(curse?.particle.alpha == 127)
+        #expect(curse?.particle.animation == 6)
+        #expect(curse?.particle.depthOffset == -0.001)
+
+        // One-shot smoke stays anchored at its spawn position instead of following the owner.
+        #expect(smoke != nil)
+        #expect(smoke?.particle.position == [5, 0, -5])
+
+        world.targets[owner] = EffectTargetState(
+            objectID: owner,
+            worldPosition: [4, 0, -6],
+            facingAngle: 225
+        )
+        manager.stepOneTick(world: world)
+        #expect(curse?.particle.animation == 3)
+        #expect(curse?.particle.depthOffset == 0.001)
+
+        // Removing the owner retires following status sprites while leaving anchored smoke alive.
+        world.targets.removeValue(forKey: owner)
+        manager.stepOneTick(world: world)
+        #expect(!manager.contains(instanceID: stunID))
+        #expect(!manager.contains(instanceID: curseID))
+        #expect(manager.contains(instanceID: smokeID))
     }
 }

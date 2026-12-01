@@ -15,6 +15,8 @@ public typealias EffectTargetID = UInt32
 public enum EffectAttachmentKey: Hashable, Sendable {
     case untagged
     case cast
+    case bodyState(Int)
+    case healthState(Int)
     case status(Int)
     case skillUnit(EffectTargetID)
     case world

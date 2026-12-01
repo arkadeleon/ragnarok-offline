@@ -117,7 +117,7 @@ struct SpriteFrameResolver {
                     width: image.width,
                     height: image.height,
                     opacity: object.opacity,
-                    tintColor: modifiers.effectiveTintColor,
+                    tintColor: object.statusTintColor * modifiers.effectiveTintColor,
                     scale: modifiers.effectiveScale,
                     rotationZ: modifiers.effectiveSpriteRollRadians,
                     spriteOffset: modifiers.effectiveSpriteOffset

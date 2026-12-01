@@ -74,11 +74,13 @@ final class MapSceneRenderResources {
         let assetStore = EffectAssetStore(device: device, resourceManager: resourceManager)
         async let ez2strEffectTable = resourceManager.ez2strEffectTable()
         async let hatEffectTable = resourceManager.hatEffectTable()
+        async let forceRenderEffectTable = resourceManager.forceRenderEffectTable()
         effectAssetStore = assetStore
         effectManager = await EffectManager(
             assetStore: assetStore,
             ez2strEffectTable: ez2strEffectTable,
-            hatEffectTable: hatEffectTable
+            hatEffectTable: hatEffectTable,
+            forceRenderEffectTable: forceRenderEffectTable
         )
     }
 
