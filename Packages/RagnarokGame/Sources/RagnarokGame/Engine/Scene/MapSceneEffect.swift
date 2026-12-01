@@ -40,6 +40,10 @@ final class MapSceneEffect: Identifiable {
 
     let duration: TimeInterval?
 
+    let strTransform: STREffectTransform?
+
+    let strRenderMode: STREffectRenderMode?
+
     init(
         kind: MapSceneEffect.Kind,
         creationTime: TimeInterval,
@@ -52,7 +56,9 @@ final class MapSceneEffect: Identifiable {
         attachmentKey: EffectAttachmentKey = .untagged,
         level: Int = 0,
         delay: TimeInterval = 0,
-        duration: TimeInterval? = nil
+        duration: TimeInterval? = nil,
+        strTransform: STREffectTransform? = nil,
+        strRenderMode: STREffectRenderMode? = nil
     ) {
         self.id = UUID()
         self.kind = kind
@@ -67,5 +73,7 @@ final class MapSceneEffect: Identifiable {
         self.level = level
         self.delay = delay
         self.duration = duration
+        self.strTransform = strTransform
+        self.strRenderMode = strRenderMode
     }
 }

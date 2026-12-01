@@ -58,6 +58,7 @@ let serverConfiguration = ServerConfiguration(
               mount_peco: true
               autoloot: true
               effect: true
+              allskill: true
             Permissions:
               any_warp: true
         """,

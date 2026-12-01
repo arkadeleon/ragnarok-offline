@@ -44,16 +44,19 @@ struct SkillDamageEffectInfo: Sendable, Equatable {
 
 extension SkillDamageEffectInfo {
     static func keepsAttackMotion(for skillID: SkillID, damageType: DamageType) -> Bool {
+        if SkillActionHook.keepsAttackMotion(for: skillID) {
+            return true
+        }
         switch skillID {
         case .sr_fallenempire,
              .lg_overbrand_brandish,
              .sj_newmoonkick,
              .abc_chain_reaction_shot_atk:
-            true
+            return true
         case .nc_armscannon:
-            damageType == .multi_hit
+            return damageType == .multi_hit
         default:
-            false
+            return false
         }
     }
 

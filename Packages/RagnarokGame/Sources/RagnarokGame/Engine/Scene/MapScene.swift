@@ -47,6 +47,7 @@ public final class MapScene {
     let state: MapSceneState
 
     var skillEffectInfoTable: SkillEffectInfoTable?
+    var ez2strEffectTable: EZ2STREffectTable?
 
     var camera = MapSceneCamera()
     var lastCameraWorldPosition: SIMD3<Float>?
@@ -115,6 +116,7 @@ public final class MapScene {
     func load(world worldResource: WorldResource) async {
         async let fogParameterTableTask = resourceManager.fogParameterTable()
         async let skillEffectInfoTableTask = resourceManager.skillEffectInfoTable()
+        async let ez2strEffectTableTask = resourceManager.ez2strEffectTable()
 
         let fogParameterTable = await fogParameterTableTask
         if let parameter = fogParameterTable.fogParameter(forMapName: mapName) {
@@ -122,6 +124,7 @@ public final class MapScene {
         }
 
         skillEffectInfoTable = await skillEffectInfoTableTask
+        ez2strEffectTable = await ez2strEffectTableTask
 
         world.sounds = worldResource.rsw.sounds.map { sound in
             MapSceneSound(sound: sound, gnd: worldResource.gnd)

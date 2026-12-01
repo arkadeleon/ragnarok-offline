@@ -245,7 +245,7 @@ public final class STREffectRenderer {
             return
         }
 
-        renderCommandEncoder.setDepthStencilState(mode == .screen ? screenDepthStencilState : depthStencilState)
+        renderCommandEncoder.setDepthStencilState(mode == .ground ? depthStencilState : screenDepthStencilState)
 
         for sprite in frame.sprites {
             guard let texture = textures[sprite.textureName] else {

@@ -61,12 +61,29 @@ public final class EZ2STREffect: STREffectRenderable {
         self.isLooping = entry.isInfinite
         self.remainingDelayMs = entry.startDelayTime
         self.delayTicks = entry.startDelayTime / 16
-        self.transform = STREffectTransform(offset: SIMD2<Float>(entry.offsetX, entry.offsetY))
+        let effectUnitToPixels: Float = EffectSpace.effectToWorldScale * 35.0
+        var transform = STREffectTransform(
+            offset: SIMD2<Float>(entry.offsetX * effectUnitToPixels, -entry.offsetY * effectUnitToPixels)
+        )
+        if let strTransform = request.strTransform {
+            transform.scale = strTransform.scale
+            transform.alpha = strTransform.alpha
+            transform.angle = strTransform.angle
+            transform.pitch = strTransform.pitch
+            transform.yaw = strTransform.yaw
+            transform.flipX = strTransform.flipX
+            transform.flipY = strTransform.flipY
+            transform.lift = strTransform.lift
+            if strTransform.offset != .zero {
+                transform.offset = strTransform.offset
+            }
+        }
+        self.transform = transform
 
-        if entry.isAboveUI {
+        if let strRenderMode = request.strRenderMode {
+            self.renderMode = strRenderMode
+        } else if entry.isAboveUI {
             self.renderMode = .screen
-        } else if entry.isFloor {
-            self.renderMode = .ground
         } else {
             self.renderMode = .billboard
         }

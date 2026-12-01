@@ -280,7 +280,9 @@ extension MapSceneRenderResources: MapSceneObserver {
                     attachmentKey: effect.attachmentKey,
                     level: effect.level,
                     delay: effect.delay,
-                    duration: effect.duration
+                    duration: effect.duration,
+                    strTransform: effect.strTransform,
+                    strRenderMode: effect.strRenderMode
                 )
                 if effectManager.spawn(request, id: effect.id) != nil {
                     managedEffectIDs.insert(effect.id)

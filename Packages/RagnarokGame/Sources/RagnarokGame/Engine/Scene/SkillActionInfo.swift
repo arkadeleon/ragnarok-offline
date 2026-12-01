@@ -23,7 +23,7 @@ struct SkillActionInfo: Equatable, Sendable {
             .idle
         case 1: // ST_MOVE
             .walk
-        case 2, 18...27, 30...34, 38...40, 49, 51: // ST_ATTACK and stance attacks
+        case 2, 18...27, 30...34, 38...40, 49, 51...54, 58: // ST_ATTACK and stance attacks
             .attack1
         case 3: // ST_DEAD
             .die
@@ -33,7 +33,7 @@ struct SkillActionInfo: Equatable, Sendable {
             .pickup
         case 6: // ST_SIT
             .sit
-        case 7, 8, 16, 17, 35...37, 41...46, 50: // ST_SKILL, ST_BEGIN_SKILL, class poses
+        case 7, 8, 16, 17, 35...37, 41...46, 50, 55...57, 59: // ST_SKILL, ST_BEGIN_SKILL, class poses
             .skill
         case 9: // ST_ATTACK2
             .attack2
@@ -68,7 +68,7 @@ extension SkillActionInfo {
         usesMinimalEffects: Bool = false
     ) -> SkillActionInfo {
         var effectID: EffectID = .ef_bash
-        var motion = 8
+        var motion = SkillActionHook.castMotion(for: skillID) ?? 8
         var soundName: String?
 
         switch skillID {
@@ -644,7 +644,7 @@ extension SkillActionInfo {
         beginEffectID: EffectID? = nil
     ) -> SkillActionInfo {
         var effectID: EffectID = .ef_bash
-        var motion = 7
+        var motion = SkillActionHook.isWithoutMotion(for: skillID) ? -1 : (SkillActionHook.attackMotion(for: skillID) ?? 7)
 
         switch skillID {
         case .ko_jyumonjikiri:
