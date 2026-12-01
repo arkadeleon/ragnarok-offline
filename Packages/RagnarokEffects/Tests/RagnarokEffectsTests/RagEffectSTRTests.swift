@@ -494,8 +494,8 @@ struct RagEffectSTRTests {
         }
     }
 
-    @Test("STREffectRenderer uses (320, 240) origin for screen/billboard while preserving Classic yOffset")
-    func rendererUses240VerticalOriginAndClassicOffset() throws {
+    @Test("STREffectRenderer uses (320, 240) origin for screen/billboard while preserving RagEffect yOffset")
+    func rendererUses240VerticalOriginAndRagEffectOffset() throws {
         guard let device = MTLCreateSystemDefaultDevice(),
               let commandQueue = device.makeCommandQueue() else {
             return
@@ -514,12 +514,12 @@ struct RagEffectSTRTests {
             multiTexturePreset: 0
         )
 
-        // Modern default (zero offset, scale 1) lands directly on anchor (0, 0)
+        // EZ2STR default (zero offset, scale 1) lands directly on anchor (0, 0)
         #expect(renderer.makeSpriteOffset(for: centeredSprite, transform: .identity) == .zero)
 
-        // Classic default (yOffset = -80) produces net -80 offset without double-shifting
-        let classicTransform = STREffectTransform(offset: SIMD2<Float>(0, -80))
-        #expect(renderer.makeSpriteOffset(for: centeredSprite, transform: classicTransform) == SIMD2<Float>(0, -80))
+        // RagEffect default (yOffset = -80) produces net -80 offset without double-shifting
+        let ragEffectTransform = STREffectTransform(offset: SIMD2<Float>(0, -80))
+        #expect(renderer.makeSpriteOffset(for: centeredSprite, transform: ragEffectTransform) == SIMD2<Float>(0, -80))
 
         // Offscreen screen-mode render: a small 32x32 design-pixel quad at (320, 240) must hit the viewport center
         let sourceDescriptor = MTLTextureDescriptor.texture2DDescriptor(

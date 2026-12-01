@@ -79,6 +79,7 @@ final class MapViewerMapRenderer: Renderer {
         configuration: RenderConfiguration,
         worldAsset: WorldAsset,
         resourceManager: ResourceManager,
+        ez2strEffectTable: EZ2STREffectTable? = nil,
         mapEffectScript: MapEffectScript? = nil
     ) throws {
         self.device = device
@@ -90,7 +91,10 @@ final class MapViewerMapRenderer: Renderer {
         fog = Fog()
 
         let assetStore = EffectAssetStore(device: device, resourceManager: resourceManager)
-        effectManager = EffectManager(assetStore: assetStore)
+        effectManager = EffectManager(
+            assetStore: assetStore,
+            ez2strEffectTable: ez2strEffectTable
+        )
         effectManager.spawnWorldEffects(
             worldAsset.effects,
             mapEffectScript: mapEffectScript,

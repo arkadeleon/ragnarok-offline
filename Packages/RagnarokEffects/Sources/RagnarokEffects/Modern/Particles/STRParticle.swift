@@ -9,7 +9,7 @@ import Foundation
 import RagnarokRendering
 import simd
 
-/// STR particle playback instance embedded inside modern `ParticleEffect` subclasses.
+/// STR particle playback instance embedded inside `ParticleEffect` subclasses.
 @MainActor
 public final class STRParticle {
     public var strPath: String = ""

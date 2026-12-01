@@ -11,46 +11,39 @@ import RagnarokScript
 import simd
 
 extension EffectManager {
-    private static let mapScriptManagedEffectIDs: Set<EffectID> = [
-        .ef_emitter,
-        .ef_animated_emitter,
-        .ef_magic_floor,
-        .ef_evils_paw,
-        .ef_new_rangedattack,
-        .ef_wind_effect,
-    ]
-
-    /// Spawns RSW world effects managed by `MapEffectScript`, applies V1/V2 script overrides,
-    /// and returns any remaining world effects for fallback handling.
-    @discardableResult
+    /// Spawns particle and EZ2STR world effects directly (applying V1/V2 map effect scripts) and registers
+    /// `RagEffect` world effects as periodic distance-culled `WorldEffectMaker` instances.
     public func spawnWorldEffects(
         _ worldEffects: [WorldEffect],
         mapEffectScript: MapEffectScript?,
         mapWidth: Int,
         mapHeight: Int
-    ) -> [WorldEffect] {
-        let otherEffectIDs = Set((mapEffectScript?.otherEffects ?? []).map { EffectID(rawValue: $0.effectID) })
+    ) {
+        worldEffectMakers.removeAll()
+
         var indexedEffects: [EffectID : [any EffectInstance]] = [:]
-        var remainingEffects: [WorldEffect] = []
 
         for worldEffect in worldEffects {
             let effectID = EffectID(rawValue: worldEffect.effectID)
-            let isScriptManaged = Self.mapScriptManagedEffectIDs.contains(effectID)
-                || (otherEffectIDs.contains(effectID) && supports(effectID))
 
-            guard isScriptManaged else {
-                remainingEffects.append(worldEffect)
-                continue
+            if spawnsDirectWorldEffect(effectID) {
+                let request = EffectSpawnRequest(
+                    effectID: effectID,
+                    worldPosition: worldEffect.position,
+                    parameters: [
+                        worldEffect.parameters.x,
+                        worldEffect.parameters.y,
+                        worldEffect.parameters.z,
+                        worldEffect.parameters.w,
+                    ]
+                )
+                if let instanceID = spawn(request),
+                   let effect = activeEffects.last(where: { $0.id == instanceID }) {
+                    indexedEffects[effectID, default: []].append(effect)
+                }
+            } else if usesWorldEffectMaker(effectID) {
+                worldEffectMakers.append(WorldEffectMaker(worldEffect: worldEffect))
             }
-
-            let request = EffectSpawnRequest(effectID: effectID, worldPosition: worldEffect.position)
-            guard let instanceID = spawn(request),
-                  let effect = activeEffects.last(where: { $0.id == instanceID }) else {
-                remainingEffects.append(worldEffect)
-                continue
-            }
-
-            indexedEffects[effectID, default: []].append(effect)
         }
 
         if let mapEffectScript, !mapEffectScript.isEmpty {
@@ -61,8 +54,25 @@ extension EffectManager {
                 mapHeight: mapHeight
             )
         }
+    }
 
-        return remainingEffects
+    func processWorldEffectMakers(world: any EffectWorldContext) {
+        for index in worldEffectMakers.indices {
+            if let request = worldEffectMakers[index].tick(world: world) {
+                spawn(request)
+            }
+        }
+    }
+
+    private func spawnsDirectWorldEffect(_ effectID: EffectID) -> Bool {
+        particleEffectBuilders[effectID] != nil
+            || ParticleEffectRegistry.supports(effectID)
+            || ez2strEffectTable?.entry(for: effectID) != nil
+            || EZ2STRScreenEffectDefinition.definition(for: effectID) != nil
+    }
+
+    private func usesWorldEffectMaker(_ effectID: EffectID) -> Bool {
+        ragEffectBuilders[effectID] != nil || RagEffect.supports(effectID)
     }
 
     private func applyMapEffectScript(

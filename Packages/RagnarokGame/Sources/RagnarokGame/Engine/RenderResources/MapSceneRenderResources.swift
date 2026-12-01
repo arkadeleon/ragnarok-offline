@@ -26,10 +26,8 @@ final class MapSceneRenderResources {
     private(set) var combatTextGlyphSet: CombatTextGlyphSet?
     private(set) var combatTextTexture: (any MTLTexture)?
 
-    private var effectAssetLoader: EffectAssetLoader?
     private var effectAssetStore: EffectAssetStore?
     private(set) var effectManager = EffectManager()
-    private(set) var worldEffectResources: [EffectRenderResourceGroup] = []
     private var managedEffectIDs: Set<UUID> = []
 
     let textTextureCache: TextTextureCache
@@ -74,7 +72,6 @@ final class MapSceneRenderResources {
     }
 
     func prepareEffects(resourceManager: ResourceManager) async {
-        effectAssetLoader = EffectAssetLoader(resourceManager: resourceManager)
         let assetStore = EffectAssetStore(device: device, resourceManager: resourceManager)
         async let ez2strEffectTable = resourceManager.ez2strEffectTable()
         async let hatEffectTable = resourceManager.hatEffectTable()
@@ -84,7 +81,6 @@ final class MapSceneRenderResources {
             ez2strEffectTable: ez2strEffectTable,
             hatEffectTable: hatEffectTable
         )
-        worldEffectResources.removeAll()
         managedEffectIDs.removeAll()
     }
 
@@ -105,38 +101,13 @@ final class MapSceneRenderResources {
         mapEffectScript: MapEffectScript?,
         mapWidth: Int,
         mapHeight: Int
-    ) async {
-        let remainingEffects = effectManager.spawnWorldEffects(
+    ) {
+        effectManager.spawnWorldEffects(
             effects,
             mapEffectScript: mapEffectScript,
             mapWidth: mapWidth,
             mapHeight: mapHeight
         )
-
-        guard let effectAssetLoader else {
-            return
-        }
-
-        var resources: [EffectRenderResourceGroup] = []
-        for effect in remainingEffects {
-            let effectID = EffectID(rawValue: effect.effectID)
-            let definitions = EffectTable.definitions(for: effectID)
-            do {
-                let assetGroup = try await effectAssetLoader.loadAssetGroup(with: definitions)
-                resources.append(
-                    EffectRenderResourceGroup(
-                        device: device,
-                        assetGroup: assetGroup,
-                        creationTime: 0,
-                        worldPosition: effect.position
-                    )
-                )
-            } catch {
-                logger.warning("World failed to load effect \(effectID.rawValue): \(error)")
-            }
-        }
-
-        worldEffectResources = resources
     }
 
     func expiredEffectInstanceIDs() -> [UUID] {
@@ -158,8 +129,6 @@ final class MapSceneRenderResources {
         effectManager.removeAll()
         effectAssetStore?.removeAll()
         effectAssetStore = nil
-        effectAssetLoader = nil
-        worldEffectResources.removeAll()
         managedEffectIDs.removeAll()
 
         textTextureCache.removeAll()

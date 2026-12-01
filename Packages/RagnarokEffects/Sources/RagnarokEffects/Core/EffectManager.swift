@@ -45,10 +45,11 @@ public final class EffectManager {
 
     public private(set) var currentTick: Int = 0
     public private(set) var activeEffects: [any EffectInstance] = []
+    public internal(set) var worldEffectMakers: [WorldEffectMaker] = []
 
     private var pendingSpawns: [PendingSpawn] = []
-    private var particleEffectBuilders: [EffectID : EffectBuilder] = [:]
-    private var ragEffectBuilders: [EffectID : EffectBuilder] = [:]
+    private(set) var particleEffectBuilders: [EffectID : EffectBuilder] = [:]
+    private(set) var ragEffectBuilders: [EffectID : EffectBuilder] = [:]
 
     private var lastUpdateTime: TimeInterval?
     private var tickAccumulator: TimeInterval = 0
@@ -169,6 +170,7 @@ public final class EffectManager {
 
     public func removeAll() {
         pendingSpawns.removeAll()
+        worldEffectMakers.removeAll()
         activeEffects.forEach {
             $0.stop()
         }
@@ -213,6 +215,7 @@ public final class EffectManager {
     public func stepOneTick(world: any EffectWorldContext) {
         currentTick += 1
         processPendingSpawns()
+        processWorldEffectMakers(world: world)
 
         var childRequests: [EffectSpawnRequest] = []
         let context = EffectTickContext(

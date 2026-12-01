@@ -6,7 +6,7 @@
 //
 
 /// Primitive type identifier used by `EffectPrimitive`, covering named `pp_*` constants
-/// as well as unnamed numeric primitive IDs dispatched by the classic effect engine.
+/// as well as unnamed numeric primitive IDs dispatched by `RagEffect`.
 public struct EffectPrimitiveID: RawRepresentable, Hashable, Comparable, Sendable, ExpressibleByIntegerLiteral {
     public let rawValue: Int
 

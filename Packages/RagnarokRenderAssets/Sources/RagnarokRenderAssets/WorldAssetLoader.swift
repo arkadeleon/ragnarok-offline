@@ -120,7 +120,7 @@ public struct WorldAssetLoader: Sendable {
         let effects = rsw.effects.map { effect in
             let position: SIMD3<Float> = [
                 effect.position.x + Float(gnd.width),
-                -effect.position.y + 1,
+                -effect.position.y,
                 -(effect.position.z + Float(gnd.height)),
             ]
 

@@ -22,7 +22,6 @@ final class MapSceneRenderer {
     private enum RenderPayload {
         case world(WorldRenderer.RenderPayload)
         case sprite(SpriteRenderer.RenderPayload)
-        case effect(EffectRenderer.RenderPayload)
         case strEffect(STREffectRenderer.RenderPayload)
         case primitiveEffect(EffectPrimitiveBatchRenderer.RenderPayload)
         case tileSelector(MapSceneRenderSnapshot.TileSelector, fog: Fog, modelMatrix: simd_float4x4)
@@ -41,7 +40,6 @@ final class MapSceneRenderer {
     private let textRenderer: TextRenderer
     private let combatTextRenderer: CombatTextRenderer
     private let barRenderer: BarRenderer
-    private let effectRenderer: EffectRenderer
     private let strEffectRenderer: STREffectRenderer
     private let primitiveBatchRenderer: EffectPrimitiveBatchRenderer
     private let tileSelectorRenderer: TileSelectorRenderer
@@ -58,7 +56,6 @@ final class MapSceneRenderer {
         textRenderer = try TextRenderer(device: device, configuration: configuration)
         combatTextRenderer = try CombatTextRenderer(device: device, configuration: configuration)
         barRenderer = try BarRenderer(device: device, configuration: configuration)
-        effectRenderer = try EffectRenderer(device: device, configuration: configuration)
         strEffectRenderer = try STREffectRenderer(device: device, configuration: configuration)
         primitiveBatchRenderer = try EffectPrimitiveBatchRenderer(device: device, configuration: configuration)
         tileSelectorRenderer = try TileSelectorRenderer(device: device, configuration: configuration)
@@ -181,18 +178,6 @@ final class MapSceneRenderer {
             into: renderQueue,
             transform: RenderPayload.sprite
         )
-
-        for effect in snapshot.effects {
-            effectRenderer.submit(
-                resourceGroup: effect.resourceGroup,
-                atTime: time,
-                attachedWorldPosition: effect.attachedWorldPosition,
-                fog: snapshot.fog,
-                modelMatrix: matrix_identity_float4x4,
-                into: renderQueue,
-                transform: RenderPayload.effect
-            )
-        }
 
         for payload in snapshot.strEffectPayloads {
             strEffectRenderer.submit(
@@ -352,12 +337,6 @@ final class MapSceneRenderer {
                     camera: camera,
                     waterClipMode: waterClipMode,
                     waterDepthTexture: waterDepthTexture,
-                    renderCommandEncoder: renderCommandEncoder
-                )
-            case .effect(let payload):
-                effectRenderer.render(
-                    payload: payload,
-                    camera: camera,
                     renderCommandEncoder: renderCommandEncoder
                 )
             case .strEffect(let payload):

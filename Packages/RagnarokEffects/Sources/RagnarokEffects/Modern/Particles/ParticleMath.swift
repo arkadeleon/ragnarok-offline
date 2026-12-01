@@ -8,7 +8,7 @@
 import Foundation
 import simd
 
-/// Math and random helpers shared by modern particle effects.
+/// Math and random helpers shared by particle effects.
 public enum ParticleMath {
     /// Generates a random float in `[minValue, maxValue]` quantized to 0.1 steps.
     public static func randomRange(_ minValue: Float, _ maxValue: Float) -> Float {

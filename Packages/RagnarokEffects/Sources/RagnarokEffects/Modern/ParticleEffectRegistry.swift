@@ -7,7 +7,7 @@
 
 import Foundation
 
-/// Static registry mapping built-in modern `EffectID`s to their `ParticleEffect` types.
+/// Static registry mapping built-in `EffectID`s to their `ParticleEffect` types.
 public enum ParticleEffectRegistry {
     private static let effectTypes: [EffectID : ParticleEffect.Type] = {
         var table: [EffectID : ParticleEffect.Type] = [

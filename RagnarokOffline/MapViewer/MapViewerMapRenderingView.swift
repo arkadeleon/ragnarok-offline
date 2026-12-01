@@ -123,7 +123,12 @@ struct MapViewerMapRenderingView: View {
             resourceManager: resourceManager,
             progress: progress
         )
-        let mapEffectScript = await resourceManager.mapEffectScript(forMapName: map.name)
+
+        let mapName = map.name
+        async let ez2strEffectTableTask = resourceManager.ez2strEffectTable()
+        async let mapEffectScriptTask = resourceManager.mapEffectScript(forMapName: mapName)
+        let ez2strEffectTable = await ez2strEffectTableTask
+        let mapEffectScript = await mapEffectScriptTask
 
         let device = MTLCreateSystemDefaultDevice()!
         let renderer = try MapViewerMapRenderer(
@@ -131,6 +136,7 @@ struct MapViewerMapRenderingView: View {
             configuration: .default,
             worldAsset: worldAsset,
             resourceManager: resourceManager,
+            ez2strEffectTable: ez2strEffectTable,
             mapEffectScript: mapEffectScript
         )
         return renderer

@@ -356,7 +356,7 @@ extension RSW {
                     decoder.decode(Float.self) / 5,
                 ]
                 id = try decoder.decode(Int32.self)
-                delay = try decoder.decode(Float.self) * 10
+                delay = try decoder.decode(Float.self)
                 parameters = try [
                     decoder.decode(Float.self),
                     decoder.decode(Float.self),

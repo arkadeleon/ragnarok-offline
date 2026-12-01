@@ -51,7 +51,7 @@ final class MapSceneRuntime {
         renderResources.prepareSprites(shadowmap: GroundShadowmap(gnd: world.gnd))
         await renderResources.prepareCombatTexts(resourceManager: scene.resourceManager)
         await renderResources.prepareEffects(resourceManager: scene.resourceManager)
-        await renderResources.loadWorldEffects(
+        renderResources.loadWorldEffects(
             worldAsset.effects,
             mapEffectScript: mapEffectScript,
             mapWidth: Int(world.gnd.width),
@@ -140,7 +140,6 @@ final class MapSceneRuntime {
         snapshot.tileSelector = makeTileSelector(atTime: currentTime)
         snapshot.targetSelector = makeTargetSelector(atTime: currentTime)
         snapshot.spriteDrawables = renderResources.spriteDrawables
-        snapshot.effects = makeEffects(atTime: currentTime)
         snapshot.strEffectPayloads = renderResources.collectSTRPayloads(fog: scene.world.fog, world: scene)
         snapshot.primitiveEffectPayloads = renderResources.collectPrimitivePayloads(fog: scene.world.fog, world: scene)
         snapshot.bars = makeBars(atTime: currentTime)
@@ -182,17 +181,6 @@ final class MapSceneRuntime {
         )
     }
 
-    private func makeEffects(atTime currentTime: TimeInterval) -> [MapSceneRenderSnapshot.Effect] {
-        renderResources.worldEffectResources.map { resourceGroup in
-            if resourceGroup.isExpired(atTime: currentTime) {
-                resourceGroup.restart(atTime: currentTime)
-            }
-            return MapSceneRenderSnapshot.Effect(
-                resourceGroup: resourceGroup,
-                attachedWorldPosition: nil
-            )
-        }
-    }
 
     private func makeBars(atTime currentTime: TimeInterval) -> [MapSceneRenderSnapshot.Bar] {
         let hpspBars = scene.world.objects.values.compactMap { object -> MapSceneRenderSnapshot.Bar? in

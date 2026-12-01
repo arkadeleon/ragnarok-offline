@@ -16,11 +16,6 @@ import simd
 /// A snapshot is built once per frame so every view draws the same contents from
 /// its own camera.
 struct MapSceneRenderSnapshot {
-    struct Effect {
-        let resourceGroup: EffectRenderResourceGroup
-        let attachedWorldPosition: SIMD3<Float>?
-    }
-
     struct Bar {
         let vertices: [SpriteVertex]
         let worldPosition: SIMD3<Float>
@@ -53,7 +48,6 @@ struct MapSceneRenderSnapshot {
     var tileSelector: TileSelector?
     var targetSelector: TargetSelector?
     var spriteDrawables: [SpriteDrawable] = []
-    var effects: [Effect] = []
     var strEffectPayloads: [STREffectRenderer.RenderPayload] = []
     var primitiveEffectPayloads: [EffectPrimitiveBatchRenderer.RenderPayload] = []
     var bars: [Bar] = []

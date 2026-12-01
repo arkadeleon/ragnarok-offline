@@ -455,7 +455,7 @@ struct ParticleEffectTests {
         #expect(!collector.batches.isEmpty)
     }
 
-    @Test func unregisteredClassicAndFieldEffectsSmokeTest() {
+    @Test func unregisteredSkillAndFieldEffectsSmokeTest() {
         let world = RecordingWorldContext()
         world.targets[1] = EffectTargetState(objectID: 1, worldPosition: .zero, headHeight: 2.0)
         let context = EffectTickContext(
@@ -538,15 +538,15 @@ struct ParticleEffectTests {
             WorldEffect(effectID: EffectID.ef_torch.rawValue, position: [22, 0, -22]),
         ]
 
-        let remaining = manager.spawnWorldEffects(
+        manager.spawnWorldEffects(
             worldEffects,
             mapEffectScript: script,
             mapWidth: 200,
             mapHeight: 180
         )
 
-        #expect(remaining.count == 1)
-        #expect(remaining[0].effectID == EffectID.ef_torch.rawValue)
+        #expect(manager.worldEffectMakers.count == 1)
+        #expect(manager.worldEffectMakers[0].effectID == .ef_torch)
         #expect(manager.activeEffects.count == 4)
 
         let emitter = try #require(manager.activeEffects.compactMap { $0 as? EmitterEffect }.first)
@@ -609,13 +609,13 @@ struct ParticleEffectTests {
             WorldEffect(effectID: EffectID.ef_wind_effect.rawValue, position: [14, 0, -14]),
         ]
 
-        let remaining = manager.spawnWorldEffects(
+        manager.spawnWorldEffects(
             worldEffects,
             mapEffectScript: script,
             mapWidth: 100,
             mapHeight: 100
         )
-        #expect(remaining.isEmpty)
+        #expect(manager.worldEffectMakers.isEmpty)
 
         let magicFloor = try #require(manager.activeEffects.compactMap { $0 as? MagicFloorEffect }.first)
         #expect(magicFloor.scaleParameter == 24.0)
@@ -677,5 +677,47 @@ struct ParticleEffectTests {
         }
         let delayedArrow = try #require(manager.activeEffects.first { $0.id == delayedID } as? ArrowEffect)
         #expect(delayedArrow.sourceJobID == 4218)
+    }
+
+    @Test func worldEffectMakerSpawnsEffectsByRangeAndInterval() throws {
+        let world = RecordingWorldContext(cameraWorldPosition: SIMD3<Float>(100, 0, 100))
+        let manager = EffectManager()
+        let torch = WorldEffect(
+            effectID: EffectID.ef_torch.rawValue,
+            position: SIMD3<Float>(0, 0, 0),
+            delay: 30,
+            parameters: SIMD4<Float>(1, 2, 3, 4)
+        )
+        let firefly = WorldEffect(
+            effectID: EffectID.ef_firefly.rawValue,
+            position: SIMD3<Float>(2, 0, 0),
+            delay: 100,
+            parameters: .zero
+        )
+
+        manager.spawnWorldEffects(
+            [torch, firefly],
+            mapEffectScript: nil,
+            mapWidth: 100,
+            mapHeight: 100
+        )
+
+        #expect(manager.activeEffects.isEmpty)
+        #expect(manager.worldEffectMakers.count == 2)
+        #expect(manager.worldEffectMakers[0].spawnInterval == 30)
+        #expect((95...105).contains(manager.worldEffectMakers[1].spawnInterval))
+
+        // Out of activation range (130.0 in effect space = 26 world units): nothing spawns.
+        for _ in 0..<40 {
+            manager.stepOneTick(world: world)
+        }
+        #expect(manager.activeEffects.isEmpty)
+
+        // Move within range: the overdue torch maker spawns immediately with parameters forwarded.
+        world.cameraWorldPosition = SIMD3<Float>(5, 0, 0)
+        manager.stepOneTick(world: world)
+
+        let spawnedTorch = try #require(manager.activeEffects.compactMap { $0 as? RagEffect }.first { $0.effectID == .ef_torch })
+        #expect(spawnedTorch.param == [1, 2, 3, 4])
     }
 }
