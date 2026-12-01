@@ -86,6 +86,7 @@ final class MapSceneMapObject {
     var death: MapObjectDeath?
     var cast: MapObjectCast?
     var effectModifiers = MapObjectEffectModifiers()
+    private var angelusBlurTimer: TimeInterval = 0
 
     /// How long one attack takes.
     var attackDelay: TimeInterval = 0.3
@@ -325,6 +326,17 @@ final class MapSceneMapObject {
 
     func update(atTime currentTime: TimeInterval, deltaTime: TimeInterval = 0, mapGrid: MapGrid) {
         effectModifiers.update(deltaTime: deltaTime)
+
+        if !isDead, healthState.contains(.angelus) {
+            let interval: TimeInterval = 34.0 / 60.0
+            angelusBlurTimer += deltaTime
+            if angelusBlurTimer >= interval {
+                angelusBlurTimer = angelusBlurTimer.truncatingRemainder(dividingBy: interval)
+                effectModifiers.apply(.afterimage(style: .blur, durationTicks: 18))
+            }
+        } else {
+            angelusBlurTimer = 0
+        }
 
         if !isMotionFrozen {
             let onceDuration: TimeInterval?

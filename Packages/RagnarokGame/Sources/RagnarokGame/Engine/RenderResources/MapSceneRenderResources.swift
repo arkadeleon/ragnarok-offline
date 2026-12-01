@@ -167,6 +167,20 @@ extension MapSceneRenderResources: MapSceneObserver {
         )
     }
 
+    func mapSceneDidSpawnStatusSprite(
+        _ kind: StatusSpriteEffectKind,
+        worldPosition: SIMD3<Float>,
+        ownerObjectID: GameObjectID?,
+        attachmentKey: EffectAttachmentKey
+    ) {
+        effectManager.spawnStatusSprite(
+            kind,
+            worldPosition: worldPosition,
+            ownerObjectID: ownerObjectID,
+            attachmentKey: attachmentKey
+        )
+    }
+
     func mapSceneDidRemoveEffects(ownedBy ownerObjectID: GameObjectID, key: EffectAttachmentKey?) {
         effectManager.removeEffects(ownedBy: ownerObjectID, key: key)
     }

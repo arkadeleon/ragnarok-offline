@@ -133,7 +133,7 @@ extension MapScene {
             mapObject.perform(.sit, completion: .indefinite)
         }
 
-        if object.job == 45 { // JT_WARPNPC
+        if object.job == 45, !object.effectState.contains(.hide) { // JT_WARPNPC
             let request = EffectSpawnRequest(
                 effectID: .ef_warpzone2,
                 worldPosition: mapObject.worldPosition,
@@ -141,6 +141,16 @@ extension MapScene {
                 targetObjectID: object.objectID
             )
             spawnEffect(request)
+        }
+
+        if object.deadSitState != .dead {
+            applyStatusStates(
+                for: mapObject,
+                previousBodyState: .none,
+                previousHealthState: [],
+                previousEffectState: [],
+                notify: false
+            )
         }
     }
 
@@ -164,6 +174,14 @@ extension MapScene {
                 at: startPosition,
                 direction: SpriteDirection(sourcePosition: startPosition, targetPosition: endPosition),
                 headDirection: .lookForward
+            )
+
+            applyStatusStates(
+                for: mapObject,
+                previousBodyState: .none,
+                previousHealthState: [],
+                previousEffectState: [],
+                notify: false
             )
         } else {
             world.objects[object.objectID]?.speed = object.speed
@@ -202,14 +220,22 @@ extension MapScene {
             return
         }
 
+        let wasFrozen = object.bodyState == .freeze
         object.showsHPSPBar = false
         object.death = MapObjectDeath(
             startTime: CACurrentMediaTime(),
             fadeDuration: object.type == .pc ? nil : 5
         )
         object.movement = nil
+        object.cast = nil
+        object.bodyState = .none
+        object.healthState = []
+        object.effectModifiers = MapObjectEffectModifiers()
         object.perform(.die, completion: .indefinite)
-        cancelCast(for: object)
+        removeEffects(ownedBy: objectID)
+        if wasFrozen {
+            spawnStatusSprite(.iceBreak, worldPosition: object.worldPosition)
+        }
 
         if selectedTargetID == objectID {
             selectTarget(nil)
@@ -245,11 +271,25 @@ extension MapScene {
     }
 
     public func onMapObjectStateChanged(objectID: GameObjectID, bodyState: StatusChangeOption1, healthState: StatusChangeOption2, effectState: StatusChangeOption) {
-        if let mapObject = world.objects[objectID] {
-            mapObject.bodyState = bodyState
-            mapObject.healthState = healthState
-            mapObject.effectState = effectState
+        guard let mapObject = world.objects[objectID] else {
+            return
         }
+
+        let previousBodyState = mapObject.bodyState
+        let previousHealthState = mapObject.healthState
+        let previousEffectState = mapObject.effectState
+
+        mapObject.bodyState = bodyState
+        mapObject.healthState = healthState
+        mapObject.effectState = effectState
+
+        applyStatusStates(
+            for: mapObject,
+            previousBodyState: previousBodyState,
+            previousHealthState: previousHealthState,
+            previousEffectState: previousEffectState,
+            notify: true
+        )
     }
 
     public func onMapObjectSpriteChanged(objectID: GameObjectID, look: Look, value: Int, value2: Int) {
@@ -1639,6 +1679,253 @@ extension MapScene {
             return weaponHitSoundName ?? JobHitSoundTable.hitSoundNames(forJob: targetObject.job).randomElement()
         } else {
             return JobHitSoundTable.hitSoundNames(forJob: targetObject.job).randomElement()
+        }
+    }
+}
+
+// MARK: - Status States
+
+extension MapScene {
+    func applyStatusStates(
+        for object: MapSceneMapObject,
+        previousBodyState: StatusChangeOption1,
+        previousHealthState: StatusChangeOption2,
+        previousEffectState: StatusChangeOption,
+        notify: Bool
+    ) {
+        let objectID = object.objectID
+        let isPlayer = objectID == world.player.objectID
+        let soundSource = GameAudio.Source(position: object.worldPosition, range: .infinity)
+
+        // MARK: Effect State (OPTION_*)
+
+        let effectState = object.effectState
+        if notify {
+            if effectState.contains(.sight), !previousEffectState.contains(.sight) {
+                audioPlayer.playSoundEffect(named: "effect\\EF_Sight.wav", from: soundSource)
+            }
+            if effectState.contains(.ruwach), !previousEffectState.contains(.ruwach) {
+                audioPlayer.playSoundEffect(named: "effect\\EF_Sight.wav", from: soundSource)
+            }
+        }
+
+        let wasHiding = previousEffectState.contains(.hide)
+        let isHiding = effectState.contains(.hide)
+        if isHiding != wasHiding {
+            let warpNPCJobID = 45
+            let ninjaJobIDs: Set<Int> = [25, 4023]
+            if isHiding {
+                if object.job == warpNPCJobID {
+                    removeEffects(ownedBy: objectID, key: .untagged)
+                }
+                if notify {
+                    spawnStatusSprite(.smoke, worldPosition: object.worldPosition)
+                    if !ninjaJobIDs.contains(object.job) {
+                        spawnEffect(
+                            EffectSpawnRequest(
+                                effectID: .ef_bash,
+                                worldPosition: object.worldPosition,
+                                ownerObjectID: objectID,
+                                targetObjectID: objectID
+                            )
+                        )
+                    }
+                }
+                if !isPlayer {
+                    object.showsHPSPBar = false
+                }
+            } else {
+                if notify {
+                    spawnStatusSprite(.smoke, worldPosition: object.worldPosition)
+                }
+                if isPlayer {
+                    object.showsHPSPBar = true
+                }
+                if object.job == warpNPCJobID {
+                    spawnEffect(
+                        EffectSpawnRequest(
+                            effectID: .ef_warpzone2,
+                            worldPosition: object.worldPosition,
+                            ownerObjectID: objectID,
+                            targetObjectID: objectID
+                        )
+                    )
+                }
+            }
+        }
+
+        if !isPlayer {
+            let becameCloaked = effectState.contains(.cloak) && !previousEffectState.contains(.cloak)
+            let becameInvisible = effectState.contains(.invisible) && !previousEffectState.contains(.invisible)
+            if becameCloaked || becameInvisible {
+                object.showsHPSPBar = false
+            }
+        }
+
+        // MARK: Body State (OPT1_*)
+
+        let bodyState = object.bodyState
+        if bodyState != previousBodyState {
+            switch previousBodyState {
+            case .freeze:
+                removeEffects(ownedBy: objectID, key: .bodyState(StatusChangeOption1.freeze.rawValue))
+                spawnStatusSprite(.iceBreak, worldPosition: object.worldPosition)
+                if notify {
+                    audioPlayer.playSoundEffect(named: "_frozen_explosion.wav", from: soundSource)
+                }
+            case .stone:
+                if notify {
+                    audioPlayer.playSoundEffect(named: "_stone_explosion.wav", from: soundSource)
+                }
+            case .stun:
+                removeEffects(ownedBy: objectID, key: .bodyState(StatusChangeOption1.stun.rawValue))
+            case .sleep:
+                removeEffects(ownedBy: objectID, key: .bodyState(StatusChangeOption1.sleep.rawValue))
+            case .burning:
+                removeEffects(ownedBy: objectID, key: .bodyState(StatusChangeOption1.burning.rawValue))
+            case .imprison:
+                removeEffects(ownedBy: objectID, key: .bodyState(StatusChangeOption1.imprison.rawValue))
+            default:
+                break
+            }
+
+            switch bodyState {
+            case .freeze:
+                spawnStatusSprite(
+                    .ice,
+                    worldPosition: object.worldPosition,
+                    ownerObjectID: objectID,
+                    attachmentKey: .bodyState(StatusChangeOption1.freeze.rawValue)
+                )
+                if notify {
+                    audioPlayer.playSoundEffect(named: "_stonecurse.wav", from: soundSource)
+                }
+            case .stun:
+                spawnStatusSprite(
+                    .stun,
+                    worldPosition: object.worldPosition,
+                    ownerObjectID: objectID,
+                    attachmentKey: .bodyState(StatusChangeOption1.stun.rawValue)
+                )
+                if notify {
+                    audioPlayer.playSoundEffect(named: "_stun.wav", from: soundSource)
+                }
+            case .sleep:
+                spawnStatusSprite(
+                    .sleep,
+                    worldPosition: object.worldPosition,
+                    ownerObjectID: objectID,
+                    attachmentKey: .bodyState(StatusChangeOption1.sleep.rawValue)
+                )
+            case .burning:
+                spawnEffect(
+                    EffectSpawnRequest(
+                        effectID: .ef_burning,
+                        worldPosition: object.worldPosition,
+                        ownerObjectID: objectID,
+                        targetObjectID: objectID,
+                        attachmentKey: .bodyState(StatusChangeOption1.burning.rawValue)
+                    )
+                )
+            case .imprison:
+                spawnEffect(
+                    EffectSpawnRequest(
+                        effectID: .ef_bottom_basilica2,
+                        worldPosition: object.worldPosition,
+                        ownerObjectID: objectID,
+                        targetObjectID: objectID,
+                        attachmentKey: .bodyState(StatusChangeOption1.imprison.rawValue)
+                    )
+                )
+            default:
+                break
+            }
+        }
+
+        // MARK: Health State (OPT2_*)
+
+        let healthState = object.healthState
+
+        let wasPoisoned = previousHealthState.contains(.poison) || previousHealthState.contains(.dpoison)
+        let isPoisoned = healthState.contains(.poison) || healthState.contains(.dpoison)
+        if isPoisoned && !wasPoisoned {
+            if notify {
+                audioPlayer.playSoundEffect(named: "_poison.wav", from: soundSource)
+            }
+            if isPlayer {
+                spawnEffect(
+                    EffectSpawnRequest(
+                        effectID: .ef_poison,
+                        worldPosition: object.worldPosition,
+                        ownerObjectID: objectID,
+                        targetObjectID: objectID,
+                        attachmentKey: .healthState(StatusChangeOption2.poison.rawValue)
+                    )
+                )
+            }
+        } else if !isPoisoned && wasPoisoned {
+            if isPlayer {
+                removeEffects(ownedBy: objectID, key: .healthState(StatusChangeOption2.poison.rawValue))
+            }
+        }
+
+        let wasCursed = previousHealthState.contains(.curse)
+        let isCursed = healthState.contains(.curse)
+        if isCursed && !wasCursed {
+            spawnStatusSprite(
+                .curse,
+                worldPosition: object.worldPosition,
+                ownerObjectID: objectID,
+                attachmentKey: .healthState(StatusChangeOption2.curse.rawValue)
+            )
+            if notify {
+                audioPlayer.playSoundEffect(named: "_curse.wav", from: soundSource)
+            }
+        } else if !isCursed && wasCursed {
+            removeEffects(ownedBy: objectID, key: .healthState(StatusChangeOption2.curse.rawValue))
+        }
+
+        let wasSilenced = previousHealthState.contains(.silence)
+        let isSilenced = healthState.contains(.silence)
+        if isSilenced && !wasSilenced {
+            spawnStatusSprite(
+                .silence,
+                worldPosition: object.worldPosition,
+                ownerObjectID: objectID,
+                attachmentKey: .healthState(StatusChangeOption2.silence.rawValue)
+            )
+            if notify {
+                audioPlayer.playSoundEffect(named: "_silence.wav", from: soundSource)
+            }
+        } else if !isSilenced && wasSilenced {
+            removeEffects(ownedBy: objectID, key: .healthState(StatusChangeOption2.silence.rawValue))
+        }
+
+        if notify, healthState.contains(.confusion), !previousHealthState.contains(.confusion) {
+            audioPlayer.playSoundEffect(named: "_confusion.wav", from: soundSource)
+        }
+
+        let wasBlinded = previousHealthState.contains(.blind)
+        let isBlinded = healthState.contains(.blind)
+        if isBlinded && !wasBlinded {
+            if notify {
+                audioPlayer.playSoundEffect(named: "_blind.wav", from: soundSource)
+            }
+            if isPlayer {
+                spawnEffect(
+                    EffectSpawnRequest(
+                        effectID: .ef_blind,
+                        worldPosition: object.worldPosition,
+                        ownerObjectID: objectID,
+                        targetObjectID: objectID,
+                        attachmentKey: .healthState(StatusChangeOption2.blind.rawValue)
+                    )
+                )
+            }
+        } else if !isBlinded && wasBlinded {
+            if isPlayer {
+                removeEffects(ownedBy: objectID, key: .healthState(StatusChangeOption2.blind.rawValue))
+            }
         }
     }
 }

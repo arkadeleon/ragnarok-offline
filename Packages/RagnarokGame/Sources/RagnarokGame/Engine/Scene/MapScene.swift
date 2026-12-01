@@ -36,6 +36,12 @@ protocol MapSceneObserver: AnyObject {
         sourceJobID: Int,
         delay: TimeInterval
     )
+    func mapSceneDidSpawnStatusSprite(
+        _ kind: StatusSpriteEffectKind,
+        worldPosition: SIMD3<Float>,
+        ownerObjectID: GameObjectID?,
+        attachmentKey: EffectAttachmentKey
+    )
     func mapSceneDidRemoveEffects(ownedBy ownerObjectID: GameObjectID, key: EffectAttachmentKey?)
     func mapSceneDidClear()
 }
@@ -140,6 +146,13 @@ public final class MapScene {
 
         world.player.showsHPSPBar = true
         registerObject(world.player)
+        applyStatusStates(
+            for: world.player,
+            previousBodyState: .none,
+            previousHealthState: [],
+            previousEffectState: [],
+            notify: false
+        )
 
         await audioPlayer.playBGM(forMapName: mapName)
     }
@@ -181,6 +194,13 @@ public final class MapScene {
         world.player.showsHPSPBar = true
         world.player.perform(.idle, completion: .indefinite)
         registerObject(world.player)
+        applyStatusStates(
+            for: world.player,
+            previousBodyState: .none,
+            previousHealthState: [],
+            previousEffectState: [],
+            notify: false
+        )
 
         cancelArrivalAction()
     }
@@ -403,6 +423,20 @@ extension MapScene {
         )
     }
 
+    func spawnStatusSprite(
+        _ kind: StatusSpriteEffectKind,
+        worldPosition: SIMD3<Float>,
+        ownerObjectID: GameObjectID? = nil,
+        attachmentKey: EffectAttachmentKey = .untagged
+    ) {
+        observer?.mapSceneDidSpawnStatusSprite(
+            kind,
+            worldPosition: worldPosition,
+            ownerObjectID: ownerObjectID,
+            attachmentKey: attachmentKey
+        )
+    }
+
     func removeEffects(ownedBy ownerObjectID: GameObjectID, key: EffectAttachmentKey? = nil) {
         observer?.mapSceneDidRemoveEffects(ownedBy: ownerObjectID, key: key)
     }
@@ -461,7 +495,10 @@ extension MapScene {
     func selectNextTarget(where isInViewport: (MapSceneMapObject) -> Bool) {
         let candidates = world.objects.values
             .filter { object in
-                guard !object.isDead, !object.effectState.contains(.cloak), !object.effectState.contains(.invisible) else {
+                guard !object.isDead,
+                      !object.effectState.contains(.hide),
+                      !object.effectState.contains(.cloak),
+                      !object.effectState.contains(.invisible) else {
                     return false
                 }
 
