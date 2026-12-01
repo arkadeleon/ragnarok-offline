@@ -223,7 +223,7 @@ extension RagEffect {
             texturedCrossKind(texturePath: "effect\\ring_white.tga", level: 4, context: context)
             if stateCnt >= 10 && stateCnt <= 34 && stateCnt % 4 < 2, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(1.0, 1.0, 1.0, 1.0), durationTicks: 2),
+                    .tint(color: [1.0, 1.0, 1.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -233,7 +233,7 @@ extension RagEffect {
             texturedCrossKind(texturePath: "effect\\ring_red.tga", level: 4, context: context)
             if stateCnt <= 30, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(1.0, 0.0, 0.0, 1.0), durationTicks: 2),
+                    .tint(color: [1.0, 0.0, 0.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -241,7 +241,7 @@ extension RagEffect {
             texturedCrossKind(texturePath: "effect\\ring_yellow.tga", level: 4, context: context)
             if stateCnt <= 30, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(1.0, 1.0, 0.0, 1.0), durationTicks: 2),
+                    .tint(color: [1.0, 1.0, 0.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -249,7 +249,7 @@ extension RagEffect {
             texturedCrossKind(texturePath: "effect\\ring_brown.tga", level: 4, context: context)
             if stateCnt <= 30, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(80.0 / 255.0, 40.0 / 255.0, 0.0, 1.0), durationTicks: 2),
+                    .tint(color: [80.0 / 255.0, 40.0 / 255.0, 0.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -316,7 +316,7 @@ extension RagEffect {
             if let targetID = targetObjectID ?? ownerObjectID {
                 let gray: Float = 105.0 / 255.0
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(gray, gray, gray, 1.0), durationTicks: 2),
+                    .tint(color: [gray, gray, gray, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -406,11 +406,11 @@ extension RagEffect {
             primitive.state.slots[i].life = 1
             primitive.state.slots[i].rotStart = rotStart
             primitive.state.slots[i].height[0] = 0.3
-            primitive.state.slots[i].vecBNow = SIMD3<Float>(
+            primitive.state.slots[i].vecBNow = [
                 EffectSpace.cosine(degrees: Int(rotStart)) * radius,
                 -5.0,
                 EffectSpace.sine(degrees: Int(rotStart)) * radius
-            )
+            ]
             if kind == 9 {
                 primitive.state.slots[i].flag1[0] = 0
             } else if kind == 10 {
@@ -461,7 +461,7 @@ extension RagEffect {
             primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
             primitive.state.duration = 20
             primitive.state.pattern |= 0x120
-            primitive.state.deltaPos2 = SIMD3<Float>(0, -15.0, 0)
+            primitive.state.deltaPos2 = [0, -15.0, 0]
 
             var face = Self.effectHeading(fromX: position.x, fromZ: position.z, toX: deltaPos.x, toZ: deltaPos.z)
             if turn != 0 {
@@ -520,7 +520,7 @@ extension RagEffect {
         primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
         primitive.state.duration = 20
         primitive.state.pattern |= 0x100
-        primitive.state.deltaPos2 = SIMD3<Float>(0, -15.0, 0)
+        primitive.state.deltaPos2 = [0, -15.0, 0]
 
         var face = Self.effectHeading(fromX: position.x, fromZ: position.z, toX: deltaPos.x, toZ: deltaPos.z)
         primitive.state.longitude = -face
@@ -689,8 +689,8 @@ extension RagEffect {
             }
             primitive.state.slots[i].process = 0
             primitive.state.slots[i].riseAngle = riseAngle
-            primitive.state.slots[i].vecBPre = SIMD3<Float>(0, -5.0, 0)
-            primitive.state.slots[i].vecBNow = SIMD3<Float>(0, -5.0, 0)
+            primitive.state.slots[i].vecBPre = [0, -5.0, 0]
+            primitive.state.slots[i].vecBNow = [0, -5.0, 0]
             primitive.state.slots[i].height[0] = Float(riseAngle)
             primitive.state.slots[i].height[1] = Float(Int(riseAngle) + Int.random(in: 0..<360))
             primitive.state.slots[i].height[2] = Float(Int(riseAngle) + Int.random(in: 0..<360))

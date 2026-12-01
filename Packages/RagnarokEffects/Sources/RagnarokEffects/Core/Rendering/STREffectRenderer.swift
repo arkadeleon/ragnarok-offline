@@ -251,7 +251,7 @@ public final class STREffectRenderer {
                 spriteAngle: spriteRotation,
                 spritePosition: worldPosition,
                 spriteOffset: adjustedOffset,
-                screenScale: SIMD2<Float>(1.0 / 320.0, 1.0 / 240.0),
+                screenScale: [1.0 / 320.0, 1.0 / 240.0],
                 depthBias: mode == .billboard ? (0.1 + transform.lift * 0.001) : 0.0,
                 renderMode: mode.rawValue
             )
@@ -365,7 +365,7 @@ public final class STREffectRenderer {
         transform: STREffectTransform
     ) -> SIMD2<Float> {
         let localOffset = (sprite.position - SIMD2<Float>(320, 240)) * transform.scale + transform.offset
-        return SIMD2<Float>(localOffset.x, localOffset.y - transform.lift)
+        return [localOffset.x, localOffset.y - transform.lift]
     }
 
     func makeQuadVertices(for sprite: STREffectAsset.Sprite) -> [STREffectVertex] {

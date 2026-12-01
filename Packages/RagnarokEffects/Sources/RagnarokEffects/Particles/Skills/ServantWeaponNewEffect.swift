@@ -132,10 +132,10 @@ final class ServantWeaponNewEffect: ParticleEffect {
 
     private func orbitPosition(angleDegrees: Float) -> SIMD3<Float> {
         let radians = angleDegrees / 180.0 * EffectSpace.clientPi
-        return SIMD3<Float>(
+        return [
             position.x + cosf(radians) * 13.0,
             position.y - 10.0,
             position.z + sinf(radians) * 13.0
-        )
+        ]
     }
 }

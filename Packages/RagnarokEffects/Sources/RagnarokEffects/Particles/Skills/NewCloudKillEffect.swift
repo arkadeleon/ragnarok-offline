@@ -77,7 +77,7 @@ final class NewCloudKillEffect: ParticleEffect {
             lightningCell = Int.random(in: 0..<4)
             lightningAlpha = 220
             let spot = ParticleMath.randomDiscPoint(center: .zero, radius: 18.0)
-            lightningOffset = SIMD3<Float>(spot.x, -8.0, spot.z)
+            lightningOffset = [spot.x, -8.0, spot.z]
         } else {
             lightningAlpha = max(0, lightningAlpha - 25)
         }
@@ -103,7 +103,7 @@ final class NewCloudKillEffect: ParticleEffect {
             let rotY = EffectSpace.rotationY(radians: yawRadians)
             let rotX = EffectSpace.rotationX(radians: EffectSpace.clientPi * 0.5)
             let scaleMatrix = ParticleMath.makeScaleMatrix(24.0, 24.0, 1.0)
-            let offsetMatrix = ParticleMath.makeTranslationMatrix(SIMD3<Float>(0, -0.5, 0))
+            let offsetMatrix = ParticleMath.makeTranslationMatrix([0, -0.5, 0])
             circle.transform = offsetMatrix * rotY * rotX * scaleMatrix
             if circleTexture != nil {
                 circle.render(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
@@ -145,8 +145,8 @@ final class NewCloudKillEffect: ParticleEffect {
             let col = Int.random(in: 1...2)
             clouds.append(
                 AtlasQuad(
-                    offset: SIMD3<Float>(spot.x, -Float.random(in: 2.0...10.0), spot.z),
-                    velocity: SIMD3<Float>(Float.random(in: -0.05...0.05), 0, Float.random(in: -0.05...0.05)),
+                    offset: [spot.x, -Float.random(in: 2.0...10.0), spot.z],
+                    velocity: [Float.random(in: -0.05...0.05), 0, Float.random(in: -0.05...0.05)],
                     scale: Float.random(in: 3.5...6.5),
                     alpha: 160,
                     uvLeft: Float(col) * 0.25,
@@ -168,8 +168,8 @@ final class NewCloudKillEffect: ParticleEffect {
             let col = Int.random(in: 0..<4)
             smokes.append(
                 AtlasQuad(
-                    offset: SIMD3<Float>(spot.x, -Float.random(in: 1.0...6.0), spot.z),
-                    velocity: SIMD3<Float>(Float.random(in: -0.04...0.04), 0, Float.random(in: -0.04...0.04)),
+                    offset: [spot.x, -Float.random(in: 1.0...6.0), spot.z],
+                    velocity: [Float.random(in: -0.04...0.04), 0, Float.random(in: -0.04...0.04)],
                     scale: Float.random(in: 3.0...5.5),
                     alpha: 140,
                     uvLeft: Float(col) * 0.25,
@@ -190,8 +190,8 @@ final class NewCloudKillEffect: ParticleEffect {
             let spot = ParticleMath.randomDiscPoint(center: .zero, radius: 22.0)
             mists.append(
                 AtlasQuad(
-                    offset: SIMD3<Float>(spot.x, -Float.random(in: 1.0...5.0), spot.z),
-                    velocity: SIMD3<Float>(Float.random(in: -0.03...0.03), 0, Float.random(in: -0.03...0.03)),
+                    offset: [spot.x, -Float.random(in: 1.0...5.0), spot.z],
+                    velocity: [Float.random(in: -0.03...0.03), 0, Float.random(in: -0.03...0.03)],
                     scale: Float.random(in: 4.0...7.0),
                     alpha: 120,
                     uvLeft: 0.0,
@@ -212,7 +212,7 @@ final class NewCloudKillEffect: ParticleEffect {
             quads[index].offset.y += driftY
             if quads[index].elapsedFrames >= quads[index].maxFrames {
                 let spot = ParticleMath.randomDiscPoint(center: .zero, radius: 20.0)
-                quads[index].offset = SIMD3<Float>(spot.x, -Float.random(in: 1.0...6.0), spot.z)
+                quads[index].offset = [spot.x, -Float.random(in: 1.0...6.0), spot.z]
                 quads[index].elapsedFrames = 0
             }
         }

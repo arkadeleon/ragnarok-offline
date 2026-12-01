@@ -67,11 +67,11 @@ final class SunStanceEffect: ParticleEffect {
 
             particle.animationParameter += 0.02
             let angle = particle.animationParameter
-            particle.position = SIMD3<Float>(
+            particle.position = [
                 position.x + sinf(angle) * 8.0,
                 position.y - 10.0,
                 position.z + cosf(angle) * 8.0
-            )
+            ]
         }
     }
 

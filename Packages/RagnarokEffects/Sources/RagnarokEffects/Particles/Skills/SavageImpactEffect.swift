@@ -46,7 +46,7 @@ final class SavageImpactEffect: ParticleEffect {
         guard let emitter else {
             return
         }
-        emitter.position = SIMD3<Float>(position.x, position.y - 12.0, position.z)
+        emitter.position = [position.x, position.y - 12.0, position.z]
         emitter.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
     }
 

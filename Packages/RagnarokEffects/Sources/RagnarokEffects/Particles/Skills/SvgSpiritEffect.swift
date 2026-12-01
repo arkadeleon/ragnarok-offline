@@ -69,11 +69,11 @@ final class SvgSpiritEffect: ParticleEffect {
                 travelled += (delta / length) * stepSpeed
             }
 
-            emitter.position = SIMD3<Float>(
+            emitter.position = [
                 position.x + travelled.x,
                 position.y - 10.0,
                 position.z + travelled.z
-            )
+            ]
 
             if frame >= 10 {
                 emitter.alpha = UInt8(clamping: Int(emitter.alpha) - 40)

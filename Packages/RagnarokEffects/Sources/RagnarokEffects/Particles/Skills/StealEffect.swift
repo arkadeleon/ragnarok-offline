@@ -26,7 +26,7 @@ final class StealEffect: ParticleEffect {
         let sprPath = K2L("이팩트\\particle7.spr")
         let actPath = K2L("이팩트\\particle7.act")
         for _ in 0..<6 {
-            let particle = SpriteParticle(position: SIMD3<Float>(position.x, position.y - 8.0, position.z))
+            let particle = SpriteParticle(position: [position.x, position.y - 8.0, position.z])
             particle.setSprite(sprPath)
             particle.setAction(actPath)
             particle.alpha = 255

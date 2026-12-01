@@ -79,7 +79,7 @@ final class SpriteAssetStore {
 
             for request in pendingAfterimages where drawable.isVisible {
                 let (defaultTint, initialAlpha) = afterimageDefaults(for: request.style)
-                let tint = request.tint.map({ SIMD3<Float>($0.x, $0.y, $0.z) }) ?? defaultTint
+                let tint = request.tint.map({ [$0.x, $0.y, $0.z] }) ?? defaultTint
                 let afterimage = ActiveAfterimage(
                     baseDrawable: drawable,
                     tint: tint,
@@ -133,12 +133,12 @@ final class SpriteAssetStore {
         let modulatedLayers = base.layers.map { layer in
             let vertices = layer.vertices.map { vertex in
                 var vertex = vertex
-                vertex.color = SIMD4<Float>(
+                vertex.color = [
                     vertex.color.x * tint.x,
                     vertex.color.y * tint.y,
                     vertex.color.z * tint.z,
                     vertex.color.w * clampedAlpha
-                )
+                ]
                 return vertex
             }
             return SpriteDrawable.Layer(vertices: vertices, texture: layer.texture)

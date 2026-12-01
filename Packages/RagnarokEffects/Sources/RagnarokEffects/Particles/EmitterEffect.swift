@@ -11,10 +11,10 @@ import simd
 
 /// Configurable quad particle emitter supporting pooled particle emission, velocity/acceleration, fade, and billboard/3D orientation.
 class EmitterEffect: ParticleEffect {
-    var velocityMin: SIMD3<Float> = SIMD3<Float>(-2, 2, -2)
-    var velocityMax: SIMD3<Float> = SIMD3<Float>(2, -1, 2)
-    var acceleration: SIMD3<Float> = SIMD3<Float>(0.7, -2, 1)
-    var spread: SIMD3<Float> = SIMD3<Float>(-1, 2, -1)
+    var velocityMin: SIMD3<Float> = [-2, 2, -2]
+    var velocityMax: SIMD3<Float> = [2, -1, 2]
+    var acceleration: SIMD3<Float> = [0.7, -2, 1]
+    var spread: SIMD3<Float> = [-1, 2, -1]
 
     var timeScale: Float = 1.0 / 60.0
     var scaleMin: Float = 3.0
@@ -119,16 +119,16 @@ class EmitterEffect: ParticleEffect {
     func initParticle(_ particle: Particle) {
         particle.active = true
         particle.elapsedFrames = 0
-        particle.position = SIMD3<Float>(
+        particle.position = [
             position.x + ParticleMath.randomRange(-spread.x, spread.x),
             position.y + ParticleMath.randomRange(-spread.y, spread.y) - 10.0,
             position.z + ParticleMath.randomRange(-spread.z, spread.z)
-        )
-        particle.velocity = SIMD3<Float>(
+        ]
+        particle.velocity = [
             ParticleMath.randomRange(velocityMin.x, velocityMax.x),
             ParticleMath.randomRange(velocityMin.y, velocityMax.y),
             ParticleMath.randomRange(velocityMin.z, velocityMax.z)
-        )
+        ]
         particle.acceleration = acceleration
         particle.scale = ParticleMath.randomRange(scaleMin, scaleMax)
         particle.width = width

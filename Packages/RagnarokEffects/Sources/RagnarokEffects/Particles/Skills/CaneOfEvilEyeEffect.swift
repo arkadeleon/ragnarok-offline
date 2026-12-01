@@ -40,14 +40,14 @@ final class CaneOfEvilEyeEffect: ParticleEffect {
         ticksSinceLastLightSpawn = 0
 
         let offsets: [SIMD3<Float>] = [
-            SIMD3<Float>(-20.0, -12.0, -20.0),
-            SIMD3<Float>(0.0, -12.0, -20.0),
-            SIMD3<Float>(20.0, -12.0, -20.0),
-            SIMD3<Float>(-20.0, -12.0, 0.0),
-            SIMD3<Float>(20.0, -12.0, 0.0),
-            SIMD3<Float>(-20.0, -12.0, 20.0),
-            SIMD3<Float>(0.0, -12.0, 20.0),
-            SIMD3<Float>(20.0, -12.0, 20.0),
+            [-20.0, -12.0, -20.0],
+            [0.0, -12.0, -20.0],
+            [20.0, -12.0, -20.0],
+            [-20.0, -12.0, 0.0],
+            [20.0, -12.0, 0.0],
+            [-20.0, -12.0, 20.0],
+            [0.0, -12.0, 20.0],
+            [20.0, -12.0, 20.0],
         ]
 
         for offset in offsets {

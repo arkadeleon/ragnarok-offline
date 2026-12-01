@@ -21,7 +21,7 @@ final class EternalSlashCountEffect: ParticleEffect {
 
         let particle = STRParticle(position: position)
         particle.load(String(format: "eternal_slash\\eternal_slash_count\\eternal_slash_count_%02d.str", effectLevel))
-        particle.offset = SIMD3<Float>(0.0, -25.0, 0.0)
+        particle.offset = [0.0, -25.0, 0.0]
         particle.renderMode = .screen
         emitter = particle
     }

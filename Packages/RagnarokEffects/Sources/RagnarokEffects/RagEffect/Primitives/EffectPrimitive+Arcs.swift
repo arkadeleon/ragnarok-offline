@@ -674,7 +674,7 @@ extension EffectPrimitive {
             state.slots[0].height[8] -= 360.0
         }
 
-        state.slots[0].vecBNow = SIMD3<Float>(position.x, state.slots[0].vecBPre.y, position.z)
+        state.slots[0].vecBNow = [position.x, state.slots[0].vecBPre.y, position.z]
     }
 
     /// Geometry submission for primitive `160`, rendering dual-layer billboarded polygon frames.

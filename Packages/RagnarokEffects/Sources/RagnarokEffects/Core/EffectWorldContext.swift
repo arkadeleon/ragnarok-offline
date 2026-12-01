@@ -125,7 +125,7 @@ extension EffectWorldContext {
     }
 
     public func worldTerrainHeight(atWorldX x: Float, worldZ z: Float) -> Float {
-        let effectPosition = EffectSpace.toEffectPosition(SIMD3<Float>(x, 0, z))
+        let effectPosition = EffectSpace.toEffectPosition([x, 0, z])
         let effectHeight = terrainHeight(atEffectX: effectPosition.x, effectZ: effectPosition.z)
         return EffectSpace.toWorldHeight(effectHeight)
     }

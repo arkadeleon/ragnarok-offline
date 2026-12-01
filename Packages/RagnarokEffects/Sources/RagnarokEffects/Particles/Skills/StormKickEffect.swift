@@ -108,7 +108,7 @@ final class StormKickEffect: ParticleEffect {
             let scaleMatrix = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
             let rotX = EffectSpace.rotationX(radians: EffectSpace.clientPi * 0.5)
             let rotY = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(particle.angleY)))
-            let translation = ParticleMath.makeTranslationMatrix(SIMD3<Float>(0, -particle.height, 0))
+            let translation = ParticleMath.makeTranslationMatrix([0, -particle.height, 0])
             particle.transform = translation * rotY * rotX * scaleMatrix
         }
 

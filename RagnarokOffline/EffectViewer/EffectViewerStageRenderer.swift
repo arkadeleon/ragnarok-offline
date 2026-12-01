@@ -70,12 +70,12 @@ final class EffectViewerStageRenderer {
         var uniforms = BackdropUniforms(
             centerColor: Self.centerCharcoalColor,
             edgeColor: Self.edgeCharcoalColor,
-            viewport: SIMD4<Float>(
+            viewport: [
                 Float(viewport.originX),
                 Float(viewport.originY),
                 Float(viewport.width),
                 Float(viewport.height)
-            )
+            ]
         )
         renderCommandEncoder.setRenderPipelineState(backdropPipelineState)
         renderCommandEncoder.setDepthStencilState(backdropDepthStencilState)

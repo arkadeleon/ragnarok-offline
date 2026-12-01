@@ -407,19 +407,19 @@ struct RagEffectSTRTests {
 
         let ortho = simd_float4x4(
             columns: (
-                SIMD4<Float>(0.2, 0, 0, 0),
-                SIMD4<Float>(0, 0.2, 0, 0),
-                SIMD4<Float>(0, 0, -0.05, 0),
-                SIMD4<Float>(0, 0, 0, 1)
+                [0.2, 0, 0, 0],
+                [0, 0.2, 0, 0],
+                [0, 0, -0.05, 0],
+                [0, 0, 0, 1]
             )
         )
         let billboardView = matrix_translate(matrix_identity_float4x4, [0, 0, -10])
         let groundView = simd_float4x4(
             columns: (
-                SIMD4<Float>(1, 0, 0, 0),
-                SIMD4<Float>(0, 0, 1, 0),
-                SIMD4<Float>(0, -1, 0, 0),
-                SIMD4<Float>(0, 0, -10, 1)
+                [1, 0, 0, 0],
+                [0, 0, 1, 0],
+                [0, -1, 0, 0],
+                [0, 0, -10, 1]
             )
         )
         let billboardCamera = RenderCamera(
@@ -518,7 +518,7 @@ struct RagEffectSTRTests {
         #expect(renderer.makeSpriteOffset(for: centeredSprite, transform: .identity) == .zero)
 
         // RagEffect default (yOffset = -80) produces net -80 offset without double-shifting
-        let ragEffectTransform = STREffectTransform(offset: SIMD2<Float>(0, -80))
+        let ragEffectTransform = STREffectTransform(offset: [0, -80])
         #expect(renderer.makeSpriteOffset(for: centeredSprite, transform: ragEffectTransform) == SIMD2<Float>(0, -80))
 
         // Offscreen screen-mode render: a small 32x32 design-pixel quad at (320, 240) must hit the viewport center

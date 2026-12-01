@@ -124,7 +124,7 @@ final class FootprintEffect: ParticleEffect {
         var placedVertices = [SIMD3<Float>](repeating: .zero, count: 4)
         for index in 0..<4 {
             var point = EffectSpace.transformPoint(
-                SIMD3<Float>(sourceVertices[index].x, sourceVertices[index].y, 0.0),
+                [sourceVertices[index].x, sourceVertices[index].y, 0.0],
                 by: transform
             )
             point.y = world.terrainHeight(atEffectX: point.x, effectZ: point.z) - 2.0

@@ -447,13 +447,13 @@ extension RagEffect {
             }
 
             let bPre = randomAnchorXZ()
-            primitive.state.slots[i].vecBPre = SIMD3<Float>(bPre.x, Float(Int.random(in: 0..<100)), bPre.z)
+            primitive.state.slots[i].vecBPre = [bPre.x, Float(Int.random(in: 0..<100)), bPre.z]
             let bNow = randomAnchorXZ()
-            primitive.state.slots[i].vecBNow = SIMD3<Float>(bNow.x, Float(Int.random(in: 0..<100)), bNow.z)
+            primitive.state.slots[i].vecBNow = [bNow.x, Float(Int.random(in: 0..<100)), bNow.z]
             let tPre = randomAnchorXZ()
-            primitive.state.slots[i].vecTPre = SIMD3<Float>(tPre.x, Float(Int.random(in: 0..<100)), tPre.z)
+            primitive.state.slots[i].vecTPre = [tPre.x, Float(Int.random(in: 0..<100)), tPre.z]
             let tNow = randomAnchorXZ()
-            primitive.state.slots[i].vecTNow = SIMD3<Float>(tNow.x, Float(Int.random(in: 0..<100)), tNow.z)
+            primitive.state.slots[i].vecTNow = [tNow.x, Float(Int.random(in: 0..<100)), tNow.z]
 
             for h in 0..<16 {
                 primitive.state.slots[i].height[h] = Float(Int.random(in: 0..<360))
@@ -594,7 +594,7 @@ extension RagEffect {
         for index in 0..<sprayCount {
             let spline = launchPrimitive(.pp_3dparticlespline)
             spline.state.duration = 60
-            spline.state.deltaPos2 = SIMD3<Float>(0, -10.0, 0)
+            spline.state.deltaPos2 = [0, -10.0, 0]
             spline.state.radius = travelDistance
             spline.state.longitude = -faceAngle
             let speed = spline.state.radius / Float(spline.state.duration)
@@ -607,7 +607,7 @@ extension RagEffect {
             spline.state.latiAccel = spread + spread
             spline.state.roll = Float(index * 90 - 90)
             spline.state.transform = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(spline.state.longitude)))
-            let forward = EffectSpace.transformVector(SIMD3<Float>(0, 0, 1.0), by: spline.state.transform)
+            let forward = EffectSpace.transformVector([0, 0, 1.0], by: spline.state.transform)
             spline.state.deltaPos3 = forward
             spline.state.rotAxis = forward
             spline.state.red = 250
@@ -640,7 +640,7 @@ extension RagEffect {
         for angle in stride(from: -90, to: 180, by: 90) {
             let spline = launchPrimitive(.pp_3dparticlespline)
             spline.state.duration = 60
-            spline.state.deltaPos2 = SIMD3<Float>(0, -10.0, 0)
+            spline.state.deltaPos2 = [0, -10.0, 0]
             spline.state.radius = travelDistance
             spline.state.longitude = -faceAngle
             let speed = spline.state.radius / Float(spline.state.duration)
@@ -653,7 +653,7 @@ extension RagEffect {
             spline.state.latiAccel = spread + spread
             spline.state.roll = Float(angle)
             spline.state.transform = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(spline.state.longitude)))
-            let forward = EffectSpace.transformVector(SIMD3<Float>(0, 0, 1.0), by: spline.state.transform)
+            let forward = EffectSpace.transformVector([0, 0, 1.0], by: spline.state.transform)
             spline.state.deltaPos3 = forward
             spline.state.rotAxis = forward
             spline.state.red = 100
@@ -699,7 +699,7 @@ extension RagEffect {
 
         if let targetID = targetObjectID ?? ownerObjectID, stateCnt <= 150 {
             context.world.applyTargetModifier(
-                .tint(color: SIMD4<Float>(250.0 / 255.0, 120.0 / 255.0, 120.0 / 255.0, 1.0), durationTicks: 2),
+                .tint(color: [250.0 / 255.0, 120.0 / 255.0, 120.0 / 255.0, 1.0], durationTicks: 2),
                 to: targetID
             )
         }
@@ -720,7 +720,7 @@ extension RagEffect {
             let spot = launchPrimitive(.pp_3dcrosstexture)
             spot.state.duration = 40
             let yaw = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int.random(in: 0..<360)))
-            spot.state.deltaPos2 = EffectSpace.transformVector(SIMD3<Float>(0, 0, Float(Int.random(in: 0..<7) + 2)), by: yaw)
+            spot.state.deltaPos2 = EffectSpace.transformVector([0, 0, Float(Int.random(in: 0..<7) + 2)], by: yaw)
             spot.state.transform = EffectSpace.rotationX(radians: EffectSpace.radian(degrees: 90))
             spot.state.speed = Float(Int.random(in: 0..<50) + 20) / 60.0
             spot.state.widthSize = Float(Int.random(in: 0..<60) + 30) / 10.0
@@ -1124,7 +1124,7 @@ extension RagEffect {
                 let x = Float(Int.random(in: 0..<300) - 150)
                 let z = Float(Int.random(in: 0..<300) - 150)
                 let h = context.world.terrainHeight(atEffectX: x + position.x, effectZ: z + position.z)
-                cloud.state.slots[index].vecBNow = SIMD3<Float>(x, h - 20.0 - Float(Int.random(in: 0..<5)), z)
+                cloud.state.slots[index].vecBNow = [x, h - 20.0 - Float(Int.random(in: 0..<5)), z]
             } else if kind == 5 {
                 cloud.state.slots[index].vecBNow.y = Float(Int.random(in: 0..<10)) + 20.0
                 cloud.state.slots[index].vecBNow.x = Float(Int.random(in: 0..<300) - 150)
@@ -1404,7 +1404,7 @@ extension RagEffect {
         shield.state.slots[0].distance = 7.0
         shield.state.slots[0].height[8] = 0
         shield.state.slots[0].alphaB = 255
-        shield.state.slots[0].vecBNow = SIMD3<Float>(origin.x, origin.y - 8.0, origin.z)
+        shield.state.slots[0].vecBNow = [origin.x, origin.y - 8.0, origin.z]
         shield.state.slots[0].rotStart = 0
         shield.state.slots[0].height[1] = 2.0
         shield.state.slots[0].height[2] = (shield.state.slots[0].height[1] / travelDistance) * (destination.y - origin.y)
@@ -1572,7 +1572,7 @@ extension RagEffect {
             }
             primitive.state.slots[i].height[8] = 0
             primitive.state.slots[i].alphaB = 0
-            primitive.state.slots[i].vecBNow = SIMD3<Float>(position.x, primitive.state.slots[i].vecBPre.y, position.z)
+            primitive.state.slots[i].vecBNow = [position.x, primitive.state.slots[i].vecBPre.y, position.z]
             primitive.state.slots[i].fullDisplayAngle = 45
             primitive.state.slots[i].flag1[0] = 0
             primitive.state.slots[i].flag1[1] = kind
@@ -1701,11 +1701,11 @@ extension RagEffect {
                 sparkle.state.slots[index].distance = Float(Int.random(in: 0..<10)) * 0.1 + 2.0
                 sparkle.state.slots[index].height[8] = 0
                 sparkle.state.slots[index].alphaB = 0
-                sparkle.state.slots[index].vecBNow = SIMD3<Float>(
+                sparkle.state.slots[index].vecBNow = [
                     Float(Int.random(in: 0..<13)) + position.x - 6.0,
                     position.y,
                     Float(Int.random(in: 0..<13)) + position.z - 6.0
-                )
+                ]
                 sparkle.state.slots[index].rotStart = 0
                 sparkle.state.slots[index].height[1] = 0
                 sparkle.state.slots[index].height[2] = Float(Int.random(in: 0..<40)) * 0.01 + (type == 0 ? 0.4 : 0.6)
@@ -1773,11 +1773,11 @@ extension RagEffect {
                 sparkle.state.slots[index].distance = Float(Int.random(in: 0..<10)) * 0.1 + 2.4
                 sparkle.state.slots[index].height[8] = 0
                 sparkle.state.slots[index].alphaB = 0
-                sparkle.state.slots[index].vecBNow = SIMD3<Float>(
+                sparkle.state.slots[index].vecBNow = [
                     Float(Int.random(in: 0..<13)) + position.x - 6.0,
                     position.y,
                     Float(Int.random(in: 0..<13)) + position.z - 6.0
-                )
+                ]
                 sparkle.state.slots[index].rotStart = 0
                 sparkle.state.slots[index].height[1] = 0
                 sparkle.state.slots[index].height[2] = Float(Int.random(in: 0..<40)) * 0.01 + 0.4
@@ -1878,7 +1878,7 @@ extension RagEffect {
             primitive.state.slots[index].distance = Float(Int.random(in: 0..<16)) * 0.05 + 0.1
             primitive.state.slots[index].height[8] = 0
             primitive.state.slots[index].alphaB = 0
-            primitive.state.slots[index].vecBNow = SIMD3<Float>(deltaPos.x, deltaPos.y - 8.0, deltaPos.z)
+            primitive.state.slots[index].vecBNow = [deltaPos.x, deltaPos.y - 8.0, deltaPos.z]
             primitive.state.slots[index].rotStart = 0
             primitive.state.slots[index].height[1] = Float(Int.random(in: 0..<50)) * 0.01 + 0.75
             primitive.state.slots[index].height[2] = Float(Int.random(in: 0..<200)) * 0.01 - 1.0
@@ -1924,7 +1924,7 @@ extension RagEffect {
         primitive.state.slots[0].distance = Float(count) * 0.4 + 2.0
         primitive.state.slots[0].height[8] = 0
         primitive.state.slots[0].alphaB = 5
-        primitive.state.slots[0].vecBNow = SIMD3<Float>(origin.x, origin.y - 8.0, origin.z)
+        primitive.state.slots[0].vecBNow = [origin.x, origin.y - 8.0, origin.z]
         primitive.state.slots[0].rotStart = 0
         primitive.state.slots[0].height[1] = 2.0
         primitive.state.slots[0].height[2] = (primitive.state.slots[0].height[1] / travelDistance) * (destination.y - origin.y)
@@ -2200,7 +2200,7 @@ extension RagEffect {
         }
         primitive.state.slots[0].height[8] = 0
         primitive.state.slots[0].alphaB = 255
-        primitive.state.slots[0].vecBNow = SIMD3<Float>(origin.x, 0, origin.z)
+        primitive.state.slots[0].vecBNow = [origin.x, 0, origin.z]
         primitive.state.slots[0].vecBPre.y = origin.y - 8.0
         primitive.state.slots[0].rotStart = 0
         let stepSpeed: Float = switch kind {

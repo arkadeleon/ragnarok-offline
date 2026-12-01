@@ -39,7 +39,7 @@ final class Level99Orb1Effect: ParticleEffect {
 
                 orbs.append(OrbState(
                     particle: particle,
-                    offset: SIMD3<Float>(0, Float(Int.random(in: 0..<100)), 0),
+                    offset: [0, Float(Int.random(in: 0..<100)), 0],
                     angleX: Float(Int.random(in: 0..<360)),
                     angleZ: Float(Int.random(in: 0..<360)),
                     targetAngleX: Float(Int.random(in: 0..<360)),
@@ -68,7 +68,7 @@ final class Level99Orb1Effect: ParticleEffect {
             let speed: Float = 0.15
             if orbs[index].offset.y < 0.0 {
                 if orbs[index].offset.y < -30.0 {
-                    orbs[index].offset = SIMD3<Float>(0, Float(Int.random(in: 0..<100)), 0)
+                    orbs[index].offset = [0, Float(Int.random(in: 0..<100)), 0]
                     orbs[index].angleX = Float(Int.random(in: 0..<360))
                     orbs[index].angleZ = Float(Int.random(in: 0..<360))
                     orbs[index].targetAngleX = Float(Int.random(in: 0..<360))

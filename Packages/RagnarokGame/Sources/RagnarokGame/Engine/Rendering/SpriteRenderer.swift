@@ -103,12 +103,12 @@ final class SpriteRenderer {
             projectionMatrix: camera.projectionMatrix,
             spriteWorldPosition: SIMD4<Float>(drawable.worldPosition, 0),
             cameraPosition: SIMD4<Float>(camera.position, 1),
-            viewport: SIMD4<Float>(
+            viewport: [
                 Float(viewport.originX),
                 Float(viewport.originY),
                 Float(viewport.width),
                 Float(viewport.height)
-            ),
+            ],
             shadow: drawable.shadow,
             fogUse: fog.isEnabled ? 1 : 0,
             fogNear: fog.near,

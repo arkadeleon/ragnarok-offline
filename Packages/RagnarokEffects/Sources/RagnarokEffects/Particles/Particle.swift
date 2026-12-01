@@ -54,10 +54,10 @@ final class Particle {
 
     /// Local quad vertices matching the client's unit quad `(-1, 1, 1)...(1, -1, 1)`.
     var localVertices: (SIMD3<Float>, SIMD3<Float>, SIMD3<Float>, SIMD3<Float>) = (
-        SIMD3<Float>(-1, 1, 1),
-        SIMD3<Float>(1, 1, 1),
-        SIMD3<Float>(-1, -1, 1),
-        SIMD3<Float>(1, -1, 1)
+        [-1, 1, 1],
+        [1, 1, 1],
+        [-1, -1, 1],
+        [1, -1, 1]
     )
 
     /// Column-vector affine transform applied to `localVertices`.
@@ -92,10 +92,10 @@ final class Particle {
         self.destinationBlend = EffectBlendFactor.one.rawValue
         self.transform = matrix_identity_float4x4
         self.localVertices = (
-            SIMD3<Float>(-1, 1, 1),
-            SIMD3<Float>(1, 1, 1),
-            SIMD3<Float>(-1, -1, 1),
-            SIMD3<Float>(1, -1, 1)
+            [-1, 1, 1],
+            [1, 1, 1],
+            [-1, -1, 1],
+            [1, -1, 1]
         )
     }
 
@@ -161,10 +161,10 @@ final class Particle {
             p1: pTR,
             p2: pBR,
             p3: pBL,
-            uv0: SIMD2<Float>(uvLeft, uvTop),
-            uv1: SIMD2<Float>(uvRight, uvTop),
-            uv2: SIMD2<Float>(uvRight, uvBottom),
-            uv3: SIMD2<Float>(uvLeft, uvBottom),
+            uv0: [uvLeft, uvTop],
+            uv1: [uvRight, uvTop],
+            uv2: [uvRight, uvBottom],
+            uv3: [uvLeft, uvBottom],
             color0: color,
             color1: color,
             color2: color,

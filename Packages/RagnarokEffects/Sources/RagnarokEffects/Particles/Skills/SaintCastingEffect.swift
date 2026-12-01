@@ -42,7 +42,7 @@ final class SaintCastingEffect: ParticleEffect {
     override func onProcess(context: EffectTickContext) {
         let rotX = EffectSpace.rotationX(radians: EffectSpace.clientPi * 0.5)
         for (index, ring) in rings.enumerated() {
-            ring.position = SIMD3<Float>(position.x, position.y - Float(index) * 2.0, position.z)
+            ring.position = [position.x, position.y - Float(index) * 2.0, position.z]
             ring.angleY = (ring.angleY + 4.0).truncatingRemainder(dividingBy: 360.0)
             let rotY = EffectSpace.rotationY(radians: ring.angleY / 180.0 * EffectSpace.clientPi)
             ring.transform = rotY * rotX * ParticleMath.makeScaleMatrix(ring.scale, ring.scale, 1.0)

@@ -23,7 +23,7 @@ final class PokJukEffect: ParticleEffect {
         let textures = ["effect\\pok1.tga", "effect\\pok2.tga", "effect\\pok3.tga"]
 
         for index in 0..<24 {
-            let particle = Particle(position: SIMD3<Float>(position.x, position.y - 18.0, position.z))
+            let particle = Particle(position: [position.x, position.y - 18.0, position.z])
             particle.setTexture(textures[index % textures.count])
             particle.scale = 2.0
             particle.alpha = 255

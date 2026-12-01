@@ -55,7 +55,7 @@ final class BindTrapEffect: ParticleEffect {
         let rotY = EffectSpace.rotationY(radians: yawRadians)
         let rotX = EffectSpace.rotationX(radians: EffectSpace.clientPi * 0.5)
         let scaleMatrix = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
-        let offsetMatrix = ParticleMath.makeTranslationMatrix(SIMD3<Float>(0, -0.5, 0))
+        let offsetMatrix = ParticleMath.makeTranslationMatrix([0, -0.5, 0])
         particle.transform = offsetMatrix * rotY * rotX * scaleMatrix
     }
 

@@ -29,11 +29,11 @@ final class FromTheAbyssEffect: ParticleEffect {
     }
 
     private let waves: [WaveConfig] = [
-        WaveConfig(scale: 0.8, offset: SIMD3<Float>(-4.8, -9.1, 0.0)),
-        WaveConfig(scale: 0.6, offset: SIMD3<Float>(-3.4, -12.8, 0.0)),
-        WaveConfig(scale: 0.5, offset: SIMD3<Float>(-0.7, -14.0, 0.0)),
-        WaveConfig(scale: 0.7, offset: SIMD3<Float>(2.7, -14.0, 0.0)),
-        WaveConfig(scale: 0.4, offset: SIMD3<Float>(4.3, -10.0, 0.0)),
+        WaveConfig(scale: 0.8, offset: [-4.8, -9.1, 0.0]),
+        WaveConfig(scale: 0.6, offset: [-3.4, -12.8, 0.0]),
+        WaveConfig(scale: 0.5, offset: [-0.7, -14.0, 0.0]),
+        WaveConfig(scale: 0.7, offset: [2.7, -14.0, 0.0]),
+        WaveConfig(scale: 0.4, offset: [4.3, -10.0, 0.0]),
     ]
 
     private(set) var level: Int = 0

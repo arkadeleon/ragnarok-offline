@@ -49,7 +49,7 @@ final class HealSpEffect: ParticleEffect {
 
     override func onProcess(context: EffectTickContext) {
         if let column {
-            column.position = SIMD3<Float>(position.x, position.y - 10.0, position.z)
+            column.position = [position.x, position.y - 10.0, position.z]
             column.alpha = UInt8(max(Int(column.alpha) - 2, 0))
             column.transform = ParticleMath.makeScaleMatrix(column.scale, 14.0, 1.0)
             column.elapsedFrames += 1

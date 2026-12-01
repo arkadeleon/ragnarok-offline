@@ -48,7 +48,7 @@ final class RainbowEffect: ParticleEffect {
     override func onProcess(context: EffectTickContext) {
         let fadeOut = frame > effectLifetime - 40
         for (index, band) in bands.enumerated() {
-            band.position = SIMD3<Float>(position.x, position.y - 12.0 - Float(index) * 1.2, position.z)
+            band.position = [position.x, position.y - 12.0 - Float(index) * 1.2, position.z]
             if fadeOut {
                 band.alpha = UInt8(max(Int(band.alpha) - 5, 0))
             }

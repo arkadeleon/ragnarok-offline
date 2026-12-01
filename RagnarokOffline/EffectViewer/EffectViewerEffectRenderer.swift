@@ -417,7 +417,7 @@ final class EffectViewerEffectRenderer: Renderer {
         let request = EffectSpawnRequest(
             effectID: effectID,
             worldPosition: .zero,
-            sourceWorldPosition: SIMD3<Float>(-5, 0, -5),
+            sourceWorldPosition: [-5, 0, -5],
             ownerObjectID: EffectViewerEffectWorldContext.targetObjectID,
             targetObjectID: EffectViewerEffectWorldContext.targetObjectID,
             sourceObjectID: EffectViewerEffectWorldContext.sourceObjectID

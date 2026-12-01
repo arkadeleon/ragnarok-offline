@@ -56,10 +56,10 @@ final class MapChainEffect: ParticleEffect {
             particle.sourceBlend = EffectBlendFactor.sourceAlpha.rawValue
             particle.destinationBlend = EffectBlendFactor.one.rawValue
             particle.localVertices = (
-                SIMD3<Float>(-1, 1, 1),
-                SIMD3<Float>(1, 1, 1),
-                SIMD3<Float>(-1, -1, 1),
-                SIMD3<Float>(1, -1, 1)
+                [-1, 1, 1],
+                [1, 1, 1],
+                [-1, -1, 1],
+                [1, -1, 1]
             )
             particle.elapsedFrames = 0
         }

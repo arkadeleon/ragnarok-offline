@@ -420,12 +420,12 @@ private struct MapEffectScriptLoader {
                   let a = args[6].intValue else {
                 return
             }
-            info.color = SIMD4<UInt8>(
+            info.color = [
                 UInt8(clamping: min(r, 255)),
                 UInt8(clamping: min(g, 255)),
                 UInt8(clamping: min(b, 255)),
                 UInt8(clamping: min(a, 255))
-            )
+            ]
         case MessageID.setEmitRate, MessageID.setSize, MessageID.setLifetime:
             guard args.count >= 5,
                   let minimum = args[3].numberValue,
@@ -480,7 +480,7 @@ private struct MapEffectScriptLoader {
                   let z = args[5].numberValue else {
                 return
             }
-            info.rotation = SIMD3<Float>(Float(x), Float(y), Float(z))
+            info.rotation = [Float(x), Float(y), Float(z)]
         case MessageID.setEternity where supportsExtendedFields:
             if args.count >= 4, let flag = args[3].intValue {
                 info.fixedAlpha = flag == 1
@@ -554,7 +554,7 @@ private struct MapEffectScriptLoader {
                   let z = args[5].numberValue else {
                 return
             }
-            info.offset = SIMD3<Float>(Float(x), Float(y), Float(z))
+            info.offset = [Float(x), Float(y), Float(z)]
         case MessageID.setSize:
             if args.count >= 4, let value = args[3].numberValue {
                 info.size = Int(Float(value))
@@ -651,7 +651,7 @@ private struct MapEffectScriptLoader {
                   let z = args[5].numberValue else {
                 return
             }
-            info.position = SIMD3<Float>(Float(x), Float(y), Float(z))
+            info.position = [Float(x), Float(y), Float(z)]
         case MessageID.setNumber:
             if args.count >= 4, let count = args[3].intValue {
                 info.ringCount = UInt16(clamping: count)
@@ -664,12 +664,12 @@ private struct MapEffectScriptLoader {
                   let b = args[6].intValue else {
                 return
             }
-            info.color = SIMD4<UInt8>(
+            info.color = [
                 UInt8(clamping: r),
                 UInt8(clamping: g),
                 UInt8(clamping: b),
                 UInt8(clamping: a)
-            )
+            ]
         case MessageID.setSize:
             if args.count >= 4, let value = args[3].numberValue {
                 info.particleScale = Float(value)
@@ -696,7 +696,7 @@ private struct MapEffectScriptLoader {
                   let z = args[4].numberValue else {
                 return
             }
-            info.rotation = SIMD3<Float>(Float(x), 0, Float(z))
+            info.rotation = [Float(x), 0, Float(z)]
         case MessageID.setSrcMode:
             if args.count >= 4, let value = args[3].intValue {
                 info.sourceBlend = Int32(value)

@@ -15,8 +15,8 @@ final class AnimatedEmitterEffect: EmitterEffect {
     required init(id: UUID = UUID(), request: EffectSpawnRequest) {
         super.init(id: id, request: request)
         acceleration = .zero
-        velocityMin = SIMD3<Float>(-3, -1, -3)
-        velocityMax = SIMD3<Float>(3, 1, 3)
+        velocityMin = [-3, -1, -3]
+        velocityMax = [3, 1, 3]
         spread = .zero
         scaleMin = 10.0
         scaleMax = 20.0

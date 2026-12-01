@@ -66,7 +66,7 @@ final class GaleStormEffect: ParticleEffect {
         let span = cellCount * 5
         let offsetX = Float(Int.random(in: 0...span)) - Float(span) * 0.5
         let offsetZ = Float(Int.random(in: 0...span)) - Float(span) * 0.5
-        return SIMD3<Float>(position.x + offsetX, position.y, position.z + offsetZ)
+        return [position.x + offsetX, position.y, position.z + offsetZ]
     }
 
     private func spawnStorm() {

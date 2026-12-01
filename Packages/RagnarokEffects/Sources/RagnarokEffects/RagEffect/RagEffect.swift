@@ -61,7 +61,7 @@ final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
     private var hasSyncedInitialTargetFacing: Bool = false
     private var loadedSTRAsset: STREffectAsset?
     private var currentSTRFrame: STREffectAsset.Frame?
-    private var currentSTROffset: SIMD2<Float> = SIMD2<Float>(0, -80)
+    private var currentSTROffset: SIMD2<Float> = [0, -80]
     private var currentSTRWorldPosition: SIMD3<Float>?
 
     init(
@@ -138,7 +138,7 @@ final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
 
     @discardableResult
     func processEZ2STR(
-        offset: SIMD3<Float> = SIMD3<Float>(0, -80, 0),
+        offset: SIMD3<Float> = [0, -80, 0],
         atEffectPosition effectPosition: SIMD3<Float>? = nil,
         restartsOnEnd: Bool = false,
         context: EffectTickContext
@@ -188,7 +188,7 @@ final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
         }
 
         let result = stepEZ2STR(
-            offset: SIMD3<Float>(0, definition.yOffset, 0),
+            offset: [0, definition.yOffset, 0],
             restartsOnEnd: definition.restartsOnEnd,
             context: context
         )
@@ -245,7 +245,7 @@ final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
 
         if stillPlaying {
             currentSTRFrame = playbackState.makeFrame(for: asset.str)
-            currentSTROffset = SIMD2<Float>(offset.x, offset.y)
+            currentSTROffset = [offset.x, offset.y]
             currentSTRWorldPosition = EffectSpace.toWorldPosition(effectPosition ?? position)
             defZ = (offset.x == 0 && offset.y == -80 && offset.z == 0) ? 0 : 1
             return .playing
@@ -257,12 +257,12 @@ final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
 
     @discardableResult
     func processEZ2STRRaised(context: EffectTickContext) -> Bool {
-        processEZ2STR(offset: SIMD3<Float>(0, -80, 0), context: context)
+        processEZ2STR(offset: [0, -80, 0], context: context)
     }
 
     @discardableResult
     func processEZ2STRAtTarget(context: EffectTickContext) -> Bool {
-        processEZ2STR(offset: SIMD3<Float>(0, -80, 0), atEffectPosition: deltaPos, context: context)
+        processEZ2STR(offset: [0, -80, 0], atEffectPosition: deltaPos, context: context)
     }
 
     func tick(context: EffectTickContext) {

@@ -57,7 +57,7 @@ final class GravityControlEffect: ParticleEffect {
 
         if let targetID = ownerObjectID ?? targetObjectID {
             context.world.applyTargetModifier(
-                .spriteOffset(SIMD2<Float>(0, -heightOffset), durationTicks: 2),
+                .spriteOffset([0, -heightOffset], durationTicks: 2),
                 to: targetID
             )
         }

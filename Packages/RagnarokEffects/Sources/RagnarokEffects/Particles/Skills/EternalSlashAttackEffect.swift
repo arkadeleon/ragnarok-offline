@@ -16,12 +16,12 @@ final class EternalSlashAttackEffect: ParticleEffect {
     override func open(context: EffectTickContext) {
         let bottom = STRParticle(position: position)
         bottom.load("eternal_slash\\eternal_slash_bottom\\eternal_slash_bottom.str")
-        bottom.offset = SIMD3<Float>(0.0, -13.0, 0.0)
+        bottom.offset = [0.0, -13.0, 0.0]
         bottom.renderMode = .screen
 
         let main = STRParticle(position: position)
         main.load("eternal_slash\\eternal_slash\\eternal_slash.str")
-        main.offset = SIMD3<Float>(0.0, -13.0, 0.0)
+        main.offset = [0.0, -13.0, 0.0]
         main.renderMode = .screen
 
         emitters = [bottom, main]

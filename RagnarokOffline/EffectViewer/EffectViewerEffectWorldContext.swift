@@ -16,7 +16,7 @@ final class EffectViewerEffectWorldContext: EffectWorldContext {
     static let targetObjectID: EffectTargetID = 1
     static let sourceObjectID: EffectTargetID = 2
 
-    var cameraWorldPosition: SIMD3<Float> = SIMD3<Float>(0, 10, 20)
+    var cameraWorldPosition: SIMD3<Float> = [0, 10, 20]
     var cameraYawDegrees: Float = 0
     var cameraPitchDegrees: Float = 20
 
@@ -30,7 +30,7 @@ final class EffectViewerEffectWorldContext: EffectWorldContext {
         ),
         sourceObjectID: EffectTargetState(
             objectID: sourceObjectID,
-            worldPosition: SIMD3<Float>(-5, 0, -5),
+            worldPosition: [-5, 0, -5],
             headHeight: 2.0
         ),
     ]

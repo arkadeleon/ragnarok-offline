@@ -151,7 +151,7 @@ extension RagEffect {
             }
             if stateCnt >= 0 && stateCnt <= 10, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(205.0 / 255.0, 205.0 / 255.0, 0.0, 1.0), durationTicks: 2),
+                    .tint(color: [205.0 / 255.0, 205.0 / 255.0, 0.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -161,7 +161,7 @@ extension RagEffect {
                 configureSTR(path: K2L("이그니션브레이크.str"))
             }
             texturedSkillAura(type: Int(7), context: context)
-            _ = processEZ2STR(offset: SIMD3<Float>(0, -80.0, 0), context: context)
+            _ = processEZ2STR(offset: [0, -80.0, 0], context: context)
         case .ef_chimto2:
             if stateCnt == 0 {
                 context.world.playSound(
@@ -208,7 +208,7 @@ extension RagEffect {
             }
             if stateCnt >= 0 && stateCnt <= 10, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(155.0 / 255.0, 155.0 / 255.0, 1.0, 1.0), durationTicks: 2),
+                    .tint(color: [155.0 / 255.0, 155.0 / 255.0, 1.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -236,7 +236,7 @@ extension RagEffect {
         case .ef_concentration2:
             if stateCnt >= 10 && stateCnt <= 40, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(155.0 / 255.0, 155.0 / 255.0, 1.0, 1.0), durationTicks: 2),
+                    .tint(color: [155.0 / 255.0, 155.0 / 255.0, 1.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -527,7 +527,7 @@ extension RagEffect {
             primitive.state.slots[index].height[0] = primitive.state.slots[index].maxHeight
             primitive.state.slots[index].rotStart = Int16(index * 25)
             primitive.state.slots[index].vecTNow = position
-            deltaPos = SIMD3<Float>(position.x, position.y - 40.0, position.z)
+            deltaPos = [position.x, position.y - 40.0, position.z]
             primitive.state.slots[index].vecTPre = deltaPos
             primitive.state.slots[index].flag1[0] = flag
         }
@@ -562,27 +562,27 @@ extension RagEffect {
             if kind == 1 {
                 primitive.state.slots[i].vecBPre = .zero
             } else {
-                primitive.state.slots[i].vecBPre = SIMD3<Float>(
+                primitive.state.slots[i].vecBPre = [
                     Float(Int.random(in: 0..<41) - 20),
                     0,
                     Float(Int.random(in: 0..<41) - 20)
-                )
+                ]
             }
-            primitive.state.slots[i].vecBNow = SIMD3<Float>(
+            primitive.state.slots[i].vecBNow = [
                 Float(Int.random(in: 0..<41) - 20),
                 0,
                 Float(Int.random(in: 0..<41) - 20)
-            )
-            primitive.state.slots[i].vecTPre = SIMD3<Float>(
+            ]
+            primitive.state.slots[i].vecTPre = [
                 Float(Int.random(in: 0..<41) - 20),
                 0,
                 Float(Int.random(in: 0..<41) - 20)
-            )
-            primitive.state.slots[i].vecTNow = SIMD3<Float>(
+            ]
+            primitive.state.slots[i].vecTNow = [
                 Float(Int.random(in: 0..<41) - 20),
                 0,
                 Float(Int.random(in: 0..<41) - 20)
-            )
+            ]
             for h in 0..<16 {
                 primitive.state.slots[i].height[h] = Float(Int.random(in: 0..<360))
             }
@@ -656,11 +656,11 @@ extension RagEffect {
             }
 
             let angle = Int.random(in: 0..<360)
-            primitive.state.slots[index].vecBNow = SIMD3<Float>(
+            primitive.state.slots[index].vecBNow = [
                 radius * EffectSpace.cosine(degrees: angle),
                 0,
                 radius * EffectSpace.sine(degrees: angle)
-            )
+            ]
             primitive.state.slots[index].distance = Float(Int.random(in: 0..<11)) * 0.015 + 0.15
             primitive.state.slots[index].alphaT = 0
             primitive.state.slots[index].riseAngle = 90
@@ -733,11 +733,11 @@ extension RagEffect {
             primitive.state.slots[index].alphaB = 0
             let radius = Float(Int.random(in: 0..<41))
             let angle = Int.random(in: 0..<360)
-            primitive.state.slots[index].vecBNow = SIMD3<Float>(
+            primitive.state.slots[index].vecBNow = [
                 position.x + radius * EffectSpace.cosine(degrees: angle),
                 position.y - 6.0 - Float(Int.random(in: 0..<31)),
                 position.z + radius * EffectSpace.sine(degrees: angle)
-            )
+            ]
             primitive.state.slots[index].rotStart = 0
             primitive.state.slots[index].height[1] = 0
             primitive.state.slots[index].height[2] = Float(Int.random(in: 0..<20)) * 0.01 + 0.1
@@ -773,7 +773,7 @@ extension RagEffect {
             primitive.state.pattern |= 1
             let angle = Int.random(in: 0..<360)
             let cosine = EffectSpace.cosine(degrees: angle)
-            primitive.state.deltaPos2 = SIMD3<Float>(0, 30.0, -Float(offset) * cosine)
+            primitive.state.deltaPos2 = [0, 30.0, -Float(offset) * cosine]
             primitive.state.size = Float(Int.random(in: 0..<40) / 100) + 2.5
             primitive.state.heightSize = Float(Int.random(in: 0..<100) + 300) / 10.0
             primitive.state.longitude = Float(Int.random(in: 0..<360))
@@ -804,7 +804,7 @@ extension RagEffect {
                 delay: 0
             )
         }
-        return processEZ2STR(offset: SIMD3<Float>(0, -80.0, 0), context: context)
+        return processEZ2STR(offset: [0, -80.0, 0], context: context)
     }
 
     // MARK: - EF_FIREBALL2 (751)
@@ -827,7 +827,7 @@ extension RagEffect {
             let primitive = launchPrimitive(.pp_3dparticle)
             primitive.state.duration = 20
             primitive.state.pattern |= 0x120
-            primitive.state.deltaPos2 = SIMD3<Float>(0, -15.0, 0)
+            primitive.state.deltaPos2 = [0, -15.0, 0]
 
             var face = Self.effectHeading(fromX: position.x, fromZ: position.z, toX: deltaPos.x, toZ: deltaPos.z)
             if turn != 0 {
@@ -982,7 +982,7 @@ extension RagEffect {
 
         if stateCnt <= 150, let targetID = targetObjectID ?? ownerObjectID {
             context.world.applyTargetModifier(
-                .tint(color: SIMD4<Float>(250.0 / 255.0, 250.0 / 255.0, 200.0 / 255.0, 1.0), durationTicks: 2),
+                .tint(color: [250.0 / 255.0, 250.0 / 255.0, 200.0 / 255.0, 1.0], durationTicks: 2),
                 to: targetID
             )
         }
@@ -998,7 +998,7 @@ extension RagEffect {
             let streak = launchPrimitive(.pp_3dcrosstexture)
             streak.state.duration = 40
             let yaw = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int.random(in: 0..<360)))
-            streak.state.deltaPos2 = EffectSpace.transformVector(SIMD3<Float>(0, 0, Float(Int.random(in: 0..<7) + 2)), by: yaw)
+            streak.state.deltaPos2 = EffectSpace.transformVector([0, 0, Float(Int.random(in: 0..<7) + 2)], by: yaw)
             streak.state.transform = EffectSpace.rotationX(radians: EffectSpace.radian(degrees: 90))
             streak.state.speed = Float(Int.random(in: 0..<50) + 20) / 60.0
             streak.state.widthSize = Float(Int.random(in: 0..<60) + 30) / 10.0
@@ -1014,7 +1014,7 @@ extension RagEffect {
             streak.state.slots[0].life = 0
         }
 
-        _ = processEZ2STR(offset: SIMD3<Float>(0, -80.0, 0), context: context)
+        _ = processEZ2STR(offset: [0, -80.0, 0], context: context)
         return stateCnt <= 150
     }
 
@@ -1119,7 +1119,7 @@ extension RagEffect {
             primitive.state.slots[index].distance = 0
             primitive.state.slots[index].height[0] = 0
             primitive.state.slots[index].vecTNow.x = Float(Int.random(in: 0..<11)) * 0.01
-            primitive.state.slots[index].vecBNow = SIMD3<Float>(position.x, position.y - 5.0, position.z)
+            primitive.state.slots[index].vecBNow = [position.x, position.y - 5.0, position.z]
             primitive.state.slots[index].vecTNow.y = 20.0
             for step in 1...20 {
                 primitive.state.slots[index].height[step] = 0
@@ -1170,7 +1170,7 @@ extension RagEffect {
             rise -= 360
         }
         primitive.state.slots[0].riseAngle = rise
-        primitive.state.slots[0].vecBNow = SIMD3<Float>(deltaPos.x, primitive.state.slots[0].vecBPre.y, deltaPos.z)
+        primitive.state.slots[0].vecBNow = [deltaPos.x, primitive.state.slots[0].vecBPre.y, deltaPos.z]
         primitive.state.slots[0].rotStart = Int16(Int.random(in: 0..<360))
         primitive.state.slots[0].flag1[0] = 0
         primitive.state.slots[0].flag1[4] = kind
@@ -1218,7 +1218,7 @@ extension RagEffect {
                 rise -= 360
             }
             primitive.state.slots[index].riseAngle = rise
-            primitive.state.slots[index].vecBNow = SIMD3<Float>(deltaPos.x, primitive.state.slots[index].vecBPre.y, deltaPos.z)
+            primitive.state.slots[index].vecBNow = [deltaPos.x, primitive.state.slots[index].vecBPre.y, deltaPos.z]
             primitive.state.slots[index].rotStart = Int16(Int.random(in: 0..<360))
             primitive.state.slots[index].flag1[0] = 3
             primitive.state.slots[index].flag1[4] = flag
@@ -1260,7 +1260,7 @@ extension RagEffect {
             primitive.state.slots[index].distance = 20.0
             primitive.state.slots[index].height[0] = 0
             primitive.state.slots[index].vecTNow.x = Float(Int.random(in: 0..<11)) * 0.01
-            primitive.state.slots[index].vecBNow = SIMD3<Float>(position.x, position.y - 10.0, position.z)
+            primitive.state.slots[index].vecBNow = [position.x, position.y - 10.0, position.z]
             primitive.state.slots[index].vecTNow.y = 20.0
             for step in 1...20 {
                 primitive.state.slots[index].height[step] = 0

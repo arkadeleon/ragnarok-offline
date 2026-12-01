@@ -26,8 +26,8 @@ enum GameAudio {
 
         func distance(toListenerAtPosition listenerPosition: SIMD3<Float>) -> Float {
             simd_distance(
-                SIMD2(position.x, position.z),
-                SIMD2(listenerPosition.x, listenerPosition.z)
+                SIMD2<Float>(position.x, position.z),
+                SIMD2<Float>(listenerPosition.x, listenerPosition.z)
             )
         }
 

@@ -1183,10 +1183,10 @@ final class EffectPrimitive {
             p1: p1,
             p2: p2,
             p3: p3,
-            uv0: SIMD2<Float>(u1Coord, v2Coord),
-            uv1: SIMD2<Float>(u2Coord, v2Coord),
-            uv2: SIMD2<Float>(u2Coord, v1Coord),
-            uv3: SIMD2<Float>(u1Coord, v1Coord),
+            uv0: [u1Coord, v2Coord],
+            uv1: [u2Coord, v2Coord],
+            uv2: [u2Coord, v1Coord],
+            uv3: [u1Coord, v1Coord],
             color0: color,
             color1: color,
             color2: color,
@@ -1261,10 +1261,10 @@ final class EffectPrimitive {
             p1: p1,
             p2: p2,
             p3: p3,
-            uv0: SIMD2<Float>(left, palette.textureV),
-            uv1: SIMD2<Float>(right, palette.textureV),
-            uv2: SIMD2<Float>(right, 0),
-            uv3: SIMD2<Float>(left, 0),
+            uv0: [left, palette.textureV],
+            uv1: [right, palette.textureV],
+            uv2: [right, 0],
+            uv3: [left, 0],
             color0: color,
             color1: color,
             color2: color,
@@ -1324,10 +1324,10 @@ final class EffectPrimitive {
             p1: p1,
             p2: p2,
             p3: p3,
-            uv0: SIMD2<Float>(1, top),
-            uv1: SIMD2<Float>(1, bottom),
-            uv2: SIMD2<Float>(0, bottom),
-            uv3: SIMD2<Float>(0, top),
+            uv0: [1, top],
+            uv1: [1, bottom],
+            uv2: [0, bottom],
+            uv3: [0, top],
             color0: color,
             color1: color,
             color2: color,
@@ -1366,12 +1366,12 @@ final class EffectPrimitive {
     @inlinable
     static func normalizedRGBA(alpha: Int16, red: UInt8, green: UInt8, blue: UInt8) -> SIMD4<Float> {
         let clampedAlpha = max(0, min(255, Int(alpha)))
-        return SIMD4<Float>(
+        return [
             Float(red) / 255.0,
             Float(green) / 255.0,
             Float(blue) / 255.0,
             Float(clampedAlpha) / 255.0
-        )
+        ]
     }
 
     private struct SizePalette {

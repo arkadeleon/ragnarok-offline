@@ -30,13 +30,13 @@ extension RagEffect {
 
         if tintRGB.x == -1 {
             let gb: Float = Int.random(in: 0..<14) == 0 ? 250 : 200
-            let color = Self.normalizedRGB(SIMD3<Float>(250, gb, gb))
+            let color = Self.normalizedRGB([250, gb, gb])
             context.world.applyTargetModifier(.tint(color: color, durationTicks: 2), to: targetID)
             return
         }
 
         if tintRGB.x == -2 {
-            let color = Self.normalizedRGB(SIMD3<Float>(250, 250, 200))
+            let color = Self.normalizedRGB([250, 250, 200])
             context.world.applyTargetModifier(.tint(color: color, durationTicks: 2), to: targetID)
             return
         }
@@ -127,7 +127,7 @@ extension RagEffect {
             return
         }
 
-        let normalized = Self.normalizedRGB(SIMD3<Float>(155, 155, 255))
+        let normalized = Self.normalizedRGB([155, 155, 255])
         context.world.applyTargetModifier(.tint(color: normalized, durationTicks: 2), to: targetID)
 
         if stateCnt == 9998 {
@@ -148,7 +148,7 @@ extension RagEffect {
             return
         }
 
-        let normalized = Self.normalizedRGB(SIMD3<Float>(225, 225, 255))
+        let normalized = Self.normalizedRGB([225, 225, 255])
         context.world.applyTargetModifier(.tint(color: normalized, durationTicks: 2), to: targetID)
 
         if stateCnt == 9998 {
@@ -193,7 +193,7 @@ extension RagEffect {
             return
         }
         context.world.applyTargetModifier(.cloaking(alpha: 50.0 / 255.0), to: targetID)
-        context.world.applyTargetModifier(.tint(color: SIMD4<Float>(0, 0, 0, 1), durationTicks: 2), to: targetID)
+        context.world.applyTargetModifier(.tint(color: [0, 0, 0, 1], durationTicks: 2), to: targetID)
     }
 
     /// Mirrors `CRagEffect::ColoredFlash()`.
@@ -257,7 +257,7 @@ extension RagEffect {
         let angleIndex = Int(angle)
         let offsetX = EffectSpace.sine(degrees: angleIndex) * radius
         let offsetY = radius * (1.0 - EffectSpace.cosine(degrees: angleIndex))
-        return (angle, SIMD2<Float>(offsetX, offsetY))
+        return (angle, [offsetX, offsetY])
     }
 
     static func tintedOverlayAlpha(phase: Int) -> Float? {

@@ -37,7 +37,7 @@ final class CurseOfCubeEffect: ParticleEffect {
 
     override func onProcess(context: EffectTickContext) {
         let viewOffset = ParticleMath.viewOffsetToEffectOffset(
-            SIMD3<Float>(0.0, -10.0, 0.0),
+            [0.0, -10.0, 0.0],
             cameraYawDegrees: context.world.cameraYawDegrees,
             cameraPitchDegrees: context.world.cameraPitchDegrees
         )

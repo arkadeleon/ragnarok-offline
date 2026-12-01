@@ -74,13 +74,13 @@ extension Entity {
                 var descriptor = MeshDescriptor(name: nodeMesh.textureName)
                 descriptor.positions = MeshBuffer(nodeMesh.vertices.map({ vertex in
                     let position = meshPositionTransform * SIMD4<Float>(vertex.position, 1)
-                    return SIMD3<Float>(position.x, position.y, position.z)
+                    return [position.x, position.y, position.z]
                 }))
                 descriptor.normals = MeshBuffer(nodeMesh.vertices.map({ vertex in
                     meshNormalTransform * vertex.normal
                 }))
                 descriptor.textureCoordinates = MeshBuffer(nodeMesh.vertices.map({
-                    SIMD2(x: $0.textureCoordinate.x, y: 1 - $0.textureCoordinate.y)
+                    [$0.textureCoordinate.x, 1 - $0.textureCoordinate.y]
                 }))
 
                 let indices = (0..<descriptor.positions.count).map(UInt32.init)

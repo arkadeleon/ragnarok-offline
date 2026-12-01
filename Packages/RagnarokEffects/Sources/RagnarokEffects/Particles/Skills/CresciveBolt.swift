@@ -53,7 +53,7 @@ final class CresciveBolt: ParticleEffect {
         guard let particle else {
             return
         }
-        particle.position = SIMD3<Float>(position.x, position.y - 3.0, position.z)
+        particle.position = [position.x, position.y - 3.0, position.z]
         particle.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
     }
 

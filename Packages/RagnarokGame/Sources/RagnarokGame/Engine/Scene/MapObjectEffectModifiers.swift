@@ -66,7 +66,7 @@ struct MapObjectEffectModifiers: Sendable {
     var effectiveTintColor: SIMD3<Float> {
         var color = SIMD3<Float>(repeating: 1)
         if let tint {
-            color *= SIMD3<Float>(tint.value.x, tint.value.y, tint.value.z)
+            color *= [tint.value.x, tint.value.y, tint.value.z]
         }
         if let flash {
             let ratio = Float(flash.remainingTime / max(flash.totalTime, 1e-6))

@@ -62,11 +62,11 @@ final class SpriteMableEffect: ParticleEffect {
             let yaw = marbles[index].yaw
             let bob = marbles[index].bob
             let particle = marbles[index].particle
-            particle.position = SIMD3<Float>(
+            particle.position = [
                 position.x + sinf(yaw) * 6.0,
                 position.y + sinf(bob) * 3.0 - 6.0,
                 position.z + cosf(yaw) * 6.0
-            )
+            ]
 
             var angle = Int(Float(Int(yaw / EffectSpace.clientPi * 180.0) % 360) - cameraYaw)
             if angle < 0 {

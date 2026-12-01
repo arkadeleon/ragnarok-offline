@@ -151,7 +151,7 @@ extension RagEffect {
             if let targetID = targetObjectID ?? ownerObjectID,
                let alpha = Self.tintedOverlayAlpha(phase: 20) {
                 context.world.applyTargetModifier(
-                    .flash(color: SIMD4<Float>(5.0 / 255.0, 5.0 / 255.0, 1.0, alpha), durationTicks: 2),
+                    .flash(color: [5.0 / 255.0, 5.0 / 255.0, 1.0, alpha], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -160,7 +160,7 @@ extension RagEffect {
                 context.world.applyTargetModifier(
                     .afterimage(
                         style: .hallucination,
-                        tint: SIMD4<Float>(192.0 / 255.0, 192.0 / 255.0, 192.0 / 255.0, 1.0),
+                        tint: [192.0 / 255.0, 192.0 / 255.0, 192.0 / 255.0, 1.0],
                         durationTicks: 30
                     ),
                     to: targetID
@@ -177,7 +177,7 @@ extension RagEffect {
         case .ef_yellobody, .ef_unk_2278:
             if let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(251.0 / 255.0, 200.0 / 255.0, 4.0 / 255.0, 1.0), durationTicks: 2),
+                    .tint(color: [251.0 / 255.0, 200.0 / 255.0, 4.0 / 255.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -222,7 +222,7 @@ extension RagEffect {
         case .ef_whitebody:
             if let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .flash(color: SIMD4<Float>(1.0, 1.0, 1.0, 1.0), durationTicks: 2),
+                    .flash(color: [1.0, 1.0, 1.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -238,7 +238,7 @@ extension RagEffect {
                 let level = stateCnt - 10
                 let rise = Float(level * 20)
                 let alpha = Float(max(0, 255 - level * 20)) / 255.0
-                context.world.applyTargetModifier(.spriteOffset(SIMD2<Float>(0, rise), durationTicks: 2), to: targetID)
+                context.world.applyTargetModifier(.spriteOffset([0, rise], durationTicks: 2), to: targetID)
                 context.world.applyTargetModifier(.alpha(alpha, durationTicks: 2), to: targetID)
             }
         case .ef_escape:
@@ -267,7 +267,7 @@ extension RagEffect {
             }
             if stateCnt >= 0 && stateCnt <= 10, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(0.0, 1.0, 0.0, 1.0), durationTicks: 2),
+                    .tint(color: [0.0, 1.0, 0.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -294,7 +294,7 @@ extension RagEffect {
             }
             if let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(1.0, 1.0, 1.0, 1.0), durationTicks: 2),
+                    .tint(color: [1.0, 1.0, 1.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -315,7 +315,7 @@ extension RagEffect {
         case .ef_rl_r_trip:
             if let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(220.0 / 255.0, 150.0 / 255.0, 0.0, 1.0), durationTicks: 2),
+                    .tint(color: [220.0 / 255.0, 150.0 / 255.0, 0.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -374,7 +374,7 @@ extension RagEffect {
             if stateCnt >= 50 && stateCnt <= 80, let targetID = targetObjectID ?? ownerObjectID {
                 let value = Float((125 - stateCnt) * 2) / 255.0
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(value, value, 250.0 / 255.0, 1.0), durationTicks: 2),
+                    .tint(color: [value, value, 250.0 / 255.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -383,7 +383,7 @@ extension RagEffect {
             if stateCnt >= 50 && stateCnt <= 80, let targetID = targetObjectID ?? ownerObjectID {
                 let value = Float((125 - stateCnt) * 2) / 255.0
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(value, value, 250.0 / 255.0, 1.0), durationTicks: 2),
+                    .tint(color: [value, value, 250.0 / 255.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -444,7 +444,7 @@ extension RagEffect {
                 let phase = stateCnt <= 200 ? Int(Float(stateCnt) * 0.125) : 25
                 if let alpha = Self.tintedOverlayAlpha(phase: phase) {
                     context.world.applyTargetModifier(
-                        .flash(color: SIMD4<Float>(1.0, 5.0 / 255.0, 5.0 / 255.0, alpha), durationTicks: 2),
+                        .flash(color: [1.0, 5.0 / 255.0, 5.0 / 255.0, alpha], durationTicks: 2),
                         to: targetID
                     )
                 }
@@ -475,7 +475,7 @@ extension RagEffect {
                 let phase = stateCnt <= 150 ? stateCnt / 8 : 15
                 if let alpha = Self.tintedOverlayAlpha(phase: phase) {
                     context.world.applyTargetModifier(
-                        .flash(color: SIMD4<Float>(5.0 / 255.0, 5.0 / 255.0, 1.0, alpha), durationTicks: 2),
+                        .flash(color: [5.0 / 255.0, 5.0 / 255.0, 1.0, alpha], durationTicks: 2),
                         to: targetID
                     )
                 }
@@ -489,7 +489,7 @@ extension RagEffect {
                     let distance = Float(max(Int.random(in: 0..<17), 5))
                     let radians = Float(index) * 5.0 * 20.0 / 180.0 * .pi
                     let rotated = EffectSpace.transformVector(
-                        SIMD3<Float>(distance, 0, 0),
+                        [distance, 0, 0],
                         by: EffectSpace.rotationY(radians: radians)
                     )
                     context.spawnChildEffect(
@@ -540,7 +540,7 @@ extension RagEffect {
         case .ef_new_magnum_break:
             if stateCnt <= 30, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(0.0, 0.0, 1.0, 1.0), durationTicks: 2),
+                    .tint(color: [0.0, 0.0, 1.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -841,7 +841,7 @@ extension RagEffect {
             if let targetID = targetObjectID ?? ownerObjectID {
                 let gray: Float = 105.0 / 255.0
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(gray, gray, gray, 1.0), durationTicks: 2),
+                    .tint(color: [gray, gray, gray, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -928,7 +928,7 @@ extension RagEffect {
             texturedCrossKind(texturePath: "effect\\ring_black.tga", level: 4, context: context)
             if stateCnt <= 30, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(1.0, 0.0, 0.0, 1.0), durationTicks: 2),
+                    .tint(color: [1.0, 0.0, 0.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -1384,7 +1384,7 @@ extension RagEffect {
         streak.state.widthSize = Float(Int.random(in: 0..<60) + 30) / 10.0
         streak.state.heightSize = 0.18
         let yaw = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int.random(in: 0..<360)))
-        streak.state.deltaPos2 = EffectSpace.transformVector(SIMD3<Float>(0, 0, Float(Int.random(in: 0..<7) + 2)), by: yaw)
+        streak.state.deltaPos2 = EffectSpace.transformVector([0, 0, Float(Int.random(in: 0..<7) + 2)], by: yaw)
 
         if increase {
             streak.state.transform = EffectSpace.rotationX(radians: EffectSpace.radian(degrees: 90))

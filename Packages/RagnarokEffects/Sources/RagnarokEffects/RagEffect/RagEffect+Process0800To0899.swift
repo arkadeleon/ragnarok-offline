@@ -209,7 +209,7 @@ extension RagEffect {
                     )
                 } else if stateCnt >= 61 {
                     context.world.applyTargetModifier(
-                        .tint(color: SIMD4<Float>(1.0, 128.0 / 255.0, 1.0, 1.0), durationTicks: 2),
+                        .tint(color: [1.0, 128.0 / 255.0, 1.0, 1.0], durationTicks: 2),
                         to: targetID
                     )
                 }
@@ -220,37 +220,37 @@ extension RagEffect {
                 configureSTR(path: "enervation.str")
             }
             tintedRisingSparkles(kind: 0, context: context)
-            _ = processEZ2STR(offset: SIMD3<Float>(0, -80.0, 0), context: context)
+            _ = processEZ2STR(offset: [0, -80.0, 0], context: context)
         case .ef_enervation2:
             if stateCnt == 0 {
                 configureSTR(path: "groomy.str")
             }
             tintedRisingSparkles(kind: 1, context: context)
-            _ = processEZ2STR(offset: SIMD3<Float>(0, -80.0, 0), context: context)
+            _ = processEZ2STR(offset: [0, -80.0, 0], context: context)
         case .ef_enervation3:
             if stateCnt == 0 {
                 configureSTR(path: "ignorance.str")
             }
             tintedRisingSparkles(kind: 2, context: context)
-            _ = processEZ2STR(offset: SIMD3<Float>(0, -80.0, 0), context: context)
+            _ = processEZ2STR(offset: [0, -80.0, 0], context: context)
         case .ef_enervation4:
             if stateCnt == 0 {
                 configureSTR(path: "laziness.str")
             }
             tintedRisingSparkles(kind: 3, context: context)
-            _ = processEZ2STR(offset: SIMD3<Float>(0, -80.0, 0), context: context)
+            _ = processEZ2STR(offset: [0, -80.0, 0], context: context)
         case .ef_enervation5:
             if stateCnt == 0 {
                 configureSTR(path: "unlucky.str")
             }
             tintedRisingSparkles(kind: 4, context: context)
-            _ = processEZ2STR(offset: SIMD3<Float>(0, -80.0, 0), context: context)
+            _ = processEZ2STR(offset: [0, -80.0, 0], context: context)
         case .ef_enervation6:
             if stateCnt == 0 {
                 configureSTR(path: "weakness.str")
             }
             tintedRisingSparkles(kind: 5, context: context)
-            _ = processEZ2STR(offset: SIMD3<Float>(0, -80.0, 0), context: context)
+            _ = processEZ2STR(offset: [0, -80.0, 0], context: context)
         case .ef_linelink4:
             trackCloud(kind: 2, context: context)
         case .ef_rg_coin5:
@@ -354,7 +354,7 @@ extension RagEffect {
             }
             if stateCnt >= 20 && stateCnt <= 100, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(1.0, 1.0, 150.0 / 255.0, 1.0), durationTicks: 2),
+                    .tint(color: [1.0, 1.0, 150.0 / 255.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -522,7 +522,7 @@ extension RagEffect {
             texturedCrossKind(texturePath: "effect\\ring_blue.tga", level: 3, context: context)
             if stateCnt <= 30, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(0.0, 0.0, 1.0, 1.0), durationTicks: 2),
+                    .tint(color: [0.0, 0.0, 1.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -668,7 +668,7 @@ extension RagEffect {
 
         primitive.state.slots[0].height[8] = 0
         primitive.state.slots[0].alphaB = 200
-        primitive.state.slots[0].vecBNow = SIMD3<Float>(deltaPos.x, deltaPos.y - 35.0, deltaPos.z)
+        primitive.state.slots[0].vecBNow = [deltaPos.x, deltaPos.y - 35.0, deltaPos.z]
         primitive.state.slots[0].rotStart = Int16(Int.random(in: 0..<360))
         primitive.state.slots[0].flag1[0] = 0
         primitive.state.slots[0].flag1[4] = kind
@@ -724,11 +724,11 @@ extension RagEffect {
             }
 
             let angle = Int.random(in: 0..<360)
-            primitive.state.slots[index].vecBNow = SIMD3<Float>(
+            primitive.state.slots[index].vecBNow = [
                 radius * EffectSpace.cosine(degrees: angle),
                 0,
                 radius * EffectSpace.sine(degrees: angle)
-            )
+            ]
             primitive.state.slots[index].distance = Float(Int.random(in: 0..<11)) * 0.015 + 0.15
             primitive.state.slots[index].alphaT = 0
             primitive.state.slots[index].riseAngle = 90
@@ -805,7 +805,7 @@ extension RagEffect {
         let primitive = launchPrimitive(.pp_3dparticle)
         primitive.state.duration = 20
         primitive.state.pattern |= 0x100
-        primitive.state.deltaPos2 = SIMD3<Float>(0, -15.0, 0)
+        primitive.state.deltaPos2 = [0, -15.0, 0]
 
         var face = Self.effectHeading(fromX: position.x, fromZ: position.z, toX: deltaPos.x, toZ: deltaPos.z)
         primitive.state.longitude = -face
@@ -897,7 +897,7 @@ extension RagEffect {
         let primitive = launchPrimitive(.pp_3dcrosstexture)
         primitive.state.duration = 50
         let yaw = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int.random(in: 0..<360)))
-        var offset = EffectSpace.transformVector(SIMD3<Float>(0, 0, Float(Int.random(in: 0..<7) + 3)), by: yaw)
+        var offset = EffectSpace.transformVector([0, 0, Float(Int.random(in: 0..<7) + 3)], by: yaw)
         offset.y -= 20.0
         primitive.state.deltaPos2 = offset
         primitive.state.transform = EffectSpace.rotationX(radians: EffectSpace.radian(degrees: -90))
@@ -1413,11 +1413,11 @@ extension RagEffect {
             let x = Float(Int.random(in: 0..<45) - 22) * scale
             let y = Float(Int.random(in: 0..<30)) * scale
             let z = Float(Int.random(in: 0..<11) - 5) * scale
-            return SIMD3<Float>(
+            return [
                 cosVal * x - sinVal * z,
                 y,
                 sinVal * x + cosVal * z
-            )
+            ]
         }
 
         for index in 0..<4 {
@@ -1454,7 +1454,7 @@ extension RagEffect {
         let primitive = launchPrimitive(.pp_3dcrosstexture)
         primitive.state.duration = 50
         let yaw = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int.random(in: 0..<360)))
-        var offset = EffectSpace.transformVector(SIMD3<Float>(0, 0, Float(Int.random(in: 0..<7) + 3)), by: yaw)
+        var offset = EffectSpace.transformVector([0, 0, Float(Int.random(in: 0..<7) + 3)], by: yaw)
         offset.y -= 5.0
         primitive.state.deltaPos2 = offset
         primitive.state.transform = EffectSpace.rotationX(radians: EffectSpace.radian(degrees: -90))
@@ -1514,11 +1514,11 @@ extension RagEffect {
             primitive.state.slots[0].height[h] = Float(Int.random(in: 0..<360))
         }
         primitive.state.slots[0].vecTNow.x = 5.0
-        primitive.state.slots[0].vecBPre = SIMD3<Float>(
+        primitive.state.slots[0].vecBPre = [
             -EffectSpace.sine(degrees: 90) * 30.0,
             -(EffectSpace.sine(degrees: 0) * 20.0) - 40.0,
             0
-        )
+        ]
         primitive.state.slots[0].flag1[0] = flag
     }
 
@@ -1658,7 +1658,7 @@ extension RagEffect {
         let worldX = position.x + radius * EffectSpace.sine(degrees: angle)
         let worldZ = position.z + radius * EffectSpace.cosine(degrees: angle)
         let worldY = context.world.terrainHeight(atEffectX: worldX, effectZ: worldZ)
-        primitive.position = SIMD3<Float>(worldX, worldY, worldZ)
+        primitive.position = [worldX, worldY, worldZ]
 
         if kind == 5 || kind == 10 {
             primitive.state.slots[0].flag1[0] = 4
@@ -1798,8 +1798,8 @@ extension RagEffect {
         primitive.state.slots[0].distance = Float(Int.random(in: 0..<21)) * 0.1 + 3.0
         primitive.state.slots[0].process = 0
         primitive.state.slots[0].riseAngle = riseAngle
-        primitive.state.slots[0].vecBPre = SIMD3<Float>(0, -5.0, 0)
-        primitive.state.slots[0].vecBNow = SIMD3<Float>(0, -5.0, 0)
+        primitive.state.slots[0].vecBPre = [0, -5.0, 0]
+        primitive.state.slots[0].vecBNow = [0, -5.0, 0]
         primitive.state.slots[0].height[0] = Float(riseAngle)
         primitive.state.slots[0].height[1] = Float(Int(riseAngle) - 45 + Int.random(in: 0..<91))
         primitive.state.slots[0].height[2] = Float(Int(riseAngle) - 45 + Int.random(in: 0..<91))
@@ -1999,7 +1999,7 @@ extension RagEffect {
             primitive.state.slots[index].flag1[0] = 0
             primitive.state.slots[index].flag1[1] = 0
             primitive.state.slots[index].flag1[2] = flag
-            primitive.state.slots[index].vecBNow = SIMD3<Float>(x, y, z)
+            primitive.state.slots[index].vecBNow = [x, y, z]
         }
     }
 
@@ -2150,7 +2150,7 @@ extension RagEffect {
             primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
             primitive.state.duration = 20
             primitive.state.pattern |= 0x120
-            primitive.state.deltaPos2 = SIMD3<Float>(0, -15.0, 0)
+            primitive.state.deltaPos2 = [0, -15.0, 0]
 
             var face = Self.effectHeading(fromX: position.x, fromZ: position.z, toX: deltaPos.x, toZ: deltaPos.z)
             if turn != 0 {

@@ -319,7 +319,7 @@ extension EffectPrimitive {
             func plateVertex(radial: Float, thickness: Float) -> SIMD3<Float> {
                 let across = cosFull * radial - sinFull * thickness
                 let y = sinFull * radial + cosFull * thickness
-                return SIMD3<Float>(across * cosRise, y, across * sinRise)
+                return [across * cosRise, y, across * sinRise]
             }
 
             let v2 = plateVertex(radial: outer, thickness: slot.height[1])
@@ -1291,11 +1291,11 @@ extension EffectPrimitive {
             corners.reserveCapacity(4)
             for _ in 0..<4 {
                 corners.append(
-                    SIMD3<Float>(
+                    [
                         dist * EffectSpace.cosine(degrees: angle) + center.x,
                         center.y,
                         dist * EffectSpace.sine(degrees: angle) + center.z
-                    )
+                    ]
                 )
                 angle = (angle + 90) % 360
             }
@@ -1422,10 +1422,10 @@ extension EffectPrimitive {
                             p1: p10,
                             p2: p11,
                             p3: p01,
-                            uv0: SIMD2<Float>((u00 * scale + 3.5) / 7.0, (v00 * scale + 3.5) / 7.0),
-                            uv1: SIMD2<Float>((u10 * scale + 3.5) / 7.0, (v10 * scale + 3.5) / 7.0),
-                            uv2: SIMD2<Float>((u11 * scale + 3.5) / 7.0, (v11 * scale + 3.5) / 7.0),
-                            uv3: SIMD2<Float>((u01 * scale + 3.5) / 7.0, (v01 * scale + 3.5) / 7.0),
+                            uv0: [(u00 * scale + 3.5) / 7.0, (v00 * scale + 3.5) / 7.0],
+                            uv1: [(u10 * scale + 3.5) / 7.0, (v10 * scale + 3.5) / 7.0],
+                            uv2: [(u11 * scale + 3.5) / 7.0, (v11 * scale + 3.5) / 7.0],
+                            uv3: [(u01 * scale + 3.5) / 7.0, (v01 * scale + 3.5) / 7.0],
                             color0: pass.color,
                             color1: pass.color,
                             color2: pass.color,
@@ -1674,11 +1674,11 @@ extension EffectPrimitive {
             corners.reserveCapacity(4)
             for _ in 0..<4 {
                 corners.append(
-                    SIMD3<Float>(
+                    [
                         dist * EffectSpace.cosine(degrees: angle) + center.x,
                         center.y,
                         dist * EffectSpace.sine(degrees: angle) + center.z
-                    )
+                    ]
                 )
                 angle = (angle + 90) % 360
             }

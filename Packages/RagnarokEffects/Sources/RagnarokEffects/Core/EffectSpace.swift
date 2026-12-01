@@ -21,20 +21,20 @@ public enum EffectSpace: Sendable {
 
     @inlinable
     public static func toEffectPosition(_ world: SIMD3<Float>) -> SIMD3<Float> {
-        SIMD3<Float>(
+        [
             world.x * worldToEffectScale,
             -world.y * worldToEffectScale,
             -world.z * worldToEffectScale
-        )
+        ]
     }
 
     @inlinable
     public static func toWorldPosition(_ effect: SIMD3<Float>) -> SIMD3<Float> {
-        SIMD3<Float>(
+        [
             effect.x * effectToWorldScale,
             -effect.y * effectToWorldScale,
             -effect.z * effectToWorldScale
-        )
+        ]
     }
 
     @inlinable
@@ -173,10 +173,10 @@ public enum EffectSpace: Sendable {
         let c = cosf(radians)
         let s = sinf(radians)
         return simd_float4x4(columns: (
-            SIMD4<Float>(1, 0, 0, 0),
-            SIMD4<Float>(0, c, s, 0),
-            SIMD4<Float>(0, -s, c, 0),
-            SIMD4<Float>(0, 0, 0, 1)
+            [1, 0, 0, 0],
+            [0, c, s, 0],
+            [0, -s, c, 0],
+            [0, 0, 0, 1]
         ))
     }
 
@@ -185,10 +185,10 @@ public enum EffectSpace: Sendable {
         let c = cosf(radians)
         let s = sinf(radians)
         return simd_float4x4(columns: (
-            SIMD4<Float>(c, 0, -s, 0),
-            SIMD4<Float>(0, 1, 0, 0),
-            SIMD4<Float>(s, 0, c, 0),
-            SIMD4<Float>(0, 0, 0, 1)
+            [c, 0, -s, 0],
+            [0, 1, 0, 0],
+            [s, 0, c, 0],
+            [0, 0, 0, 1]
         ))
     }
 
@@ -197,10 +197,10 @@ public enum EffectSpace: Sendable {
         let c = cosf(radians)
         let s = sinf(radians)
         return simd_float4x4(columns: (
-            SIMD4<Float>(c, s, 0, 0),
-            SIMD4<Float>(-s, c, 0, 0),
-            SIMD4<Float>(0, 0, 1, 0),
-            SIMD4<Float>(0, 0, 0, 1)
+            [c, s, 0, 0],
+            [-s, c, 0, 0],
+            [0, 0, 1, 0],
+            [0, 0, 0, 1]
         ))
     }
 
@@ -222,13 +222,13 @@ public enum EffectSpace: Sendable {
     @inlinable
     public static func transformPoint(_ point: SIMD3<Float>, by matrix: simd_float4x4) -> SIMD3<Float> {
         let result = matrix * SIMD4<Float>(point.x, point.y, point.z, 1)
-        return SIMD3<Float>(result.x, result.y, result.z)
+        return [result.x, result.y, result.z]
     }
 
     @inlinable
     public static func transformVector(_ vector: SIMD3<Float>, by matrix: simd_float4x4) -> SIMD3<Float> {
         let result = matrix * SIMD4<Float>(vector.x, vector.y, vector.z, 0)
-        return SIMD3<Float>(result.x, result.y, result.z)
+        return [result.x, result.y, result.z]
     }
 
     // MARK: - Perspective Distance Scaling

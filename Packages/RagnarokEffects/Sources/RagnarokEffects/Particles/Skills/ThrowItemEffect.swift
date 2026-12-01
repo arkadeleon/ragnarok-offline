@@ -125,11 +125,11 @@ final class ThrowItemEffect: ParticleEffect {
                     let dist = projectiles[index].distance
                     let verticalRatio = dist > 0 ? (speed / dist) : 0.0
                     let heading = projectiles[index].headingDegrees
-                    particle.offset += SIMD3<Float>(
+                    particle.offset += [
                         speed * EffectSpace.cosine(degrees: heading),
                         verticalRatio * heightDelta,
                         speed * EffectSpace.sine(degrees: heading)
-                    )
+                    ]
                     let arcDegrees = Int(progress * 180.0)
                     height = EffectSpace.sine(degrees: arcDegrees) * arcHeight
                 }
@@ -187,7 +187,7 @@ final class ThrowItemEffect: ParticleEffect {
             state.speedParameter = max(0.1, state.distance / 25.0)
             particle.alpha = 255
             state.alphaValue = 255
-            particle.offset = SIMD3<Float>(position.x, position.y - 8.0, position.z)
+            particle.offset = [position.x, position.y - 8.0, position.z]
             particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
 
         case .ef_throwitem2:
@@ -204,7 +204,7 @@ final class ThrowItemEffect: ParticleEffect {
             state.speedParameter = 2.0
             particle.alpha = 255
             state.alphaValue = 255
-            particle.offset = SIMD3<Float>(position.x, position.y - 8.0, position.z)
+            particle.offset = [position.x, position.y - 8.0, position.z]
             particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
 
         case .ef_throwitem4:
@@ -255,10 +255,10 @@ final class ThrowItemEffect: ParticleEffect {
             state.speedParameter = 1.5
             particle.alpha = 255
             state.alphaValue = 255
-            particle.offset = SIMD3<Float>(position.x, position.y - 8.0, position.z)
+            particle.offset = [position.x, position.y - 8.0, position.z]
             particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
             if sourceObjectID == nil && spawnRequest.sourceWorldPosition == nil {
-                sourcePosition = SIMD3<Float>(position.x - 8.0, position.y, position.z)
+                sourcePosition = [position.x - 8.0, position.y, position.z]
             }
 
         case .ef_throw_multiple_coin:
@@ -271,7 +271,7 @@ final class ThrowItemEffect: ParticleEffect {
             state.speedParameter = 2.0
             particle.alpha = 255
             state.alphaValue = 255
-            particle.offset = SIMD3<Float>(position.x, position.y - 8.0, position.z)
+            particle.offset = [position.x, position.y - 8.0, position.z]
             particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
 
         case .ef_kaihou:
@@ -293,7 +293,7 @@ final class ThrowItemEffect: ParticleEffect {
             state.speedParameter = 1.5
             particle.alpha = 255
             state.alphaValue = 255
-            particle.offset = SIMD3<Float>(position.x, position.y - 15.0, position.z)
+            particle.offset = [position.x, position.y - 15.0, position.z]
 
         default:
             initSpinParticle(&state)
@@ -311,7 +311,7 @@ final class ThrowItemEffect: ParticleEffect {
         particle.alpha = 255
         state.alphaValue = 255
         state.speedParameter = max(0.1, state.distance / 25.0)
-        particle.offset = SIMD3<Float>(position.x, position.y - 8.0, position.z)
+        particle.offset = [position.x, position.y - 8.0, position.z]
         particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
     }
 
@@ -325,7 +325,7 @@ final class ThrowItemEffect: ParticleEffect {
         particle.alpha = 255
         state.alphaValue = 255
         state.speedParameter = max(0.1, state.distance / 25.0)
-        particle.offset = SIMD3<Float>(position.x, position.y - 8.0, position.z)
+        particle.offset = [position.x, position.y - 8.0, position.z]
 
         if kind != 6 {
             particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
@@ -352,7 +352,7 @@ final class ThrowItemEffect: ParticleEffect {
         state.speedParameter = 3.0
         particle.alpha = 255
         state.alphaValue = 255
-        particle.offset = SIMD3<Float>(position.x, position.y - 8.0, position.z)
+        particle.offset = [position.x, position.y - 8.0, position.z]
         particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
     }
 

@@ -69,10 +69,10 @@ final class MagicFloorEffect: ParticleEffect {
             particle.sourceBlend = EffectBlendFactor.sourceAlpha.rawValue
             particle.destinationBlend = EffectBlendFactor.destinationAlpha.rawValue
             particle.localVertices = (
-                SIMD3<Float>(-1, 1, 1),
-                SIMD3<Float>(1, 1, 1),
-                SIMD3<Float>(-1, -1, 1),
-                SIMD3<Float>(1, -1, 1)
+                [-1, 1, 1],
+                [1, 1, 1],
+                [-1, -1, 1],
+                [1, -1, 1]
             )
             particle.elapsedFrames = 0
         }

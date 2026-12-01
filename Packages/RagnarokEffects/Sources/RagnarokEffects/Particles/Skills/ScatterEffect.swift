@@ -64,11 +64,11 @@ final class ScatterEffect: ParticleEffect {
             )
             petals[index].velocity += step
             let vel = petals[index].velocity
-            particle.position = SIMD3<Float>(
+            particle.position = [
                 position.x + vel.x,
                 position.y + vel.y - 40.0,
                 position.z + vel.z
-            )
+            ]
             particle.advanceFrame(assets: context.assets)
         }
     }

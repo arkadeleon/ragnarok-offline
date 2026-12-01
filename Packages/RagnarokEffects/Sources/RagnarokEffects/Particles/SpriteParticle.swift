@@ -156,7 +156,7 @@ final class SpriteParticle {
             let c = cosf(radians)
             let s = sinf(radians)
             func corner(_ x: Float, _ y: Float) -> SIMD2<Float> {
-                SIMD2<Float>(centerX + x * c - y * s, centerY + x * s + y * c)
+                [centerX + x * c - y * s, centerY + x * s + y * c]
             }
 
             let u0: Float = cell.isMirrored ? 1.0 : 0.0
@@ -164,12 +164,12 @@ final class SpriteParticle {
 
             let finalColor: SIMD4<Float>
             if usesCellColor {
-                finalColor = SIMD4<Float>(
+                finalColor = [
                     cell.color.x,
                     cell.color.y,
                     cell.color.z,
                     cell.color.w * particleAlpha
-                )
+                ]
             } else {
                 finalColor = particleColor
             }
@@ -180,10 +180,10 @@ final class SpriteParticle {
                 offset1: corner(halfW, halfH),
                 offset2: corner(halfW, -halfH),
                 offset3: corner(-halfW, -halfH),
-                uv0: SIMD2<Float>(u0, 0),
-                uv1: SIMD2<Float>(u1, 0),
-                uv2: SIMD2<Float>(u1, 1),
-                uv3: SIMD2<Float>(u0, 1),
+                uv0: [u0, 0],
+                uv1: [u1, 0],
+                uv2: [u1, 1],
+                uv3: [u0, 1],
                 color: finalColor,
                 texture: spriteImage.texture,
                 renderState: renderState

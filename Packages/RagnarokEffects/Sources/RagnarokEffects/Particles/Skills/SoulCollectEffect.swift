@@ -91,11 +91,11 @@ final class SoulCollectEffect: ParticleEffect {
                 let angleDegrees = Float(step * (index - group * 5)) + rotationParameter
                 let angleRadians = angleDegrees / 180.0 * EffectSpace.clientPi
                 let radius: Float = 10.0
-                particle.position = SIMD3<Float>(
+                particle.position = [
                     position.x + sinf(angleRadians) * radius,
                     position.y - radius,
                     position.z + cosf(angleRadians) * radius
-                )
+                ]
             } else {
                 particle.alpha = 0
             }

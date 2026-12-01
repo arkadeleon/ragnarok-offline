@@ -42,7 +42,7 @@ struct ParticleEffectTests {
         let world = RecordingWorldContext()
         world.targets[42] = EffectTargetState(
             objectID: 42,
-            worldPosition: SIMD3<Float>(2, 0, -3),
+            worldPosition: [2, 0, -3],
             headHeight: 2.0
         )
 
@@ -65,7 +65,7 @@ struct ParticleEffectTests {
         #expect(effect.openCount == 1)
         #expect(effect.processCount == 1)
         #expect(effect.frame == 1)
-        #expect(effect.position == EffectSpace.toEffectPosition(SIMD3<Float>(2, 0, -3)))
+        #expect(effect.position == EffectSpace.toEffectPosition([2, 0, -3]))
         #expect(world.playedSoundNames == ["effect\\test_sound.wav"])
         #expect(world.shakeCount == 0)
 
@@ -91,7 +91,7 @@ struct ParticleEffectTests {
         let world = RecordingWorldContext()
         world.cameraYawDegrees = 45
 
-        let particle = Particle(position: SIMD3<Float>(10, -5, 20))
+        let particle = Particle(position: [10, -5, 20])
         particle.setColor(255, 128, 64)
         particle.alpha = 200
         particle.transform = ParticleMath.makeScaleMatrix(4, 4, 1)
@@ -114,7 +114,7 @@ struct ParticleEffectTests {
             let value = ParticleMath.randomRange(-2.5, 3.5)
             #expect(value >= -2.5 && value <= 3.5)
 
-            let point = ParticleMath.randomDiscPoint(center: SIMD3<Float>(10, -4, 20), radius: 5.0)
+            let point = ParticleMath.randomDiscPoint(center: [10, -4, 20], radius: 5.0)
             let dx = point.x - 10
             let dz = point.z - 20
             #expect(hypotf(dx, dz) <= 5.001)
@@ -128,7 +128,7 @@ struct ParticleEffectTests {
 
         let emitterRequest = EffectSpawnRequest(
             effectID: .ef_emitter,
-            worldPosition: SIMD3<Float>(0, 0, 0)
+            worldPosition: [0, 0, 0]
         )
         let emitterID = manager.spawn(emitterRequest)
         #expect(emitterID != nil)
@@ -180,7 +180,7 @@ struct ParticleEffectTests {
         _ = manager.spawn(
             EffectSpawnRequest(
                 effectID: .ef_kg_kagehumi,
-                worldPosition: SIMD3<Float>(2, 0, 2)
+                worldPosition: [2, 0, 2]
             )
         )
 
@@ -206,14 +206,14 @@ struct ParticleEffectTests {
             )
             world.targets[2] = EffectTargetState(
                 objectID: 2,
-                worldPosition: SIMD3<Float>(-5, 0, -5),
+                worldPosition: [-5, 0, -5],
                 headHeight: 2.0
             )
             let manager = EffectManager()
             let request = EffectSpawnRequest(
                 effectID: effectID,
                 worldPosition: .zero,
-                sourceWorldPosition: SIMD3<Float>(-5, 0, -5),
+                sourceWorldPosition: [-5, 0, -5],
                 ownerObjectID: 1,
                 targetObjectID: 1,
                 sourceObjectID: 2
@@ -260,7 +260,7 @@ struct ParticleEffectTests {
 
         let angleRight = ParticleMath.screenAngle(
             from: .zero,
-            to: SIMD3<Float>(10, 0, 0),
+            to: [10, 0, 0],
             cameraYawDegrees: 0,
             cameraPitchDegrees: 0
         )
@@ -278,7 +278,7 @@ struct ParticleEffectTests {
 
         let world = RecordingWorldContext()
         world.targets[1] = EffectTargetState(objectID: 1, worldPosition: .zero, headHeight: 2.0)
-        world.targets[2] = EffectTargetState(objectID: 2, worldPosition: SIMD3<Float>(-5, 0, -5), headHeight: 2.0)
+        world.targets[2] = EffectTargetState(objectID: 2, worldPosition: [-5, 0, -5], headHeight: 2.0)
 
         let context = EffectTickContext(
             world: world,
@@ -291,7 +291,7 @@ struct ParticleEffectTests {
         let arrowRequest = EffectSpawnRequest(
             effectID: .ef_none,
             worldPosition: .zero,
-            sourceWorldPosition: SIMD3<Float>(-5, 0, -5),
+            sourceWorldPosition: [-5, 0, -5],
             ownerObjectID: 1,
             sourceObjectID: 2
         )
@@ -299,7 +299,7 @@ struct ParticleEffectTests {
         for _ in 0..<20 {
             arrow.tick(context: context)
         }
-        #expect(arrow.sourcePosition == EffectSpace.toEffectPosition(SIMD3<Float>(-5, 0, -5)))
+        #expect(arrow.sourcePosition == EffectSpace.toEffectPosition([-5, 0, -5]))
 
         let volcano = VolcanoEffect(request: arrowRequest)
         for _ in 0..<20 {
@@ -375,12 +375,12 @@ struct ParticleEffectTests {
         for effectID in effectIDs {
             let world = RecordingWorldContext()
             world.targets[1] = EffectTargetState(objectID: 1, worldPosition: .zero, headHeight: 2.0)
-            world.targets[2] = EffectTargetState(objectID: 2, worldPosition: SIMD3<Float>(-5, 0, -5), headHeight: 2.0)
+            world.targets[2] = EffectTargetState(objectID: 2, worldPosition: [-5, 0, -5], headHeight: 2.0)
             let manager = EffectManager()
             let request = EffectSpawnRequest(
                 effectID: effectID,
                 worldPosition: .zero,
-                sourceWorldPosition: SIMD3<Float>(-5, 0, -5),
+                sourceWorldPosition: [-5, 0, -5],
                 ownerObjectID: 1,
                 targetObjectID: 1,
                 sourceObjectID: 2
@@ -576,7 +576,7 @@ struct ParticleEffectTests {
             evilsPaws: [
                 MapEffectScript.EvilsPawInfo(
                     index: 0,
-                    offset: SIMD3<Float>(1, -25, 2),
+                    offset: [1, -25, 2],
                     size: 64,
                     frameDelay: 3,
                     resetsParticles: true
@@ -586,13 +586,13 @@ struct ParticleEffectTests {
                 MapEffectScript.WindEffectInfo(
                     index: 0,
                     ringCount: 3,
-                    color: SIMD4<UInt8>(120, 180, 240, 160),
+                    color: [120, 180, 240, 160],
                     particleScale: 15.0,
                     width: 1.5,
                     height: 40.0,
                     angleSpeed: 4.0,
                     arcLength: 180,
-                    rotation: SIMD3<Float>(10, 0, 20),
+                    rotation: [10, 0, 20],
                     sourceBlend: 5,
                     destinationBlend: 7,
                     texturePath: "effect\\cloud11.tga",
@@ -645,11 +645,11 @@ struct ParticleEffectTests {
     @Test func effectManagerSpawnsArrowProjectileImmediateAndDelayed() throws {
         let manager = EffectManager()
         let world = RecordingWorldContext()
-        world.targets[1] = EffectTargetState(objectID: 1, worldPosition: SIMD3<Float>(5, 0, 5), headHeight: 2.0)
+        world.targets[1] = EffectTargetState(objectID: 1, worldPosition: [5, 0, 5], headHeight: 2.0)
 
         let immediateID = manager.spawnArrowProjectile(
             from: .zero,
-            to: SIMD3<Float>(5, 0, 5),
+            to: [5, 0, 5],
             targetObjectID: 1,
             sourceObjectID: 2,
             sourceJobID: 1500
@@ -663,7 +663,7 @@ struct ParticleEffectTests {
 
         let delayedID = manager.spawnArrowProjectile(
             from: .zero,
-            to: SIMD3<Float>(5, 0, 5),
+            to: [5, 0, 5],
             targetObjectID: 1,
             sourceObjectID: 2,
             sourceJobID: 4218,
@@ -680,17 +680,17 @@ struct ParticleEffectTests {
     }
 
     @Test func worldEffectMakerSpawnsEffectsByRangeAndInterval() throws {
-        let world = RecordingWorldContext(cameraWorldPosition: SIMD3<Float>(100, 0, 100))
+        let world = RecordingWorldContext(cameraWorldPosition: [100, 0, 100])
         let manager = EffectManager()
         let torch = WorldEffect(
             effectID: EffectID.ef_torch.rawValue,
-            position: SIMD3<Float>(0, 0, 0),
+            position: [0, 0, 0],
             delay: 30,
-            parameters: SIMD4<Float>(1, 2, 3, 4)
+            parameters: [1, 2, 3, 4]
         )
         let firefly = WorldEffect(
             effectID: EffectID.ef_firefly.rawValue,
-            position: SIMD3<Float>(2, 0, 0),
+            position: [2, 0, 0],
             delay: 100,
             parameters: .zero
         )
@@ -714,7 +714,7 @@ struct ParticleEffectTests {
         #expect(manager.activeEffects.isEmpty)
 
         // Move within range: the overdue torch maker spawns immediately with parameters forwarded.
-        world.cameraWorldPosition = SIMD3<Float>(5, 0, 0)
+        world.cameraWorldPosition = [5, 0, 0]
         manager.stepOneTick(world: world)
 
         let spawnedTorch = try #require(manager.activeEffects.compactMap { $0 as? RagEffect }.first { $0.effectID == .ef_torch })

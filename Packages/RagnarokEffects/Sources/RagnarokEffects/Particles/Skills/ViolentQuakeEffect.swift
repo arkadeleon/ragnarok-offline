@@ -58,7 +58,7 @@ final class ViolentQuakeEffect: ParticleEffect {
     override func onProcess(context: EffectTickContext) {
         let viewOffset = (effectID == .ef_violentquake)
             ? ParticleMath.viewOffsetToEffectOffset(
-                SIMD3<Float>(0, -8.0, 0),
+                [0, -8.0, 0],
                 cameraYawDegrees: context.world.cameraYawDegrees,
                 cameraPitchDegrees: context.world.cameraPitchDegrees
             )

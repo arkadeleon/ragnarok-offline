@@ -27,7 +27,7 @@ final class ArrowEffect: ParticleEffect {
     private var frameCount: Int = 0
 
     override func open(context: EffectTickContext) {
-        startPosition = SIMD3<Float>(position.x, position.y - 10.0, position.z)
+        startPosition = [position.x, position.y - 10.0, position.z]
         targetPosition = sourcePosition
         launched = false
         isActiveState = true

@@ -41,7 +41,7 @@ extension Entity {
             descriptor.positions = MeshBuffer(groundMesh.vertices.map(\.position))
             descriptor.normals = MeshBuffer(groundMesh.vertices.map(\.normal))
             descriptor.textureCoordinates = MeshBuffer(groundMesh.vertices.map({
-                SIMD2(x: $0.textureCoordinate.x, y: 1 - $0.textureCoordinate.y)
+                [$0.textureCoordinate.x, 1 - $0.textureCoordinate.y]
             }))
 
             let indices = (0..<groundMesh.vertices.count).map(UInt32.init)

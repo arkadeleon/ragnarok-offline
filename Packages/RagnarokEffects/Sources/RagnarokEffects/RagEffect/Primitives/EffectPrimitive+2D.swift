@@ -159,10 +159,10 @@ extension EffectPrimitive {
             offset1: v1,
             offset2: v2,
             offset3: v3,
-            uv0: SIMD2<Float>(0, 1),
-            uv1: SIMD2<Float>(0, 0),
-            uv2: SIMD2<Float>(1, 0),
-            uv3: SIMD2<Float>(1, 1),
+            uv0: [0, 1],
+            uv1: [0, 0],
+            uv2: [1, 0],
+            uv3: [1, 1],
             color0: color,
             color1: color,
             color2: color,
@@ -246,9 +246,9 @@ extension EffectPrimitive {
             offset0: leftMid,
             offset1: bottom,
             offset2: top,
-            uv0: SIMD2<Float>(0, 0.5),
-            uv1: SIMD2<Float>(0.5, 1.0),
-            uv2: SIMD2<Float>(0.5, 0.0),
+            uv0: [0, 0.5],
+            uv1: [0.5, 1.0],
+            uv2: [0.5, 0.0],
             color0: color,
             color1: white,
             color2: color,
@@ -262,9 +262,9 @@ extension EffectPrimitive {
             offset0: rightMid,
             offset1: bottom,
             offset2: top,
-            uv0: SIMD2<Float>(1, 0.5),
-            uv1: SIMD2<Float>(0.5, 1.0),
-            uv2: SIMD2<Float>(0.5, 0.0),
+            uv0: [1, 0.5],
+            uv1: [0.5, 1.0],
+            uv2: [0.5, 0.0],
             color0: color,
             color1: white,
             color2: color,
@@ -333,9 +333,9 @@ extension EffectPrimitive {
             offset0: v0,
             offset1: v1,
             offset2: v2,
-            uv0: SIMD2<Float>(0.5, 0.0),
-            uv1: SIMD2<Float>(1.0, 1.0),
-            uv2: SIMD2<Float>(0.0, 1.0),
+            uv0: [0.5, 0.0],
+            uv1: [1.0, 1.0],
+            uv2: [0.0, 1.0],
             color0: color,
             color1: color,
             color2: color,
@@ -401,10 +401,10 @@ extension EffectPrimitive {
                 offset1: pInner2,
                 offset2: pOuter2,
                 offset3: pOuter1,
-                uv0: SIMD2<Float>(uInc, 1.0),
-                uv1: SIMD2<Float>(uInc + 0.25, 1.0),
-                uv2: SIMD2<Float>(uInc + 0.25, 0.0),
-                uv3: SIMD2<Float>(uInc, 0.0),
+                uv0: [uInc, 1.0],
+                uv1: [uInc + 0.25, 1.0],
+                uv2: [uInc + 0.25, 0.0],
+                uv3: [uInc, 0.0],
                 color0: color,
                 color1: color,
                 color2: color,
@@ -427,10 +427,10 @@ extension EffectPrimitive {
     private func resolved2DAnchorAndOffset() -> (anchor: SIMD3<Float>, offset: SIMD2<Float>, isAbsolute: Bool) {
         let isAbsolute = (state.pattern & 4) != 0
         if isAbsolute {
-            return (SIMD3<Float>(position.x, position.y, 0), .zero, true)
+            return ([position.x, position.y, 0], .zero, true)
         }
         let anchor = master?.position ?? .zero
-        return (anchor, SIMD2<Float>(position.x, position.y), false)
+        return (anchor, [position.x, position.y], false)
     }
 
     private func make2DRenderState(renderFlag: UInt32) -> EffectPrimitiveRenderState {

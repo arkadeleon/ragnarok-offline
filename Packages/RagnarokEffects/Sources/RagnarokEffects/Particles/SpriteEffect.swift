@@ -129,9 +129,9 @@ final class SpriteEffect: ParticleEffect {
             switch effectID {
             case .ef_bakuretsu_hadou:
                 let height = Float(Int((nameOffset ?? 0) + 8.0))
-                particle.position = SIMD3<Float>(position.x, position.y - height, position.z)
+                particle.position = [position.x, position.y - height, position.z]
             case .ef_popcorn, .ef_random_opt_yellow:
-                particle.position = SIMD3<Float>(position.x, position.y - 3.0, position.z)
+                particle.position = [position.x, position.y - 3.0, position.z]
             case .ef_immune_property_nothing,
                  .ef_immune_property_water,
                  .ef_immune_property_ground,
@@ -143,38 +143,38 @@ final class SpriteEffect: ParticleEffect {
                  .ef_immune_property_telekinesis,
                  .ef_immune_property_undead:
                 let height = Float(Int((nameOffset ?? 0) + 25.0))
-                particle.position = SIMD3<Float>(position.x, position.y - height, position.z)
+                particle.position = [position.x, position.y - height, position.z]
             case .ef_subject_aura_1211,
                  .ef_subject_aura_1212,
                  .ef_subject_aura_1213:
                 if let nameOffset {
                     let height = Float(Int(nameOffset + 8.0))
-                    particle.position = SIMD3<Float>(position.x, position.y - height, position.z)
+                    particle.position = [position.x, position.y - height, position.z]
                 }
             case .ef_valkyrie_wing:
                 if let nameOffset {
                     let height = Float(Int(nameOffset + 3.0))
-                    particle.position = SIMD3<Float>(position.x, position.y - height, position.z)
+                    particle.position = [position.x, position.y - height, position.z]
                 }
             case .ef_serpent_shadow,
                  .ef_c_aura_of_ghost_s:
                 if let nameOffset {
                     let height = Float(Int(nameOffset))
-                    particle.position = SIMD3<Float>(position.x, position.y - height, position.z)
+                    particle.position = [position.x, position.y - height, position.z]
                 }
             case .ef_c_guide_of_dead_text,
                  .ef_c_medjed_text:
                 if let nameOffset {
-                    particle.position = SIMD3<Float>(position.x, position.y - nameOffset, position.z)
+                    particle.position = [position.x, position.y - nameOffset, position.z]
                 }
             case .ef_atque_poenitentia:
                 if let nameOffset {
                     let lift = nameOffset + 17.0
-                    particle.position = SIMD3<Float>(position.x, position.y - lift, position.z)
+                    particle.position = [position.x, position.y - lift, position.z]
                 }
             case .ef_perm_frost_oblivion:
                 if ownerState != nil {
-                    particle.position = SIMD3<Float>(position.x, position.y - 0.4, position.z)
+                    particle.position = [position.x, position.y - 0.4, position.z]
                 }
             case .ef_s_beelzebub_wing:
                 particle.applyActorExtent = true

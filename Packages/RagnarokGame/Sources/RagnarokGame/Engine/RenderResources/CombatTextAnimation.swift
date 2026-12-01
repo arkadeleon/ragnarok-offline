@@ -81,6 +81,6 @@ extension CombatText {
             localDrift.x * cosAngle - localDrift.y * sinAngle,
             localDrift.x * sinAngle + localDrift.y * cosAngle
         )
-        return SIMD3<Float>(worldDrift.x, 0, worldDrift.y)
+        return [worldDrift.x, 0, worldDrift.y]
     }
 }

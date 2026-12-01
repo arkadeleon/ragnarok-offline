@@ -67,7 +67,7 @@ final class SmokeEffect: ParticleEffect {
         if elapsed < 50 {
             let speed = particle.frameDelay
             let delta = EffectSpace.transformVector(
-                SIMD3<Float>(0, 0, speed),
+                [0, 0, speed],
                 by: puffs[index].rotation
             )
             puffs[index].velocity += delta

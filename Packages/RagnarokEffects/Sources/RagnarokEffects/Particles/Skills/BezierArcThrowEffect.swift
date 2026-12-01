@@ -68,7 +68,7 @@ class BezierArcThrowEffect: ParticleEffect {
         let rotation = EffectSpace.rotationY(radians: rotationAngle)
 
         let liftedOrigin = position + ParticleMath.viewOffsetToEffectOffset(
-            SIMD3<Float>(0, -10.0, 0),
+            [0, -10.0, 0],
             cameraYawDegrees: yaw,
             cameraPitchDegrees: pitch
         )

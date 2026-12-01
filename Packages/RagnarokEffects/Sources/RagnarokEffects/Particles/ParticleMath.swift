@@ -26,22 +26,22 @@ enum ParticleMath {
     static func randomDiscPoint(center: SIMD3<Float>, radius: Float) -> SIMD3<Float> {
         let angle = Float.random(in: 0..<(2.0 * EffectSpace.clientPi))
         let distance = Float.random(in: 0...max(0, radius))
-        return SIMD3<Float>(
+        return [
             center.x + cosf(angle) * distance,
             center.y,
             center.z + sinf(angle) * distance
-        )
+        ]
     }
 
     @inlinable
     static func makeScaleMatrix(_ sx: Float, _ sy: Float, _ sz: Float) -> simd_float4x4 {
-        simd_float4x4(diagonal: SIMD4<Float>(sx, sy, sz, 1))
+        simd_float4x4(diagonal: [sx, sy, sz, 1])
     }
 
     @inlinable
     static func makeTranslationMatrix(_ offset: SIMD3<Float>) -> simd_float4x4 {
         var matrix = matrix_identity_float4x4
-        matrix.columns.3 = SIMD4<Float>(offset.x, offset.y, offset.z, 1)
+        matrix.columns.3 = [offset.x, offset.y, offset.z, 1]
         return matrix
     }
 

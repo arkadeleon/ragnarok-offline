@@ -256,10 +256,10 @@ extension EffectPrimitive {
             var v4: SIMD3<Float>
 
             if kind == 2 || kind == 8 || kind == 9 {
-                v1 = SIMD3<Float>(radius * EffectSpace.cosine(degrees: a1), 0, radius * EffectSpace.sine(degrees: a1))
-                v2 = SIMD3<Float>(radius * EffectSpace.cosine(degrees: a2), 0, radius * EffectSpace.sine(degrees: a2))
-                v3 = SIMD3<Float>(radius * EffectSpace.cosine(degrees: a3), 0, radius * EffectSpace.sine(degrees: a3))
-                v4 = SIMD3<Float>(radius * EffectSpace.cosine(degrees: a4), 0, radius * EffectSpace.sine(degrees: a4))
+                v1 = [radius * EffectSpace.cosine(degrees: a1), 0, radius * EffectSpace.sine(degrees: a1)]
+                v2 = [radius * EffectSpace.cosine(degrees: a2), 0, radius * EffectSpace.sine(degrees: a2)]
+                v3 = [radius * EffectSpace.cosine(degrees: a3), 0, radius * EffectSpace.sine(degrees: a3)]
+                v4 = [radius * EffectSpace.cosine(degrees: a4), 0, radius * EffectSpace.sine(degrees: a4)]
                 Self.towardScreen(&v1, &v2, &v3, &v4, rot0: rot0, rot1: rot1)
             } else {
                 let tilt = Int(slot.height[2])
@@ -267,7 +267,7 @@ extension EffectPrimitive {
                 let sn = EffectSpace.sine(degrees: tilt)
                 func tilted(_ angle: Int) -> SIMD3<Float> {
                     let radial = radius * EffectSpace.cosine(degrees: angle)
-                    return SIMD3<Float>(cs * radial, radius * EffectSpace.sine(degrees: angle), sn * radial)
+                    return [cs * radial, radius * EffectSpace.sine(degrees: angle), sn * radial]
                 }
                 v1 = tilted(a1)
                 v2 = tilted(a2)
@@ -1166,11 +1166,11 @@ extension EffectPrimitive {
             state.slots[index].vecTNow.x = angle
 
             let intAngle = Int(angle)
-            state.slots[index].vecBPre = SIMD3<Float>(
+            state.slots[index].vecBPre = [
                 Float(intAngle) / 6.0 - 30.0,
                 -(EffectSpace.sine(degrees: intAngle) * 20.0) - 40.0,
                 0
-            )
+            ]
 
             let corners = Self.facingSquareCorners(radius: state.slots[index].distance, rot0: rot0, rot1: rot1)
             let length = state.slots[index].vecBPre.x

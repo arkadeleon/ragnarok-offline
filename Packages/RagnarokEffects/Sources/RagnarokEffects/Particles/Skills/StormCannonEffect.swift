@@ -59,7 +59,7 @@ final class StormCannonEffect: ParticleEffect {
         let normalizedAlpha = Float(alphaValue) / 255.0
         for emitter in emitters {
             emitter.transform.alpha = normalizedAlpha
-            emitter.position = SIMD3<Float>(position.x - 1.5, position.y - 17.0, position.z)
+            emitter.position = [position.x - 1.5, position.y - 17.0, position.z]
             emitter.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
         }
     }

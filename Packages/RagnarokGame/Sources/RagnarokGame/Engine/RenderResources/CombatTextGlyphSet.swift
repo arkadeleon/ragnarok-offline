@@ -121,15 +121,15 @@ struct CombatTextGlyphSet: Sendable {
             }
 
             let geometry = CombatTextGlyphGeometry(
-                size: SIMD2(Float(frame.width), Float(frame.height)),
-                minTextureCoordinate: SIMD2(
+                size: [Float(frame.width), Float(frame.height)],
+                minTextureCoordinate: [
                     Float(frame.minX) / Float(width),
                     Float(CGFloat(height) - frame.maxY) / Float(height)
-                ),
-                maxTextureCoordinate: SIMD2(
+                ],
+                maxTextureCoordinate: [
                     Float(frame.maxX) / Float(width),
                     Float(CGFloat(height) - frame.minY) / Float(height)
-                )
+                ]
             )
             return (glyph, geometry)
         })

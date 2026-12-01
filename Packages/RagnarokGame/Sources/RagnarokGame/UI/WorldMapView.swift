@@ -257,7 +257,7 @@ private struct WorldMapOverlayView: View {
                 if let entrance = group.entrance {
                     let rect = entrance.rect
                     let path = Path(roundedRect: rect.scaled(by: fittedScale), cornerRadius: cornerRadius, style: .circular)
-                    if filledOrigins.insert(SIMD2(rect.left, rect.top)).inserted {
+                    if filledOrigins.insert([rect.left, rect.top]).inserted {
                         context.fill(path, with: .color(Color(#colorLiteral(red: 1, green: 0, blue: 0, alpha: 0.4))))
                     }
                     context.stroke(path, with: .color(Color(#colorLiteral(red: 1, green: 0, blue: 0, alpha: 0.6))), lineWidth: strokeWidth)
@@ -272,7 +272,7 @@ private struct WorldMapOverlayView: View {
                         continue
                     }
 
-                    if filledOrigins.insert(SIMD2(rect.left, rect.top)).inserted {
+                    if filledOrigins.insert([rect.left, rect.top]).inserted {
                         context.fill(path, with: .color(Color(#colorLiteral(red: 1, green: 0, blue: 0, alpha: 0.4))))
                     }
                     context.stroke(path, with: .color(Color(#colorLiteral(red: 1, green: 0, blue: 0, alpha: 0.6))), lineWidth: strokeWidth)
@@ -305,7 +305,7 @@ private struct WorldMapOverlayView: View {
                         continue
                     }
 
-                    labeledOrigins.insert(SIMD2(map.rect.left, map.rect.top))
+                    labeledOrigins.insert([map.rect.left, map.rect.top])
 
                     let rect = map.rect.scaled(by: fittedScale)
                     draw(entrance.monsterLevel, in: rect, y: rect.minY + rect.height * 0.8, size: 8, context: context)
@@ -313,7 +313,7 @@ private struct WorldMapOverlayView: View {
 
                 for group in world.groups where !group.isDungeon {
                     for map in group.maps where !map.monsterLevel.isEmpty {
-                        guard labeledOrigins.insert(SIMD2(map.rect.left, map.rect.top)).inserted else {
+                        guard labeledOrigins.insert([map.rect.left, map.rect.top]).inserted else {
                             continue
                         }
 

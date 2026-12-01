@@ -74,7 +74,7 @@ final class AcidifiedThrow: ParticleEffect {
             let rotation = EffectSpace.rotationY(radians: rotationAngle)
 
             let liftedOrigin = position + ParticleMath.viewOffsetToEffectOffset(
-                SIMD3<Float>(0, -10.0, 0),
+                [0, -10.0, 0],
                 cameraYawDegrees: yaw,
                 cameraPitchDegrees: pitch
             )
@@ -121,11 +121,11 @@ final class AcidifiedThrow: ParticleEffect {
                 impactEmitters[index] = nil
                 continue
             }
-            emitter.position = SIMD3<Float>(
+            emitter.position = [
                 impactPosition.x - 1.0,
                 impactPosition.y - 14.0,
                 impactPosition.z
-            )
+            ]
             emitter.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
             if emitter.life < 0 {
                 impactEmitters[index] = nil

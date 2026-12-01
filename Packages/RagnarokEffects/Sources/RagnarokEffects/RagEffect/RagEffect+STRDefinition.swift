@@ -622,7 +622,7 @@ extension RagEffect.STRDefinition {
             strPath: "TwoHand.str",
             endsWhenSTRCompletes: false,
             sounds: [EffectTimedSound(tick: 0, names: ["effect\\knight_twohandquicken.wav"])],
-            targetTint: .constant(SIMD4<Float>(1, 1, 160.0 / 255.0, 1))
+            targetTint: .constant([1, 1, 160.0 / 255.0, 1])
         ),
         RagEffect.STRDefinition(
             effectID: .ef_angel,

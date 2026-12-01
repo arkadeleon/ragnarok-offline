@@ -260,10 +260,10 @@ final class MapMagicZoneEffect: ParticleEffect {
     }
 
     private func cornerPoint(angle: Int, radius: Float, y: Float) -> SIMD3<Float> {
-        SIMD3<Float>(
+        [
             radius * EffectSpace.cosine(degrees: angle),
             y,
             radius * EffectSpace.sine(degrees: angle)
-        )
+        ]
     }
 }

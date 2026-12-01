@@ -12,16 +12,16 @@ import simd
 /// Up to 10 floating charge orbs displayed above the caster (`ef_new_chargingpierce`).
 final class ChargingPierceEffect: ParticleEffect {
     private static let slotOffsets: [SIMD3<Float>] = [
-        SIMD3<Float>(-5.0, -2.5, 0.0),
-        SIMD3<Float>(-2.5, -2.5, 0.0),
-        SIMD3<Float>(0.0, -2.5, 0.0),
-        SIMD3<Float>(2.5, -2.5, 0.0),
-        SIMD3<Float>(5.0, -2.5, 0.0),
-        SIMD3<Float>(-5.0, 0.0, 0.0),
-        SIMD3<Float>(-2.5, 0.0, 0.0),
-        SIMD3<Float>(0.0, 0.0, 0.0),
-        SIMD3<Float>(2.5, 0.0, 0.0),
-        SIMD3<Float>(5.0, 0.0, 0.0),
+        [-5.0, -2.5, 0.0],
+        [-2.5, -2.5, 0.0],
+        [0.0, -2.5, 0.0],
+        [2.5, -2.5, 0.0],
+        [5.0, -2.5, 0.0],
+        [-5.0, 0.0, 0.0],
+        [-2.5, 0.0, 0.0],
+        [0.0, 0.0, 0.0],
+        [2.5, 0.0, 0.0],
+        [5.0, 0.0, 0.0],
     ]
 
     private var sparks: [Particle?] = Array(repeating: nil, count: 10)

@@ -95,7 +95,7 @@ extension EffectPrimitive {
         followMaster()
         state.slots[0].process += 1
 
-        state.slots[0].vecTNow = SIMD3<Float>(position.x, position.y - 8.0, position.z)
+        state.slots[0].vecTNow = [position.x, position.y - 8.0, position.z]
 
         let process = state.slots[0].process
         let kind = state.slots[0].height[4]
@@ -124,7 +124,7 @@ extension EffectPrimitive {
             targetPosition = master?.sourcePosition
         }
         if let targetPosition {
-            state.slots[0].vecTPre = SIMD3<Float>(targetPosition.x, targetPosition.y - 8.0, targetPosition.z)
+            state.slots[0].vecTPre = [targetPosition.x, targetPosition.y - 8.0, targetPosition.z]
         } else {
             state.slots[0].life = 0
             state.slots[0].alphaB = 0
@@ -318,11 +318,11 @@ extension EffectPrimitive {
         var y = -slot.distance * EffectSpace.sine(degrees: Int(phase)) * 1.5
         y *= radius
 
-        return SIMD3<Float>(
+        return [
             speed * EffectSpace.cosine(degrees: riseAngle),
             y,
             speed * EffectSpace.sine(degrees: riseAngle)
-        )
+        ]
     }
 
     // MARK: - PP_SLASH1 (75)
@@ -518,11 +518,11 @@ extension EffectPrimitive {
         let speed = phase > 0.0 ? (phase / 90.0) * slot.distance : 0.0
         let riseAngle = Int(slot.riseAngle)
         let y = -slot.distance * EffectSpace.sine(degrees: Int(phase)) * slot.vecTNow.x
-        return SIMD3<Float>(
+        return [
             speed * EffectSpace.cosine(degrees: riseAngle),
             y,
             speed * EffectSpace.sine(degrees: riseAngle)
-        )
+        ]
     }
 
     // MARK: - PP_ELECTRIC (101)
@@ -791,11 +791,11 @@ extension EffectPrimitive {
         }
 
         let orbitAngle = Int(state.slots[0].height[6])
-        state.slots[0].vecBNow = SIMD3<Float>(
+        state.slots[0].vecBNow = [
             EffectSpace.sine(degrees: Int(state.slots[0].height[0])) + EffectSpace.sine(degrees: orbitAngle) * 15.0,
             EffectSpace.sine(degrees: Int(state.slots[0].height[4])),
             EffectSpace.sine(degrees: Int(state.slots[0].height[2])) + EffectSpace.cosine(degrees: orbitAngle) * 15.0
-        )
+        ]
     }
 
     /// Geometry submission for primitive `171`, rendering a two-layer pulsing glow disc.

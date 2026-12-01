@@ -58,7 +58,7 @@ final class PowderingEffect: ParticleEffect {
             smoke.setTexture("smoke2.bmp")
             let ox = span > 0 ? Float(Int.random(in: 0..<span) - halfSpan + 1) : 1.0
             let oz = span > 0 ? Float(Int.random(in: 0..<span) - halfSpan + 1) : 1.0
-            smoke.offset = SIMD3<Float>(ox, 0, oz)
+            smoke.offset = [ox, 0, oz]
             var item = SmokeItem(particle: smoke)
             resetSmoke(&item)
             smokeItems.append(item)
@@ -202,7 +202,7 @@ final class PowderingEffect: ParticleEffect {
         let ox = span > 0 ? Float(Int.random(in: 0..<span) - halfSpan + 1) : 1.0
         let oy = Float(Int.random(in: 0..<7) + 7)
         let oz = span > 0 ? Float(Int.random(in: 0..<span) - halfSpan + 1) : 1.0
-        item.velocity = SIMD3<Float>(ox, -oy, oz)
+        item.velocity = [ox, -oy, oz]
         item.state = 0
         item.particle.alpha = 0
         item.particle.scale = 0.5 - Float(Int.random(in: 0..<3) + 1) * 0.1

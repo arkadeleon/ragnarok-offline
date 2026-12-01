@@ -117,7 +117,7 @@ final class MapViewerMapRenderer: Renderer {
         guard let tileCenter = tileCenter(at: screenPoint) else {
             return
         }
-        camera.animatePan(to: SIMD3<Float>(tileCenter.x, 0, tileCenter.z))
+        camera.animatePan(to: [tileCenter.x, 0, tileCenter.z])
     }
 
     func makeCamera(atTime time: TimeInterval, viewport: MTLViewport) -> RenderCamera {

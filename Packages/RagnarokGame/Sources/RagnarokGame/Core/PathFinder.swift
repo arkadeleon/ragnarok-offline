@@ -61,7 +61,7 @@ final class PathFinder {
             let y = search.nodes[current].y
             let gCost = search.nodes[current].gCost
 
-            if isWithinRange(SIMD2(x, y), of: end, range: range) {
+            if isWithinRange([x, y], of: end, range: range) {
                 return reconstructPath(search: search, endIndex: current)
             }
 
@@ -156,7 +156,7 @@ final class PathFinder {
             return false
         }
 
-        return mapGrid[SIMD2(x, y)].isWalkable
+        return mapGrid[[x, y]].isWalkable
     }
 
     private func heuristic(_ x: Int, _ y: Int, _ end: SIMD2<Int>) -> Int {
@@ -172,7 +172,7 @@ final class PathFinder {
         var index: Int? = endIndex
         while let currentIndex = index {
             let node = search.nodes[currentIndex]
-            path.append(SIMD2(node.x, node.y))
+            path.append([node.x, node.y])
             index = node.parent
         }
 

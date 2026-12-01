@@ -11,7 +11,7 @@ import simd
 
 /// Animated 20-frame billboard effect configurable by map effect scripts.
 final class EvilsPawEffect: ParticleEffect {
-    var offset: SIMD3<Float> = SIMD3<Float>(0, -40, 0)
+    var offset: SIMD3<Float> = [0, -40, 0]
     var size: Int = 50
     var frameDelay: Int = 5
 

@@ -78,11 +78,11 @@ final class StemSpearEffect: ParticleEffect {
                     spears[index].travelled += (delta / length) * spears[index].stepSpeed
                 }
 
-                particle.position = SIMD3<Float>(
+                particle.position = [
                     position.x + spears[index].travelled.x,
                     position.y - 10.0,
                     position.z + spears[index].travelled.z
-                )
+                ]
 
                 if frame >= 10 {
                     particle.alpha = UInt8(clamping: Int(particle.alpha) - 40)

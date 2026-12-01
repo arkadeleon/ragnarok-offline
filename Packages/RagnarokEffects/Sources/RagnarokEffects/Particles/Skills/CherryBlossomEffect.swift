@@ -38,7 +38,7 @@ final class CherryBlossomEffect: ParticleEffect {
 
                 let petal = PetalState(
                     particle: particle,
-                    offset: SIMD3<Float>(0, Float(Int.random(in: 0..<100)), 0),
+                    offset: [0, Float(Int.random(in: 0..<100)), 0],
                     angleX: Float(Int.random(in: 0..<360)),
                     angleZ: Float(Int.random(in: 0..<360)),
                     targetAngleX: Float(Int.random(in: 0..<360)),
@@ -68,7 +68,7 @@ final class CherryBlossomEffect: ParticleEffect {
             let speed: Float = 0.15
             if petals[index].offset.y < 0.0 {
                 if petals[index].offset.y < -30.0 {
-                    petals[index].offset = SIMD3<Float>(0, Float(Int.random(in: 0..<100)), 0)
+                    petals[index].offset = [0, Float(Int.random(in: 0..<100)), 0]
                     petals[index].angleX = Float(Int.random(in: 0..<360))
                     petals[index].angleZ = Float(Int.random(in: 0..<360))
                     petals[index].targetAngleX = Float(Int.random(in: 0..<360))

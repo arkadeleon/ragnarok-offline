@@ -132,7 +132,7 @@ extension RagEffect {
             }
             if stateCnt >= 20 && stateCnt <= 120, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .flash(color: SIMD4<Float>(1.0, 1.0, 150.0 / 255.0, 1.0), durationTicks: 2),
+                    .flash(color: [1.0, 1.0, 150.0 / 255.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -290,7 +290,7 @@ extension RagEffect {
             }
             if stateCnt <= 10, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(1.0, 0.0, 1.0, 1.0), durationTicks: 2),
+                    .tint(color: [1.0, 0.0, 1.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -324,7 +324,7 @@ extension RagEffect {
             }
             if stateCnt >= 20 && stateCnt <= 40, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .flash(color: SIMD4<Float>(1.0, 200.0 / 255.0, 200.0 / 255.0, 1.0), durationTicks: 2),
+                    .flash(color: [1.0, 200.0 / 255.0, 200.0 / 255.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -333,7 +333,7 @@ extension RagEffect {
         case .ef_redbody:
             if let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(1.0, 100.0 / 255.0, 100.0 / 255.0, 1.0), durationTicks: 2),
+                    .tint(color: [1.0, 100.0 / 255.0, 100.0 / 255.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -347,7 +347,7 @@ extension RagEffect {
         case .ef_assumptio:
             if let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .flash(color: SIMD4<Float>(1.0, 1.0, 1.0, 1.0), durationTicks: 2),
+                    .flash(color: [1.0, 1.0, 1.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -355,7 +355,7 @@ extension RagEffect {
             whiteSparks(kind: 2, context: context)
             if stateCnt >= 10 && stateCnt <= 20, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .flash(color: SIMD4<Float>(1.0, 120.0 / 255.0, 50.0 / 255.0, 1.0), durationTicks: 2),
+                    .flash(color: [1.0, 120.0 / 255.0, 50.0 / 255.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -372,7 +372,7 @@ extension RagEffect {
             }
             if stateCnt >= 5 && stateCnt <= 35, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(1.0, 1.0, 1.0, 1.0), durationTicks: 2),
+                    .tint(color: [1.0, 1.0, 1.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -380,7 +380,7 @@ extension RagEffect {
             energyDrain2(context: context)
             if stateCnt >= 55 && stateCnt <= 65, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(100.0 / 255.0, 100.0 / 255.0, 1.0, 1.0), durationTicks: 2),
+                    .tint(color: [100.0 / 255.0, 100.0 / 255.0, 1.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -388,7 +388,7 @@ extension RagEffect {
             if stateCnt <= 200, let targetID = targetObjectID ?? ownerObjectID {
                 let channel = Float(max(0, 205 - stateCnt)) / 255.0
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(channel, channel, 1.0, 1.0), durationTicks: 2),
+                    .tint(color: [channel, channel, 1.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -406,12 +406,12 @@ extension RagEffect {
             if stateCnt >= 30 && stateCnt <= 60, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
                     .tint(
-                        color: SIMD4<Float>(
+                        color: [
                             Float(Int.random(in: 0..<255)) / 255.0,
                             Float(Int.random(in: 0..<255)) / 255.0,
                             Float(Int.random(in: 0..<255)) / 255.0,
                             1.0
-                        ),
+                        ],
                         durationTicks: 2
                     ),
                     to: targetID
@@ -425,7 +425,7 @@ extension RagEffect {
         case .ef_lightblade:
             if let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .flash(color: SIMD4<Float>(1.0, 1.0, 1.0, 1.0), durationTicks: 2),
+                    .flash(color: [1.0, 1.0, 1.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -434,7 +434,7 @@ extension RagEffect {
             if stateCnt >= 50 && stateCnt <= 80, let targetID = targetObjectID ?? ownerObjectID {
                 let channel = Float(max(0, (125 - stateCnt) * 2)) / 255.0
                 context.world.applyTargetModifier(
-                    .flash(color: SIMD4<Float>(channel, channel, 250.0 / 255.0, 1.0), durationTicks: 2),
+                    .flash(color: [channel, channel, 250.0 / 255.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -450,7 +450,7 @@ extension RagEffect {
         case .ef_linklight:
             if stateCnt >= 40 && stateCnt <= 70, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(200.0 / 255.0, 150.0 / 255.0, 50.0 / 255.0, 1.0), durationTicks: 2),
+                    .tint(color: [200.0 / 255.0, 150.0 / 255.0, 50.0 / 255.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -475,7 +475,7 @@ extension RagEffect {
                     context.world.applyTargetModifier(.facingYaw(degrees: spinYaw, durationTicks: 2), to: targetID)
                 }
                 if stateCnt >= 30 && stateCnt <= 50 && stateCnt % 10 < 5 {
-                    context.world.applyTargetModifier(.tint(color: SIMD4<Float>(1.0, 1.0, 1.0, 1.0), durationTicks: 2), to: targetID)
+                    context.world.applyTargetModifier(.tint(color: [1.0, 1.0, 1.0, 1.0], durationTicks: 2), to: targetID)
                 }
             }
         case .ef_tripleattack2:
@@ -498,7 +498,7 @@ extension RagEffect {
             }
             if stateCnt >= 5 && stateCnt <= 25, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .tint(color: SIMD4<Float>(220.0 / 255.0, 250.0 / 255.0, 220.0 / 255.0, 1.0), durationTicks: 2),
+                    .tint(color: [220.0 / 255.0, 250.0 / 255.0, 220.0 / 255.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -527,7 +527,7 @@ extension RagEffect {
         case .ef_pinkbody:
             if let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .flash(color: SIMD4<Float>(1.0, 89.0 / 255.0, 182.0 / 255.0, 1.0), durationTicks: 2),
+                    .flash(color: [1.0, 89.0 / 255.0, 182.0 / 255.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -548,7 +548,7 @@ extension RagEffect {
             }
             if stateCnt >= 20 && stateCnt <= 50, let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
-                    .flash(color: SIMD4<Float>(1.0, 1.0, 200.0 / 255.0, 1.0), durationTicks: 2),
+                    .flash(color: [1.0, 1.0, 200.0 / 255.0, 1.0], durationTicks: 2),
                     to: targetID
                 )
             }
@@ -574,8 +574,8 @@ extension RagEffect {
         primitive.state.texturePaths = [texturePath]
 
         let topOffset: SIMD3<Float> = flag == 10
-            ? SIMD3<Float>(-15.0, -60.0, -15.0)
-            : SIMD3<Float>(-70.0, -300.0, -70.0)
+            ? [-15.0, -60.0, -15.0]
+            : [-70.0, -300.0, -70.0]
         let topPos = position + topOffset
         deltaPos = topPos
 
@@ -645,7 +645,7 @@ extension RagEffect {
         primitive.state.slots[0].process = 0
         primitive.state.slots[0].distance = 10.0
         primitive.state.slots[0].alphaB = 0
-        primitive.state.slots[0].vecBNow = SIMD3<Float>(position.x, position.y - 12.0, position.z)
+        primitive.state.slots[0].vecBNow = [position.x, position.y - 12.0, position.z]
         primitive.state.slots[0].height[6] = 0.02
         primitive.state.slots[0].fullDisplayAngle = Int16(Int.random(in: 0..<360))
         primitive.state.slots[0].flag1[0] = 0
@@ -1245,7 +1245,7 @@ extension RagEffect {
         primitive.state.slots[0].process = 0
         primitive.state.slots[0].maxHeight = 0
         primitive.state.size = 1.2
-        primitive.state.slots[0].vecBPre = SIMD3<Float>(position.x, position.y - 1.0, position.z)
+        primitive.state.slots[0].vecBPre = [position.x, position.y - 1.0, position.z]
         primitive.state.slots[0].flag1[4] = 0
         primitive.state.alpha = 200.0
         primitive.state.spritePath = spritePath
@@ -1360,11 +1360,11 @@ extension RagEffect {
             primitive.state.slots[index].distance = Float(Int.random(in: 0..<16)) * 0.03 + 0.1
             primitive.state.slots[index].height[8] = 0
             primitive.state.slots[index].alphaB = 0
-            primitive.state.slots[index].vecBNow = SIMD3<Float>(
+            primitive.state.slots[index].vecBNow = [
                 Float(Int.random(in: 0..<9)) + position.x - 4.0,
                 position.y,
                 Float(Int.random(in: 0..<9)) + position.z - 4.0
-            )
+            ]
             primitive.state.slots[index].rotStart = 0
             primitive.state.slots[index].height[1] = Float(Int.random(in: 0..<10)) * 0.01
             primitive.state.slots[index].height[2] = Float(Int.random(in: 0..<40)) * 0.01 + 0.2
@@ -1654,7 +1654,7 @@ extension RagEffect {
         orbit.state.gravAccel = -(orbit.state.gravSpeed / Float(orbit.state.duration)) / 1.5
         let rotY = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(orbit.state.longitude)))
         orbit.state.transform = rotY
-        orbit.state.deltaPos2 = EffectSpace.transformVector(SIMD3<Float>(0, 0, orbit.state.radius), by: rotY)
+        orbit.state.deltaPos2 = EffectSpace.transformVector([0, 0, orbit.state.radius], by: rotY)
         orbit.state.size = Float(Int.random(in: 0..<10) / 10) + 0.7
         orbit.state.fadeOutCnt = orbit.state.duration - orbit.state.duration / 3
         orbit.state.spritePath = spritePath
@@ -1822,8 +1822,8 @@ extension RagEffect {
                 let baseX = Float(Int.random(in: 0..<100)) * 0.06 - 3.0 + position.x - cosVal * offset
                 let baseZ = Float(Int.random(in: 0..<100)) * 0.06 - 3.0 + position.z - sinVal * offset
                 primitive.state.slots[index].height[1] = offset
-                primitive.state.slots[index].vecBNow = SIMD3<Float>(baseX, position.y, baseZ)
-                primitive.state.slots[index].vecTNow = SIMD3<Float>(baseX, position.y, baseZ)
+                primitive.state.slots[index].vecBNow = [baseX, position.y, baseZ]
+                primitive.state.slots[index].vecTNow = [baseX, position.y, baseZ]
                 primitive.state.slots[index].maxHeight = 0.25
                 primitive.state.slots[index].height[0] = Float(Int.random(in: 0..<100)) * 0.04 + 8.0
                 primitive.state.slots[index].distance = Float(Int.random(in: 0..<100)) * 0.2 + 20.0
@@ -1942,11 +1942,11 @@ extension RagEffect {
         for h in 0..<4 {
             leaf.state.slots[0].height[h] = Float(Int.random(in: 0..<360))
         }
-        leaf.state.slots[0].vecBPre = SIMD3<Float>(
+        leaf.state.slots[0].vecBPre = [
             Float(Int.random(in: 0..<300)) + position.x - 150.0,
             position.y - 200.0,
             Float(Int.random(in: 0..<300)) + position.z - 150.0
-        )
+        ]
         leaf.state.slots[0].flag1[0] = 1
         leaf.state.alpha = 200.0
         leaf.state.spritePath = spritePath
@@ -2038,7 +2038,7 @@ extension RagEffect {
             primitive.state.slots[0].process = 0
             primitive.state.slots[0].life = 1
             primitive.state.size = 1.0
-            primitive.state.slots[0].vecBNow = SIMD3<Float>(position.x, position.y - 40.0, position.z)
+            primitive.state.slots[0].vecBNow = [position.x, position.y - 40.0, position.z]
             primitive.state.slots[0].flag1[0] = type
             primitive.state.slots[0].flag1[1] = Int8(truncatingIfNeeded: stateCnt)
             primitive.state.alpha = 0
@@ -2220,7 +2220,7 @@ extension RagEffect {
             primitive.state.slots[index].distance = config.distance
             primitive.state.slots[index].riseAngle = config.riseAngle
             primitive.state.slots[index].alphaT = alphaT
-            primitive.state.slots[index].vecBNow = SIMD3<Float>(x, 1234.5, z)
+            primitive.state.slots[index].vecBNow = [x, 1234.5, z]
             primitive.state.slots[index].height = Array(repeating: 0, count: 21)
             primitive.state.slots[index].flag1 = Array(repeating: 33, count: 21)
         }
@@ -2338,11 +2338,11 @@ extension RagEffect {
             primitive.state.slots[index].height[0] = Float(Int.random(in: 0..<360))
             primitive.state.slots[index].height[1] = Float(Int.random(in: 0..<360))
             primitive.state.slots[index].height[2] = Float(Int.random(in: 0..<360))
-            primitive.state.slots[index].vecBNow = SIMD3<Float>(
+            primitive.state.slots[index].vecBNow = [
                 Float(Int.random(in: 0..<101) - 50),
                 Float(-110 - Int.random(in: 0..<50)),
                 Float(Int.random(in: 0..<101) - 50)
-            )
+            ]
             primitive.state.slots[index].distance = Float(Int.random(in: 0..<26)) * 0.01 + 0.25
             primitive.state.slots[index].fullDisplayAngle = 0
         }
@@ -2625,7 +2625,7 @@ extension RagEffect {
                 x = z
                 z = temp
             }
-            return SIMD3<Float>(x, y, z)
+            return [x, y, z]
         }
 
         for index in 0..<4 {
@@ -2725,11 +2725,11 @@ extension RagEffect {
             primitive.state.slots[index].alphaB = 0
             primitive.state.slots[index].process = index - 28
             primitive.state.slots[index].distance = 20.0
-            primitive.state.slots[index].vecBNow = SIMD3<Float>(
+            primitive.state.slots[index].vecBNow = [
                 position.x,
                 Float(Int.random(in: 0..<5)) + (position.y - 10.0),
                 position.z
-            )
+            ]
             primitive.state.slots[index].rotStart = 0
             primitive.state.slots[index].height[1] = 0.8
             primitive.state.slots[index].flag1[0] = 0
@@ -2808,13 +2808,13 @@ extension RagEffect {
         primitive.state.slots[0].process = 0
         if kind == 0 {
             primitive.state.slots[0].distance = 12.0
-            primitive.state.slots[0].vecBPre = SIMD3<Float>(0, -115.0, 0)
+            primitive.state.slots[0].vecBPre = [0, -115.0, 0]
         } else if kind == 4 {
             primitive.state.slots[0].distance = 14.0
-            primitive.state.slots[0].vecBPre = SIMD3<Float>(0, -115.0 - Float(Int.random(in: 0..<56)), 0)
+            primitive.state.slots[0].vecBPre = [0, -115.0 - Float(Int.random(in: 0..<56)), 0]
         } else {
             primitive.state.slots[0].distance = 8.0
-            primitive.state.slots[0].vecBPre = SIMD3<Float>(0, -80.0, 0)
+            primitive.state.slots[0].vecBPre = [0, -80.0, 0]
         }
         primitive.state.slots[0].alphaB = 0
         primitive.state.slots[0].rotStart = 0
@@ -2968,8 +2968,8 @@ extension RagEffect {
         for angle in stride(from: -90, to: 180, by: 90) {
             let spline = launchPrimitive(.pp_3dparticlespline)
             spline.state.duration = 60
-            spline.state.deltaPos2 = SIMD3<Float>(deltaPos.x - position.x, -10.0, deltaPos.z - position.z)
-            spline.state.radius = Self.effectDistanceXZ(from: spline.position, to: SIMD3<Float>(midX, 0, midZ))
+            spline.state.deltaPos2 = [deltaPos.x - position.x, -10.0, deltaPos.z - position.z]
+            spline.state.radius = Self.effectDistanceXZ(from: spline.position, to: [midX, 0, midZ])
             let heading = Self.effectHeading(fromX: spline.position.x, fromZ: spline.position.z, toX: faceX, toZ: faceZ)
             spline.angle = heading
             spline.state.longitude = -heading
@@ -2984,7 +2984,7 @@ extension RagEffect {
             spline.state.roll = Float(angle)
             let rotY = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(spline.state.longitude)))
             spline.state.transform = rotY
-            let forward = EffectSpace.transformVector(SIMD3<Float>(0, 0, 1), by: rotY)
+            let forward = EffectSpace.transformVector([0, 0, 1], by: rotY)
             spline.state.deltaPos3 = forward
             spline.state.rotAxis = forward
             spline.state.red = Int.random(in: 0..<81) + 160
@@ -3013,7 +3013,7 @@ extension RagEffect {
         for angle in stride(from: -90, to: 180, by: 90) {
             let spline = launchPrimitive(.pp_3dparticlespline)
             spline.state.duration = 60
-            spline.state.deltaPos2 = SIMD3<Float>(0, -10.0, 0)
+            spline.state.deltaPos2 = [0, -10.0, 0]
             spline.state.radius = Self.effectDistanceXZ(from: spline.position, to: position)
             let faceX = Float(Int.random(in: 0..<7)) + position.x - 3.0
             let faceZ = Float(Int.random(in: 0..<7)) + position.z - 3.0
@@ -3031,7 +3031,7 @@ extension RagEffect {
             spline.state.roll = Float(angle)
             let rotY = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(spline.state.longitude)))
             spline.state.transform = rotY
-            let forward = EffectSpace.transformVector(SIMD3<Float>(0, 0, 1), by: rotY)
+            let forward = EffectSpace.transformVector([0, 0, 1], by: rotY)
             spline.state.deltaPos3 = forward
             spline.state.rotAxis = forward
 
@@ -3093,8 +3093,8 @@ extension RagEffect {
             let baseX = Float(Int.random(in: 0..<100)) * 0.08 - 4.0 + position.x - cosVal * offset
             let baseZ = Float(Int.random(in: 0..<100)) * 0.08 - 4.0 + position.z - sinVal * offset
             primitive.state.slots[index].height[1] = offset
-            primitive.state.slots[index].vecBNow = SIMD3<Float>(baseX, position.y, baseZ)
-            primitive.state.slots[index].vecTNow = SIMD3<Float>(baseX, position.y, baseZ)
+            primitive.state.slots[index].vecBNow = [baseX, position.y, baseZ]
+            primitive.state.slots[index].vecTNow = [baseX, position.y, baseZ]
             primitive.state.slots[index].maxHeight = 0.05
             primitive.state.slots[index].height[0] = Float(Int.random(in: 0..<100)) * 0.04 + 8.0
             primitive.state.slots[index].distance = Float(Int.random(in: 0..<100)) * 0.6 + distance
@@ -3195,8 +3195,8 @@ extension RagEffect {
             let baseX = Float(Int.random(in: 0..<100)) * 0.08 - 4.0 + position.x - cosVal * offset
             let baseZ = Float(Int.random(in: 0..<100)) * 0.08 - 4.0 + position.z - sinVal * offset
             primitive.state.slots[i].height[1] = offset
-            primitive.state.slots[i].vecBNow = SIMD3<Float>(baseX, position.y, baseZ)
-            primitive.state.slots[i].vecTNow = SIMD3<Float>(baseX, position.y, baseZ)
+            primitive.state.slots[i].vecBNow = [baseX, position.y, baseZ]
+            primitive.state.slots[i].vecTNow = [baseX, position.y, baseZ]
             primitive.state.slots[i].maxHeight = Float(Int.random(in: 0..<11)) * 0.008 + 0.02
             primitive.state.slots[i].height[0] = Float(Int.random(in: 0..<100)) * 0.06 + 4.0
             primitive.state.slots[i].distance = Float(Int.random(in: 0..<100)) * 0.3 + range

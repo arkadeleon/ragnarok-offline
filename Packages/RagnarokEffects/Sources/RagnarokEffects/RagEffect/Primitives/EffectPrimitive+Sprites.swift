@@ -39,7 +39,7 @@ extension EffectPrimitive {
         state.speed = max(0, state.speed + state.accel)
         state.gravSpeed += state.gravAccel
 
-        state.speed3d = EffectSpace.transformVector(SIMD3<Float>(0, 0, state.speed), by: state.transform)
+        state.speed3d = EffectSpace.transformVector([0, 0, state.speed], by: state.transform)
         state.deltaPos.x += state.speed3d.x
         state.deltaPos.y += state.gravSpeed
         state.deltaPos.z += state.speed3d.z
@@ -106,7 +106,7 @@ extension EffectPrimitive {
         }
 
         state.transform = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(state.longitude)))
-        state.deltaPos = EffectSpace.transformVector(SIMD3<Float>(0, 0, state.radius), by: state.transform)
+        state.deltaPos = EffectSpace.transformVector([0, 0, state.radius], by: state.transform)
         position = state.orgPos + state.deltaPos
         state.size += state.sizeSpeed
 
@@ -133,7 +133,7 @@ extension EffectPrimitive {
         state.gravSpeed += state.gravAccel
 
         state.speed3d = EffectSpace.transformVector(
-            SIMD3<Float>(0, 0, state.speed - state.gravSpeed),
+            [0, 0, state.speed - state.gravSpeed],
             by: state.transform
         )
         state.rotTransform = Self.axisAngleRotation(
@@ -141,7 +141,7 @@ extension EffectPrimitive {
             radians: EffectSpace.radian(degrees: Int(state.roll))
         )
         state.deltaPos3 = EffectSpace.transformVector(
-            SIMD3<Float>(0, state.latitude, 0),
+            [0, state.latitude, 0],
             by: state.rotTransform
         )
 
@@ -246,10 +246,10 @@ extension EffectPrimitive {
             p1: p1,
             p2: p3,
             p3: p2,
-            uv0: SIMD2<Float>(0, state.v1),
-            uv1: SIMD2<Float>(1, state.v1),
-            uv2: SIMD2<Float>(1, state.v2),
-            uv3: SIMD2<Float>(0, state.v2),
+            uv0: [0, state.v1],
+            uv1: [1, state.v1],
+            uv2: [1, state.v2],
+            uv3: [0, state.v2],
             color0: color,
             color1: color,
             color2: color,
@@ -269,16 +269,16 @@ extension EffectPrimitive {
         let h = state.heightSize
         let planes: [(SIMD3<Float>, SIMD3<Float>, SIMD3<Float>, SIMD3<Float>)] = [
             (
-                SIMD3<Float>(-h, 0, w),
-                SIMD3<Float>(-h, 0, -w),
-                SIMD3<Float>(h, 0, w),
-                SIMD3<Float>(h, 0, -w)
+                [-h, 0, w],
+                [-h, 0, -w],
+                [h, 0, w],
+                [h, 0, -w]
             ),
             (
-                SIMD3<Float>(0, -h, w),
-                SIMD3<Float>(0, -h, -w),
-                SIMD3<Float>(0, h, w),
-                SIMD3<Float>(0, h, -w)
+                [0, -h, w],
+                [0, -h, -w],
+                [0, h, w],
+                [0, h, -w]
             ),
         ]
 
@@ -300,10 +300,10 @@ extension EffectPrimitive {
                 p1: p1,
                 p2: p3,
                 p3: p2,
-                uv0: SIMD2<Float>(0, 1),
-                uv1: SIMD2<Float>(1, 1),
-                uv2: SIMD2<Float>(1, 0),
-                uv3: SIMD2<Float>(0, 0),
+                uv0: [0, 1],
+                uv1: [1, 1],
+                uv2: [1, 0],
+                uv3: [0, 0],
                 color0: color,
                 color1: color,
                 color2: color,
@@ -393,14 +393,14 @@ extension EffectPrimitive {
 
         collector.appendScreen2DQuad(
             anchorEffectPosition: position,
-            offset0: SIMD2<Float>(0, 0),
-            offset1: SIMD2<Float>(state.widthSize, 0),
-            offset2: SIMD2<Float>(state.widthSize, -state.heightSize),
-            offset3: SIMD2<Float>(0, -state.heightSize),
-            uv0: SIMD2<Float>(0, 0),
-            uv1: SIMD2<Float>(1, 0),
-            uv2: SIMD2<Float>(1, 1),
-            uv3: SIMD2<Float>(0, 1),
+            offset0: [0, 0],
+            offset1: [state.widthSize, 0],
+            offset2: [state.widthSize, -state.heightSize],
+            offset3: [0, -state.heightSize],
+            uv0: [0, 0],
+            uv1: [1, 0],
+            uv2: [1, 1],
+            uv3: [0, 1],
             color0: color,
             color1: color,
             color2: color,
@@ -738,14 +738,14 @@ extension EffectPrimitive {
             let d = slot.distance
             let outer = d + 100.0
             let quads: [(SIMD3<Float>, SIMD3<Float>, SIMD3<Float>, SIMD3<Float>, Int)] = [
-                (SIMD3<Float>(0, 0, 0), SIMD3<Float>(0, 0, d), SIMD3<Float>(d, 0, d), SIMD3<Float>(d, 0, 0), 0),
-                (SIMD3<Float>(0, 0, 0), SIMD3<Float>(0, 0, -d), SIMD3<Float>(d, 0, -d), SIMD3<Float>(d, 0, 0), 0),
-                (SIMD3<Float>(0, 0, 0), SIMD3<Float>(0, 0, d), SIMD3<Float>(-d, 0, d), SIMD3<Float>(-d, 0, 0), 0),
-                (SIMD3<Float>(0, 0, 0), SIMD3<Float>(0, 0, -d), SIMD3<Float>(-d, 0, -d), SIMD3<Float>(-d, 0, 0), 0),
-                (SIMD3<Float>(d, 0, -d), SIMD3<Float>(outer, 0, -d), SIMD3<Float>(outer, 0, outer), SIMD3<Float>(d, 0, outer), 1),
-                (SIMD3<Float>(d, 0, d), SIMD3<Float>(d, 0, outer), SIMD3<Float>(-outer, 0, outer), SIMD3<Float>(-outer, 0, d), 1),
-                (SIMD3<Float>(-d, 0, d), SIMD3<Float>(-outer, 0, d), SIMD3<Float>(-outer, 0, -outer), SIMD3<Float>(-d, 0, -outer), 1),
-                (SIMD3<Float>(-d, 0, -d), SIMD3<Float>(-d, 0, -outer), SIMD3<Float>(outer, 0, -outer), SIMD3<Float>(outer, 0, -d), 1),
+                ([0, 0, 0], [0, 0, d], [d, 0, d], [d, 0, 0], 0),
+                ([0, 0, 0], [0, 0, -d], [d, 0, -d], [d, 0, 0], 0),
+                ([0, 0, 0], [0, 0, d], [-d, 0, d], [-d, 0, 0], 0),
+                ([0, 0, 0], [0, 0, -d], [-d, 0, -d], [-d, 0, 0], 0),
+                ([d, 0, -d], [outer, 0, -d], [outer, 0, outer], [d, 0, outer], 1),
+                ([d, 0, d], [d, 0, outer], [-outer, 0, outer], [-outer, 0, d], 1),
+                ([-d, 0, d], [-outer, 0, d], [-outer, 0, -outer], [-d, 0, -outer], 1),
+                ([-d, 0, -d], [-d, 0, -outer], [outer, 0, -outer], [outer, 0, -d], 1),
             ]
 
             for (c0, c1, c2, c3, textureIndex) in quads {
@@ -1389,9 +1389,9 @@ extension EffectPrimitive {
                         }
                         let alpha = cell.color.w * 0.85
                         if slot.flag1[0] == 1 {
-                            return SIMD4<Float>(55.0 / 255.0, 55.0 / 255.0, 1.0, alpha)
+                            return [55.0 / 255.0, 55.0 / 255.0, 1.0, alpha]
                         }
-                        return SIMD4<Float>(cell.color.x, cell.color.y, cell.color.z, alpha)
+                        return [cell.color.x, cell.color.y, cell.color.z, alpha]
                     },
                     renderState: primaryState,
                     into: &collector
@@ -1410,9 +1410,9 @@ extension EffectPrimitive {
                         }
                         let alpha = cell.color.w * 0.5
                         if slot.flag1[0] == 1 {
-                            return SIMD4<Float>(55.0 / 255.0, 55.0 / 255.0, 1.0, alpha)
+                            return [55.0 / 255.0, 55.0 / 255.0, 1.0, alpha]
                         }
-                        return SIMD4<Float>(cell.color.x, 55.0 / 255.0, 55.0 / 255.0, alpha)
+                        return [cell.color.x, 55.0 / 255.0, 55.0 / 255.0, alpha]
                     },
                     renderState: haloState,
                     into: &collector
@@ -1449,7 +1449,7 @@ extension EffectPrimitive {
             spriteAsset: spriteAsset,
             anchorEffectPosition: anchor,
             recordScale: 1.0,
-            extraPixelOffset: SIMD2<Float>(0, -liftPixels),
+            extraPixelOffset: [0, -liftPixels],
             borderPixels: 0,
             colorResolver: { cell in
                 SIMD4<Float>(cell.color.x, cell.color.y, cell.color.z, cell.color.w * alphaScale)
@@ -1555,7 +1555,7 @@ extension EffectPrimitive {
             let c = cosf(radians)
             let s = sinf(radians)
             func corner(_ x: Float, _ y: Float) -> SIMD2<Float> {
-                SIMD2<Float>(centerX + x * c - y * s, centerY + x * s + y * c)
+                [centerX + x * c - y * s, centerY + x * s + y * c]
             }
 
             let u0: Float = cell.isMirrored ? 1.0 : 0.0
@@ -1567,10 +1567,10 @@ extension EffectPrimitive {
                 offset1: corner(halfW, halfH),
                 offset2: corner(halfW, -halfH),
                 offset3: corner(-halfW, -halfH),
-                uv0: SIMD2<Float>(u0, 0),
-                uv1: SIMD2<Float>(u1, 0),
-                uv2: SIMD2<Float>(u1, 1),
-                uv3: SIMD2<Float>(u0, 1),
+                uv0: [u0, 0],
+                uv1: [u1, 0],
+                uv2: [u1, 1],
+                uv3: [u0, 1],
                 color: colorResolver(cell),
                 texture: spriteImage.texture,
                 renderState: renderState
@@ -1598,7 +1598,7 @@ extension EffectPrimitive {
             state.roll += state.rollSpeed
             state.size += state.sizeSpeed
         } else if (state.pattern & 1) != 0 || frame > state.fadeInCnt {
-            state.speed3d = EffectSpace.transformVector(SIMD3<Float>(0, 0, state.speed), by: state.transform)
+            state.speed3d = EffectSpace.transformVector([0, 0, state.speed], by: state.transform)
             state.deltaPos += state.speed3d
             state.roll += state.rollSpeed
             state.size += state.sizeSpeed
@@ -1687,10 +1687,10 @@ extension EffectPrimitive {
         let s = sinf(radians)
         let t = 1.0 - c
         return simd_float4x4(
-            SIMD4<Float>(t * u.x * u.x + c, t * u.x * u.y + s * u.z, t * u.x * u.z - s * u.y, 0),
-            SIMD4<Float>(t * u.x * u.y - s * u.z, t * u.y * u.y + c, t * u.y * u.z + s * u.x, 0),
-            SIMD4<Float>(t * u.x * u.z + s * u.y, t * u.y * u.z - s * u.x, t * u.z * u.z + c, 0),
-            SIMD4<Float>(0, 0, 0, 1)
+            [t * u.x * u.x + c, t * u.x * u.y + s * u.z, t * u.x * u.z - s * u.y, 0],
+            [t * u.x * u.y - s * u.z, t * u.y * u.y + c, t * u.y * u.z + s * u.x, 0],
+            [t * u.x * u.z + s * u.y, t * u.y * u.z - s * u.x, t * u.z * u.z + c, 0],
+            [0, 0, 0, 1]
         )
     }
 
@@ -1707,12 +1707,12 @@ extension EffectPrimitive {
         state.speed += state.accel
 
         if (state.pattern & 0x400) != 0 {
-            state.speed3d = EffectSpace.transformVector(SIMD3<Float>(0, 0, state.speed), by: state.transform)
+            state.speed3d = EffectSpace.transformVector([0, 0, state.speed], by: state.transform)
             state.deltaPos += state.speed3d
         } else if (state.pattern & 0x100) != 0 {
             state.deltaPos += state.speed3d
         } else {
-            state.speed3d = EffectSpace.transformVector(SIMD3<Float>(0, 0, state.speed), by: state.transform)
+            state.speed3d = EffectSpace.transformVector([0, 0, state.speed], by: state.transform)
             state.deltaPos += state.speed3d
         }
 

@@ -35,7 +35,7 @@ struct EffectPrimitiveBatchCollector {
         let r = Float((argb >> 16) & 0xFF) / 255.0
         let g = Float((argb >> 8) & 0xFF) / 255.0
         let b = Float(argb & 0xFF) / 255.0
-        return SIMD4<Float>(r, g, b, a)
+        return [r, g, b, a]
     }
 
     mutating func appendWorldTriangle(
@@ -102,10 +102,10 @@ struct EffectPrimitiveBatchCollector {
         p1: SIMD3<Float>,
         p2: SIMD3<Float>,
         p3: SIMD3<Float>,
-        uv0: SIMD2<Float> = SIMD2<Float>(0, 0),
-        uv1: SIMD2<Float> = SIMD2<Float>(1, 0),
-        uv2: SIMD2<Float> = SIMD2<Float>(1, 1),
-        uv3: SIMD2<Float> = SIMD2<Float>(0, 1),
+        uv0: SIMD2<Float> = [0, 0],
+        uv1: SIMD2<Float> = [1, 0],
+        uv2: SIMD2<Float> = [1, 1],
+        uv3: SIMD2<Float> = [0, 1],
         color0: SIMD4<Float>,
         color1: SIMD4<Float>,
         color2: SIMD4<Float>,
@@ -141,8 +141,8 @@ struct EffectPrimitiveBatchCollector {
         anchorEffectPosition: SIMD3<Float>,
         sizeEffect: SIMD2<Float>,
         rotationRadians: Float = 0,
-        uvMin: SIMD2<Float> = SIMD2<Float>(0, 0),
-        uvMax: SIMD2<Float> = SIMD2<Float>(1, 1),
+        uvMin: SIMD2<Float> = [0, 0],
+        uvMax: SIMD2<Float> = [1, 1],
         color: SIMD4<Float>,
         texture: (any MTLTexture)?,
         renderState: EffectPrimitiveRenderState
@@ -154,7 +154,7 @@ struct EffectPrimitiveBatchCollector {
         let c = cosf(rotationRadians)
         let s = sinf(rotationRadians)
         func rotate(_ x: Float, _ y: Float) -> SIMD2<Float> {
-            SIMD2<Float>(x * c - y * s, x * s + y * c)
+            [x * c - y * s, x * s + y * c]
         }
 
         let offsetTL = rotate(-halfWidth, halfHeight)
@@ -190,10 +190,10 @@ struct EffectPrimitiveBatchCollector {
         offset1: SIMD2<Float>,
         offset2: SIMD2<Float>,
         offset3: SIMD2<Float>,
-        uv0: SIMD2<Float> = SIMD2<Float>(0, 0),
-        uv1: SIMD2<Float> = SIMD2<Float>(1, 0),
-        uv2: SIMD2<Float> = SIMD2<Float>(1, 1),
-        uv3: SIMD2<Float> = SIMD2<Float>(0, 1),
+        uv0: SIMD2<Float> = [0, 0],
+        uv1: SIMD2<Float> = [1, 0],
+        uv2: SIMD2<Float> = [1, 1],
+        uv3: SIMD2<Float> = [0, 1],
         color: SIMD4<Float>,
         texture: (any MTLTexture)?,
         renderState: EffectPrimitiveRenderState
@@ -232,7 +232,7 @@ struct EffectPrimitiveBatchCollector {
         isAbsoluteScreen: Bool = false
     ) {
         let basePosition = isAbsoluteScreen
-            ? SIMD3<Float>(anchorEffectPosition.x, anchorEffectPosition.y, 0)
+            ? [anchorEffectPosition.x, anchorEffectPosition.y, 0]
             : EffectSpace.toWorldPosition(anchorEffectPosition)
         let worldCenter = isAbsoluteScreen ? .zero : basePosition
         let mode: EffectPrimitiveRenderMode = isAbsoluteScreen ? .screen2DAbsolute : .screen2D
@@ -257,10 +257,10 @@ struct EffectPrimitiveBatchCollector {
         offset1: SIMD2<Float>,
         offset2: SIMD2<Float>,
         offset3: SIMD2<Float>,
-        uv0: SIMD2<Float> = SIMD2<Float>(0, 0),
-        uv1: SIMD2<Float> = SIMD2<Float>(1, 0),
-        uv2: SIMD2<Float> = SIMD2<Float>(1, 1),
-        uv3: SIMD2<Float> = SIMD2<Float>(0, 1),
+        uv0: SIMD2<Float> = [0, 0],
+        uv1: SIMD2<Float> = [1, 0],
+        uv2: SIMD2<Float> = [1, 1],
+        uv3: SIMD2<Float> = [0, 1],
         color0: SIMD4<Float>,
         color1: SIMD4<Float>,
         color2: SIMD4<Float>,
@@ -270,7 +270,7 @@ struct EffectPrimitiveBatchCollector {
         isAbsoluteScreen: Bool = false
     ) {
         let basePosition = isAbsoluteScreen
-            ? SIMD3<Float>(anchorEffectPosition.x, anchorEffectPosition.y, 0)
+            ? [anchorEffectPosition.x, anchorEffectPosition.y, 0]
             : EffectSpace.toWorldPosition(anchorEffectPosition)
         let worldCenter = isAbsoluteScreen ? .zero : basePosition
         let mode: EffectPrimitiveRenderMode = isAbsoluteScreen ? .screen2DAbsolute : .screen2D

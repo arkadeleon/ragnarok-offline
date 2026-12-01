@@ -43,11 +43,11 @@ final class TunaPartyEffect: ParticleEffect {
             return
         }
         phase += 0.05
-        particle.position = SIMD3<Float>(
+        particle.position = [
             position.x + sinf(phase) * 10.0,
             position.y - 10.0,
             position.z + cosf(phase) * 10.0
-        )
+        ]
 
         var angle = phase / EffectSpace.clientPi * 180.0
         if angle > 360.0 {

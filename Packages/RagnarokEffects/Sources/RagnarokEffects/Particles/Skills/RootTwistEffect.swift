@@ -46,7 +46,7 @@ final class RootTwistEffect: ParticleEffect {
             return
         }
         particle.elapsedFrames += 1
-        particle.position = SIMD3<Float>(position.x, position.y + 3.0, position.z)
+        particle.position = [position.x, position.y + 3.0, position.z]
         particle.advanceFrame(assets: context.assets)
     }
 

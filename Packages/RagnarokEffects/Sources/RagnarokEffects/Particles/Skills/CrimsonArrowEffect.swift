@@ -28,12 +28,12 @@ final class CrimsonArrowEffect: ParticleEffect {
         switch effectID {
         case .ef_crimsonarrow:
             arrow.load("crimsonarrow\\crimsonarrow\\crimsonarrow.str")
-            arrow.offset = SIMD3<Float>(0, -13.0, 0)
+            arrow.offset = [0, -13.0, 0]
             arrow.transform.angle = angle
             events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\AG_CRIMSON_ARROW1.wav"))
         case .ef_rhythmshooting_shot:
             arrow.load("rhythmshooting\\rhythmshooting_shot\\rhythmshooting_shot.str")
-            arrow.offset = SIMD3<Float>(0, -8.0, 0)
+            arrow.offset = [0, -8.0, 0]
             arrow.transform.angle = angle + 180.0
             events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\TR_RHYTHMSHOOTING.wav"))
         case .ef_unlucky_rush:
@@ -44,7 +44,7 @@ final class CrimsonArrowEffect: ParticleEffect {
             arrow.transform.angle = angle + 180.0
         case .ef_frenzy_shot:
             arrow.load("frenzy_shot\\frenzy_shot\\frenzy_shot.str")
-            arrow.offset = SIMD3<Float>(0, -4.0, 0)
+            arrow.offset = [0, -4.0, 0]
             arrow.transform.angle = angle
             events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\ABC_FRENZY_SHOT.wav"))
         default:

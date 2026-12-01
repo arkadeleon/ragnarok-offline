@@ -11,11 +11,11 @@ import simd
 /// Rapid ring-distributed claw mark STR bursts around a target (`EF_KR_CHOP_CHOP`).
 final class ChopChopClawMarksEffect: CharacterParticleBundle {
     private static let ringPoints: [SIMD2<Float>] = {
-        let outer = makeRadialGrid(center: SIMD2<Int>(0, 0), radius: 3)
-        let inner = Set(makeRadialGrid(center: SIMD2<Int>(0, 1), radius: 1))
+        let outer = makeRadialGrid(center: [0, 0], radius: 3)
+        let inner = Set(makeRadialGrid(center: [0, 1], radius: 1))
         return outer
             .filter { !inner.contains($0) && $0.x != 0 && $0.y != 0 }
-            .map { SIMD2<Float>(Float($0.x), Float($0.y)) }
+            .map { [Float($0.x), Float($0.y)] }
     }()
 
     var offsetX: Float = 0
@@ -64,7 +64,7 @@ final class ChopChopClawMarksEffect: CharacterParticleBundle {
 
         let particle = STRParticle(position: position)
         particle.load("DRUID\\KR_CHOP_CHOP\\chop_chop\\chop_chop.str")
-        particle.offset = SIMD3<Float>(point.x * 5.0, point.y * 5.0, 0)
+        particle.offset = [point.x * 5.0, point.y * 5.0, 0]
         particle.transform.angle = Float(Int.random(in: 0..<360))
         particles.append(particle)
     }
@@ -78,7 +78,7 @@ final class ChopChopClawMarksEffect: CharacterParticleBundle {
         for dy in -radius...radius {
             for dx in -radius...radius {
                 if dx * dx + dy * dy <= rSquared {
-                    points.append(SIMD2<Int>(center.x + dx, center.y + dy))
+                    points.append([center.x + dx, center.y + dy])
                 }
             }
         }

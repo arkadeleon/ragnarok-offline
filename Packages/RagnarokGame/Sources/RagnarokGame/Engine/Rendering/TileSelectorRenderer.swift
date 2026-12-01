@@ -144,10 +144,10 @@ final class TileSelectorRenderer {
     /// offset lifts them above it.
     private func makePosition(_ point: SIMD2<Float>, position: SIMD2<Int>, cell: MapGrid.Cell) -> SIMD3<Float> {
         let altitude = cell.altitude(u: point.x, v: point.y)
-        return SIMD3<Float>(
+        return [
             Float(position.x) + point.x,
             altitude + 0.1,
             -(Float(position.y) + point.y)
-        )
+        ]
     }
 }

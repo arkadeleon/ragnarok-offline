@@ -39,7 +39,7 @@ final class GlassWallEffect: ParticleEffect {
         let rotX = EffectSpace.rotationX(radians: EffectSpace.clientPi * 0.5)
         for particle in particles {
             particle.height = (particle.height + 0.3).truncatingRemainder(dividingBy: 25.0)
-            particle.position = SIMD3<Float>(position.x, position.y - particle.height, position.z)
+            particle.position = [position.x, position.y - particle.height, position.z]
             particle.transform = rotX * ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
             particle.elapsedFrames += 1
         }

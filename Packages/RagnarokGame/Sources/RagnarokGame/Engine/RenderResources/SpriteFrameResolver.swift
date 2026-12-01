@@ -281,7 +281,7 @@ struct SpriteFrameResolver {
             return SpriteVertex(
                 position: vertex.position + offset,
                 textureCoordinate: vertex.textureCoordinate,
-                color: SIMD4<Float>(color.x, color.y, color.z, vertex.color.w * color.w)
+                color: [color.x, color.y, color.z, vertex.color.w * color.w]
             )
         }
         return SpriteDrawable.Layer(vertices: expandedVertices, texture: layer.texture)
@@ -296,7 +296,7 @@ struct SpriteFrameResolver {
             SpriteVertex(
                 position: vertex.position + offset,
                 textureCoordinate: vertex.textureCoordinate,
-                color: SIMD4<Float>(vertex.color.x, vertex.color.y, vertex.color.z, vertex.color.w * alphaMultiplier)
+                color: [vertex.color.x, vertex.color.y, vertex.color.z, vertex.color.w * alphaMultiplier]
             )
         }
         return SpriteDrawable.Layer(vertices: shiftedVertices, texture: layer.texture)
@@ -334,10 +334,10 @@ struct SpriteFrameResolver {
             if rotationZ == 0 {
                 rotated = local
             } else {
-                rotated = SIMD2<Float>(
+                rotated = [
                     local.x * cosExtra - local.y * sinExtra,
                     local.x * sinExtra + local.y * cosExtra
-                )
+                ]
             }
             return rotated + spriteOffset
         }

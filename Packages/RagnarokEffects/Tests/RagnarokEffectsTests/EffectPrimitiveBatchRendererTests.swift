@@ -92,7 +92,7 @@ struct EffectPrimitiveBatchRendererTests {
     @Test("ARGB unpacking produces normalized RGBA float4")
     func unpackARGB() {
         let color = EffectPrimitiveBatchCollector.unpackARGB(0x80FF4020)
-        #expect(approxEqual(color, SIMD4<Float>(1.0, 64.0 / 255.0, 32.0 / 255.0, 128.0 / 255.0), tolerance: 1e-3))
+        #expect(approxEqual(color, [1.0, 64.0 / 255.0, 32.0 / 255.0, 128.0 / 255.0], tolerance: 1e-3))
     }
 
     @Test("EffectSpace quad and billboard conversion and batch merging/splitting")
@@ -102,43 +102,43 @@ struct EffectPrimitiveBatchRendererTests {
 
         // Append two quads with identical state -> should merge into 1 batch of 12 vertices.
         collector.appendEffectQuad(
-            p0: SIMD3<Float>(0, 0, 0),
-            p1: SIMD3<Float>(5, 0, 0),
-            p2: SIMD3<Float>(5, -10, 0),
-            p3: SIMD3<Float>(0, -10, 0),
+            p0: [0, 0, 0],
+            p1: [5, 0, 0],
+            p2: [5, -10, 0],
+            p3: [0, -10, 0],
             color0: white,
             color1: white,
             color2: white,
             color3: white,
             texture: nil,
             renderState: .additive,
-            effectCenter: SIMD3<Float>(2.5, -5, 0)
+            effectCenter: [2.5, -5, 0]
         )
         collector.appendEffectQuad(
-            p0: SIMD3<Float>(5, 0, 0),
-            p1: SIMD3<Float>(10, 0, 0),
-            p2: SIMD3<Float>(10, -10, 0),
-            p3: SIMD3<Float>(5, -10, 0),
+            p0: [5, 0, 0],
+            p1: [10, 0, 0],
+            p2: [10, -10, 0],
+            p3: [5, -10, 0],
             color0: white,
             color1: white,
             color2: white,
             color3: white,
             texture: nil,
             renderState: .additive,
-            effectCenter: SIMD3<Float>(7.5, -5, 0)
+            effectCenter: [7.5, -5, 0]
         )
 
         #expect(collector.batches.count == 1)
         #expect(collector.batches[0].mode == .world3D)
         #expect(collector.batches[0].vertices.count == 12)
         // Verify EffectSpace conversion: p2 = (5, -10, 0) -> world (1.0, 2.0, 0.0)
-        #expect(approxEqual(collector.batches[0].vertices[2].position, SIMD3<Float>(1.0, 2.0, 0.0)))
-        #expect(approxEqual(collector.batches[0].worldCenter, SIMD3<Float>(0.5, 1.0, 0.0)))
+        #expect(approxEqual(collector.batches[0].vertices[2].position, [1.0, 2.0, 0.0]))
+        #expect(approxEqual(collector.batches[0].worldCenter, [0.5, 1.0, 0.0]))
 
         // Append billboard quad -> different mode, should split into a second batch.
         collector.appendEffectBillboardQuad(
-            anchorEffectPosition: SIMD3<Float>(10, -15, -5),
-            sizeEffect: SIMD2<Float>(10, 10),
+            anchorEffectPosition: [10, -15, -5],
+            sizeEffect: [10, 10],
             rotationRadians: .pi * 0.5,
             color: white,
             texture: nil,
@@ -148,18 +148,18 @@ struct EffectPrimitiveBatchRendererTests {
         #expect(collector.batches.count == 2)
         #expect(collector.batches[1].mode == .billboard3D)
         #expect(collector.batches[1].vertices.count == 6)
-        #expect(approxEqual(collector.batches[1].vertices[0].position, SIMD3<Float>(2.0, 3.0, 1.0)))
+        #expect(approxEqual(collector.batches[1].vertices[0].position, [2.0, 3.0, 1.0]))
         // Original TL (-1, +1) rotated +90 deg -> (-1, -1)
-        #expect(approxEqual(collector.batches[1].vertices[0].billboardOffset, SIMD2<Float>(-1.0, -1.0)))
+        #expect(approxEqual(collector.batches[1].vertices[0].billboardOffset, [-1.0, -1.0]))
 
         // Append triangle with different renderState -> should split into a third batch.
         collector.appendEffectTriangle(
             p0: .zero,
-            p1: SIMD3<Float>(5, 0, 0),
-            p2: SIMD3<Float>(0, -5, 0),
-            uv0: SIMD2<Float>(0, 0),
-            uv1: SIMD2<Float>(1, 0),
-            uv2: SIMD2<Float>(0, 1),
+            p1: [5, 0, 0],
+            p2: [0, -5, 0],
+            uv0: [0, 0],
+            uv1: [1, 0],
+            uv2: [0, 1],
             color0: white,
             color1: white,
             color2: white,

@@ -37,7 +37,7 @@ final class MappillarEffect: ParticleEffect {
         let rotX = EffectSpace.rotationX(radians: EffectSpace.clientPi * 0.5)
         for ring in rings {
             ring.height = (ring.height + 0.4).truncatingRemainder(dividingBy: 40.0)
-            ring.position = SIMD3<Float>(position.x, position.y - ring.height, position.z)
+            ring.position = [position.x, position.y - ring.height, position.z]
             ring.transform = rotX * ParticleMath.makeScaleMatrix(ring.scale, ring.scale, 1.0)
             ring.elapsedFrames += 1
         }

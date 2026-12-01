@@ -347,7 +347,7 @@ extension EffectPrimitive {
 
         for index in 0..<4 where state.slots[index].life == 1 {
             state.slots[index].process += 1
-            state.slots[index].vecBNow = SIMD3<Float>(position.x, position.y - 10.0, position.z)
+            state.slots[index].vecBNow = [position.x, position.y - 10.0, position.z]
 
             let process = state.slots[index].process
             guard process > 0 else {
@@ -612,7 +612,7 @@ extension EffectPrimitive {
             }
 
             state.slots[index].alphaB = max(0, min(255, state.slots[index].alphaB))
-            state.slots[index].vecBNow = SIMD3<Float>(position.x, state.slots[index].vecBPre.y, position.z)
+            state.slots[index].vecBNow = [position.x, state.slots[index].vecBPre.y, position.z]
         }
     }
 
@@ -784,11 +784,11 @@ extension EffectPrimitive {
 
         let baseY = position.y - 6.0
         state.slots[0].vecBPre.y = baseY
-        state.slots[0].vecBNow = SIMD3<Float>(
+        state.slots[0].vecBNow = [
             position.x,
             EffectSpace.sine(degrees: Int(state.slots[0].rotStart)) * 3.0 + baseY,
             position.z
-        )
+        ]
     }
 
     /// Geometry submission for primitive `156`, rendering a jittered quad plus 4 subtle cardinal aura copies.
@@ -843,10 +843,10 @@ extension EffectPrimitive {
             )
 
             let offsets: [SIMD3<Float>] = [
-                SIMD3<Float>(0.2, 0, 0),
-                SIMD3<Float>(-0.2, 0, 0),
-                SIMD3<Float>(0, 0, 0.2),
-                SIMD3<Float>(0, 0, -0.2),
+                [0.2, 0, 0],
+                [-0.2, 0, 0],
+                [0, 0, 0.2],
+                [0, 0, -0.2],
             ]
             for offset in offsets {
                 renderTeiRect(
@@ -1427,11 +1427,11 @@ extension EffectPrimitive {
         func point(at rawAngle: Int) -> SIMD3<Float> {
             let a = ((rawAngle % 360) + 360) % 360
             let rx = distance * EffectSpace.cosine(degrees: a)
-            return SIMD3<Float>(
+            return [
                 rx * rotCos + offset.x,
                 rx * rotSin + baseY + offset.y,
                 distance * EffectSpace.sine(degrees: a) + offset.z
-            )
+            ]
         }
 
         return (
@@ -1455,7 +1455,7 @@ extension EffectPrimitive {
         func corner(at rawAngle: Int) -> SIMD3<Float> {
             let a = ((rawAngle % 360) + 360) % 360
             let x = size * EffectSpace.cosine(degrees: a)
-            return SIMD3<Float>(x * rotCos, x * rotSin + baseY, size * EffectSpace.sine(degrees: a))
+            return [x * rotCos, x * rotSin + baseY, size * EffectSpace.sine(degrees: a)]
         }
 
         let leftAngle = angle - halfSpread

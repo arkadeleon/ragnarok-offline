@@ -75,7 +75,7 @@ final class CellRangeEffect: ParticleEffect {
         let cellX = position.x + Float(particle.columnIndex) * cellSize
         let cellZ = position.z + Float(particle.rowIndex) * cellSize
         let cellY = world.terrainHeight(atEffectX: cellX, effectZ: cellZ) - 1.2
-        particle.position = SIMD3<Float>(cellX, cellY, cellZ)
+        particle.position = [cellX, cellY, cellZ]
 
         let pitchRadians = world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
         let rotation = EffectSpace.rotationX(radians: -pitchRadians + EffectSpace.clientPi)

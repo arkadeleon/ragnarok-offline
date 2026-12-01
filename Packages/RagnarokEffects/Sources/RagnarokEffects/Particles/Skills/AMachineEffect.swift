@@ -63,7 +63,7 @@ final class AMachineEffect: ParticleEffect {
         }
 
         let viewOffset = ParticleMath.viewOffsetToEffectOffset(
-            SIMD3<Float>(0.0, -8.0, 0.0),
+            [0.0, -8.0, 0.0],
             cameraYawDegrees: context.world.cameraYawDegrees,
             cameraPitchDegrees: context.world.cameraPitchDegrees
         )

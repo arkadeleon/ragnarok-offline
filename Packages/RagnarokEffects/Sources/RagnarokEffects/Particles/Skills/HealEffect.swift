@@ -352,11 +352,11 @@ final class HealEffect: ParticleEffect {
             particle.groupIndex = 1
             particle.setTexture("effect\\pok1.tga")
             particle.alpha = 0
-            particle.offset = SIMD3<Float>(
+            particle.offset = [
                 Float(Int.random(in: 0..<13) - 6),
                 0.0,
                 Float(Int.random(in: 0..<13) - 6)
-            )
+            ]
             particle.setColor(220, 250, 220)
 
             let riseSpeed: Float
@@ -563,11 +563,11 @@ final class HealEffect: ParticleEffect {
         var points = [SIMD3<Float>](repeating: .zero, count: 4)
         for index in 0..<4 {
             let cornerAngle = (angleParameter + index * 90) % 360
-            points[index] = SIMD3<Float>(
+            points[index] = [
                 scale * EffectSpace.cosine(degrees: cornerAngle),
                 0.0,
                 scale * EffectSpace.sine(degrees: cornerAngle)
-            )
+            ]
         }
 
         let yaw = ((360 - Int(cameraYaw)) % 360 + 360) % 360

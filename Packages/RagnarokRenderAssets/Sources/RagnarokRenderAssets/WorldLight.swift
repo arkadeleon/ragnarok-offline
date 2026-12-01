@@ -31,11 +31,11 @@ public struct WorldLight: Sendable {
     ) {
         let longitudeRadians = longitude * .pi / 180
         let latitudeRadians = latitude * .pi / 180
-        self.direction = SIMD3<Float>(
+        self.direction = [
             Float(-sin(longitudeRadians) * sin(latitudeRadians)),
             Float(cos(latitudeRadians)),
             Float(cos(longitudeRadians) * sin(latitudeRadians))
-        )
+        ]
         self.diffuse = diffuse
         self.ambient = ambient
         self.opacity = opacity
@@ -45,8 +45,8 @@ public struct WorldLight: Sendable {
         self.init(
             longitude: Float(light.longitude),
             latitude: Float(light.latitude),
-            diffuse: SIMD3<Float>(light.diffuseRed, light.diffuseGreen, light.diffuseBlue),
-            ambient: SIMD3<Float>(light.ambientRed, light.ambientGreen, light.ambientBlue),
+            diffuse: [light.diffuseRed, light.diffuseGreen, light.diffuseBlue],
+            ambient: [light.ambientRed, light.ambientGreen, light.ambientBlue],
             opacity: light.opacity
         )
     }

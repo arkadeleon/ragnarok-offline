@@ -12,11 +12,11 @@ import simd
 /// Five-slot floating Dragon Knight Servant Weapon STR array (`ef_servantweapon`).
 final class ServantWeaponEffect: ParticleEffect {
     private let offsets: [SIMD3<Float>] = [
-        SIMD3<Float>(-7.0, -2.0, 0.0),
-        SIMD3<Float>(-10.0, -12.0, 0.0),
-        SIMD3<Float>(0.0, -19.0, 0.0),
-        SIMD3<Float>(10.0, -12.0, 0.0),
-        SIMD3<Float>(7.0, -2.0, 0.0),
+        [-7.0, -2.0, 0.0],
+        [-10.0, -12.0, 0.0],
+        [0.0, -19.0, 0.0],
+        [10.0, -12.0, 0.0],
+        [7.0, -2.0, 0.0],
     ]
 
     private var idleEmitters: [STRParticle?] = Array(repeating: nil, count: 5)

@@ -38,7 +38,7 @@ final class BashEffect: ParticleEffect {
     override func onProcess(context: EffectTickContext) {
         let pitchRadians = context.world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
         for particle in particles {
-            particle.position = SIMD3<Float>(position.x, position.y - 8.0, position.z)
+            particle.position = [position.x, position.y - 8.0, position.z]
             particle.scale += 0.25
             particle.alpha = UInt8(max(Int(particle.alpha) - 6, 0))
             let rot = EffectSpace.rotationX(radians: pitchRadians)

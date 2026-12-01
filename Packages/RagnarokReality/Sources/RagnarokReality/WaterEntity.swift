@@ -22,7 +22,7 @@ extension Entity {
             var descriptor = MeshDescriptor(name: "water-mesh")
             descriptor.positions = MeshBuffer(asset.mesh.vertices.map(\.position))
             descriptor.textureCoordinates = MeshBuffer(asset.mesh.vertices.map({
-                SIMD2(x: $0.textureCoordinate.x, y: $0.textureCoordinate.y)
+                [$0.textureCoordinate.x, $0.textureCoordinate.y]
             }))
 
             let indices = (0..<descriptor.positions.count).map(UInt32.init)

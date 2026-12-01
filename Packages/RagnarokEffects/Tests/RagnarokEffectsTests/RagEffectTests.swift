@@ -179,8 +179,8 @@ struct RagEffectTests {
                 prim.state.slots[0].life = 1
             }
             return effect.processEZ2STR(
-                offset: SIMD3<Float>(12, -40, 5),
-                atEffectPosition: SIMD3<Float>(10, -5, -15),
+                offset: [12, -40, 5],
+                atEffectPosition: [10, -5, -15],
                 context: context
             )
         }
@@ -204,7 +204,7 @@ struct RagEffectTests {
         let strPayloads = ragEffect.makeSTRRenderPayloads(fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
         #expect(strPayloads.count == 1)
         #expect(strPayloads[0].transform.offset == SIMD2<Float>(12, -40))
-        #expect(strPayloads[0].worldPosition == EffectSpace.toWorldPosition(SIMD3<Float>(10, -5, -15)))
+        #expect(strPayloads[0].worldPosition == EffectSpace.toWorldPosition([10, -5, -15]))
 
         var collector = EffectPrimitiveBatchCollector(fog: Fog(), modelMatrix: matrix_identity_float4x4)
         ragEffect.collectPrimitiveBatches(into: &collector, fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
@@ -264,7 +264,7 @@ struct RagEffectTests {
         let effect = RagEffect(id: UUID(), request: request, duration: 30)
 
         // 1. spawnBlurAfterimage (normal RGB, duration == 30 spawns .blur afterimage + tint)
-        effect.spawnBlurAfterimage(tintRGB: SIMD3<Float>(100, 150, 255), context: context)
+        effect.spawnBlurAfterimage(tintRGB: [100, 150, 255], context: context)
         #expect(world.appliedModifiers.count == 2)
         if case .tint(let color, let ticks) = world.appliedModifiers[0].modifier {
             #expect(abs(color.x - 100.0 / 255.0) < 0.001)
@@ -284,7 +284,7 @@ struct RagEffectTests {
 
         // Sentinel -2 applies tint only without afterimage
         world.appliedModifiers.removeAll()
-        effect.spawnBlurAfterimage(tintRGB: SIMD3<Float>(-2, 0, 0), context: context)
+        effect.spawnBlurAfterimage(tintRGB: [-2, 0, 0], context: context)
         #expect(world.appliedModifiers.count == 1)
         if case .tint(let color, _) = world.appliedModifiers[0].modifier {
             #expect(abs(color.x - 250.0 / 255.0) < 0.001)
@@ -297,7 +297,7 @@ struct RagEffectTests {
         // 2. spawnHallucinationOnce emits afterimage at stateCnt == 0 only, and wraps 9998 -> 0
         world.appliedModifiers.removeAll()
         effect.stateCnt = 9998
-        effect.spawnHallucinationOnce(tintRGB: SIMD3<Float>(255, 100, 100), context: context)
+        effect.spawnHallucinationOnce(tintRGB: [255, 100, 100], context: context)
         #expect(effect.stateCnt == 0)
         #expect(world.appliedModifiers.contains {
             if case .afterimage(.hallucination, _, _) = $0.modifier {
@@ -308,7 +308,7 @@ struct RagEffectTests {
 
         world.appliedModifiers.removeAll()
         effect.stateCnt = 1
-        effect.spawnHallucinationOnce(tintRGB: SIMD3<Float>(255, 100, 100), context: context)
+        effect.spawnHallucinationOnce(tintRGB: [255, 100, 100], context: context)
         #expect(world.appliedModifiers.count == 1) // tint only
 
         // 3. spawnPaleBlur & spawnLightBlur
@@ -475,7 +475,7 @@ struct RagEffectTests {
             manager.stepOneTick(world: world)
         }
         #expect(world.appliedModifiers.contains {
-            $0.targetID == targetID && $0.modifier == .flash(color: SIMD4<Float>(1, 1, 1, 1), durationTicks: 2)
+            $0.targetID == targetID && $0.modifier == .flash(color: [1, 1, 1, 1], durationTicks: 2)
         })
         manager.removeAll()
 
@@ -541,7 +541,7 @@ struct RagEffectTests {
         }
         #expect((manager.activeEffects.first as? RagEffect)?.primitives.first?.id == .pp_3dtexture)
         #expect(world.appliedModifiers.contains {
-            $0.targetID == targetID && $0.modifier == .tint(color: SIMD4<Float>(0, 0, 0, 1), durationTicks: 2)
+            $0.targetID == targetID && $0.modifier == .tint(color: [0, 0, 0, 1], durationTicks: 2)
         })
         manager.removeAll()
 

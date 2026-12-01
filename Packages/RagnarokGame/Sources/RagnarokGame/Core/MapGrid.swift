@@ -108,7 +108,7 @@ struct MapGrid {
         let u = simd_clamp(gridX - Float(column), 0, 1)
         let v = simd_clamp(gridY - Float(row), 0, 1)
 
-        return self[SIMD2(column, row)].altitude(u: u, v: v)
+        return self[[column, row]].altitude(u: u, v: v)
     }
 
     /// Intersects a Y-up world-space ray with the terrain grid using 2D DDA traversal and Möller–Trumbore triangle tests.
@@ -167,7 +167,7 @@ struct MapGrid {
         }
 
         while (0..<width).contains(column) && (0..<height).contains(row) {
-            let cell = self[SIMD2(column, row)]
+            let cell = self[[column, row]]
             let x0 = Float(column)
             let x1 = Float(column + 1)
             let z0 = -Float(row)
@@ -179,10 +179,10 @@ struct MapGrid {
             let v3 = SIMD3<Float>(x0, cell.topLeftAltitude, z1)
 
             if let distance = intersectRayTriangle(ray: ray, v0: v0, v1: v1, v2: v2), distance <= maxDistance {
-                return SIMD2(column, row)
+                return [column, row]
             }
             if let distance = intersectRayTriangle(ray: ray, v0: v2, v1: v3, v2: v0), distance <= maxDistance {
-                return SIMD2(column, row)
+                return [column, row]
             }
 
             if min(nextBoundaryDistanceX, nextBoundaryDistanceY) > endDistance {

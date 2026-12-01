@@ -40,7 +40,7 @@ final class RectUpEffect: ParticleEffect {
                 var columnIndex = 0
                 for angle in stride(from: 45, through: 405, by: 90) {
                     let particle = Particle(position: position)
-                    particle.offset = SIMD3<Float>(Float(x), 0, Float(z))
+                    particle.offset = [Float(x), 0, Float(z)]
                     particle.effectID = effectID
                     particle.columnIndex = columnIndex
                     particle.rowIndex = 0

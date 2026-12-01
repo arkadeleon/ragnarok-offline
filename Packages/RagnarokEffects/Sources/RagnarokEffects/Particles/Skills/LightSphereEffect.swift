@@ -57,7 +57,7 @@ final class LightSphereEffect: ParticleEffect {
             let size = particle.scale * EffectSpace.sine(degrees: spin) * 0.05 + particle.scale
 
             let scaleMatrix = ParticleMath.makeScaleMatrix(size, size, 1.0)
-            let translation = ParticleMath.makeTranslationMatrix(SIMD3<Float>(0, -10.0, 0))
+            let translation = ParticleMath.makeTranslationMatrix([0, -10.0, 0])
             particle.transform = translation * rotX * scaleMatrix
             particle.elapsedFrames += 1
         }
@@ -90,11 +90,11 @@ final class LightSphereEffect: ParticleEffect {
             let base1: SIMD3<Float>
             let base2: SIMD3<Float>
             if rays[index].axisMode == 0 {
-                base1 = SIMD3<Float>(-0.5, -heightOffset, 0.0)
-                base2 = SIMD3<Float>(0.5, -heightOffset, 0.0)
+                base1 = [-0.5, -heightOffset, 0.0]
+                base2 = [0.5, -heightOffset, 0.0]
             } else {
-                base1 = SIMD3<Float>(0.0, -heightOffset, -0.5)
-                base2 = SIMD3<Float>(0.0, -heightOffset, 0.5)
+                base1 = [0.0, -heightOffset, -0.5]
+                base2 = [0.0, -heightOffset, 0.5]
             }
 
             particle.localVertices = (tip, tip, base1, base2)

@@ -43,11 +43,11 @@ final class RichsCoinEffect: ParticleEffect {
         for particle in coins {
             particle.animationParameter += 0.015
             let angle = particle.animationParameter
-            particle.position = SIMD3<Float>(
+            particle.position = [
                 position.x + sinf(angle) * 7.0,
                 position.y - 10.0,
                 position.z + cosf(angle) * 7.0
-            )
+            ]
 
             var degrees = angle / EffectSpace.clientPi * 180.0 - cameraYaw
             if degrees > 360.0 {
@@ -65,11 +65,11 @@ final class RichsCoinEffect: ParticleEffect {
         for light in lights {
             light.animationParameter += 0.015
             let angle = light.animationParameter
-            light.position = SIMD3<Float>(
+            light.position = [
                 position.x + sinf(angle) * 7.0,
                 position.y - 10.0,
                 position.z + cosf(angle) * 7.0
-            )
+            ]
             light.elapsedFrames += 1
         }
     }

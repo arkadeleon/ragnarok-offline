@@ -49,7 +49,7 @@ final class SevereRainStormEffect: ParticleEffect {
         let galaxyViewOffset: SIMD3<Float>
         if effectID == .ef_ske_twinkling_galaxy {
             galaxyViewOffset = ParticleMath.viewOffsetToEffectOffset(
-                SIMD3<Float>(0.2, -13.5, 0.0),
+                [0.2, -13.5, 0.0],
                 cameraYawDegrees: context.world.cameraYawDegrees,
                 cameraPitchDegrees: context.world.cameraPitchDegrees
             )
@@ -206,13 +206,13 @@ final class SevereRainStormEffect: ParticleEffect {
     private func spawnTwinklingGalaxy(index: Int) {
         let bottom = STRParticle(position: position)
         bottom.load("SKY_EMPEROR\\SKE_TWINKLING_GALAXY\\twinkling_galaxy_bottom\\ske_twinkling_galaxy_bottom.str")
-        bottom.offset = SIMD3<Float>(0.2, -13.5, 0.0)
+        bottom.offset = [0.2, -13.5, 0.0]
         bottom.renderMode = .screen
         emitters.append(bottom)
 
         let star = STRParticle(position: position)
         star.load(String(format: "SKY_EMPEROR\\SKE_TWINKLING_GALAXY\\twinkling_galaxy\\ske_twinkling_galaxy%02d.str", index))
-        star.offset = SIMD3<Float>(0.2, -13.5, 0.0)
+        star.offset = [0.2, -13.5, 0.0]
         star.renderMode = .screen
         emitters.append(star)
 

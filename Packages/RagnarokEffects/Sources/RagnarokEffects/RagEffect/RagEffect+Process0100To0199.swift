@@ -113,7 +113,7 @@ extension RagEffect {
         case .ef_banjjakii:
             processBanjjakii(context: context)
         case .ef_makeblur:
-            let tintRGB = deltaPos2 == .zero ? SIMD3<Float>(250, 250, 250) : deltaPos2
+            let tintRGB = deltaPos2 == .zero ? [250, 250, 250] : deltaPos2
             spawnBlurAfterimage(tintRGB: tintRGB, context: context)
         case .ef_cartrevolution:
             return cartRevolution(context: context)
@@ -197,7 +197,7 @@ extension RagEffect {
             particle.state.size = 0.8
             let rotY = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(particle.state.longitude)))
             particle.state.transform = rotY
-            particle.state.deltaPos2 = EffectSpace.transformVector(SIMD3<Float>(0, 0, particle.state.radius), by: rotY)
+            particle.state.deltaPos2 = EffectSpace.transformVector([0, 0, particle.state.radius], by: rotY)
             particle.state.fadeOutCnt = 35
             particle.state.spritePath = spritePath
             particle.state.actionPath = actionPath
@@ -230,7 +230,7 @@ extension RagEffect {
             sideZ.state.commonPattern = 1
             sideZ.state.pattern = 40
             sideZ.state.type = 50
-            sideZ.state.deltaPos2 = EffectSpace.transformVector(SIMD3<Float>(0, 0, Float(side) * 5.0), by: rotation)
+            sideZ.state.deltaPos2 = EffectSpace.transformVector([0, 0, Float(side) * 5.0], by: rotation)
             sideZ.state.longitude = Float(angle + 90)
             sideZ.state.widthSize = 5.0
             sideZ.state.heightSize = 15.0
@@ -246,7 +246,7 @@ extension RagEffect {
             sideX.state.commonPattern = 1
             sideX.state.pattern = 40
             sideX.state.type = 50
-            sideX.state.deltaPos2 = EffectSpace.transformVector(SIMD3<Float>(Float(side) * 5.0, 0, 0), by: rotation)
+            sideX.state.deltaPos2 = EffectSpace.transformVector([Float(side) * 5.0, 0, 0], by: rotation)
             sideX.state.longitude = Float(angle)
             sideX.state.widthSize = 5.0
             sideX.state.heightSize = 15.0
@@ -294,9 +294,9 @@ extension RagEffect {
                 let spin = Int.random(in: 0..<360)
                 let sine = EffectSpace.sine(degrees: spin)
                 let cosine = EffectSpace.cosine(degrees: spin)
-                streak.state.speed3d = EffectSpace.transformVector(SIMD3<Float>(0, 0, 15.0), by: rotY)
+                streak.state.speed3d = EffectSpace.transformVector([0, 0, 15.0], by: rotY)
                 streak.state.deltaPos += streak.state.speed3d
-                streak.state.deltaPos2 = SIMD3<Float>(sine * 3.5, -7.0, cosine * -3.5)
+                streak.state.deltaPos2 = [sine * 3.5, -7.0, cosine * -3.5]
                 streak.state.speed = -1.2
                 streak.state.accel = -0.1
                 streak.state.widthSize = Float(Int.random(in: 0..<40) + 20) / 10.0
@@ -331,9 +331,9 @@ extension RagEffect {
         let rotX = EffectSpace.rotationX(radians: EffectSpace.radian(degrees: Int(ring.state.latitude)))
         let rotY = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(ring.state.longitude)))
         ring.state.transform = rotY * rotX
-        ring.state.speed3d = EffectSpace.transformVector(SIMD3<Float>(0, -2.0, 1.0), by: ring.state.transform)
+        ring.state.speed3d = EffectSpace.transformVector([0, -2.0, 1.0], by: ring.state.transform)
         ring.state.deltaPos += ring.state.speed3d
-        ring.state.deltaPos2 = SIMD3<Float>(Float((driftX + 1) / 5), Float((driftY + 1) / 2 - 12), 0)
+        ring.state.deltaPos2 = [Float((driftX + 1) / 5), Float((driftY + 1) / 2 - 12), 0]
         ring.state.speed = 0.4
         ring.state.accel = -(ring.state.speed / Float(ring.state.duration)) * 0.5
         ring.state.outerSize = 1.5
@@ -408,7 +408,7 @@ extension RagEffect {
         primitive.state.spritePath = spritePath
         primitive.state.actionPath = actionPath
         primitive.state.duration = 40
-        primitive.state.deltaPos2 = SIMD3<Float>(0, -10.0, 0)
+        primitive.state.deltaPos2 = [0, -10.0, 0]
         primitive.state.radius = Self.effectDistanceXZ(from: origin, to: destination)
         primitive.state.longitude = -faceAngle
         primitive.state.speed = primitive.state.radius / Float(primitive.state.duration)
@@ -420,7 +420,7 @@ extension RagEffect {
         primitive.state.latiAccel = spread + spread
         primitive.state.roll = 0
         primitive.state.transform = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(primitive.state.longitude)))
-        let forward = EffectSpace.transformVector(SIMD3<Float>(0, 0, 1.0), by: primitive.state.transform)
+        let forward = EffectSpace.transformVector([0, 0, 1.0], by: primitive.state.transform)
         primitive.state.deltaPos3 = forward
         primitive.state.rotAxis = forward
         primitive.state.size = 0.75
@@ -532,9 +532,9 @@ extension RagEffect {
         let rotX = EffectSpace.rotationX(radians: EffectSpace.radian(degrees: Int(ring.state.latitude)))
         let rotY = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(ring.state.longitude)))
         ring.state.transform = rotY * rotX
-        ring.state.speed3d = EffectSpace.transformVector(SIMD3<Float>(0, -2.0, 0), by: ring.state.transform)
+        ring.state.speed3d = EffectSpace.transformVector([0, -2.0, 0], by: ring.state.transform)
         ring.state.deltaPos += ring.state.speed3d
-        ring.state.deltaPos2 = SIMD3<Float>(Float((spreadX + 1) / 4), Float((spreadY + 1) / 2 - 11), 0)
+        ring.state.deltaPos2 = [Float((spreadX + 1) / 4), Float((spreadY + 1) / 2 - 11), 0]
         ring.state.speed = 0.4
         ring.state.accel = -(ring.state.speed / Float(ring.state.duration)) * 0.5
         ring.state.outerSize = 7.0
@@ -559,7 +559,7 @@ extension RagEffect {
             let faceAngle = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
             longitude = faceAngle
             let rotY = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(-faceAngle)))
-            deltaPos2 = EffectSpace.transformVector(SIMD3<Float>(0, 0, 2.0), by: rotY)
+            deltaPos2 = EffectSpace.transformVector([0, 0, 2.0], by: rotY)
             deltaPos3 = (origin - position) - deltaPos2
         }
 
@@ -663,9 +663,9 @@ extension RagEffect {
 
         duration = 1000
         let offsets: [SIMD3<Float>] = [
-            SIMD3<Float>(0, 40.0, -12.0),
-            SIMD3<Float>(12.0, 40.0, 6.0),
-            SIMD3<Float>(-12.0, 40.0, 6.0),
+            [0, 40.0, -12.0],
+            [12.0, 40.0, 6.0],
+            [-12.0, 40.0, 6.0],
         ]
 
         for (index, offset) in offsets.enumerated() {
@@ -717,7 +717,7 @@ extension RagEffect {
             sideZ.state.commonPattern = 1
             sideZ.state.pattern = 40
             sideZ.state.type = 50
-            sideZ.state.deltaPos2 = EffectSpace.transformVector(SIMD3<Float>(0, 0, widthSize * Float(side)), by: yaw)
+            sideZ.state.deltaPos2 = EffectSpace.transformVector([0, 0, widthSize * Float(side)], by: yaw)
             sideZ.state.longitude = Float(angle + 90)
             sideZ.state.widthSize = widthSize
             sideZ.state.heightSize = 15.0
@@ -731,7 +731,7 @@ extension RagEffect {
             sideX.state.commonPattern = 1
             sideX.state.pattern = 40
             sideX.state.type = 50
-            sideX.state.deltaPos2 = EffectSpace.transformVector(SIMD3<Float>(widthSize * Float(side), 0, 0), by: yaw)
+            sideX.state.deltaPos2 = EffectSpace.transformVector([widthSize * Float(side), 0, 0], by: yaw)
             sideX.state.longitude = Float(angle)
             sideX.state.widthSize = widthSize
             sideX.state.heightSize = 15.0
@@ -791,7 +791,7 @@ extension RagEffect {
                 spike.state.duration = Int.random(in: 0..<30) + duration - 10
                 spike.state.pattern = 1 | 2
                 let heightRand = Int.random(in: 0..<60)
-                spike.state.deltaPos2 = SIMD3<Float>(Float(x), 10.0, Float(z))
+                spike.state.deltaPos2 = [Float(x), 10.0, Float(z)]
                 spike.state.size = Float(Int.random(in: 0..<50) + 300) / 100.0
                 spike.state.heightSize = Float(heightRand + 1) / 10.0 + 9.0
                 spike.state.longitude = Float(Int.random(in: 0..<360))
@@ -832,7 +832,7 @@ extension RagEffect {
             flake.state.duration = 320
             let yaw = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int.random(in: 0..<360)))
             let z = Float(Int.random(in: 0..<300) - 300)
-            flake.state.deltaPos2 = EffectSpace.transformVector(SIMD3<Float>(0, terrainY, z), by: yaw)
+            flake.state.deltaPos2 = EffectSpace.transformVector([0, terrainY, z], by: yaw)
             flake.state.transform = EffectSpace.rotationX(radians: EffectSpace.radian(degrees: 90))
             flake.state.speed = -0.5
             flake.state.accel = 0
@@ -870,11 +870,11 @@ extension RagEffect {
         for h in 0..<4 {
             petal.state.slots[0].height[h] = Float(Int.random(in: 0..<360))
         }
-        petal.state.slots[0].vecBPre = SIMD3<Float>(
+        petal.state.slots[0].vecBPre = [
             Float(Int.random(in: 0..<300)) + position.x - 150.0,
             position.y - 200.0,
             Float(Int.random(in: 0..<300)) + position.z - 150.0
-        )
+        ]
         petal.state.slots[0].flag1[0] = 0
         petal.state.alpha = 200.0
         petal.state.spritePath = spritePath
@@ -980,7 +980,7 @@ extension RagEffect {
         let cRotX = EffectSpace.rotationX(radians: EffectSpace.radian(degrees: Int(cylinder.state.latitude)))
         let cRotY = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(cylinder.state.longitude)))
         cylinder.state.transform = cRotY * cRotX
-        cylinder.state.deltaPos2 = SIMD3<Float>(0, -10.0, 0)
+        cylinder.state.deltaPos2 = [0, -10.0, 0]
         cylinder.state.speed = 0.7
         cylinder.state.accel = -(cylinder.state.speed / Float(cylinder.state.duration)) * 0.5
         cylinder.state.outerSize = 10.0
@@ -1000,9 +1000,9 @@ extension RagEffect {
             let rotY = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(spark.state.longitude)))
             let rotX = EffectSpace.rotationX(radians: EffectSpace.radian(degrees: Int(spark.state.latitude)))
             spark.state.transform = rotX * rotY
-            let forward = EffectSpace.transformVector(SIMD3<Float>(0, 0, Float(Int.random(in: 0..<4) + 4)), by: spark.state.transform)
+            let forward = EffectSpace.transformVector([0, 0, Float(Int.random(in: 0..<4) + 4)], by: spark.state.transform)
             spark.state.deltaPos3 = forward
-            spark.state.deltaPos2 = SIMD3<Float>(forward.x, forward.y - 10.0, forward.z)
+            spark.state.deltaPos2 = [forward.x, forward.y - 10.0, forward.z]
             spark.state.speed = Float(Int.random(in: 0..<90) + 60) / 100.0
             spark.state.duration = Int.random(in: 0..<24) + 6
             spark.state.accel = -(spark.state.speed / Float(spark.state.duration)) * 0.5
@@ -1023,9 +1023,9 @@ extension RagEffect {
             spark.state.latitude = Float(Int.random(in: 0..<100) - 50)
             let rotY = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(spark.state.longitude)))
             let rotX = EffectSpace.rotationX(radians: EffectSpace.radian(degrees: Int(spark.state.latitude)))
-            let forward = EffectSpace.transformVector(SIMD3<Float>(0, 0, Float(Int.random(in: 0..<4) + 4)), by: rotX * rotY)
+            let forward = EffectSpace.transformVector([0, 0, Float(Int.random(in: 0..<4) + 4)], by: rotX * rotY)
             spark.state.deltaPos3 = forward
-            spark.state.deltaPos2 = SIMD3<Float>(forward.x, forward.y - 10.0, forward.z)
+            spark.state.deltaPos2 = [forward.x, forward.y - 10.0, forward.z]
             spark.state.transform = rotY
             spark.state.duration = Int.random(in: 0..<24) + 6
             spark.state.speed = Float(Int.random(in: 0..<90) + 60) / 100.0

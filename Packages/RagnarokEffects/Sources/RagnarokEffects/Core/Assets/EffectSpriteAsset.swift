@@ -31,9 +31,9 @@ final class EffectSpriteAsset: @unchecked Sendable {
             spriteIndex: Int32 = 0,
             spriteType: Int32 = 0,
             isMirrored: Bool = false,
-            scale: SIMD2<Float> = SIMD2<Float>(1, 1),
+            scale: SIMD2<Float> = [1, 1],
             rotationDegrees: Float = 0,
-            color: SIMD4<Float> = SIMD4<Float>(1, 1, 1, 1)
+            color: SIMD4<Float> = [1, 1, 1, 1]
         ) {
             self.offset = offset
             self.spriteIndex = spriteIndex
@@ -45,18 +45,18 @@ final class EffectSpriteAsset: @unchecked Sendable {
         }
 
         init(layer: ACT.Layer) {
-            self.offset = SIMD2<Float>(Float(layer.offset.x), Float(layer.offset.y))
+            self.offset = [Float(layer.offset.x), Float(layer.offset.y)]
             self.spriteIndex = layer.spriteIndex
             self.spriteType = layer.spriteType
             self.isMirrored = (layer.isMirrored & 1) != 0
             self.scale = layer.scale
             self.rotationDegrees = Float(layer.rotationAngle)
-            self.color = SIMD4<Float>(
+            self.color = [
                 Float(layer.color.red) / 255.0,
                 Float(layer.color.green) / 255.0,
                 Float(layer.color.blue) / 255.0,
                 Float(layer.color.alpha) / 255.0
-            )
+            ]
         }
     }
 

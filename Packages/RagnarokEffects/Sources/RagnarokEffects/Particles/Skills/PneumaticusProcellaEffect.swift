@@ -49,7 +49,7 @@ final class PneumaticusProcellaEffect: ParticleEffect {
             let strike = STRParticle(position: position)
             strike.load("pneumaticusprocella\\pneumaticusprocella\\pneumaticusprocella_\(variant).str")
             strike.delayMilliseconds = delay
-            strike.offset = SIMD3<Float>(x, -25.0, z)
+            strike.offset = [x, -25.0, z]
             strike.renderMode = .screen
             strikeEmitters.append(strike)
         }

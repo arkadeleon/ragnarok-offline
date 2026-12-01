@@ -180,7 +180,7 @@ final class MapLayerRenderer {
 
 extension simd_float4 {
     var xyz: SIMD3<Float> {
-        SIMD3<Float>(x, y, z)
+        [x, y, z]
     }
 }
 

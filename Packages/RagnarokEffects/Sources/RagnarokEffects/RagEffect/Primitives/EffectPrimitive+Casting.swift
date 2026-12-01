@@ -1229,10 +1229,10 @@ extension EffectPrimitive {
                     tPre *= 1.1
                     tNow *= 1.1
 
-                    vec1 = SIMD3<Float>(bPre.x + shiftX, bPre.y, bPre.z)
-                    vec2 = SIMD3<Float>(bNow.x + shiftX, bNow.y, bNow.z)
-                    vec3 = SIMD3<Float>(tNow.x + shiftX, tNow.y, tNow.z)
-                    vec4 = SIMD3<Float>(tPre.x + shiftX, tPre.y, tPre.z)
+                    vec1 = [bPre.x + shiftX, bPre.y, bPre.z]
+                    vec2 = [bNow.x + shiftX, bNow.y, bNow.z]
+                    vec3 = [tNow.x + shiftX, tNow.y, tNow.z]
+                    vec4 = [tPre.x + shiftX, tPre.y, tPre.z]
                     Self.towardScreen(&vec1, &vec2, &vec3, &vec4, rot0: rot0, rot1: rot1)
                     let outerLift: Float = mode == 5 ? 30.0 : 40.0
                     vec1.y -= outerLift

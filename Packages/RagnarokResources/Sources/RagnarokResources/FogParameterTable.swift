@@ -14,7 +14,7 @@ public struct FogColor: Sendable {
     public var blue: Float
 
     public var rgb: SIMD3<Float> {
-        SIMD3<Float>(red, green, blue)
+        [red, green, blue]
     }
 }
 

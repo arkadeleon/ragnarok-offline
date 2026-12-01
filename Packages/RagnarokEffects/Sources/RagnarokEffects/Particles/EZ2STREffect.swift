@@ -57,7 +57,7 @@ final class EZ2STREffect: STREffectRenderable {
 
         let effectUnitToPixels: Float = EffectSpace.effectToWorldScale * 35.0
         var transform = STREffectTransform(
-            offset: SIMD2<Float>(entry.offsetX * effectUnitToPixels, -entry.offsetY * effectUnitToPixels)
+            offset: [entry.offsetX * effectUnitToPixels, -entry.offsetY * effectUnitToPixels]
         )
         if let strTransform = request.strTransform {
             transform.scale = strTransform.scale

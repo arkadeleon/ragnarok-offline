@@ -69,10 +69,10 @@ struct EffectViewerTargetSprite: @unchecked Sendable {
                 texture: texture,
                 width: Float(animation.frameWidth),
                 height: Float(animation.frameHeight),
-                centerOffset: SIMD2<Float>(
+                centerOffset: [
                     -Float(animation.pivot.x),
                     Float(animation.pivot.y)
-                )
+                ]
             )
         }
 
@@ -134,7 +134,7 @@ struct EffectViewerTargetModifiers: Sendable {
     var effectiveTintColor: SIMD3<Float> {
         var color = SIMD3<Float>(repeating: 1)
         if let tint {
-            color *= SIMD3<Float>(tint.value.x, tint.value.y, tint.value.z)
+            color *= [tint.value.x, tint.value.y, tint.value.z]
         }
         if let flash {
             let ratio = Float(flash.remainingTime / max(flash.totalTime, 1e-6))
@@ -288,7 +288,7 @@ struct EffectViewerTargetModifiers: Sendable {
         if !pendingAfterimages.isEmpty {
             for request in pendingAfterimages {
                 let (defaultTint, initialAlpha) = Self.afterimageDefaults(for: request.style)
-                let tint = request.tint.map { SIMD3<Float>($0.x, $0.y, $0.z) } ?? defaultTint
+                let tint = request.tint.map { [$0.x, $0.y, $0.z] } ?? defaultTint
                 activeAfterimages.append(
                     ActiveAfterimage(
                         snapshot: mainPayload,
@@ -487,12 +487,12 @@ final class EffectViewerTargetRenderer {
             projectionMatrix: camera.projectionMatrix,
             spriteWorldPosition: SIMD4<Float>(payload.worldPosition, 0),
             cameraPosition: SIMD4<Float>(camera.position, 1),
-            viewport: SIMD4<Float>(
+            viewport: [
                 Float(viewport.originX),
                 Float(viewport.originY),
                 Float(viewport.width),
                 Float(viewport.height)
-            )
+            ]
         )
 
         renderCommandEncoder.setRenderPipelineState(renderPipelineState)
@@ -526,10 +526,10 @@ final class EffectViewerTargetRenderer {
             if payload.spriteRollRadians == 0 {
                 rotated = local
             } else {
-                rotated = SIMD2<Float>(
+                rotated = [
                     local.x * cosRoll - local.y * sinRoll,
                     local.x * sinRoll + local.y * cosRoll
-                )
+                ]
             }
             return rotated + payload.spriteOffset
         }
@@ -580,7 +580,7 @@ final class EffectViewerTargetRenderer {
             return Vertex(
                 position: vertex.position + offset,
                 textureCoordinate: vertex.textureCoordinate,
-                color: SIMD4<Float>(color.x, color.y, color.z, color.w)
+                color: [color.x, color.y, color.z, color.w]
             )
         }
     }
@@ -594,7 +594,7 @@ final class EffectViewerTargetRenderer {
             Vertex(
                 position: vertex.position + offset,
                 textureCoordinate: vertex.textureCoordinate,
-                color: SIMD4<Float>(vertex.color.x, vertex.color.y, vertex.color.z, vertex.color.w * alphaMultiplier)
+                color: [vertex.color.x, vertex.color.y, vertex.color.z, vertex.color.w * alphaMultiplier]
             )
         }
     }

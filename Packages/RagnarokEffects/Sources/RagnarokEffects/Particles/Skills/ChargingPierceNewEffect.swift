@@ -12,16 +12,16 @@ import simd
 /// Fourth-job Dragon Knight charging pierce floating STR counters (`ef_dk_chargingpierce`).
 final class ChargingPierceNewEffect: ParticleEffect {
     private static let slotOffsets: [SIMD3<Float>] = [
-        SIMD3<Float>(-7.5, -23.45, 0.0),
-        SIMD3<Float>(-3.75, -23.45, 0.0),
-        SIMD3<Float>(0.0, -23.45, 0.0),
-        SIMD3<Float>(3.75, -23.45, 0.0),
-        SIMD3<Float>(7.5, -23.45, 0.0),
-        SIMD3<Float>(-7.5, -20.0, 0.0),
-        SIMD3<Float>(-3.75, -20.0, 0.0),
-        SIMD3<Float>(0.0, -20.0, 0.0),
-        SIMD3<Float>(3.75, -20.0, 0.0),
-        SIMD3<Float>(7.5, -20.0, 0.0),
+        [-7.5, -23.45, 0.0],
+        [-3.75, -23.45, 0.0],
+        [0.0, -23.45, 0.0],
+        [3.75, -23.45, 0.0],
+        [7.5, -23.45, 0.0],
+        [-7.5, -20.0, 0.0],
+        [-3.75, -20.0, 0.0],
+        [0.0, -20.0, 0.0],
+        [3.75, -20.0, 0.0],
+        [7.5, -20.0, 0.0],
     ]
 
     private var emitters: [STRParticle] = []

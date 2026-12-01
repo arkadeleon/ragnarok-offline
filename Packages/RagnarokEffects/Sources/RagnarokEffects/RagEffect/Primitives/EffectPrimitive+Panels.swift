@@ -118,11 +118,11 @@ extension EffectPrimitive {
         let h2 = EffectSpace.sine(degrees: Int(state.slots[0].height[2]))
         let h4 = EffectSpace.sine(degrees: Int(state.slots[0].height[4]))
         let orbitAngle = Int(state.slots[0].height[6])
-        state.slots[0].vecBNow = SIMD3<Float>(
+        state.slots[0].vecBNow = [
             h0 * wobbleScale + EffectSpace.sine(degrees: orbitAngle) * orbitRadius,
             h4 * wobbleScale + state.slots[0].height[7],
             h2 * wobbleScale + EffectSpace.cosine(degrees: orbitAngle) * orbitRadius
-        )
+        ]
 
         state.slots[0].height[8] += Float(Int.random(in: 0..<5) + 5)
         if state.slots[0].height[8] >= 360.0 {
@@ -468,10 +468,10 @@ extension EffectPrimitive {
                 var v3 = SIMD3<Float>(right, top, depth)
 
                 if slot.flag1[0] == 1 {
-                    v4 = SIMD3<Float>(depth, top, left)
-                    v1 = SIMD3<Float>(depth, bottom, left)
-                    v2 = SIMD3<Float>(depth, bottom, right)
-                    v3 = SIMD3<Float>(depth, top, right)
+                    v4 = [depth, top, left]
+                    v1 = [depth, bottom, left]
+                    v2 = [depth, bottom, right]
+                    v3 = [depth, top, right]
                 }
 
                 var textureIndex = i % 3
@@ -625,7 +625,7 @@ extension EffectPrimitive {
             state.slots[0].height[8] -= 360.0
         }
 
-        state.slots[0].vecBNow = SIMD3<Float>(position.x, position.y - state.slots[0].height[15], position.z)
+        state.slots[0].vecBNow = [position.x, position.y - state.slots[0].height[15], position.z]
     }
 
     // MARK: - Primitive 87
@@ -760,7 +760,7 @@ extension EffectPrimitive {
         }
 
         state.slots[0].alphaB = max(0, min(255, state.slots[0].alphaB))
-        state.slots[0].vecBNow = SIMD3<Float>(position.x, state.slots[0].vecBPre.y, position.z)
+        state.slots[0].vecBNow = [position.x, state.slots[0].vecBPre.y, position.z]
     }
 
     // MARK: - Primitive 129
@@ -1151,11 +1151,11 @@ extension EffectPrimitive {
         let h4 = EffectSpace.sine(degrees: Int(state.slots[0].height[4]))
         let orbitAngle = Int(state.slots[0].height[6])
 
-        state.slots[0].vecBNow = SIMD3<Float>(
+        state.slots[0].vecBNow = [
             wobbleScale * h0 + orbitRadius * EffectSpace.sine(degrees: orbitAngle),
             wobbleScale * h4 + state.slots[0].height[7],
             wobbleScale * h2 + orbitRadius * EffectSpace.cosine(degrees: orbitAngle)
-        )
+        ]
 
         state.slots[0].height[8] += Float(5 + Int.random(in: 0..<5))
         if state.slots[0].height[8] >= 360.0 {
@@ -1379,7 +1379,7 @@ extension EffectPrimitive {
             let frame = slot.process % 30
 
             func rotated(_ x: Float, _ y: Float, _ z: Float) -> SIMD3<Float> {
-                SIMD3<Float>(cs * x - sn * z, y, sn * x + cs * z)
+                [cs * x - sn * z, y, sn * x + cs * z]
             }
 
             let halfWidth = dist * 0.5
@@ -1483,11 +1483,11 @@ extension EffectPrimitive {
 
         let wobbleScale: Float = state.slots[0].flag1[0] == 0 ? 1.0 : 0.5
         let orbitAngle = Int(state.slots[0].height[6])
-        state.slots[0].vecBNow = SIMD3<Float>(
+        state.slots[0].vecBNow = [
             EffectSpace.sine(degrees: Int(state.slots[0].height[0])) * wobbleScale + EffectSpace.sine(degrees: orbitAngle) * 7.0,
             EffectSpace.sine(degrees: Int(state.slots[0].height[4])) * wobbleScale + state.slots[0].height[7],
             EffectSpace.sine(degrees: Int(state.slots[0].height[2])) * wobbleScale + EffectSpace.cosine(degrees: orbitAngle) * 7.0
-        )
+        ]
 
         state.slots[0].height[8] += Float(Int.random(in: 0..<5) + 5)
         if state.slots[0].height[8] >= 360.0 {
@@ -1999,7 +1999,7 @@ extension EffectPrimitive {
             let y = slot.height[0]
 
             func transform(_ x: Float, _ z: Float) -> SIMD3<Float> {
-                SIMD3<Float>(x * cs - z * sn + offsetX, y, z * cs + x * sn + offsetZ)
+                [x * cs - z * sn + offsetX, y, z * cs + x * sn + offsetZ]
             }
 
             // Base segment part 1
@@ -2393,11 +2393,11 @@ extension EffectPrimitive {
 
         let cs = EffectSpace.cosine(degrees: Int(angle))
         let sn = EffectSpace.sine(degrees: Int(angle))
-        point = SIMD3<Float>(
+        point = [
             cs * scaledX - sn * scaledZ,
             scaledY,
             sn * scaledX + cs * scaledZ
-        )
+        ]
     }
 
     // MARK: - Field Panel Renderer (PP_PARTICLE_UP (59) / PP_BOTTOM (47) / PP_BOTTOMOUT (49))
