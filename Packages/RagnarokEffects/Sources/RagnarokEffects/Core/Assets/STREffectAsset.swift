@@ -11,53 +11,27 @@ import RagnarokFileFormats
 import RagnarokRendering
 
 public struct STREffectAsset: @unchecked Sendable {
-    public struct Frame: Sendable {
-        public let sprites: [STREffectAsset.Sprite]
-
-        public init(sprites: [STREffectAsset.Sprite]) {
-            self.sprites = sprites
-        }
+    struct Frame: Sendable {
+        let sprites: [STREffectAsset.Sprite]
     }
 
-    public struct Sprite: Sendable {
-        public let uv: SIMD8<Float>
-        public let xy: SIMD8<Float>
-        public let textureName: String
+    struct Sprite: Sendable {
+        let uv: SIMD8<Float>
+        let xy: SIMD8<Float>
+        let textureName: String
 
-        public let position: SIMD2<Float>
-        public let angle: Float
-        public let color: SIMD4<Float>
-        public let sourceAlpha: Int32
-        public let destinationAlpha: Int32
-        public let multiTexturePreset: Int32
-
-        public init(
-            uv: SIMD8<Float>,
-            xy: SIMD8<Float>,
-            textureName: String,
-            position: SIMD2<Float>,
-            angle: Float,
-            color: SIMD4<Float>,
-            sourceAlpha: Int32,
-            destinationAlpha: Int32,
-            multiTexturePreset: Int32
-        ) {
-            self.uv = uv
-            self.xy = xy
-            self.textureName = textureName
-            self.position = position
-            self.angle = angle
-            self.color = color
-            self.sourceAlpha = sourceAlpha
-            self.destinationAlpha = destinationAlpha
-            self.multiTexturePreset = multiTexturePreset
-        }
+        let position: SIMD2<Float>
+        let angle: Float
+        let color: SIMD4<Float>
+        let sourceAlpha: Int32
+        let destinationAlpha: Int32
+        let multiTexturePreset: Int32
     }
 
-    public let str: STR
-    public let textures: [String : any MTLTexture]
+    let str: STR
+    let textures: [String : any MTLTexture]
 
-    public init(str: STR, textures: [String : any MTLTexture]) {
+    init(str: STR, textures: [String : any MTLTexture]) {
         self.str = str
         self.textures = textures
     }

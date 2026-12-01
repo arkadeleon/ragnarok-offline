@@ -10,22 +10,22 @@ import RagnarokFileFormats
 import simd
 
 /// Shared 60Hz discrete keyframe playback state for STR animations,
-/// used by both `RagEffect` and `EZ2STR*` effects.
-public struct STREffectPlaybackState: Sendable {
-    public struct LayerTransform: Sendable, Equatable {
-        public var position: SIMD2<Float> = .zero
-        public var uv: SIMD8<Float> = .zero
-        public var xy: SIMD8<Float> = .zero
-        public var textureIndex: Float = 0
-        public var animationType: Int32 = 0
-        public var delay: Float = 0
-        public var angle: Float = 0
-        public var color: SIMD4<Float> = .zero
-        public var sourceAlpha: Int32 = 5
-        public var destinationAlpha: Int32 = 6
-        public var multiTexturePreset: Int32 = 0
+/// used by `RagEffect`, `STRParticle`, and `STREffectPlayer`.
+struct STREffectPlaybackState: Sendable {
+    struct LayerTransform: Sendable, Equatable {
+        var position: SIMD2<Float> = .zero
+        var uv: SIMD8<Float> = .zero
+        var xy: SIMD8<Float> = .zero
+        var textureIndex: Float = 0
+        var animationType: Int32 = 0
+        var delay: Float = 0
+        var angle: Float = 0
+        var color: SIMD4<Float> = .zero
+        var sourceAlpha: Int32 = 5
+        var destinationAlpha: Int32 = 6
+        var multiTexturePreset: Int32 = 0
 
-        public init() {}
+        init() {}
 
         init(keyframe: STR.Keyframe) {
             self.position = keyframe.position
@@ -42,24 +42,24 @@ public struct STREffectPlaybackState: Sendable {
         }
     }
 
-    public private(set) var currentLayer: Int = 0
-    public private(set) var endLayer: Int = 0
-    public private(set) var frameCounter: Int = 0
-    public private(set) var loopCount: Int = 0
-    public var loopLimit: Int
+    private(set) var currentLayer: Int = 0
+    private(set) var endLayer: Int = 0
+    private(set) var frameCounter: Int = 0
+    private(set) var loopCount: Int = 0
+    var loopLimit: Int
 
-    public private(set) var currentKey: [Int] = []
-    public private(set) var layerDrawn: [Bool] = []
-    public private(set) var transforms: [LayerTransform] = []
+    private(set) var currentKey: [Int] = []
+    private(set) var layerDrawn: [Bool] = []
+    private(set) var transforms: [LayerTransform] = []
 
-    public private(set) var isInitialized: Bool = false
+    private(set) var isInitialized: Bool = false
 
-    public init(loopLimit: Int = 0) {
+    init(loopLimit: Int = 0) {
         self.loopLimit = loopLimit
     }
 
     /// Mirrors `CRagEffect::InitEZ2STRFrame()`.
-    public mutating func reset(for str: STR) {
+    mutating func reset(for str: STR) {
         let layerCount = str.layers.count
         currentLayer = 0
         frameCounter = 0
@@ -77,7 +77,7 @@ public struct STREffectPlaybackState: Sendable {
     /// Advances one 60Hz tick of `CRagEffect::ProcessEZ2STR(...)`.
     /// Returns `false` when all layers have finished and `loopCount > loopLimit`.
     @discardableResult
-    public mutating func step(str: STR) -> Bool {
+    mutating func step(str: STR) -> Bool {
         if !isInitialized || currentKey.count != str.layers.count {
             reset(for: str)
         }
@@ -207,7 +207,7 @@ public struct STREffectPlaybackState: Sendable {
     }
 
     /// Converts the currently drawn layers into a `STREffectAsset.Frame` for `STREffectRenderer`.
-    public func makeFrame(for str: STR) -> STREffectAsset.Frame {
+    func makeFrame(for str: STR) -> STREffectAsset.Frame {
         guard isInitialized else {
             return STREffectAsset.Frame(sprites: [])
         }

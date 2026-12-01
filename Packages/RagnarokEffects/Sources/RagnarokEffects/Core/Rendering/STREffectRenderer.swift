@@ -66,16 +66,16 @@ public struct STREffectTransform: Sendable, Equatable {
 
 public final class STREffectRenderer {
     public struct RenderPayload {
-        public let asset: STREffectAsset
-        public let frame: STREffectAsset.Frame
-        public let mode: STREffectRenderMode
-        public let worldPosition: SIMD3<Float>
-        public let transform: STREffectTransform
-        public let fog: Fog
-        public let modelMatrix: simd_float4x4
-        public let terrainHeight: ((_ worldX: Float, _ worldZ: Float) -> Float)?
+        let asset: STREffectAsset
+        let frame: STREffectAsset.Frame
+        let mode: STREffectRenderMode
+        let worldPosition: SIMD3<Float>
+        let transform: STREffectTransform
+        let fog: Fog
+        let modelMatrix: simd_float4x4
+        let terrainHeight: ((_ worldX: Float, _ worldZ: Float) -> Float)?
 
-        public init(
+        init(
             asset: STREffectAsset,
             frame: STREffectAsset.Frame,
             mode: STREffectRenderMode = .billboard,
@@ -170,7 +170,7 @@ public final class STREffectRenderer {
 
     // MARK: - Rendering
 
-    public func render(
+    func render(
         frame: STREffectAsset.Frame,
         textures: [String : any MTLTexture],
         mode: STREffectRenderMode,
