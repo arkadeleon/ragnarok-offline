@@ -16,8 +16,6 @@ struct StarParticleState: Sendable, Equatable {
     var radiusSpeed: Float = 0
     var speed: Float = 0
     var targetPosition: SIMD3<Float> = .zero
-
-    init() {}
 }
 
 /// Textured 3D quad particle submitted to `EffectPrimitiveBatchCollector`.

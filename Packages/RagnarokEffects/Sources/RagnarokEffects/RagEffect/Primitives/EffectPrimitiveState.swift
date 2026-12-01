@@ -20,9 +20,6 @@ struct EffectPrimitiveRecord: Sendable {
     var blue: Int = 255
     var alpha: Float = 0
     var color: UInt32 = 0
-
-    init() {
-    }
 }
 
 /// Per-slot parametric state (up to 4 slots per `EffectPrimitive`).
@@ -44,9 +41,6 @@ struct EffectPrimitiveSlot: Sendable {
     var vecTPre: SIMD3<Float> = .zero
 
     var targetObjectID: EffectTargetID?
-
-    init() {
-    }
 }
 
 /// Complete mutable state of an `EffectPrimitive`, preserving native effect-space defaults.
@@ -189,7 +183,4 @@ struct EffectPrimitiveState: Sendable {
     var spritePath: String?
     var actionPath: String?
     var cooldownSkillID: Int?
-
-    init() {
-    }
 }

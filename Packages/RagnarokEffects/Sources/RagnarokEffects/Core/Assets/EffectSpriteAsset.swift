@@ -15,12 +15,6 @@ final class EffectSpriteAsset: @unchecked Sendable {
         let texture: (any MTLTexture)?
         let width: Int
         let height: Int
-
-        init(texture: (any MTLTexture)?, width: Int, height: Int) {
-            self.texture = texture
-            self.width = width
-            self.height = height
-        }
     }
 
     struct Cell: Sendable {
@@ -68,10 +62,6 @@ final class EffectSpriteAsset: @unchecked Sendable {
 
     struct Frame: Sendable {
         let cells: [Cell]
-
-        init(cells: [Cell]) {
-            self.cells = cells
-        }
     }
 
     let actions: [[Frame]]

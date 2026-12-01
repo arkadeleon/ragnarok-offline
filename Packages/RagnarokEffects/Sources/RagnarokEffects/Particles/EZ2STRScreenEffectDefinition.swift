@@ -14,12 +14,6 @@ struct EZ2STRScreenEffectDefinition: Sendable {
         let startTick: Int
         let intervalTicks: Int
         let name: String
-
-        init(startTick: Int, intervalTicks: Int, name: String) {
-            self.startTick = startTick
-            self.intervalTicks = intervalTicks
-            self.name = name
-        }
     }
 
     enum AimMode: Sendable, Equatable {

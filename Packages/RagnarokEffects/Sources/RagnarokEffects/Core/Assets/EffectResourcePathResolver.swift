@@ -129,11 +129,7 @@ struct EffectResourcePathResolver: Sendable {
     ]
 
     /// Whether minimal effects (`TT_MIN_EFFECT_ON_OFF`) are enabled.
-    var usesMinimalEffects: Bool
-
-    init(usesMinimalEffects: Bool = false) {
-        self.usesMinimalEffects = usesMinimalEffects
-    }
+    var usesMinimalEffects: Bool = false
 
     /// Returns the same-directory `min_`-prefixed candidate STR path matching
     /// `CEZ2STRParticle::ResolvePath()` (`^(.+\\)(\w+\.str)$`), or `nil` if

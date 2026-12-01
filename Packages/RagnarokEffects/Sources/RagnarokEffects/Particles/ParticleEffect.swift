@@ -18,15 +18,8 @@ struct ParticleEffectEvent: Sendable, Equatable {
 
     var kind: Kind
     var frame: Int
-    var argument: Float
-    var text: String
-
-    init(kind: Kind, frame: Int, argument: Float = 0, text: String = "") {
-        self.kind = kind
-        self.frame = frame
-        self.argument = argument
-        self.text = text
-    }
+    var argument: Float = 0
+    var text: String = ""
 }
 
 /// Base class for particle-driven effects supporting quad particles, sprite particles, and STR particles.
