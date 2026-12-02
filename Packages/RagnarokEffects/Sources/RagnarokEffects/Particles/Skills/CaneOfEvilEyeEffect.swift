@@ -32,9 +32,11 @@ final class CaneOfEvilEyeEffect: ParticleEffect {
     private var eyes: [EyeEntry] = []
     private var lights: [LightEntry] = []
     private var ticksSinceLastLightSpawn: Int = 0
+    private var isFinishing: Bool = false
 
     override func open(context: EffectTickContext) {
         retained = true
+        isFinishing = false
         eyes.removeAll()
         lights.removeAll()
         ticksSinceLastLightSpawn = 0
@@ -62,6 +64,11 @@ final class CaneOfEvilEyeEffect: ParticleEffect {
     }
 
     func finish() {
+        guard !isFinishing else {
+            return
+        }
+        isFinishing = true
+
         for index in eyes.indices {
             eyes[index].emitter = makeEyeEmitter(phase: .end)
             eyes[index].phase = .end
@@ -73,7 +80,7 @@ final class CaneOfEvilEyeEffect: ParticleEffect {
     }
 
     override func evaluateIsAlive() -> Bool {
-        actorExists && (!eyes.isEmpty || !lights.isEmpty)
+        (actorExists || isFinishing) && (!eyes.isEmpty || !lights.isEmpty)
     }
 
     override func onProcess(context: EffectTickContext) {

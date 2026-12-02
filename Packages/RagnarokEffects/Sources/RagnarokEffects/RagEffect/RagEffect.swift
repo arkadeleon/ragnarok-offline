@@ -39,6 +39,7 @@ final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
     var tag: UInt32 = 0
     var visibilityFlags: UInt8 = 0
     var forceRender: Bool = false
+    var keepsAlive: Bool = false
 
     /// Optional `[red, green, blue, dstBlend]` override channels applied by child primitives (`-1` means unset).
     var colorChannels: [Int32] = [-1, -1, -1, -1]
@@ -89,6 +90,12 @@ final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
         }
         self.level = request.level
         self.count = UInt32(max(0, request.level))
+        self.keepsAlive = request.keepsAlive
+        if let colorChannels = request.colorChannels {
+            for index in 0..<min(self.colorChannels.count, colorChannels.count) {
+                self.colorChannels[index] = colorChannels[index]
+            }
+        }
         if let duration {
             self.duration = duration
         } else if let requestDuration = request.duration, requestDuration > 0 {
@@ -283,18 +290,30 @@ final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
             }
         }
 
+        if keepsAlive, isMasterAlive, let ownerObjectID,
+           context.world.targetState(for: ownerObjectID) == nil {
+            retireMaster()
+        }
+
         if isMasterAlive {
             if let onProcess, !onProcess(self, context) {
                 retireMaster()
             } else {
                 stateCnt += 1
-                if stateCnt >= duration {
+                if keepsAlive {
+                    if duration - stateCnt <= 21 {
+                        duration = stateCnt + 21
+                    }
+                } else if stateCnt >= duration {
                     retireMaster()
                 }
             }
         }
 
         for primitive in primitives where primitive.isAlive {
+            if keepsAlive, isMasterAlive, primitive.state.duration - primitive.state.stateCnt <= 21 {
+                primitive.state.duration = primitive.state.stateCnt + 21
+            }
             primitive.tick(context: context)
         }
         primitives.removeAll { !$0.isAlive }

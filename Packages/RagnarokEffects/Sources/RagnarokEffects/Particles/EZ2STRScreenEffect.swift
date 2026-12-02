@@ -64,7 +64,7 @@ final class EZ2STRScreenEffect: STREffectRenderable {
         self.worldPosition = request.worldPosition
 
         self.fadePulse = definition.adjustsPositionWhenShrinkState
-        self.followCamera = definition.followCamera
+        self.followCamera = request.followCamera ?? definition.followCamera
 
         let initialScale = definition.levelScales[request.level] ?? definition.defaultScale
         var initialAngle: Float = 0
@@ -74,10 +74,20 @@ final class EZ2STRScreenEffect: STREffectRenderable {
 
         let particle = STRParticle()
         particle.load(definition.expandedSTRPath())
-        particle.renderMode = definition.renderMode
+        particle.renderMode = request.strRenderMode ?? definition.renderMode
         particle.isLooping = definition.isLooping || definition.isHeadEffect
         particle.repeatCount = definition.defaultRepeatCount
-        particle.transform = STREffectTransform(scale: initialScale, angle: initialAngle)
+        if var strTransform = request.strTransform {
+            if strTransform.scale == 1 && initialScale != 1 {
+                strTransform.scale = initialScale
+            }
+            if strTransform.angle == 0 && initialAngle != 0 {
+                strTransform.angle = initialAngle
+            }
+            particle.transform = strTransform
+        } else {
+            particle.transform = STREffectTransform(scale: initialScale, angle: initialAngle)
+        }
         self.particle = particle
 
         if let duration = request.duration, duration > 0 {

@@ -26,6 +26,9 @@ public struct EffectSpawnRequest: Sendable {
     public var extraParams: SIMD3<Float>?
     public var strTransform: STREffectTransform?
     public var strRenderMode: STREffectRenderMode?
+    public var keepsAlive: Bool
+    public var colorChannels: [Int32]?
+    public var followCamera: Bool?
 
     public var effectPosition: SIMD3<Float> {
         EffectSpace.toEffectPosition(worldPosition)
@@ -51,7 +54,10 @@ public struct EffectSpawnRequest: Sendable {
         deltaPos: SIMD3<Float>? = nil,
         extraParams: SIMD3<Float>? = nil,
         strTransform: STREffectTransform? = nil,
-        strRenderMode: STREffectRenderMode? = nil
+        strRenderMode: STREffectRenderMode? = nil,
+        keepsAlive: Bool = false,
+        colorChannels: [Int32]? = nil,
+        followCamera: Bool? = nil
     ) {
         self.effectID = effectID
         self.worldPosition = worldPosition
@@ -69,5 +75,8 @@ public struct EffectSpawnRequest: Sendable {
         self.extraParams = extraParams
         self.strTransform = strTransform
         self.strRenderMode = strRenderMode
+        self.keepsAlive = keepsAlive
+        self.colorChannels = colorChannels
+        self.followCamera = followCamera
     }
 }

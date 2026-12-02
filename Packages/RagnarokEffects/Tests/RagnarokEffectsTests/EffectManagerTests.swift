@@ -260,4 +260,89 @@ struct EffectManagerTests {
         #expect(!manager.contains(instanceID: curseID))
         #expect(manager.contains(instanceID: smokeID))
     }
+
+    @Test func keepAliveRagEffectExtendsDurationAndAppliesColorChannels() {
+        let manager = EffectManager()
+        let world = RecordingWorldContext()
+        let unitID: EffectTargetID = 500_001
+        world.targets[unitID] = EffectTargetState(objectID: unitID, worldPosition: [3, 0, -4])
+
+        let request = EffectSpawnRequest(
+            effectID: .ef_demonicfire,
+            worldPosition: [3, 0, -4],
+            ownerObjectID: unitID,
+            attachmentKey: .skillUnit(unitID),
+            duration: 10.0 / 60.0,
+            keepsAlive: true,
+            colorChannels: [20, 20, 180]
+        )
+
+        let id = manager.spawn(request)
+        #expect(id != nil)
+
+        for _ in 0..<40 {
+            manager.stepOneTick(world: world)
+        }
+
+        let effect = manager.activeEffects.first { $0.id == id } as? RagEffect
+        #expect(effect != nil)
+        #expect(effect?.isMasterAlive == true)
+        #expect(effect?.colorChannels[0] == 20)
+        #expect(effect?.colorChannels[1] == 20)
+        #expect(effect?.colorChannels[2] == 180)
+        #expect((effect?.duration ?? 0) > (effect?.stateCnt ?? 0))
+
+        manager.removeEffects(ownedBy: unitID, key: .skillUnit(unitID))
+        #expect(id.map { !manager.contains(instanceID: $0) } == true)
+    }
+
+    @Test func screenEffectOverridesTransformAndFollowCamera() {
+        let manager = EffectManager()
+        let world = RecordingWorldContext()
+        world.cameraYawDegrees = 0
+
+        let request = EffectSpawnRequest(
+            effectID: .ef_stratum_tremor,
+            worldPosition: .zero,
+            strTransform: STREffectTransform(angle: 90),
+            followCamera: true
+        )
+
+        let id = manager.spawn(request)
+        let screenEffect = manager.activeEffects.first { $0.id == id } as? EZ2STRScreenEffect
+        #expect(screenEffect != nil)
+        #expect(screenEffect?.followCamera == true)
+        #expect(screenEffect?.particle.transform.angle == 90)
+
+        manager.stepOneTick(world: world)
+        world.cameraYawDegrees = 30
+        manager.stepOneTick(world: world)
+        #expect(screenEffect?.particle.transform.angle == 60)
+    }
+
+    @Test func removeEffectsTransitionsCaneOfEvilEyeToEndPhase() {
+        let manager = EffectManager()
+        let world = RecordingWorldContext()
+        let unitID: EffectTargetID = 500_002
+        world.targets[unitID] = EffectTargetState(objectID: unitID, worldPosition: .zero)
+
+        let request = EffectSpawnRequest(
+            effectID: .ef_unk_2307,
+            worldPosition: .zero,
+            ownerObjectID: unitID,
+            attachmentKey: .skillUnit(unitID)
+        )
+
+        let id = manager.spawn(request)
+        manager.stepOneTick(world: world)
+        #expect(id.map { manager.contains(instanceID: $0) } == true)
+
+        manager.removeEffects(ownedBy: unitID, key: .skillUnit(unitID))
+        world.targets.removeValue(forKey: unitID)
+        manager.stepOneTick(world: world)
+        #expect(id.map { manager.contains(instanceID: $0) } == true)
+
+        manager.removeDynamicEffects()
+        #expect(id.map { !manager.contains(instanceID: $0) } == true)
+    }
 }

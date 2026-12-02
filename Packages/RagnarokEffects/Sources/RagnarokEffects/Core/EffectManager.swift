@@ -155,10 +155,15 @@ public final class EffectManager {
         }
         activeEffects.removeAll { effect in
             let matches = effect.ownerObjectID == ownerObjectID && (key == nil || effect.attachmentKey == key)
-            if matches {
-                effect.stop()
+            guard matches else {
+                return false
             }
-            return matches
+            if let caneOfEvilEyeEffect = effect as? CaneOfEvilEyeEffect {
+                caneOfEvilEyeEffect.finish()
+                return false
+            }
+            effect.stop()
+            return true
         }
     }
 
