@@ -144,7 +144,7 @@ final class MapSceneRuntime {
         snapshot.world = renderResources.world
         snapshot.skillUnitModels = renderResources.skillUnitModels
         snapshot.tileSelector = makeTileSelector()
-        snapshot.targetSelector = makeTargetSelector(atTime: currentTime)
+        snapshot.targetSelector = makeTargetSelector()
         snapshot.spriteDrawables = renderResources.spriteDrawables
         snapshot.strEffectPayloads = renderResources.collectSTRPayloads(fog: scene.world.fog, world: scene)
         snapshot.primitiveEffectPayloads = renderResources.collectPrimitivePayloads(fog: scene.world.fog, world: scene)
@@ -167,7 +167,7 @@ final class MapSceneRuntime {
         )
     }
 
-    private func makeTargetSelector(atTime currentTime: TimeInterval) -> MapSceneRenderSnapshot.TargetSelector? {
+    private func makeTargetSelector() -> MapSceneRenderSnapshot.TargetSelector? {
         guard let targetSelector = scene.targetSelector,
               let object = scene.world.objects[targetSelector.objectID],
               !object.effectState.contains(.cloak),
@@ -183,7 +183,7 @@ final class MapSceneRuntime {
         return MapSceneRenderSnapshot.TargetSelector(
             worldPosition: drawable.worldPosition,
             ringCenterHeight: ringCenterHeight,
-            gemTopHeight: ringCenterHeight + 10 + 11 + 10 - targetSelector.gemDrop(atTime: currentTime)
+            gemTopHeight: ringCenterHeight + 10 + 11 + 10 - targetSelector.gemDrop
         )
     }
 

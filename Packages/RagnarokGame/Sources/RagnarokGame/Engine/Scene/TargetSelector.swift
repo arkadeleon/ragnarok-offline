@@ -7,17 +7,30 @@
 
 import Foundation
 import RagnarokModels
+import RagnarokRendering
 
 struct TargetSelector {
-    let objectID: GameObjectID
-    let showTime: TimeInterval
+    // How far the gem drops at every 100 milliseconds. Between them the drop is interpolated.
+    private static let drops: [Float] = [0, 1, 3, 8, 10, 11, 11, 11, 10, 8, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+    private static let ticksPerKeyframe: Double = FrameTimer.defaultTickRate * 0.1
 
-    func gemDrop(atTime time: TimeInterval) -> Float {
-        // How far the gem drops at every 100 milliseconds. Between them the drop is interpolated.
-        let drops: [Float] = [0, 1, 3, 8, 10, 11, 11, 11, 10, 8, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0]
-        let frame = max(time - showTime, 0) / 0.1
-        let frameIndex = Int(frame) % drops.count
+    let objectID: GameObjectID
+
+    private var elapsedTicks: Int = 0
+    private(set) var gemDrop: Float = 0
+
+    init(objectID: GameObjectID) {
+        self.objectID = objectID
+    }
+
+    mutating func stepOneTick() {
+        elapsedTicks += 1
+
+        let frame = Double(elapsedTicks) / Self.ticksPerKeyframe
+        let frameIndex = Int(frame) % Self.drops.count
         let fraction = Float(frame - frame.rounded(.down))
-        return drops[frameIndex] + (drops[(frameIndex + 1) % drops.count] - drops[frameIndex]) * fraction
+        let current = Self.drops[frameIndex]
+        let next = Self.drops[(frameIndex + 1) % Self.drops.count]
+        gemDrop = current + (next - current) * fraction
     }
 }

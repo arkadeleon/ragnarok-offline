@@ -225,6 +225,7 @@ extension MapScene {
                 tileSelector = nil
             }
         }
+        targetSelector?.stepOneTick()
         world.stepCombatTextsOneTick(cameraAzimuth: camera.azimuth)
         stepSkillUnitsOneTick()
     }
@@ -490,14 +491,14 @@ extension MapScene {
             switch target.type {
             case .pc:
                 selectTarget(target)
-                targetSelector = TargetSelector(objectID: target.objectID, showTime: CACurrentMediaTime())
+                targetSelector = TargetSelector(objectID: target.objectID)
             case .monster, .npc:
                 if playSession.interactionMode != .select || selectedTargetID == objectID {
                     selectTarget(target)
                     performActionOnSelectedTarget()
                 } else {
                     selectTarget(target)
-                    targetSelector = TargetSelector(objectID: target.objectID, showTime: CACurrentMediaTime())
+                    targetSelector = TargetSelector(objectID: target.objectID)
                 }
             default:
                 break
@@ -548,7 +549,7 @@ extension MapScene {
         let target = candidates[nextIndex]
 
         selectTarget(target)
-        targetSelector = TargetSelector(objectID: target.objectID, showTime: CACurrentMediaTime())
+        targetSelector = TargetSelector(objectID: target.objectID)
     }
 
     /// Attacks or talks to the selected target. Without one, it selects the nearest monster and attacks it.
