@@ -143,7 +143,7 @@ final class MapSceneRuntime {
         var snapshot = MapSceneRenderSnapshot(fog: scene.world.fog)
         snapshot.world = renderResources.world
         snapshot.skillUnitModels = renderResources.skillUnitModels
-        snapshot.tileSelector = makeTileSelector(atTime: currentTime)
+        snapshot.tileSelector = makeTileSelector()
         snapshot.targetSelector = makeTargetSelector(atTime: currentTime)
         snapshot.spriteDrawables = renderResources.spriteDrawables
         snapshot.strEffectPayloads = renderResources.collectSTRPayloads(fog: scene.world.fog, world: scene)
@@ -155,9 +155,9 @@ final class MapSceneRuntime {
         return snapshot
     }
 
-    private func makeTileSelector(atTime currentTime: TimeInterval) -> MapSceneRenderSnapshot.TileSelector? {
+    private func makeTileSelector() -> MapSceneRenderSnapshot.TileSelector? {
         guard let tileSelector = scene.tileSelector,
-              !tileSelector.isExpired(atTime: currentTime),
+              !tileSelector.isExpired,
               scene.world.mapGrid.contains(tileSelector.position) else {
             return nil
         }

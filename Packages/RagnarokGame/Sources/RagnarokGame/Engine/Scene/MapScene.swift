@@ -219,6 +219,12 @@ public final class MapScene {
 
 extension MapScene {
     func stepOneTick() {
+        if tileSelector != nil {
+            tileSelector?.stepOneTick()
+            if tileSelector?.isExpired == true {
+                tileSelector = nil
+            }
+        }
         world.stepCombatTextsOneTick(cameraAzimuth: camera.azimuth)
         stepSkillUnitsOneTick()
     }
@@ -469,7 +475,7 @@ extension MapScene {
                 )
             } else {
                 if world.mapGrid.contains(position) {
-                    tileSelector = TileSelector(position: position, showTime: CACurrentMediaTime())
+                    tileSelector = TileSelector(position: position)
                 } else {
                     tileSelector = nil
                 }

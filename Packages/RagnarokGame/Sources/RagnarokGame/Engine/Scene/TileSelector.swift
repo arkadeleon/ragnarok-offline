@@ -6,14 +6,23 @@
 //
 
 import Foundation
+import RagnarokRendering
 import simd
 
 struct TileSelector {
     let position: SIMD2<Int>
-    let showTime: TimeInterval
-    let duration: TimeInterval = 0.5
+    private(set) var remainingTicks: Int
 
-    func isExpired(atTime time: TimeInterval) -> Bool {
-        time - showTime >= duration
+    var isExpired: Bool {
+        remainingTicks <= 0
+    }
+
+    init(position: SIMD2<Int>, duration: TimeInterval = 0.5) {
+        self.position = position
+        self.remainingTicks = max(1, Int((duration * FrameTimer.defaultTickRate).rounded()))
+    }
+
+    mutating func stepOneTick() {
+        remainingTicks -= 1
     }
 }
