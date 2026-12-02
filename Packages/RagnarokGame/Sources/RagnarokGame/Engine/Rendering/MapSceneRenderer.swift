@@ -171,6 +171,19 @@ final class MapSceneRenderer {
             )
         }
 
+        if !snapshot.skillUnitModels.isEmpty {
+            renderQueue.submit(
+                bucket: .opaque,
+                modelMatrix: matrix_identity_float4x4,
+                payload: .world(.models(
+                    resources: snapshot.skillUnitModels,
+                    time: time,
+                    fog: snapshot.fog,
+                    modelMatrix: matrix_identity_float4x4
+                ))
+            )
+        }
+
         spriteRenderer.submit(
             drawables: snapshot.spriteDrawables,
             fog: snapshot.fog,

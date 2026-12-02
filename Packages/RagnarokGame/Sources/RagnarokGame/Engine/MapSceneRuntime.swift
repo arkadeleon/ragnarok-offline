@@ -49,6 +49,7 @@ final class MapSceneRuntime {
         renderResources.loadWorld(worldAsset)
 
         renderResources.prepareSprites(shadowmap: GroundShadowmap(gnd: world.gnd))
+        renderResources.prepareSkillUnitModels(resourceManager: scene.resourceManager, light: worldAsset.light)
         await renderResources.prepareCombatTexts(resourceManager: scene.resourceManager)
         await renderResources.prepareEffects(resourceManager: scene.resourceManager)
         renderResources.loadWorldEffects(
@@ -77,6 +78,7 @@ final class MapSceneRuntime {
         renderResources.updateEffects(atTime: currentTime, world: scene)
 
         renderResources.synchronizeSprites(objects: scene.world.objects, items: scene.world.items, deltaTime: deltaTime)
+        renderResources.synchronizeSkillUnitModels(skillUnits: scene.world.skillUnits)
     }
 
     /// Builds the render camera from the scene camera's settings and smoothed focus.
@@ -133,6 +135,7 @@ final class MapSceneRuntime {
     func makeRenderSnapshot(atTime currentTime: TimeInterval) -> MapSceneRenderSnapshot {
         var snapshot = MapSceneRenderSnapshot(fog: scene.world.fog)
         snapshot.world = renderResources.world
+        snapshot.skillUnitModels = renderResources.skillUnitModels
         snapshot.tileSelector = makeTileSelector(atTime: currentTime)
         snapshot.targetSelector = makeTargetSelector(atTime: currentTime)
         snapshot.spriteDrawables = renderResources.spriteDrawables

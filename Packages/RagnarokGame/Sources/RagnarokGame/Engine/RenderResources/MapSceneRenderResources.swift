@@ -23,6 +23,9 @@ final class MapSceneRenderResources {
     private var spriteAssetStore: SpriteAssetStore?
     private(set) var spriteDrawables: [SpriteDrawable] = []
 
+    private var skillUnitModelStore: SkillUnitModelStore?
+    private(set) var skillUnitModels: [RSMModelRenderResource] = []
+
     private(set) var combatTextGlyphSet: CombatTextGlyphSet?
     private(set) var combatTextTexture: (any MTLTexture)?
 
@@ -51,6 +54,16 @@ final class MapSceneRenderResources {
         deltaTime: TimeInterval = 0
     ) {
         spriteDrawables = spriteAssetStore?.sync(objects: objects, items: items, deltaTime: deltaTime) ?? []
+    }
+
+    func prepareSkillUnitModels(resourceManager: ResourceManager, light: WorldLight) {
+        skillUnitModelStore?.removeAll()
+        skillUnitModelStore = SkillUnitModelStore(device: device, resourceManager: resourceManager, light: light)
+        skillUnitModels.removeAll()
+    }
+
+    func synchronizeSkillUnitModels(skillUnits: [GameObjectID : MapSceneSkillUnit]) {
+        skillUnitModels = skillUnitModelStore?.sync(skillUnits: skillUnits) ?? []
     }
 
     func prepareCombatTexts(resourceManager: ResourceManager) async {
@@ -113,6 +126,10 @@ final class MapSceneRenderResources {
     func removeAll() {
         spriteAssetStore = nil
         spriteDrawables.removeAll()
+
+        skillUnitModelStore?.removeAll()
+        skillUnitModelStore = nil
+        skillUnitModels.removeAll()
 
         combatTextGlyphSet = nil
         combatTextTexture = nil
@@ -188,6 +205,7 @@ extension MapSceneRenderResources: MapSceneObserver {
     func mapSceneDidClear() {
         spriteAssetStore?.removeAll()
         spriteDrawables.removeAll()
+        skillUnitModels.removeAll()
         effectManager.removeDynamicEffects()
     }
 }

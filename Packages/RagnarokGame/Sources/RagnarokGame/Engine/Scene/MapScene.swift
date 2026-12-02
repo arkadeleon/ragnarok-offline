@@ -801,7 +801,8 @@ extension MapScene {
             if let selectedTarget {
                 useSkill(skill, level: level, on: selectedTarget)
             } else {
-                playSession.useSkill(skillID: skill.skillID, level: level, toGround: world.player.gridPosition)
+                let targetPosition = groundSkillFallbackPosition(for: skill)
+                playSession.useSkill(skillID: skill.skillID, level: level, toGround: targetPosition)
             }
         } else if skill.isSupportSkill {
             if let selectedTarget, selectedTarget.type == .pc || selectedTarget.type == .monster {
@@ -857,6 +858,49 @@ extension MapScene {
     func toggleSit() {
         cancelArrivalAction()
         playSession.requestAction(world.player.action.actionType == .sit ? .stand_up : .sit_down)
+    }
+
+    private func groundSkillFallbackPosition(for skill: SkillInfo) -> SIMD2<Int> {
+        let origin = world.player.gridPosition
+        let facing = world.player.movement?.direction ?? world.player.action.direction
+        let distance = skill.attackRange == 1 ? 1 : 2
+
+        let directionOffsets = [0, 1, -1, 2, -2, 3, -3, 4]
+        for offset in directionOffsets {
+            let rawDirection = ((facing.rawValue + offset) % 8 + 8) % 8
+            guard let direction = SpriteDirection(rawValue: rawDirection) else {
+                continue
+            }
+            let candidate = origin &+ gridOffset(for: direction) &* distance
+            guard world.mapGrid.contains(candidate),
+                  world.mapGrid[candidate].isWalkable else {
+                continue
+            }
+            return candidate
+        }
+
+        return origin
+    }
+
+    private func gridOffset(for direction: SpriteDirection) -> SIMD2<Int> {
+        switch direction {
+        case .south:
+            [0, -1]
+        case .southwest:
+            [-1, -1]
+        case .west:
+            [-1, 0]
+        case .northwest:
+            [-1, 1]
+        case .north:
+            [0, 1]
+        case .northeast:
+            [1, 1]
+        case .east:
+            [1, 0]
+        case .southeast:
+            [1, -1]
+        }
     }
 }
 

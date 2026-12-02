@@ -45,6 +45,7 @@ struct MapSceneRenderSnapshot {
 
     var fog: Fog
     var world: WorldRenderResource?
+    var skillUnitModels: [RSMModelRenderResource] = []
     var tileSelector: TileSelector?
     var targetSelector: TargetSelector?
     var spriteDrawables: [SpriteDrawable] = []
