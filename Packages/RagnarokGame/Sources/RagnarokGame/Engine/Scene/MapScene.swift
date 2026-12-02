@@ -62,6 +62,7 @@ public final class MapScene {
 
     var skillEffectInfoTable: SkillEffectInfoTable?
     var ez2strEffectTable: EZ2STREffectTable?
+    var hatEffectTable: HatEffectTable?
 
     var camera = MapSceneCamera()
     var lastCameraWorldPosition: SIMD3<Float>?
@@ -131,6 +132,7 @@ public final class MapScene {
         async let fogParameterTableTask = resourceManager.fogParameterTable()
         async let skillEffectInfoTableTask = resourceManager.skillEffectInfoTable()
         async let ez2strEffectTableTask = resourceManager.ez2strEffectTable()
+        async let hatEffectTableTask = resourceManager.hatEffectTable()
 
         let fogParameterTable = await fogParameterTableTask
         if let parameter = fogParameterTable.fogParameter(forMapName: mapName) {
@@ -139,6 +141,7 @@ public final class MapScene {
 
         skillEffectInfoTable = await skillEffectInfoTableTask
         ez2strEffectTable = await ez2strEffectTableTask
+        hatEffectTable = await hatEffectTableTask
 
         world.sounds = worldResource.rsw.sounds.map { sound in
             MapSceneSound(sound: sound, gnd: worldResource.gnd)
@@ -167,6 +170,7 @@ public final class MapScene {
         camera.reset()
 
         world.player.activeLevelAura = nil
+        world.player.activeHatEffectIDs.removeAll()
         world.clear(includingSounds: true)
 
         tileSelector = nil
@@ -205,6 +209,7 @@ public final class MapScene {
             notify: false
         )
         syncLevelAura(for: world.player)
+        restoreHatEffects(for: world.player)
 
         cancelArrivalAction()
     }

@@ -303,6 +303,25 @@ public final class EffectManager {
     private func makeInstances(id: UUID, request: EffectSpawnRequest) -> [any EffectInstance] {
         var instances: [any EffectInstance] = []
         if let particleEffect = ParticleEffectRegistry.make(id: id, request: request) {
+            if let footprintEffect = particleEffect as? FootprintEffect,
+               let info = hatEffectTable?.footprintPNGInfo(forHatEffectID: request.level) {
+                footprintEffect.leftTexturePath = info.leftFile
+                footprintEffect.rightTexturePath = info.rightFile
+                footprintEffect.scaleParameter = Float(info.scale)
+                footprintEffect.baseAlpha = Double(info.alpha)
+                footprintEffect.effectLifetime = info.duration
+                footprintEffect.stepDistance = info.stride
+            } else if let footprintSTREffect = particleEffect as? FootprintSTREffect,
+                      let info = hatEffectTable?.footprintSTRInfo(forHatEffectID: request.level) {
+                footprintSTREffect.bottomFiles = (info.bottomLeftFile, info.bottomRightFile)
+                footprintSTREffect.topFiles = (info.topLeftFile, info.topRightFile)
+                footprintSTREffect.bottomScale = info.bottomScale
+                footprintSTREffect.topScale = info.topScale
+                footprintSTREffect.topHeight = info.topHeight
+                footprintSTREffect.stepDistance = info.stride
+                footprintSTREffect.footGap = info.gap
+                footprintSTREffect.adjustAngle = info.adjustsAngle
+            }
             instances.append(particleEffect)
         } else if let entry = ez2strEffectTable?.entry(for: request.effectID) {
             instances.append(EZ2STREffect(id: id, request: request, entry: entry))

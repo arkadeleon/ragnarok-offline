@@ -90,6 +90,7 @@ final class MapSceneMapObject {
     var activeStatusTints: [Int : SIMD3<Float>] = [:]
     var activeStatusFreezes: Set<Int> = []
     var activeLevelAura: LevelAura?
+    var activeHatEffectIDs: Set<Int> = []
     private var angelusBlurTimer: TimeInterval = 0
 
     /// How long one attack takes.

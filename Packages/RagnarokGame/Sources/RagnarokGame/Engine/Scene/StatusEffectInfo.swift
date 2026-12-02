@@ -371,7 +371,7 @@ extension StatusEffectInfo {
              .efst_weaponproperty, .efst_adrenaline2, .efst_plusattackpower, .efst_plusmagicpower,
              .efst_crystal, .efst_atker_aspd, .efst_atker_movespeed, .efst_angel_protect,
              .efst_electricshocker, .efst_wugrider, .efst_adoramus, .efst_acaraje, .efst_water_screen,
-             .efst_hat_effect, .efst_head_equipment_effect, .efst_stop, .efst_ske, .efst_illusion,
+             .efst_head_equipment_effect, .efst_stop, .efst_ske, .efst_illusion,
              .efst_da_black, .efst_trickdead, .efst_all_riding, .efst_monster_transform,
              .efst_kyougaku, .efst_active_monster_transform, .efst_on_push_cart, .efst_clan_info,
              .efst_dress_up, .efst_suhide, .efst_su_stoop, .efst_soulattack, .efst_madogear_type,
@@ -435,6 +435,7 @@ extension StatusEffectInfo {
         case .efst_handicapstate_lightningstrike: .ef_state_lightningstrike
         case .efst_handicapstate_swooning: .ef_state_swooning
         case .efst_happiness_star: .ef_happinessstar
+        case .efst_hat_effect: .ef_hat_effect
         case .efst_hells_plant_armor: .ef_pok_magic
         case .efst_holy_oil: .ef_oleum_sanctum_loop
         case .efst_humming: .ef_circlepower3

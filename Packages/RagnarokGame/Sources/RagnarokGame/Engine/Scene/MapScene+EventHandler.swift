@@ -266,6 +266,7 @@ extension MapScene {
                 object.showsHPSPBar = true
             }
             syncLevelAura(for: object)
+            restoreHatEffects(for: object)
         }
 
         if objectID == world.player.objectID {
@@ -314,6 +315,11 @@ extension MapScene {
     ) {
         guard let mapObject = world.objects[objectID],
               let status = OfficialStatusChangeID(rawValue: statusID) else {
+            return
+        }
+
+        if status == .efst_head_equipment_effect {
+            setHatEffect(hatEffectID: values.0, isActive: isActive, for: mapObject)
             return
         }
 
@@ -404,6 +410,16 @@ extension MapScene {
                 extraParams: effectSpawn.extraParams
             )
             spawnEffect(request)
+        }
+    }
+
+    public func onMapObjectHatEffectsChanged(objectID: GameObjectID, hatEffectIDs: [Int], isActive: Bool) {
+        guard let mapObject = world.objects[objectID] else {
+            return
+        }
+
+        for hatEffectID in hatEffectIDs {
+            setHatEffect(hatEffectID: hatEffectID, isActive: isActive, for: mapObject)
         }
     }
 
@@ -2086,5 +2102,79 @@ extension MapScene {
             )
             spawnEffect(request)
         }
+    }
+
+    func restoreHatEffects(for object: MapSceneMapObject) {
+        guard !object.isDead else {
+            return
+        }
+
+        for hatEffectID in object.activeHatEffectIDs.sorted() {
+            removeEffects(ownedBy: object.objectID, key: .hatEffect(hatEffectID))
+            spawnHatEffect(hatEffectID: hatEffectID, for: object)
+        }
+    }
+
+    private func setHatEffect(hatEffectID: Int, isActive: Bool, for object: MapSceneMapObject) {
+        guard hatEffectID > 0 else {
+            return
+        }
+
+        if isActive {
+            guard object.activeHatEffectIDs.insert(hatEffectID).inserted else {
+                return
+            }
+            guard !object.isDead else {
+                return
+            }
+            spawnHatEffect(hatEffectID: hatEffectID, for: object)
+        } else {
+            object.activeHatEffectIDs.remove(hatEffectID)
+            removeEffects(ownedBy: object.objectID, key: .hatEffect(hatEffectID))
+        }
+    }
+
+    private func spawnHatEffect(hatEffectID: Int, for object: MapSceneMapObject) {
+        let effectType = hatEffectTable?.effectType(forHatEffectID: hatEffectID) ?? .effectState
+        let hatTableEffectID = EffectID(rawValue: HatEffectTable.baseEffectID + hatEffectID)
+        let builtInEffectID = hatEffectTable?.builtInEffectID(forHatEffectID: hatEffectID).map(EffectID.init(rawValue:))
+
+        switch effectType {
+        case .effectState:
+            spawnHatEffectInstance(effectID: hatTableEffectID, hatEffectID: hatEffectID, for: object)
+        case .hat:
+            if let builtInEffectID {
+                spawnHatEffectInstance(effectID: builtInEffectID, hatEffectID: hatEffectID, for: object)
+            } else {
+                spawnHatEffectInstance(effectID: hatTableEffectID, hatEffectID: hatEffectID, for: object)
+            }
+        case .pair:
+            spawnHatEffectInstance(effectID: hatTableEffectID, hatEffectID: hatEffectID, for: object)
+            if let builtInEffectID {
+                spawnHatEffectInstance(effectID: builtInEffectID, hatEffectID: hatEffectID, for: object)
+            }
+        case .footprintPNG:
+            spawnHatEffectInstance(effectID: .ef_unk_2411, hatEffectID: hatEffectID, level: hatEffectID, for: object)
+        case .footprintSTR:
+            spawnHatEffectInstance(effectID: .ef_unk_2412, hatEffectID: hatEffectID, level: hatEffectID, for: object)
+        }
+    }
+
+    private func spawnHatEffectInstance(
+        effectID: EffectID,
+        hatEffectID: Int,
+        level: Int = 0,
+        for object: MapSceneMapObject
+    ) {
+        let request = EffectSpawnRequest(
+            effectID: effectID,
+            worldPosition: object.worldPosition,
+            ownerObjectID: object.objectID,
+            targetObjectID: object.objectID,
+            sourceObjectID: object.objectID,
+            attachmentKey: .hatEffect(hatEffectID),
+            level: level
+        )
+        spawnEffect(request)
     }
 }

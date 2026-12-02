@@ -1,5 +1,5 @@
 //
-//  FootprintStrEffect.swift
+//  FootprintSTREffect.swift
 //  RagnarokEffects
 //
 //  Created by Leon Li on 2026/11/28.
@@ -10,7 +10,7 @@ import RagnarokRendering
 import simd
 
 /// STR-based alternating left/right footprint trail with ground bottom and billboard top layers (`ef_unk_2412`).
-final class FootprintStrEffect: ParticleEffect {
+final class FootprintSTREffect: ParticleEffect {
     var bottomFiles: (left: String, right: String) = ("", "")
     var topFiles: (left: String, right: String) = ("", "")
     var bottomScale: Double = 1.0

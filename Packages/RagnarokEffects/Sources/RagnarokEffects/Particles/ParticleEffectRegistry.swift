@@ -72,7 +72,7 @@ enum ParticleEffectRegistry {
 
             // Footprints
             .ef_unk_2411: FootprintEffect.self,
-            .ef_unk_2412: FootprintStrEffect.self,
+            .ef_unk_2412: FootprintSTREffect.self,
 
             // Projectiles, throws & curved trajectories
             .ef_acidified_zone_fire: AcidifiedThrow.self,

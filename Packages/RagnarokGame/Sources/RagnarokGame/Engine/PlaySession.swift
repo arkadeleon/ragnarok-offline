@@ -565,6 +565,12 @@ final class PlaySession {
                 values: (Int(packet.val1), Int(packet.val2), Int(packet.val3)),
                 isEnter: true
             )
+        case let packet as PACKET_ZC_EQUIPMENT_EFFECT:
+            mapScene?.onMapObjectHatEffectsChanged(
+                objectID: packet.aid,
+                hatEffectIDs: packet.effects.map(Int.init),
+                isActive: packet.status != 0
+            )
         case let packet as PACKET_ZC_NOTIFY_EFFECT:
             if let effect = NotifyEffect(rawValue: Int(packet.effectId)) {
                 mapScene?.onSpecialEffectSpawned(effect: effect, objectID: packet.aid)
