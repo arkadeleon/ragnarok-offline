@@ -58,9 +58,13 @@ final class MapWorld {
         }
     }
 
-    func removeExpiredCombatTexts(atTime currentTime: TimeInterval) {
+    func stepCombatTextsOneTick(cameraAzimuth: Float) {
+        for combatText in combatTexts {
+            let anchor = objects[combatText.target.objectID]?.worldPosition ?? combatText.target.initialWorldPosition
+            combatText.stepOneTick(anchor: anchor, cameraAzimuth: cameraAzimuth)
+        }
         combatTexts.removeAll { combatText in
-            combatText.isExpired(atTime: currentTime)
+            combatText.isExpired
         }
     }
 

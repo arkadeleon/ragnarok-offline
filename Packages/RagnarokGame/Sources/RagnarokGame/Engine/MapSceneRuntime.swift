@@ -150,7 +150,7 @@ final class MapSceneRuntime {
         snapshot.primitiveEffectPayloads = renderResources.collectPrimitivePayloads(fog: scene.world.fog, world: scene)
         snapshot.bars = makeBars(atTime: currentTime)
         snapshot.texts = makeTexts()
-        snapshot.combatTexts = makeCombatTexts(atTime: currentTime)
+        snapshot.combatTexts = makeCombatTexts()
         snapshot.combatTextTexture = renderResources.combatTextTexture
         return snapshot
     }
@@ -263,7 +263,7 @@ final class MapSceneRuntime {
         return [text]
     }
 
-    private func makeCombatTexts(atTime currentTime: TimeInterval) -> [MapSceneRenderSnapshot.CombatText] {
+    private func makeCombatTexts() -> [MapSceneRenderSnapshot.CombatText] {
         guard let combatTextGlyphSet = renderResources.combatTextGlyphSet else {
             return []
         }
@@ -271,11 +271,13 @@ final class MapSceneRuntime {
         // A target shows one combo text at a time: the newest one that has started
         // hides the ones before it.
         let comboTexts = scene.world.combatTexts
-            .filter { $0.kind.isCombo && $0.startTime <= currentTime }
+            .filter { $0.kind.isCombo && $0.isStarted }
             .map { ($0.target.objectID, $0) }
         let latestComboTexts = Dictionary(
             comboTexts,
-            uniquingKeysWith: { $0.startTime > $1.startTime ? $0 : $1 }
+            uniquingKeysWith: { current, next in
+                next.elapsedTicks <= current.elapsedTicks ? next : current
+            }
         )
 
         return scene.world.combatTexts
@@ -287,20 +289,15 @@ final class MapSceneRuntime {
                 }
             }
             .compactMap { combatText in
-                let anchor = scene.world.objects[combatText.target.objectID]?.worldPosition ?? combatText.target.initialWorldPosition
-                guard let animation = combatText.animation(
-                    atTime: currentTime,
-                    anchor: anchor,
-                    cameraAzimuth: scene.camera.azimuth
-                ) else {
+                guard combatText.isVisible else {
                     return nil
                 }
 
                 let mesh = CombatTextMesh(
                     for: combatText,
                     glyphSet: combatTextGlyphSet,
-                    scale: animation.scale,
-                    alpha: animation.alpha
+                    scale: combatText.scale,
+                    alpha: combatText.alpha
                 )
                 guard !mesh.vertices.isEmpty else {
                     return nil
@@ -308,7 +305,7 @@ final class MapSceneRuntime {
 
                 return MapSceneRenderSnapshot.CombatText(
                     vertices: mesh.vertices,
-                    worldPosition: animation.worldPosition
+                    worldPosition: combatText.worldPosition
                 )
             }
     }

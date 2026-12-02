@@ -219,6 +219,7 @@ public final class MapScene {
 
 extension MapScene {
     func stepOneTick() {
+        world.stepCombatTextsOneTick(cameraAzimuth: camera.azimuth)
         stepSkillUnitsOneTick()
     }
 
@@ -231,7 +232,6 @@ extension MapScene {
             removeObject(objectID: objectID)
         }
 
-        world.removeExpiredCombatTexts(atTime: currentTime)
         world.updateObjects(atTime: currentTime, deltaTime: worldTime.deltaTime)
 
         camera.update(playerPosition: world.player.worldPosition, atTime: currentTime)

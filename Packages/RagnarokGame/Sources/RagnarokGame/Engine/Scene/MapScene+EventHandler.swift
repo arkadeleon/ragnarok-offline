@@ -43,7 +43,6 @@ extension MapScene {
         world.player.hp = current
 
         let combatText = CombatText(
-            creationTime: CACurrentMediaTime(),
             target: CombatText.Target(
                 objectID: world.player.objectID,
                 initialWorldPosition: world.player.worldPosition,
@@ -60,7 +59,6 @@ extension MapScene {
         world.player.sp = current
 
         let combatText = CombatText(
-            creationTime: CACurrentMediaTime(),
             target: CombatText.Target(
                 objectID: world.player.objectID,
                 initialWorldPosition: world.player.worldPosition,
@@ -462,8 +460,6 @@ extension MapScene {
     }
 
     public func onMapObjectActionPerformed(objectAction: MapObjectAction) {
-        let currentTime = CACurrentMediaTime()
-
         let sourceID = objectAction.sourceObjectID
         let sourceObject = world.objects[sourceID]
 
@@ -514,7 +510,7 @@ extension MapScene {
 
         let hits = MapObjectHit.hits(for: objectAction)
 
-        addCombatTexts(for: hits, targetObjectID: objectAction.targetObjectID, hitSoundName: hitSoundName(for: objectAction), currentTime: currentTime)
+        addCombatTexts(for: hits, targetObjectID: objectAction.targetObjectID, hitSoundName: hitSoundName(for: objectAction))
 
         addHitEffect(for: objectAction)
         addArrowProjectileEffect(for: objectAction)
@@ -687,7 +683,7 @@ extension MapScene {
 
         let hits = MapObjectHit.hits(for: objectSkill)
 
-        addCombatTexts(for: hits, targetObjectID: objectSkill.targetObjectID, currentTime: currentTime)
+        addCombatTexts(for: hits, targetObjectID: objectSkill.targetObjectID)
 
         addSkillPerformedEffects(
             for: objectSkill,
@@ -770,11 +766,8 @@ extension MapScene {
             return
         }
 
-        let currentTime = CACurrentMediaTime()
-
         if amount > 0, let combatTextKind = CombatText.Kind(effectID: effectID) {
             let combatText = CombatText(
-                creationTime: currentTime,
                 target: CombatText.Target(
                     objectID: objectID,
                     initialWorldPosition: object.worldPosition,
@@ -988,7 +981,7 @@ extension MapScene {
 // MARK: - Combat Text
 
 extension MapScene {
-    private func addCombatTexts(for hits: [MapObjectHit], targetObjectID: GameObjectID, hitSoundName: String? = nil, currentTime: TimeInterval) {
+    private func addCombatTexts(for hits: [MapObjectHit], targetObjectID: GameObjectID, hitSoundName: String? = nil) {
         guard !hits.isEmpty, let initialWorldPosition = world.objects[targetObjectID]?.worldPosition else {
             return
         }
@@ -1003,7 +996,6 @@ extension MapScene {
 
         for hit in hits {
             let combatText = CombatText(
-                creationTime: currentTime,
                 target: target,
                 amount: hit.damage,
                 delay: hit.delay
@@ -1013,7 +1005,6 @@ extension MapScene {
             // Monsters taking more than one hit show a combo text.
             if showsCombo, let combo = hit.combo {
                 let comboText = CombatText(
-                    creationTime: currentTime,
                     target: target,
                     amount: combo.damage,
                     kind: combo.isFinal ? .finalCombo : .combo,
@@ -1211,7 +1202,6 @@ extension MapScene {
 
         if let recoveryNumber = useInfo.recoveryNumber, let targetObject {
             let combatText = CombatText(
-                creationTime: currentTime,
                 target: CombatText.Target(
                     objectID: targetObjectID,
                     initialWorldPosition: targetObject.worldPosition,
