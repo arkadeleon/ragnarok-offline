@@ -90,7 +90,7 @@ public final class RSMModelRenderer {
                 index: 0
             )
 
-            let boneMatrices = resource.currentBoneMatrices
+            let boneMatrices = resource.boneMatrices
 
             for node in resource.nodes {
                 guard node.nodeIndex < boneMatrices.count else {

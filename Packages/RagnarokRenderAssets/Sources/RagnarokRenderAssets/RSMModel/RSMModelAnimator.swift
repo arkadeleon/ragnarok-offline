@@ -11,32 +11,74 @@ import RagnarokFileFormats
 import RagnarokShaders
 import simd
 
-/// Evaluates per-node transforms for an RSM model by interpolating animation keyframes.
+/// Stateful keyframe animator that evaluates and caches per-node bone matrices for an RSM model.
 public struct RSMModelAnimator {
     public let asset: RSMModelRenderAsset
 
+    public private(set) var currentFrame: Double = 0
+    public private(set) var boneMatrices: [ModelBoneUniforms]
+
+    private var worldTransforms: [simd_float4x4]
+
     public init(asset: RSMModelRenderAsset) {
         self.asset = asset
+
+        let nodeCount = asset.nodes.count
+        self.worldTransforms = [simd_float4x4](repeating: matrix_identity_float4x4, count: nodeCount)
+        self.boneMatrices = [ModelBoneUniforms](
+            repeating: ModelBoneUniforms(
+                boneMatrix: matrix_identity_float4x4,
+                boneNormalMatrix: matrix_identity_float3x3
+            ),
+            count: nodeCount
+        )
+
+        evaluateCurrentFrame()
     }
 
-    /// Returns the animation frame index for the given playback time.
-    public func frame(atTime time: TimeInterval) -> Double {
+    /// Advances the animation by one fixed tick at `tickRate` Hz and updates `boneMatrices` in place.
+    public mutating func step(tickRate: Double = 60) {
         let animationLength = Double(asset.animationLength)
-        guard animationLength > 0 else {
-            return 0
+        guard animationLength > 0, tickRate > 0 else {
+            return
         }
-        let fps = Double(asset.fps)
-        var frame = time * fps
-        frame = frame.truncatingRemainder(dividingBy: animationLength)
-        if frame < 0 {
-            frame += animationLength
+
+        let frameStep = Double(asset.fps) / tickRate
+        var nextFrame = (currentFrame + frameStep).truncatingRemainder(dividingBy: animationLength)
+        if nextFrame < 0 {
+            nextFrame += animationLength
         }
-        return frame
+        currentFrame = nextFrame
+        evaluateCurrentFrame()
     }
 
-    /// Returns the local transform for a node at the given frame, interpolating keyframes
-    /// and falling back to the node's default position/rotation/scale when tracks are empty.
-    public func localTransform(for node: RSMModelNode, atFrame frame: Double) -> simd_float4x4 {
+    /// Evaluates `boneMatrices` in place for `currentFrame`.
+    /// `asset.nodes` is DFS-ordered (parents before children), so a single forward sweep suffices.
+    private mutating func evaluateCurrentFrame() {
+        for node in asset.nodes {
+            let parentWorldTransform: simd_float4x4
+            if let parent = node.parent {
+                parentWorldTransform = worldTransforms[parent.index]
+            } else {
+                parentWorldTransform = matrix_identity_float4x4
+            }
+
+            let localTransform = localTransform(for: node, atFrame: currentFrame)
+            let transform = localTransform
+                * matrix_translate(matrix_identity_float4x4, node.offset)
+                * simd_float4x4(node.transformMatrix)
+
+            worldTransforms[node.index] = parentWorldTransform * localTransform
+
+            let boneMatrix = parentWorldTransform * transform
+            boneMatrices[node.index] = ModelBoneUniforms(
+                boneMatrix: boneMatrix,
+                boneNormalMatrix: simd_float3x3(boneMatrix).inverse.transpose
+            )
+        }
+    }
+
+    private func localTransform(for node: RSMModelNode, atFrame frame: Double) -> simd_float4x4 {
         let position = interpolatedPosition(for: node, atFrame: frame)
         let rotation = interpolatedRotation(for: node, atFrame: frame)
         let scale = interpolatedScale(for: node, atFrame: frame)
@@ -48,54 +90,6 @@ public struct RSMModelAnimator {
         return transform
     }
 
-    /// Returns the world-space bone matrix for a single node. Prefer `evaluateBoneMatrices(atFrame:)`
-    /// for whole-tree evaluation, which avoids redundant ancestor walks.
-    public func boneMatrix(for node: RSMModelNode, atFrame frame: Double) -> simd_float4x4 {
-        let worldTransform = worldTransformForChildren(of: node.parent, atFrame: frame)
-        let localTransform = localTransform(for: node, atFrame: frame)
-        let transform = localTransform
-            * matrix_translate(matrix_identity_float4x4, node.offset)
-            * simd_float4x4(node.transformMatrix)
-        return worldTransform * transform
-    }
-
-    /// Returns bone uniforms for every node, indexed by node index.
-    public func evaluateBoneMatrices(atFrame frame: Double) -> [ModelBoneUniforms] {
-        let nodeCount = asset.nodes.count
-        var worldTransforms = [simd_float4x4](repeating: matrix_identity_float4x4, count: nodeCount)
-        var bones = [ModelBoneUniforms](
-            repeating: ModelBoneUniforms(
-                boneMatrix: matrix_identity_float4x4,
-                boneNormalMatrix: matrix_identity_float3x3
-            ),
-            count: nodeCount
-        )
-
-        for node in asset.nodes {
-            let worldTransform: simd_float4x4
-            if let parent = node.parent {
-                worldTransform = worldTransforms[parent.index]
-            } else {
-                worldTransform = matrix_identity_float4x4
-            }
-
-            let localTransform = localTransform(for: node, atFrame: frame)
-            let transform = localTransform
-                * matrix_translate(matrix_identity_float4x4, node.offset)
-                * simd_float4x4(node.transformMatrix)
-
-            worldTransforms[node.index] = worldTransform * localTransform
-
-            let boneMatrix = worldTransform * transform
-            bones[node.index] = ModelBoneUniforms(
-                boneMatrix: boneMatrix,
-                boneNormalMatrix: simd_float3x3(boneMatrix).inverse.transpose
-            )
-        }
-
-        return bones
-    }
-
     // MARK: - Track interpolation
 
     private func interpolatedPosition(for node: RSMModelNode, atFrame frame: Double) -> SIMD3<Float> {
@@ -103,25 +97,18 @@ public struct RSMModelAnimator {
         if kfs.isEmpty {
             return node.position
         }
-        if kfs.count == 1 {
-            return kfs[0].position
-        }
-        if frame <= Double(kfs[0].frame) {
+        if kfs.count == 1 || frame <= Double(kfs[0].frame) {
             return kfs[0].position
         }
         if frame >= Double(kfs[kfs.count - 1].frame) {
             return kfs[kfs.count - 1].position
         }
-        for i in 0..<(kfs.count - 1) {
-            let a = kfs[i]
-            let b = kfs[i + 1]
-            if frame >= Double(a.frame) && frame <= Double(b.frame) {
-                let span = Double(b.frame) - Double(a.frame)
-                let t = span > 0 ? (frame - Double(a.frame)) / span : 0
-                return a.position + (b.position - a.position) * Float(t)
-            }
-        }
-        return kfs[kfs.count - 1].position
+        let index = keyframeSegmentIndex(count: kfs.count, frameAt: { Double(kfs[$0].frame) }, targetFrame: frame)
+        let a = kfs[index]
+        let b = kfs[index + 1]
+        let span = Double(b.frame) - Double(a.frame)
+        let t = span > 0 ? (frame - Double(a.frame)) / span : 0
+        return a.position + (b.position - a.position) * Float(t)
     }
 
     private func interpolatedRotation(for node: RSMModelNode, atFrame frame: Double) -> simd_quatf {
@@ -129,25 +116,18 @@ public struct RSMModelAnimator {
         if kfs.isEmpty {
             return simd_quatf(angle: node.rotationAngle, axis: node.rotationAxis)
         }
-        if kfs.count == 1 {
-            return kfs[0].quaternion
-        }
-        if frame <= Double(kfs[0].frame) {
+        if kfs.count == 1 || frame <= Double(kfs[0].frame) {
             return kfs[0].quaternion
         }
         if frame >= Double(kfs[kfs.count - 1].frame) {
             return kfs[kfs.count - 1].quaternion
         }
-        for i in 0..<(kfs.count - 1) {
-            let a = kfs[i]
-            let b = kfs[i + 1]
-            if frame >= Double(a.frame) && frame <= Double(b.frame) {
-                let span = Double(b.frame) - Double(a.frame)
-                let t = span > 0 ? (frame - Double(a.frame)) / span : 0
-                return simd_slerp(a.quaternion, b.quaternion, Float(t))
-            }
-        }
-        return kfs[kfs.count - 1].quaternion
+        let index = keyframeSegmentIndex(count: kfs.count, frameAt: { Double(kfs[$0].frame) }, targetFrame: frame)
+        let a = kfs[index]
+        let b = kfs[index + 1]
+        let span = Double(b.frame) - Double(a.frame)
+        let t = span > 0 ? (frame - Double(a.frame)) / span : 0
+        return simd_slerp(a.quaternion, b.quaternion, Float(t))
     }
 
     private func interpolatedScale(for node: RSMModelNode, atFrame frame: Double) -> SIMD3<Float> {
@@ -155,34 +135,35 @@ public struct RSMModelAnimator {
         if kfs.isEmpty {
             return node.scale
         }
-        if kfs.count == 1 {
-            return kfs[0].scale
-        }
-        if frame <= Double(kfs[0].frame) {
+        if kfs.count == 1 || frame <= Double(kfs[0].frame) {
             return kfs[0].scale
         }
         if frame >= Double(kfs[kfs.count - 1].frame) {
             return kfs[kfs.count - 1].scale
         }
-        for i in 0..<(kfs.count - 1) {
-            let a = kfs[i]
-            let b = kfs[i + 1]
-            if frame >= Double(a.frame) && frame <= Double(b.frame) {
-                let span = Double(b.frame) - Double(a.frame)
-                let t = span > 0 ? (frame - Double(a.frame)) / span : 0
-                return a.scale + (b.scale - a.scale) * Float(t)
-            }
-        }
-        return kfs[kfs.count - 1].scale
+        let index = keyframeSegmentIndex(count: kfs.count, frameAt: { Double(kfs[$0].frame) }, targetFrame: frame)
+        let a = kfs[index]
+        let b = kfs[index + 1]
+        let span = Double(b.frame) - Double(a.frame)
+        let t = span > 0 ? (frame - Double(a.frame)) / span : 0
+        return a.scale + (b.scale - a.scale) * Float(t)
     }
 
-    // MARK: - Ancestor walk
-
-    private func worldTransformForChildren(of node: RSMModelNode?, atFrame frame: Double) -> simd_float4x4 {
-        if let node {
-            worldTransformForChildren(of: node.parent, atFrame: frame) * localTransform(for: node, atFrame: frame)
-        } else {
-            matrix_identity_float4x4
+    private func keyframeSegmentIndex(count: Int, frameAt: (Int) -> Double, targetFrame: Double) -> Int {
+        var low = 0
+        var high = count - 2
+        while low <= high {
+            let mid = (low + high) / 2
+            let midFrame = frameAt(mid)
+            let nextFrame = frameAt(mid + 1)
+            if targetFrame < midFrame {
+                high = mid - 1
+            } else if targetFrame > nextFrame {
+                low = mid + 1
+            } else {
+                return mid
+            }
         }
+        return max(0, min(low, count - 2))
     }
 }
