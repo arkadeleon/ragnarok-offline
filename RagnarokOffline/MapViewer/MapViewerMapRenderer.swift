@@ -67,6 +67,7 @@ final class MapViewerMapRenderer: Renderer {
     private let primitiveBatchRenderer: EffectPrimitiveBatchRenderer
     private let effectManager: EffectManager
     private let effectWorldContext: MapViewerEffectWorldContext
+    private var frameTimer: FrameTimer = .default
 
     let camera: OrbitalCamera
 
@@ -169,7 +170,10 @@ final class MapViewerMapRenderer: Renderer {
             transform: RenderPayload.world
         )
 
-        effectManager.update(atTime: frame.time, world: effectWorldContext)
+        let ticks = frameTimer.advance(atTime: frame.time)
+        for _ in 0..<ticks {
+            effectManager.stepOneTick(world: effectWorldContext)
+        }
 
         for payload in effectManager.collectSTRPayloads(fog: fog, modelMatrix: modelMatrix, world: effectWorldContext) {
             strEffectRenderer.submit(

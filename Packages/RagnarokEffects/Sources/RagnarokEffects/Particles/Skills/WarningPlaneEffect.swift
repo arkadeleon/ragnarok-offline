@@ -34,7 +34,7 @@ final class WarningPlaneEffect: ParticleEffect {
         planes.append(PlaneState(particle: particle, alphaStep: 2))
 
         if let duration, duration > 0 {
-            let ticks = max(1, Int((duration * EffectManager.tickRate).rounded()))
+            let ticks = max(1, Int((duration * FrameTimer.defaultTickRate).rounded()))
             let candidateExpire = frame + ticks
             expireTick = max(expireTick ?? 0, candidateExpire)
         }

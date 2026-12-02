@@ -7,6 +7,7 @@
 
 import Foundation
 import RagnarokConstants
+import RagnarokRendering
 import RagnarokResources
 import simd
 import Testing
@@ -51,7 +52,7 @@ struct EZ2STREffectTests {
             request: EffectSpawnRequest(
                 effectID: entry.effectID,
                 worldPosition: .zero,
-                duration: 5.0 / EffectManager.tickRate
+                duration: 5.0 / FrameTimer.defaultTickRate
             ),
             entry: entry
         )

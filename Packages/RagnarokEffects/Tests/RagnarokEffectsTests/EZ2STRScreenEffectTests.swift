@@ -459,7 +459,7 @@ struct EZ2STRScreenEffectTests {
             request: EffectSpawnRequest(
                 effectID: .ef_test_effect_05,
                 worldPosition: .zero,
-                duration: 5.0 / EffectManager.tickRate
+                duration: 5.0 / FrameTimer.defaultTickRate
             ),
             definition: def
         )

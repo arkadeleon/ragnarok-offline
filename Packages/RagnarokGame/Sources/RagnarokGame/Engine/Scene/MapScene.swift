@@ -66,7 +66,6 @@ public final class MapScene {
 
     var camera = MapSceneCamera()
     var lastCameraWorldPosition: SIMD3<Float>?
-    var skillUnitTickAccumulator: TimeInterval = 0
 
     var tileSelector: TileSelector?
     var targetSelector: TargetSelector?
@@ -219,6 +218,10 @@ public final class MapScene {
 // MARK: - Update
 
 extension MapScene {
+    func stepOneTick() {
+        stepSkillUnitsOneTick()
+    }
+
     func update(atTime worldTime: MapWorldTime) {
         let currentTime = worldTime.time
 
@@ -230,7 +233,6 @@ extension MapScene {
 
         world.removeExpiredCombatTexts(atTime: currentTime)
         world.updateObjects(atTime: currentTime, deltaTime: worldTime.deltaTime)
-        updateSkillUnits(deltaTime: worldTime.deltaTime)
 
         camera.update(playerPosition: world.player.worldPosition, atTime: currentTime)
 

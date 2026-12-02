@@ -20,10 +20,6 @@ public final class EffectManager {
         var remainingTicks: Int
     }
 
-    public nonisolated static let tickRate: Double = 60.0
-    public nonisolated static let tickDuration: TimeInterval = 1.0 / tickRate
-    public nonisolated static let maxTicksPerUpdate: Int = 4
-
     public nonisolated static var builtInEffectIDs: [EffectID] {
         let particleEffectIDs = ParticleEffectRegistry.supportedEffectIDs
         let screenEffectIDs = EZ2STRScreenEffectDefinition.definitions.map(\.effectID)
@@ -48,9 +44,6 @@ public final class EffectManager {
     var worldEffectMakers: [WorldEffectMaker] = []
 
     private var pendingSpawns: [PendingSpawn] = []
-
-    private var lastUpdateTime: TimeInterval?
-    private var tickAccumulator: TimeInterval = 0
 
     public init(
         assetStore: EffectAssetStore? = nil,
@@ -199,41 +192,6 @@ public final class EffectManager {
             $0.stop()
         }
         activeEffects.removeAll()
-        lastUpdateTime = nil
-        tickAccumulator = 0
-    }
-
-    @discardableResult
-    public func update(atTime time: TimeInterval, world: any EffectWorldContext) -> Int {
-        guard let previousTime = lastUpdateTime else {
-            lastUpdateTime = time
-            return 0
-        }
-        lastUpdateTime = time
-        return advance(deltaTime: max(0, time - previousTime), world: world)
-    }
-
-    @discardableResult
-    public func advance(deltaTime: TimeInterval, world: any EffectWorldContext) -> Int {
-        guard deltaTime > 0 else {
-            return 0
-        }
-
-        let epsilon: TimeInterval = 1e-9
-        tickAccumulator += deltaTime
-
-        var ticks = 0
-        while tickAccumulator + epsilon >= Self.tickDuration && ticks < Self.maxTicksPerUpdate {
-            tickAccumulator = max(0, tickAccumulator - Self.tickDuration)
-            stepOneTick(world: world)
-            ticks += 1
-        }
-
-        if ticks == Self.maxTicksPerUpdate && tickAccumulator + epsilon >= Self.tickDuration {
-            tickAccumulator = tickAccumulator.truncatingRemainder(dividingBy: Self.tickDuration)
-        }
-
-        return ticks
     }
 
     public func stepOneTick(world: any EffectWorldContext) {
@@ -298,7 +256,7 @@ public final class EffectManager {
 
     private func enqueue(_ instances: [any EffectInstance], id: UUID, delay: TimeInterval) {
         if delay > 0 {
-            let delayTicks = max(1, Int((delay * Self.tickRate).rounded()))
+            let delayTicks = max(1, Int((delay * FrameTimer.defaultTickRate).rounded()))
             let spawn = PendingSpawn(id: id, instances: instances, remainingTicks: delayTicks)
             pendingSpawns.append(spawn)
         } else {

@@ -332,7 +332,7 @@ struct EffectViewerTargetModifiers: Sendable {
     }
 
     private static func duration(fromTicks ticks: Int) -> TimeInterval {
-        TimeInterval(max(1, ticks)) / EffectManager.tickRate
+        TimeInterval(max(1, ticks)) / FrameTimer.defaultTickRate
     }
 
     private static func decay<Value>(_ channel: inout Timed<Value>?, by deltaTime: TimeInterval) {

@@ -81,7 +81,7 @@ class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
             self.effectLevel = request.level
         }
         if let duration = request.duration, duration > 0 {
-            self.effectLifetime = max(1, Int((duration * EffectManager.tickRate).rounded()))
+            self.effectLifetime = max(1, Int((duration * FrameTimer.defaultTickRate).rounded()))
         }
     }
 

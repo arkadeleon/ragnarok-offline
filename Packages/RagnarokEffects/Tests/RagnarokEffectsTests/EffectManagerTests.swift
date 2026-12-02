@@ -18,30 +18,6 @@ import Testing
 @MainActor
 @Suite("EffectManager & EffectAssetStore")
 struct EffectManagerTests {
-    @Test("60Hz fixed-tick accumulator steps accurately and clamps frame spikes")
-    func fixedTickAccumulationAndClamp() {
-        let manager = EffectManager()
-        let world = RecordingWorldContext()
-
-        #expect(manager.advance(deltaTime: 0.008, world: world) == 0)
-        #expect(manager.advance(deltaTime: 0.009, world: world) == 1)
-        #expect(manager.advance(deltaTime: 0.05, world: world) == 3)
-        #expect(manager.advance(deltaTime: 1.0, world: world) == EffectManager.maxTicksPerUpdate)
-        #expect(manager.advance(deltaTime: 0.001, world: world) == 0)
-        #expect(manager.currentTick == 8)
-    }
-
-    @Test("update(atTime:) anchors first frame and advances monotonically")
-    func updateAtTimeAnchoring() {
-        let manager = EffectManager()
-        let world = RecordingWorldContext()
-
-        #expect(manager.update(atTime: 10.0, world: world) == 0)
-        #expect(manager.update(atTime: 10.0 + (2.0 / 60.0), world: world) == 2)
-        #expect(manager.update(atTime: 9.5, world: world) == 0)
-        #expect(manager.currentTick == 2)
-    }
-
     @Test("Particle effect takes priority over RagEffect and supports query")
     func builtInEffectRoutingPriority() {
         let manager = EffectManager()

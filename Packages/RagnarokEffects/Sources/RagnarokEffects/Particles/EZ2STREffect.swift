@@ -85,7 +85,7 @@ final class EZ2STREffect: STREffectRenderable {
         self.particle = particle
 
         if let duration = request.duration, duration > 0 {
-            self.lifetimeTicks = max(1, Int((duration * EffectManager.tickRate).rounded()))
+            self.lifetimeTicks = max(1, Int((duration * FrameTimer.defaultTickRate).rounded()))
         }
     }
 

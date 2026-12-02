@@ -2331,31 +2331,7 @@ extension MapScene {
 // MARK: - Skill Unit
 
 extension MapScene {
-    func updateSkillUnits(deltaTime: TimeInterval) {
-        guard !world.skillUnits.isEmpty else {
-            skillUnitTickAccumulator = 0
-            return
-        }
-        guard deltaTime > 0 else {
-            return
-        }
-
-        let epsilon: TimeInterval = 1e-9
-        skillUnitTickAccumulator += deltaTime
-
-        var ticks = 0
-        while skillUnitTickAccumulator + epsilon >= EffectManager.tickDuration && ticks < EffectManager.maxTicksPerUpdate {
-            skillUnitTickAccumulator = max(0, skillUnitTickAccumulator - EffectManager.tickDuration)
-            stepSkillUnitsOneTick()
-            ticks += 1
-        }
-
-        if ticks == EffectManager.maxTicksPerUpdate && skillUnitTickAccumulator + epsilon >= EffectManager.tickDuration {
-            skillUnitTickAccumulator = skillUnitTickAccumulator.truncatingRemainder(dividingBy: EffectManager.tickDuration)
-        }
-    }
-
-    private func stepSkillUnitsOneTick() {
+    func stepSkillUnitsOneTick() {
         for unit in world.skillUnits.values {
             guard let unitID = unit.unitID else {
                 unit.effectTimerTicks += 1
@@ -2469,7 +2445,7 @@ extension MapScene {
                     unit.effectTimerTicks = 0
                     let centerEffect = EffectSpace.toEffectPosition(unit.worldPosition)
                     let radius = max(0, unit.range)
-                    let duration = Double(interval + 20) / EffectManager.tickRate
+                    let duration = Double(interval + 20) / FrameTimer.defaultTickRate
                     for column in -radius...radius {
                         for row in -radius...radius {
                             let x = Float(column * 6) + centerEffect.x + Float(Int.random(in: 0..<11)) * 0.2 - 1.0

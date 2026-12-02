@@ -100,7 +100,7 @@ final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
         if let duration {
             self.duration = duration
         } else if let requestDuration = request.duration, requestDuration > 0 {
-            self.duration = max(1, Int((requestDuration * EffectManager.tickRate).rounded()))
+            self.duration = max(1, Int((requestDuration * FrameTimer.defaultTickRate).rounded()))
         } else {
             self.duration = request.effectID.defaultLifetimeTicks
         }

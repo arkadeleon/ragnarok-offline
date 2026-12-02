@@ -126,8 +126,7 @@ final class EffectViewerEffectRenderer: Renderer {
     @ObservationIgnored private var hatEffectTable: HatEffectTable?
     @ObservationIgnored private var manager: EffectManager
     @ObservationIgnored private var tickHistory: [CachedTick] = []
-    @ObservationIgnored private var lastRenderTime: TimeInterval?
-    @ObservationIgnored private var tickAccumulator: TimeInterval = 0
+    @ObservationIgnored private var frameTimer: FrameTimer = .default
 
     init(
         device: any MTLDevice,
@@ -198,13 +197,13 @@ final class EffectViewerEffectRenderer: Renderer {
             replay()
         } else {
             isPlaying = true
-            lastRenderTime = nil
+            frameTimer.resetTimestamp()
         }
     }
 
     func pause() {
         isPlaying = false
-        lastRenderTime = nil
+        frameTimer.resetTimestamp()
     }
 
     func replay() {
@@ -214,8 +213,7 @@ final class EffectViewerEffectRenderer: Renderer {
         if historyBaseTick == 0 && !tickHistory.isEmpty && !manager.hasEffects {
             currentTick = 0
             isCompleted = false
-            tickAccumulator = 0
-            lastRenderTime = nil
+            frameTimer.reset()
             isPlaying = true
             return
         }
@@ -410,8 +408,7 @@ final class EffectViewerEffectRenderer: Renderer {
         actualTotalTicks = nil
         currentTick = 0
         isCompleted = false
-        tickAccumulator = 0
-        lastRenderTime = nil
+        frameTimer.reset()
     }
 
     private func spawnEffect(_ effectID: EffectID) {
@@ -428,7 +425,7 @@ final class EffectViewerEffectRenderer: Renderer {
     }
 
     private func simulateNextTick() {
-        world.targetModifiers.update(deltaTime: EffectManager.tickDuration)
+        world.targetModifiers.update(deltaTime: frameTimer.tickDuration)
         manager.stepOneTick(world: world)
         let targetPayloads = world.collectTargetPayloads()
         let strPayloads = manager.collectSTRPayloads(fog: fog, world: world)
@@ -456,27 +453,12 @@ final class EffectViewerEffectRenderer: Renderer {
 
     private func advancePlayback(atTime time: TimeInterval) {
         guard isPlaying else {
-            lastRenderTime = nil
+            frameTimer.resetTimestamp()
             return
         }
 
-        guard let previousTime = lastRenderTime else {
-            lastRenderTime = time
-            return
-        }
-        lastRenderTime = time
-
-        let rawDelta = max(0, min(time - previousTime, 0.1))
-        let scaledDelta = rawDelta * playbackRate.rawValue
-        tickAccumulator += scaledDelta
-
-        let epsilon: TimeInterval = 1e-9
-        var steppedTicks = 0
-
-        while tickAccumulator + epsilon >= EffectManager.tickDuration && steppedTicks < EffectManager.maxTicksPerUpdate {
-            tickAccumulator = max(0, tickAccumulator - EffectManager.tickDuration)
-            steppedTicks += 1
-
+        let ticks = frameTimer.advance(atTime: time, maxDeltaTime: 0.1, scale: playbackRate.rawValue)
+        for _ in 0..<ticks {
             let nextTick = currentTick + 1
             let cachedEndTick = historyBaseTick + tickHistory.count
 
@@ -496,13 +478,9 @@ final class EffectViewerEffectRenderer: Renderer {
             } else {
                 isCompleted = true
                 isPlaying = false
-                tickAccumulator = 0
+                frameTimer.reset()
                 return
             }
-        }
-
-        if steppedTicks == EffectManager.maxTicksPerUpdate && tickAccumulator + epsilon >= EffectManager.tickDuration {
-            tickAccumulator = tickAccumulator.truncatingRemainder(dividingBy: EffectManager.tickDuration)
         }
     }
 }

@@ -6,6 +6,7 @@
 //
 
 import RagnarokEffects
+import RagnarokRendering
 import SwiftUI
 
 struct EffectViewerPlaybackControlsView: View {
@@ -100,7 +101,7 @@ private struct EffectViewerProgressRow: View {
     }
 
     private func formattedReadout(forTick tick: Int) -> String {
-        let seconds = Double(tick) / EffectManager.tickRate
+        let seconds = Double(tick) / FrameTimer.defaultTickRate
         return String(format: "%.2fs · T%d", seconds, tick)
     }
 }

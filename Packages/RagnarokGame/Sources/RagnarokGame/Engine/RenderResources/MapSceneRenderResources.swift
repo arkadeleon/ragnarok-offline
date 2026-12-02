@@ -97,8 +97,8 @@ final class MapSceneRenderResources {
         )
     }
 
-    func updateEffects(atTime currentTime: TimeInterval, world: any EffectWorldContext) {
-        effectManager.update(atTime: currentTime, world: world)
+    func stepOneTick(world: any EffectWorldContext) {
+        effectManager.stepOneTick(world: world)
     }
 
     func collectSTRPayloads(fog: Fog, world: any EffectWorldContext) -> [STREffectRenderer.RenderPayload] {

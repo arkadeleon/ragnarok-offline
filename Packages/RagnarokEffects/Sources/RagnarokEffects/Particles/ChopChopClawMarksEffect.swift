@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import RagnarokRendering
 import simd
 
 /// Rapid ring-distributed claw mark STR bursts around a target (`EF_KR_CHOP_CHOP`).
@@ -38,7 +39,7 @@ final class ChopChopClawMarksEffect: CharacterParticleBundle {
         guard actorExists else {
             return false
         }
-        return elapsedFrames <= effectLifetime * Int(EffectManager.tickRate)
+        return elapsedFrames <= effectLifetime * Int(FrameTimer.defaultTickRate)
     }
 
     override func emitParticles(context: EffectTickContext) {

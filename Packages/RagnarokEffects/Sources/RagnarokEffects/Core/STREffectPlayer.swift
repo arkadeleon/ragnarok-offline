@@ -16,8 +16,7 @@ public struct STREffectPlayer: Sendable {
 
     private var playbackState = STREffectPlaybackState()
     private var currentFrame: STREffectAsset.Frame?
-    private var lastUpdateTime: TimeInterval?
-    private var tickAccumulator: TimeInterval = 0
+    private var frameTimer: FrameTimer = .default
 
     public init(asset: STREffectAsset, isLooping: Bool = true) {
         self.asset = asset
@@ -26,29 +25,9 @@ public struct STREffectPlayer: Sendable {
     }
 
     public mutating func update(atTime time: TimeInterval) {
-        guard let previousTime = lastUpdateTime else {
-            lastUpdateTime = time
-            return
-        }
-        lastUpdateTime = time
-
-        let deltaTime = max(0, time - previousTime)
-        guard deltaTime > 0 else {
-            return
-        }
-
-        let epsilon: TimeInterval = 1e-9
-        tickAccumulator += deltaTime
-
-        var ticks = 0
-        while tickAccumulator + epsilon >= EffectManager.tickDuration && ticks < EffectManager.maxTicksPerUpdate {
-            tickAccumulator = max(0, tickAccumulator - EffectManager.tickDuration)
+        let ticks = frameTimer.advance(atTime: time)
+        for _ in 0..<ticks {
             step()
-            ticks += 1
-        }
-
-        if ticks == EffectManager.maxTicksPerUpdate && tickAccumulator + epsilon >= EffectManager.tickDuration {
-            tickAccumulator = tickAccumulator.truncatingRemainder(dividingBy: EffectManager.tickDuration)
         }
     }
 
