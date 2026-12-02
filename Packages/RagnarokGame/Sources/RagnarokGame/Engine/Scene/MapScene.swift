@@ -66,6 +66,7 @@ public final class MapScene {
 
     var camera = MapSceneCamera()
     var lastCameraWorldPosition: SIMD3<Float>?
+    var skillUnitTickAccumulator: TimeInterval = 0
 
     var tileSelector: TileSelector?
     var targetSelector: TargetSelector?
@@ -229,6 +230,7 @@ extension MapScene {
 
         world.removeExpiredCombatTexts(atTime: currentTime)
         world.updateObjects(atTime: currentTime, deltaTime: worldTime.deltaTime)
+        updateSkillUnits(deltaTime: worldTime.deltaTime)
 
         camera.update(playerPosition: world.player.worldPosition, atTime: currentTime)
 
@@ -915,18 +917,28 @@ extension MapScene: EffectWorldContext {
     }
 
     public func targetState(for targetID: EffectTargetID) -> EffectTargetState? {
-        guard let object = world.objects[targetID] else {
-            return nil
+        if let object = world.objects[targetID] {
+            let facingAngle = Float(((8 - object.action.direction.rawValue) % 8) * 45)
+            return EffectTargetState(
+                objectID: object.objectID,
+                worldPosition: object.worldPosition,
+                headHeight: 2.0,
+                facingAngle: facingAngle,
+                directionIndex: object.action.direction.rawValue,
+                isValid: !object.isDead
+            )
         }
-        let facingAngle = Float(((8 - object.action.direction.rawValue) % 8) * 45)
-        return EffectTargetState(
-            objectID: object.objectID,
-            worldPosition: object.worldPosition,
-            headHeight: 2.0,
-            facingAngle: facingAngle,
-            directionIndex: object.action.direction.rawValue,
-            isValid: !object.isDead
-        )
+        if let unit = world.skillUnits[targetID] {
+            return EffectTargetState(
+                objectID: unit.objectID,
+                worldPosition: unit.worldPosition,
+                headHeight: 0,
+                facingAngle: 0,
+                directionIndex: 0,
+                isValid: true
+            )
+        }
+        return nil
     }
 
     public func isWithinRange(ofEffectPosition position: SIMD3<Float>, maxDistance: Float) -> Bool {

@@ -24,6 +24,7 @@ final class MapWorld {
     let player: MapSceneMapObject
     var objects: [GameObjectID : MapSceneMapObject] = [:]
     var items: [GameObjectID : MapSceneDroppedItem] = [:]
+    var skillUnits: [GameObjectID : MapSceneSkillUnit] = [:]
 
     var combatTexts: [CombatText] = []
 
@@ -69,6 +70,7 @@ final class MapWorld {
         }
         objects.removeAll()
         items.removeAll()
+        skillUnits.removeAll()
         combatTexts.removeAll()
     }
 }

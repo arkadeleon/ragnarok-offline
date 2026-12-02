@@ -425,6 +425,9 @@ extension MapScene {
 
     public func onMapObjectSpriteChanged(objectID: GameObjectID, look: Look, value: Int, value2: Int) {
         guard let mapObject = world.objects[objectID] else {
+            if look == .base {
+                onSkillUnitJobChanged(objectID: objectID, newRawUnitID: value)
+            }
             return
         }
 
@@ -834,6 +837,152 @@ extension MapScene {
             groundInfo: groundInfo,
             currentTime: currentTime
         )
+    }
+
+    // MARK: - Skill Unit
+
+    public func onSkillUnitEntered(
+        objectID: GameObjectID,
+        creatorObjectID: GameObjectID,
+        rawUnitID: Int,
+        gridPosition: SIMD2<Int>,
+        range: Int,
+        level: Int,
+        isVisible: Bool
+    ) {
+        if world.skillUnits[objectID] != nil {
+            onSkillUnitDisappeared(objectID: objectID)
+        }
+
+        let resolvedVisible = isVisible || creatorObjectID == world.player.objectID
+        let worldPosition = world.mapGrid.worldPosition(for: gridPosition)
+        let unit = MapSceneSkillUnit(
+            objectID: objectID,
+            creatorObjectID: creatorObjectID,
+            rawUnitID: rawUnitID,
+            gridPosition: gridPosition,
+            worldPosition: worldPosition,
+            range: range,
+            level: level,
+            isVisible: resolvedVisible
+        )
+
+        let unitID = unit.unitID
+        if let unitID {
+            unit.detonationEffectID = SkillUnitEffectInfo.detonationEffectID(for: unitID, level: level)
+            if resolvedVisible && SkillUnitEffectInfo.showsTrapModelOnEntry(for: unitID) {
+                unit.modelName = SkillUnitEffectInfo.trapModelName(for: unitID)
+            }
+        }
+
+        world.skillUnits[objectID] = unit
+
+        if let unitID, let soundName = SkillUnitEffectInfo.entrySoundName(for: unitID) {
+            playSound(named: soundName, atWorldPosition: worldPosition, delay: 0)
+        }
+
+        let attachmentKey = EffectAttachmentKey.skillUnit(objectID)
+        let entryEffects = SkillUnitEffectInfo.entryEffects(for: unitID, rawUnitID: rawUnitID, level: level)
+        if !entryEffects.isEmpty {
+            for entry in entryEffects {
+                if entry.requiresVisible && !unit.isVisible {
+                    continue
+                }
+                spawnEffect(
+                    EffectSpawnRequest(
+                        effectID: entry.effectID,
+                        worldPosition: worldPosition,
+                        ownerObjectID: objectID,
+                        attachmentKey: attachmentKey,
+                        level: entry.passesLevel ? level : 0,
+                        delay: entry.delay,
+                        strTransform: entry.strTransform,
+                        followCamera: entry.followCamera
+                    )
+                )
+            }
+        } else if let unitID {
+            let hook = SkillActionHook.skillUnitCreateHook(for: unitID, level: level)
+            if !hook.isEmpty {
+                spawnSkillUnitHook(hook, unit: unit, attachmentKey: attachmentKey)
+            }
+        }
+    }
+
+    public func onSkillUnitUpdated(objectID: GameObjectID) {
+        guard let unit = world.skillUnits[objectID],
+              !unit.isVisible,
+              let unitID = unit.unitID,
+              SkillUnitEffectInfo.supportsVisibilityReveal(for: unitID) else {
+            return
+        }
+
+        unit.isVisible = true
+        unit.modelName = SkillUnitEffectInfo.trapModelName(for: unitID)
+
+        let attachmentKey = EffectAttachmentKey.skillUnit(objectID)
+        for effectID in SkillUnitEffectInfo.revealEffects(for: unitID) {
+            spawnEffect(
+                EffectSpawnRequest(
+                    effectID: effectID,
+                    worldPosition: unit.worldPosition,
+                    ownerObjectID: objectID,
+                    attachmentKey: attachmentKey
+                )
+            )
+        }
+    }
+
+    public func onSkillUnitJobChanged(objectID: GameObjectID, newRawUnitID: Int) {
+        guard let unit = world.skillUnits[objectID] else {
+            return
+        }
+
+        unit.rawUnitID = newRawUnitID
+        unit.effectTimerTicks = 36000
+        unit.hasSpawnedOnce = false
+        unit.hasLaunchedKeepAliveEffect = false
+
+        if let unitID = unit.unitID {
+            switch unitID {
+            case .warp_waiting:
+                playSound(named: "effect\\EF_Portal.wav", atWorldPosition: unit.worldPosition, delay: 0)
+            case .used_traps:
+                if let detonationEffectID = unit.detonationEffectID {
+                    spawnEffect(
+                        EffectSpawnRequest(
+                            effectID: detonationEffectID,
+                            worldPosition: unit.worldPosition
+                        )
+                    )
+                }
+            default:
+                break
+            }
+
+            if unit.isVisible, let modelName = SkillUnitEffectInfo.trapModelName(for: unitID) {
+                unit.modelName = modelName
+                unit.modelAnimationStartTime = CACurrentMediaTime()
+            }
+        }
+    }
+
+    public func onSkillUnitDisappeared(objectID: GameObjectID) {
+        guard let unit = world.skillUnits[objectID] else {
+            return
+        }
+
+        let attachmentKey = EffectAttachmentKey.skillUnit(objectID)
+
+        if let unitID = unit.unitID {
+            let removeHook = SkillActionHook.skillUnitRemoveHook(for: unitID)
+            if !removeHook.isEmpty {
+                spawnSkillUnitHook(removeHook, unit: unit, attachmentKey: .untagged)
+            }
+        }
+
+        removeEffects(ownedBy: objectID, key: attachmentKey)
+        world.skillUnits.removeValue(forKey: objectID)
     }
 }
 
@@ -2176,5 +2325,242 @@ extension MapScene {
             level: level
         )
         spawnEffect(request)
+    }
+}
+
+// MARK: - Skill Unit
+
+extension MapScene {
+    func updateSkillUnits(deltaTime: TimeInterval) {
+        guard !world.skillUnits.isEmpty else {
+            skillUnitTickAccumulator = 0
+            return
+        }
+        guard deltaTime > 0 else {
+            return
+        }
+
+        let epsilon: TimeInterval = 1e-9
+        skillUnitTickAccumulator += deltaTime
+
+        var ticks = 0
+        while skillUnitTickAccumulator + epsilon >= EffectManager.tickDuration && ticks < EffectManager.maxTicksPerUpdate {
+            skillUnitTickAccumulator = max(0, skillUnitTickAccumulator - EffectManager.tickDuration)
+            stepSkillUnitsOneTick()
+            ticks += 1
+        }
+
+        if ticks == EffectManager.maxTicksPerUpdate && skillUnitTickAccumulator + epsilon >= EffectManager.tickDuration {
+            skillUnitTickAccumulator = skillUnitTickAccumulator.truncatingRemainder(dividingBy: EffectManager.tickDuration)
+        }
+    }
+
+    private func stepSkillUnitsOneTick() {
+        for unit in world.skillUnits.values {
+            guard let unitID = unit.unitID else {
+                unit.effectTimerTicks += 1
+                continue
+            }
+
+            let attachmentKey = EffectAttachmentKey.skillUnit(unit.objectID)
+
+            switch SkillUnitEffectInfo.tickBehavior(for: unitID) {
+            case .none:
+                break
+
+            case .keepAlive(let effectID, let shakesCamera, let randomSubEffects):
+                if !unit.hasLaunchedKeepAliveEffect {
+                    unit.hasLaunchedKeepAliveEffect = true
+                    spawnEffect(
+                        EffectSpawnRequest(
+                            effectID: effectID,
+                            worldPosition: unit.worldPosition,
+                            ownerObjectID: unit.objectID,
+                            attachmentKey: attachmentKey,
+                            keepsAlive: true
+                        )
+                    )
+                }
+                if shakesCamera && unit.effectTimerTicks % 30 == 0 {
+                    shakeCamera(amplitude: 0.25, duration: 0.25, frequency: 30)
+                }
+                if randomSubEffects.count >= 2 {
+                    let roll = Int.random(in: 0..<100)
+                    if roll == 1 {
+                        spawnEffect(
+                            EffectSpawnRequest(
+                                effectID: randomSubEffects[0],
+                                worldPosition: unit.worldPosition,
+                                ownerObjectID: unit.objectID,
+                                attachmentKey: attachmentKey
+                            )
+                        )
+                    } else if roll == 2 {
+                        spawnEffect(
+                            EffectSpawnRequest(
+                                effectID: randomSubEffects[1],
+                                worldPosition: unit.worldPosition,
+                                ownerObjectID: unit.objectID,
+                                attachmentKey: attachmentKey
+                            )
+                        )
+                    }
+                }
+
+            case .oneShot(let effects, let passesDoubleRangeAsLevel, let nextDetonationEffectID):
+                if !unit.hasSpawnedOnce {
+                    unit.hasSpawnedOnce = true
+                    if let nextDetonationEffectID {
+                        if let currentDetonation = unit.detonationEffectID {
+                            spawnEffect(
+                                EffectSpawnRequest(
+                                    effectID: currentDetonation,
+                                    worldPosition: unit.worldPosition,
+                                    ownerObjectID: unit.objectID,
+                                    attachmentKey: attachmentKey
+                                )
+                            )
+                        }
+                        unit.detonationEffectID = nextDetonationEffectID
+                    } else {
+                        let effectLevel = passesDoubleRangeAsLevel ? unit.range * 2 : 0
+                        for effectID in effects {
+                            spawnEffect(
+                                EffectSpawnRequest(
+                                    effectID: effectID,
+                                    worldPosition: unit.worldPosition,
+                                    ownerObjectID: unit.objectID,
+                                    attachmentKey: attachmentKey,
+                                    level: effectLevel
+                                )
+                            )
+                        }
+                    }
+                }
+
+            case .periodic(
+                let effectID,
+                _,
+                let intervalSourceEffectID,
+                let intervalOffset,
+                let soundName,
+                let colorChannels
+            ):
+                let interval = max(1, (intervalSourceEffectID ?? effectID).defaultLifetimeTicks - intervalOffset)
+                if unit.effectTimerTicks >= interval {
+                    unit.effectTimerTicks = 0
+                    spawnEffect(
+                        EffectSpawnRequest(
+                            effectID: effectID,
+                            worldPosition: unit.worldPosition,
+                            ownerObjectID: unit.objectID,
+                            attachmentKey: attachmentKey,
+                            colorChannels: colorChannels
+                        )
+                    )
+                    if let soundName {
+                        playSound(named: soundName, atWorldPosition: unit.worldPosition, delay: 0)
+                    }
+                }
+
+            case .areaScatter(let effectID, let extraEffectY):
+                let interval = max(1, effectID.defaultLifetimeTicks - 20)
+                if unit.effectTimerTicks >= interval {
+                    unit.effectTimerTicks = 0
+                    let centerEffect = EffectSpace.toEffectPosition(unit.worldPosition)
+                    let radius = max(0, unit.range)
+                    let duration = Double(interval + 20) / EffectManager.tickRate
+                    for column in -radius...radius {
+                        for row in -radius...radius {
+                            let x = Float(column * 6) + centerEffect.x + Float(Int.random(in: 0..<11)) * 0.2 - 1.0
+                            let z = Float(row * 6) + centerEffect.z + Float(Int.random(in: 0..<11)) * 0.2 - 1.0
+                            let y = terrainHeight(atEffectX: x, effectZ: z)
+                                + extraEffectY
+                                - Float(Int.random(in: 0..<11)) * 0.4
+                            let worldPosition = EffectSpace.toWorldPosition([x, y, z])
+                            spawnEffect(
+                                EffectSpawnRequest(
+                                    effectID: effectID,
+                                    worldPosition: worldPosition,
+                                    ownerObjectID: unit.objectID,
+                                    attachmentKey: attachmentKey,
+                                    duration: duration
+                                )
+                            )
+                        }
+                    }
+                }
+            }
+
+            unit.effectTimerTicks += 1
+        }
+    }
+
+    private func spawnSkillUnitHook(
+        _ hook: SkillActionHook,
+        unit: MapSceneSkillUnit,
+        attachmentKey: EffectAttachmentKey
+    ) {
+        let sourcePosition = world.objects[unit.creatorObjectID]?.worldPosition ?? unit.worldPosition
+
+        for effectSpawn in hook.effects {
+            guard let effectID = resolveHookEffectID(effectSpawn.target) else {
+                continue
+            }
+
+            let request: EffectSpawnRequest
+            switch effectSpawn.anchor {
+            case .source:
+                request = EffectSpawnRequest(
+                    effectID: effectID,
+                    worldPosition: unit.worldPosition,
+                    ownerObjectID: unit.objectID,
+                    attachmentKey: attachmentKey,
+                    level: effectSpawn.level,
+                    delay: effectSpawn.delay
+                )
+            case .sourceWorld, .targetWorld, .ground:
+                request = EffectSpawnRequest(
+                    effectID: effectID,
+                    worldPosition: unit.worldPosition,
+                    attachmentKey: attachmentKey,
+                    level: effectSpawn.level,
+                    delay: effectSpawn.delay
+                )
+            case .sourceToTarget:
+                request = EffectSpawnRequest(
+                    effectID: effectID,
+                    worldPosition: unit.worldPosition,
+                    sourceWorldPosition: sourcePosition,
+                    ownerObjectID: unit.objectID,
+                    targetObjectID: unit.objectID,
+                    sourceObjectID: unit.creatorObjectID,
+                    attachmentKey: attachmentKey,
+                    level: effectSpawn.level,
+                    delay: effectSpawn.delay
+                )
+            default:
+                request = EffectSpawnRequest(
+                    effectID: effectID,
+                    worldPosition: unit.worldPosition,
+                    ownerObjectID: unit.objectID,
+                    targetObjectID: unit.objectID,
+                    attachmentKey: attachmentKey,
+                    level: effectSpawn.level,
+                    delay: effectSpawn.delay
+                )
+            }
+
+            spawnEffect(request)
+        }
+    }
+
+    private func resolveHookEffectID(_ target: SkillActionHook.EffectTarget) -> EffectID? {
+        switch target {
+        case .id(let effectID):
+            effectID
+        case .named(let name):
+            ez2strEffectTable?.effectID(named: name)
+        }
     }
 }

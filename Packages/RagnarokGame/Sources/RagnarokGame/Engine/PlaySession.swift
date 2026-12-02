@@ -344,6 +344,21 @@ final class PlaySession {
                     position: position
                 )
             }
+        case let packet as packet_skill_entry:
+            let position = SIMD2(Int(packet.xPos), Int(packet.yPos))
+            mapScene?.onSkillUnitEntered(
+                objectID: packet.AID,
+                creatorObjectID: packet.creatorAID,
+                rawUnitID: Int(packet.job),
+                gridPosition: position,
+                range: Int(packet.RadiusRange),
+                level: Int(packet.level),
+                isVisible: packet.isVisible != 0
+            )
+        case let packet as PACKET_ZC_SKILL_DISAPPEAR:
+            mapScene?.onSkillUnitDisappeared(objectID: packet.GID)
+        case let packet as PACKET_ZC_SKILL_UPDATE:
+            mapScene?.onSkillUnitUpdated(objectID: packet.GID)
         case let packet as PACKET_ZC_SHORTCUT_KEY_LIST:
             shortcutList.update(from: packet)
         case let packet as PACKET_ZC_PAR_CHANGE:
