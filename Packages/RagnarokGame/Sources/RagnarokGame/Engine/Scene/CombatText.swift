@@ -55,6 +55,9 @@ final class CombatText {
         }
     }
 
+    private static let effectToWorldScale: Float = 0.2
+    private static let numberScaleFactor: Float = 0.8
+
     let target: CombatText.Target
     let amount: Int
     let kind: CombatText.Kind
@@ -62,6 +65,8 @@ final class CombatText {
     let durationTicks: Int
 
     private var totalTicks: Int = 0
+    private var lockedOrigin: SIMD3<Float>?
+    private var lockedDrift: SIMD3<Float>?
 
     private(set) var worldPosition: SIMD3<Float>
     private(set) var scale: Float = 0
@@ -77,7 +82,7 @@ final class CombatText {
     }
 
     var isExpired: Bool {
-        elapsedTicks > durationTicks + Int(FrameTimer.defaultTickRate)
+        elapsedTicks > durationTicks
     }
 
     var color: SIMD4<Float> {
@@ -102,92 +107,106 @@ final class CombatText {
         delay: TimeInterval
     ) {
         let resolvedKind = kind ?? (amount == 0 ? .miss : .damage)
-        let duration: TimeInterval = switch resolvedKind {
-        case .hpRecovery, .spRecovery, .damage, .effect:
-            1.5
-        case .miss:
-            0.8
-        case .combo, .finalCombo:
-            3.0
-        }
 
         self.target = target
         self.amount = amount
         self.kind = resolvedKind
         self.delayTicks = max(0, Int((delay * FrameTimer.defaultTickRate).rounded()))
-        self.durationTicks = max(1, Int((duration * FrameTimer.defaultTickRate).rounded()))
+        self.durationTicks = switch resolvedKind {
+        case .damage:
+            70
+        case .miss:
+            80
+        case .hpRecovery, .spRecovery, .effect, .combo, .finalCombo:
+            120
+        }
         self.worldPosition = target.initialWorldPosition
     }
 
     func stepOneTick(anchor: SIMD3<Float>, cameraAzimuth: Float) {
         totalTicks += 1
 
-        guard elapsedTicks >= 0, durationTicks > 0 else {
+        guard elapsedTicks >= 0, elapsedTicks <= durationTicks else {
             isVisible = false
             return
         }
 
-        let t = Float(elapsedTicks) / Float(durationTicks)
-        guard t >= 0, t < 1 else {
-            isVisible = false
-            return
+        if lockedOrigin == nil {
+            lockedOrigin = anchor
+        }
+        if lockedDrift == nil {
+            lockedDrift = makeDrift(azimuth: cameraAzimuth)
         }
 
-        if kind == .combo, t > 0.15 {
-            isVisible = false
-            return
-        }
+        let origin = lockedOrigin ?? anchor
+        let elapsed = Float(elapsedTicks)
+        let s = Self.effectToWorldScale
 
-        let nextScale: Float
         let nextWorldPosition: SIMD3<Float>
+        let nextScale: Float
+        let nextAlpha: Float
+
         switch kind {
-        case .hpRecovery, .spRecovery, .effect:
-            nextScale = max((1 - t * 2) * 3, 0.8)
-            nextWorldPosition = [
-                anchor.x,
-                anchor.y + 2 + (t < 0.4 ? 0 : (t - 0.4) * 5),
-                anchor.z,
-            ]
-        case .miss:
-            nextScale = 0.5
-            nextWorldPosition = [
-                anchor.x,
-                anchor.y + 3.5 + 7 * t,
-                anchor.z,
-            ]
         case .damage:
-            nextScale = 4 * (1 - t)
-            let drift = drift(azimuth: cameraAzimuth) * t
+            let drift = lockedDrift ?? .zero
+            let horizontalDistance = (elapsed / 3.0 + 3.0) * s
+            let heightOffset = (4.0 + (2.0 - elapsed / 30.0) * elapsed) * s
             nextWorldPosition = [
-                anchor.x + drift.x,
-                anchor.y + 2 + sin(-.pi / 2 + (.pi * (0.5 + 1.5 * t))) * 5,
-                anchor.z + drift.z,
+                origin.x + drift.x * horizontalDistance,
+                origin.y + heightOffset,
+                origin.z + drift.z * horizontalDistance,
             ]
+            nextScale = max(5.0 - elapsed * 0.24, 1.2) * Self.numberScaleFactor
+            nextAlpha = max(0, (250.0 - elapsed * 3.4) / 255.0)
+
+        case .miss:
+            let heightOffset = (12.0 + elapsed * 0.54) * s
+            nextWorldPosition = [
+                origin.x,
+                origin.y + heightOffset,
+                origin.z,
+            ]
+            nextScale = 0.5
+            nextAlpha = max(0, (250.0 - elapsed * 3.0) / 255.0)
+
+        case .hpRecovery, .spRecovery, .effect:
+            let heightOffset = (12.0 + elapsed * 0.18) * s
+            nextWorldPosition = [
+                origin.x,
+                origin.y + heightOffset,
+                origin.z,
+            ]
+            nextScale = max(5.0 - elapsed * 0.24, 1.0) * Self.numberScaleFactor
+            nextAlpha = max(0, (250.0 - elapsed * 2.0) / 255.0)
+
         case .combo, .finalCombo:
-            nextScale = min(t, 0.05) * 70
+            let heightOffset = (27.0 + elapsed * 0.1) * s
             nextWorldPosition = [
-                anchor.x,
-                anchor.y + 7 + t,
-                anchor.z,
+                origin.x,
+                origin.y + heightOffset,
+                origin.z,
             ]
+            nextScale = min(elapsed * (elapsed + 1.0) * 0.09, 3.0)
+            let fade: Float = elapsed > 90.0 ? (elapsed - 90.0) * 8.0 : 0
+            nextAlpha = max(0, (250.0 - fade) / 255.0)
         }
 
-        guard nextScale > 0 else {
+        guard nextScale > 0, nextAlpha > 0 else {
             isVisible = false
             return
         }
 
         worldPosition = nextWorldPosition
         scale = nextScale
-        alpha = 1 - t
+        alpha = nextAlpha
         isVisible = true
     }
 
-    /// Damage numbers slide away from the camera's lower left.
-    private func drift(azimuth: Float) -> SIMD3<Float> {
+    /// Locks the horizontal drift direction relative to the camera azimuth at spawn time.
+    private func makeDrift(azimuth: Float) -> SIMD3<Float> {
         let cosAngle = cos(azimuth)
         let sinAngle = sin(azimuth)
-        let localDrift = SIMD2<Float>(4, -4)
+        let localDrift = SIMD2<Float>(0.8, -0.8)
         let worldDrift = SIMD2<Float>(
             localDrift.x * cosAngle - localDrift.y * sinAngle,
             localDrift.x * sinAngle + localDrift.y * cosAngle
