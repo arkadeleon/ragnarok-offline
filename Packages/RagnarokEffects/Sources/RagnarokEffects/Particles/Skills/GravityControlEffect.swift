@@ -6,11 +6,12 @@
 //
 
 import Foundation
+import RagnarokConstants
 import RagnarokCore
 import RagnarokRendering
 import simd
 
-/// Gravity levitation effect with looping STR aura and target vertical lift (`ef_unk_1201`, `ef_unk_2400`).
+/// Gravity levitation effect with looping STR aura and target vertical lift (`ef_gravity_control`, `ef_block_seal_gravity_control`).
 final class GravityControlEffect: ParticleEffect {
     private var emitter: STRParticle?
     private var heightOffset: Float = 0.0
@@ -23,13 +24,13 @@ final class GravityControlEffect: ParticleEffect {
         emitter = nil
 
         switch effectID {
-        case .ef_unk_1201:
+        case .ef_gravity_control:
             let particle = STRParticle(position: position)
             particle.isLooping = true
             particle.load("WL_TELEKINESIS_INTENSE.str")
             particle.renderMode = .screen
             emitter = particle
-        case .ef_unk_2400:
+        case .ef_block_seal_gravity_control:
             retained = true
         default:
             break
@@ -38,7 +39,7 @@ final class GravityControlEffect: ParticleEffect {
 
     override func close() {
         emitter = nil
-        if effectID == .ef_unk_1201, let world = lastWorld {
+        if effectID == .ef_gravity_control, let world = lastWorld {
             world.playSound(
                 named: K2L("effect\\t_공격력.wav"),
                 atWorldPosition: EffectSpace.toWorldPosition(position),

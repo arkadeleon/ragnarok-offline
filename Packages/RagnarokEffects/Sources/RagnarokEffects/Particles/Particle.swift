@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import RagnarokConstants
 import simd
 
 /// Star/spark auxiliary motion state attached to a `Particle`.

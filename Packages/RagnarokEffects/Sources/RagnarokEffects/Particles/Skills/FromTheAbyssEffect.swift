@@ -9,7 +9,7 @@ import Foundation
 import RagnarokRendering
 import simd
 
-/// Up to five level-driven orbiting shadow-ball STR emitters (`ef_unk_2109`).
+/// Up to five level-driven orbiting shadow-ball STR emitters (`ef_from_the_abyss_effect`).
 final class FromTheAbyssEffect: ParticleEffect {
     private enum Phase {
         case inactive

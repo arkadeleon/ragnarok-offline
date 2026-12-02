@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import RagnarokConstants
 import RagnarokCore
 import RagnarokRendering
 import simd
@@ -315,21 +316,21 @@ final class HealEffect: ParticleEffect {
             if spawnTick <= 50 && spawnTick % 9 == 2 {
                 addSparks(.heal4Down)
             }
-        case .ef_unk_1113:
+        case .ef_heal_purple:
             if spawnTick == 0 {
                 addColumn(.purple)
             }
             if spawnTick <= 50 && spawnTick % 6 == 0 {
                 addSparks(.purple)
             }
-        case .ef_unk_1143:
+        case .ef_heal_cyan:
             if spawnTick == 0 {
                 addColumn(.cyan)
             }
             if spawnTick <= 50 && spawnTick % 6 == 0 {
                 addSparks(.cyan)
             }
-        case .ef_unk_1144:
+        case .ef_heal_yellow:
             if spawnTick == 0 {
                 addColumn(.yellow)
             }

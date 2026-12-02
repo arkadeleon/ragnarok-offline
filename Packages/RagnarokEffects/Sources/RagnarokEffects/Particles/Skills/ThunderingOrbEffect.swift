@@ -9,7 +9,7 @@ import Foundation
 import RagnarokRendering
 import simd
 
-/// Curved Bezier throw for Thundering Orb (`ef_unk_2441`).
+/// Curved Bezier throw for Thundering Orb (`ef_kr_thundering_orb`).
 final class ThunderingOrbEffect: BezierArcThrowEffect {
     override var strPath: String {
         "DRUID\\KR_THUNDERING_ORB\\thundering_orb_orb\\thundering_orb_small.str"

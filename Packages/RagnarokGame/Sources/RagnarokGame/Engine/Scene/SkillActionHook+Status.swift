@@ -72,13 +72,13 @@ extension SkillActionHook {
         case .efst_heaven_and_earth:
             hook.effects.append(EffectSpawn(target: .named("soul_of_heaven_and_earth_buff"), anchor: .source))
         case .efst_t_first_god:
-            hook.effects.append(EffectSpawn(target: .id(.ef_unk_2355), anchor: .source, level: 1))
+            hook.effects.append(EffectSpawn(target: .id(.ef_talisman_mark), anchor: .source, level: 1))
         case .efst_t_second_god:
-            hook.effects.append(EffectSpawn(target: .id(.ef_unk_2355), anchor: .source, level: 2))
+            hook.effects.append(EffectSpawn(target: .id(.ef_talisman_mark), anchor: .source, level: 2))
         case .efst_t_third_god:
-            hook.effects.append(EffectSpawn(target: .id(.ef_unk_2355), anchor: .source, level: 3))
+            hook.effects.append(EffectSpawn(target: .id(.ef_talisman_mark), anchor: .source, level: 3))
         case .efst_t_fourth_god:
-            hook.effects.append(EffectSpawn(target: .id(.ef_unk_2355), anchor: .source, level: 4))
+            hook.effects.append(EffectSpawn(target: .id(.ef_talisman_mark), anchor: .source, level: 4))
         case .efst_t_fiveth_god:
             hook.effects.append(EffectSpawn(target: .named("circle_directions_elements_loop"), anchor: .source))
         case .efst_hogogong:

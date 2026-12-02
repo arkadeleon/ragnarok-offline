@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import RagnarokConstants
 
 @MainActor
 protocol EffectInstance: AnyObject {

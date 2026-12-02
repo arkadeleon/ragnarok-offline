@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import RagnarokConstants
 
 /// Static registry mapping built-in `EffectID`s to their `ParticleEffect` types.
 enum ParticleEffectRegistry {
@@ -25,13 +26,13 @@ enum ParticleEffectRegistry {
             .ef_ra_unlimit: CommonFloorEffect.self,
             .ef_power_of_gaia: RectUpEffect.self,
             .ef_warning_plane: WarningPlaneEffect.self,
-            .ef_unk_1146: CloudEffect.self,
+            .ef_map_cloud: CloudEffect.self,
 
             // Range & utility effects
             .ef_kg_kagehumi: SquareRangeEffect.self,
             .ef_ko_makibishi: CellRangeEffect.self,
             .ef_change_size: ChangeSizeEffect.self,
-            .ef_unk_2375: ShowEffect.self,
+            .ef_show_effect: ShowEffect.self,
 
             // Character particle bundles
             .ef_kr_chop_chop: ChopChopClawMarksEffect.self,
@@ -55,9 +56,9 @@ enum ParticleEffectRegistry {
             .ef_heal3: HealEffect.self,
             .ef_heal4: HealEffect.self,
             .ef_absorbspirits: HealEffect.self,
-            .ef_unk_1113: HealEffect.self,
-            .ef_unk_1143: HealEffect.self,
-            .ef_unk_1144: HealEffect.self,
+            .ef_heal_purple: HealEffect.self,
+            .ef_heal_cyan: HealEffect.self,
+            .ef_heal_yellow: HealEffect.self,
 
             // Drop item & random option beacons
             .ef_dropitem_pink: DropItemEffect.self,
@@ -66,13 +67,13 @@ enum ParticleEffectRegistry {
             .ef_dropitem_blue: DropItemEffect.self,
             .ef_dropitem_green: DropItemEffect.self,
             .ef_dropitem_red: DropItemEffect.self,
-            .ef_unk_1187: RandomOptEffect.self,
-            .ef_unk_1188: RandomOptEffect.self,
-            .ef_unk_1191: RandomOptEffect.self,
+            .ef_randomopt_silver: RandomOptEffect.self,
+            .ef_randomopt_blue: RandomOptEffect.self,
+            .ef_randomopt_orange: RandomOptEffect.self,
 
             // Footprints
-            .ef_unk_2411: FootprintEffect.self,
-            .ef_unk_2412: FootprintSTREffect.self,
+            .ef_footprint: FootprintEffect.self,
+            .ef_footprint_str: FootprintSTREffect.self,
 
             // Projectiles, throws & curved trajectories
             .ef_acidified_zone_fire: AcidifiedThrow.self,
@@ -92,10 +93,10 @@ enum ParticleEffectRegistry {
             .ef_judgement_cross_shot: CrimsonArrowEffect.self,
             .ef_hawk_boomerang: HawkVumerangEffect.self,
             .ef_savage_impact: SavageImpactEffect.self,
-            .ef_unk_2404: SprArrowEffect.self,
-            .ef_unk_1100: StemSpearEffect.self,
+            .ef_spr_arrow: SprArrowEffect.self,
+            .ef_su_sv_stemspear_effect: StemSpearEffect.self,
             .ef_storm_cannon: StormCannonEffect.self,
-            .ef_unk_1128: SvgSpiritEffect.self,
+            .ef_su_svg_spirit_effect: SvgSpiritEffect.self,
             .ef_throwitem: ThrowItemEffect.self,
             .ef_throwitem2: ThrowItemEffect.self,
             .ef_throwitem3: ThrowItemEffect.self,
@@ -113,21 +114,21 @@ enum ParticleEffectRegistry {
             .ef_throw_multiple_coin: ThrowItemEffect.self,
             .ef_kaihou: ThrowItemEffect.self,
             .ef_new_triangleshot_arrow: TriangleShotArrow.self,
-            .ef_unk_2441: ThunderingOrbEffect.self,
-            .ef_unk_2468: WindBombEffect.self,
+            .ef_kr_thundering_orb: ThunderingOrbEffect.self,
+            .ef_dr_wind_bomb: WindBombEffect.self,
 
             // AOE, traps, rain, whirlwinds & rotating magic
-            .ef_unk_1099: MeteorEffect.self,
-            .ef_unk_1111: MeteorEffect.self,
-            .ef_unk_1106: MeteorEffect.self,
-            .ef_unk_1112: MeteorEffect.self,
+            .ef_su_lunatic_carrot_beat_meteor_shower: MeteorEffect.self,
+            .ef_su_lunatic_carrot_beat_meteor_shower2: MeteorEffect.self,
+            .ef_su_cn_meteor_fall: MeteorEffect.self,
+            .ef_su_cn_meteor_fall2: MeteorEffect.self,
             .ef_new_severerainstorm: SevereRainStormEffect.self,
-            .ef_unk_1752: SevereRainStormEffect.self,
+            .ef_rain_of_crystal_particles: SevereRainStormEffect.self,
             .ef_diamond_storm: SevereRainStormEffect.self,
             .ef_ig_cross_rain: SevereRainStormEffect.self,
             .ef_cross_rain: SevereRainStormEffect.self,
             .ef_ske_twinkling_galaxy: SevereRainStormEffect.self,
-            .ef_unk_2349: SevereRainStormEffect.self,
+            .ef_ske_twinkling_galaxy_star: SevereRainStormEffect.self,
             .ef_ske_star_cannon: SevereRainStormEffect.self,
             .ef_nw_grenades_dropping: SevereRainStormEffect.self,
             .ef_nw_mission_bombard: SevereRainStormEffect.self,
@@ -142,11 +143,11 @@ enum ParticleEffectRegistry {
             .ef_rotate_huumaranka: RotateItemEffect.self,
             .ef_rotate_line_gray: RotateLineEffect.self,
             .ef_rotate_line_blue: RotateLineEffect.self,
-            .ef_unk_1201: GravityControlEffect.self,
-            .ef_unk_2400: GravityControlEffect.self,
+            .ef_gravity_control: GravityControlEffect.self,
+            .ef_block_seal_gravity_control: GravityControlEffect.self,
             .ef_gale_storm: GaleStormEffect.self,
             .ef_violentquake: ViolentQuakeEffect.self,
-            .ef_unk_1798: ViolentQuakeEffect.self,
+            .ef_all_bloom_ground: ViolentQuakeEffect.self,
             .ef_astral_strike: AstralStrikeEffect.self,
             .ef_cloud_kill: CloudKillEffect.self,
             .ef_new_cloud_kill: NewCloudKillEffect.self,
@@ -186,8 +187,8 @@ enum ParticleEffectRegistry {
             .ef_servantweapon: ServantWeaponEffect.self,
             .ef_climax: ClimaxEffect.self,
             .ef_eternal_slash_count: EternalSlashCountEffect.self,
-            .ef_unk_2109: FromTheAbyssEffect.self,
-            .ef_unk_2355: TalismanMarkEffect.self,
+            .ef_from_the_abyss_effect: FromTheAbyssEffect.self,
+            .ef_talisman_mark: TalismanMarkEffect.self,
 
             // Remaining combat, fullscreen & resource-switcher effects
             .ef_fallen_angel: FallenAngelEffect.self,
@@ -195,7 +196,7 @@ enum ParticleEffectRegistry {
             .ef_floral_flare_road: FloralFlareRoadEffect.self,
             .ef_a_machine: AMachineEffect.self,
             .ef_dancing_knife: DancingKnifeEffect.self,
-            .ef_unk_1851: CompetentiaEffect.self,
+            .ef_competentia_effect: CompetentiaEffect.self,
             .ef_shc_shadow_exceed: ShadowExceedNewEffect.self,
             .ef_shadow_exceed: ShadowExceedEffect.self,
             .ef_petitio: PetitioEffect.self,
@@ -203,13 +204,13 @@ enum ParticleEffectRegistry {
             .ef_eternal_slash: EternalSlashAttackEffect.self,
             .ef_second_faith_hit: RandomHitEffect.self,
             .ef_second_judgement: RandomHitEffect.self,
-            .ef_unk_2077: CylinderEffect.self,
+            .ef_niflheim_cast_cylinder: CylinderEffect.self,
             .ef_frostbite_screen: FullScreenEffect.self,
             .ef_npc_curse_of_red_cube: CurseOfCubeEffect.self,
             .ef_npc_curse_of_blue_cube: CurseOfCubeEffect.self,
-            .ef_unk_2307: CaneOfEvilEyeEffect.self,
-            .ef_unk_2472: EffectResourceSwitcher.self,
-            .ef_unk_2473: EffectResourceSwitcher.self,
+            .ef_cane_of_evil_eye: CaneOfEvilEyeEffect.self,
+            .ef_kr_ice_pillar_loop: EffectResourceSwitcher.self,
+            .ef_kr_ice_pillar_loop_bottom: EffectResourceSwitcher.self,
         ]
 
         // Sprite effects (39 IDs)

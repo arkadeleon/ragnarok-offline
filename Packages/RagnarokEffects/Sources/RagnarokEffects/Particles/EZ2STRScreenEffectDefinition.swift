@@ -5,6 +5,7 @@
 //  Created by Leon Li on 2026/11/23.
 //
 
+import RagnarokConstants
 import RagnarokCore
 import simd
 

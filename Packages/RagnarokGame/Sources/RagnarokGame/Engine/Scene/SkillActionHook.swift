@@ -1219,7 +1219,7 @@ extension SkillActionHook {
         case .npc_frost_field:
             hook.effects.append(EffectSpawn(target: .id(.ef_new_rampageblaster), anchor: .target))
         case .npc_lightning_judgement:
-            hook.effects.append(EffectSpawn(target: .id(.ef_unk_1256), anchor: .target))
+            hook.effects.append(EffectSpawn(target: .id(.ef_npc_lightning_judgement_hit), anchor: .target))
         case .hn_doublebowlingbash:
             hook.effects.append(EffectSpawn(target: .id(.ef_bowlingbash), anchor: .target))
         case .ig_imperial_cross:

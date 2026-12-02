@@ -720,8 +720,8 @@ extension SkillUseEffectInfo {
             info.sounds = [SoundCue(name: "effect\\\\HALLUCINATIONWALK.wav")]
         case .npc_leash, .npc_wideleash:
             info.effects = [
-                EffectSpawn(effectID: .ef_unk_1113),
-                EffectSpawn(effectID: .ef_unk_1113, anchor: .source),
+                EffectSpawn(effectID: .ef_heal_purple),
+                EffectSpawn(effectID: .ef_heal_purple, anchor: .source),
             ]
         case .npc_relieve_on:
             info.effects = [
@@ -1172,9 +1172,9 @@ extension SkillUseEffectInfo {
         case .su_pickypeck:
             info.effects = [EffectSpawn(effectID: .ef_su_pickypeck)]
         case .su_lunaticcarrotbeat:
-            info.effects = [EffectSpawn(effectID: .ef_unk_1099)]
+            info.effects = [EffectSpawn(effectID: .ef_su_lunatic_carrot_beat_meteor_shower)]
         case .su_lunaticcarrotbeat2:
-            info.effects = [EffectSpawn(effectID: .ef_unk_1111)]
+            info.effects = [EffectSpawn(effectID: .ef_su_lunatic_carrot_beat_meteor_shower2)]
         case .su_lope:
             info.effects = [
                 EffectSpawn(effectID: .ef_landbody, anchor: .source),

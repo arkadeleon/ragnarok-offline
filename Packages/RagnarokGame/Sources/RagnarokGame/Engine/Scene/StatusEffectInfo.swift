@@ -405,7 +405,7 @@ extension StatusEffectInfo {
         case .efst_camouflage: .ef_cloaking2
         case .efst_chill: .ef_npc_chill
         case .efst_climax_cryimp: .ef_crystal_impact_buff
-        case .efst_cloud_poison: .ef_unk_2277
+        case .efst_cloud_poison: .ef_cloud_poison_body
         case .efst_cold: .ef_coldstatus
         case .efst_curse_b_cube: .ef_npc_curse_of_blue_cube
         case .efst_curse_r_cube: .ef_npc_curse_of_red_cube
@@ -416,7 +416,7 @@ extension StatusEffectInfo {
         case .efst_dontforgetme: .ef_decagility
         case .efst_drumbattlefield: .ef_circlepower5
         case .efst_duplelight: .ef_chookgi_n
-        case .efst_earthshaker: .ef_unk_1398
+        case .efst_earthshaker: .ef_earthshaker_body
         case .efst_elemental_veil: .ef_cloaking2
         case .efst_eternalchaos: .ef_enervation7
         case .efst_first_faith_power: .ef_first_faith_power
@@ -427,7 +427,7 @@ extension StatusEffectInfo {
         case .efst_frostmisty: .ef_frostmisty
         case .efst_fstone: .ef_fstone
         case .efst_granitic_armor: .ef_graybody
-        case .efst_gravitycontrol: .ef_unk_1201
+        case .efst_gravitycontrol: .ef_gravity_control
         case .efst_handicapstate_conflagration: .ef_state_conflagration
         case .efst_handicapstate_crystallization: .ef_state_crystallization
         case .efst_handicapstate_deadlypoison: .ef_state_deadlypoison
@@ -489,7 +489,7 @@ extension StatusEffectInfo {
         case .efst_soulunity: .ef_soul_unity
         case .efst_soundblend: .ef_sound_blend
         case .efst_sound_of_destruction: .ef_new_soundofdestruction_target
-        case .efst_spore_explosion_debuff: .ef_unk_2278
+        case .efst_spore_explosion_debuff: .ef_spore_explosion_debuff_body
         case .efst_spritemable: .ef_spritemable
         case .efst_starstance: .ef_star_stance
         case .efst_stealthfield: .ef_cloaking2

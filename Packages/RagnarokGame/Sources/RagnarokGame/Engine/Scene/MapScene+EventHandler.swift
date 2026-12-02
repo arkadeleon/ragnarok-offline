@@ -2136,7 +2136,7 @@ extension MapScene {
 
     private func spawnHatEffect(hatEffectID: Int, for object: MapSceneMapObject) {
         let effectType = hatEffectTable?.effectType(forHatEffectID: hatEffectID) ?? .effectState
-        let hatTableEffectID = EffectID(rawValue: HatEffectTable.baseEffectID + hatEffectID)
+        let hatTableEffectID = EffectID(rawValue: EffectID.ef_hat_effect_base.rawValue + hatEffectID)
         let builtInEffectID = hatEffectTable?.builtInEffectID(forHatEffectID: hatEffectID).map(EffectID.init(rawValue:))
 
         switch effectType {
@@ -2154,9 +2154,9 @@ extension MapScene {
                 spawnHatEffectInstance(effectID: builtInEffectID, hatEffectID: hatEffectID, for: object)
             }
         case .footprintPNG:
-            spawnHatEffectInstance(effectID: .ef_unk_2411, hatEffectID: hatEffectID, level: hatEffectID, for: object)
+            spawnHatEffectInstance(effectID: .ef_footprint, hatEffectID: hatEffectID, level: hatEffectID, for: object)
         case .footprintSTR:
-            spawnHatEffectInstance(effectID: .ef_unk_2412, hatEffectID: hatEffectID, level: hatEffectID, for: object)
+            spawnHatEffectInstance(effectID: .ef_footprint_str, hatEffectID: hatEffectID, level: hatEffectID, for: object)
         }
     }
 

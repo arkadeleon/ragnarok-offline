@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import RagnarokConstants
 import RagnarokRenderAssets
 import RagnarokRendering
 import RagnarokResources
@@ -366,8 +367,8 @@ struct ParticleEffectTests {
 
     @Test func particleEffectsOpenedOnFirstTickRemainAlive() {
         let effectIDs: [EffectID] = [
-            .ef_unk_1099,
-            .ef_unk_1106,
+            .ef_su_lunatic_carrot_beat_meteor_shower,
+            .ef_su_cn_meteor_fall,
             .ef_violentquake,
             .ef_hn_jupitel_thunder_storm,
         ]
@@ -437,14 +438,14 @@ struct ParticleEffectTests {
         servant.shoot(.phantom)
         #expect(servant.weaponCount == 1)
 
-        let abyss = FromTheAbyssEffect(request: EffectSpawnRequest(effectID: .ef_unk_2109, worldPosition: .zero, ownerObjectID: 1))
+        let abyss = FromTheAbyssEffect(request: EffectSpawnRequest(effectID: .ef_from_the_abyss_effect, worldPosition: .zero, ownerObjectID: 1))
         abyss.tick(context: context)
         abyss.setLevel(3)
         #expect(abyss.level == 3)
         abyss.setLevel(1)
         #expect(abyss.level == 1)
 
-        let talisman = TalismanMarkEffect(request: EffectSpawnRequest(effectID: .ef_unk_2355, worldPosition: .zero, ownerObjectID: 1, level: 4))
+        let talisman = TalismanMarkEffect(request: EffectSpawnRequest(effectID: .ef_talisman_mark, worldPosition: .zero, ownerObjectID: 1, level: 4))
         talisman.tick(context: context)
         talisman.playEnd()
         talisman.tick(context: context)
@@ -508,7 +509,7 @@ struct ParticleEffectTests {
         machine.playAttack()
         #expect(machine.state == 1)
 
-        let cane = CaneOfEvilEyeEffect(request: EffectSpawnRequest(effectID: .ef_unk_2307, worldPosition: .zero, ownerObjectID: 1))
+        let cane = CaneOfEvilEyeEffect(request: EffectSpawnRequest(effectID: .ef_cane_of_evil_eye, worldPosition: .zero, ownerObjectID: 1))
         cane.tick(context: context)
         cane.finish()
         cane.tick(context: context)
@@ -518,7 +519,7 @@ struct ParticleEffectTests {
         cube.restartWithShock()
         cube.tick(context: context)
 
-        let switcher = EffectResourceSwitcher(request: EffectSpawnRequest(effectID: .ef_unk_2472, worldPosition: .zero, ownerObjectID: 1))
+        let switcher = EffectResourceSwitcher(request: EffectSpawnRequest(effectID: .ef_kr_ice_pillar_loop, worldPosition: .zero, ownerObjectID: 1))
         switcher.setNames(source: "loop.str", target: "end.str")
         switcher.startSwitch()
         #expect(switcher.isSwitching)

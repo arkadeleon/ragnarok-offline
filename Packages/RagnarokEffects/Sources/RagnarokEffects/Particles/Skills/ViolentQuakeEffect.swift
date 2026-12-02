@@ -6,10 +6,11 @@
 //
 
 import Foundation
+import RagnarokConstants
 import RagnarokRendering
 import simd
 
-/// Ground-shaking STR eruptions for Violent Quake (`ef_violentquake`) and All Bloom (`ef_unk_1798`).
+/// Ground-shaking STR eruptions for Violent Quake (`ef_violentquake`) and All Bloom (`ef_all_bloom_ground`).
 final class ViolentQuakeEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
 
@@ -26,7 +27,7 @@ final class ViolentQuakeEffect: ParticleEffect {
             emitters.append(emitter)
             events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\AG_VIOLENT_QUAKE.wav"))
 
-        case .ef_unk_1798:
+        case .ef_all_bloom_ground:
             let variant = Int.random(in: 1...2)
             let bottomPath = String(format: "allbloom\\allbloom_bomb\\allbloom_bomb%02d_bottom.str", variant)
             let mainPath = String(format: "allbloom\\allbloom_bomb\\allbloom_bomb%02d.str", variant)

@@ -7,6 +7,7 @@
 
 import Foundation
 import Metal
+import RagnarokConstants
 import RagnarokRendering
 import RagnarokResources
 import RagnarokScript
@@ -327,7 +328,7 @@ struct EffectManagerTests {
         world.targets[unitID] = EffectTargetState(objectID: unitID, worldPosition: .zero)
 
         let request = EffectSpawnRequest(
-            effectID: .ef_unk_2307,
+            effectID: .ef_cane_of_evil_eye,
             worldPosition: .zero,
             ownerObjectID: unitID,
             attachmentKey: .skillUnit(unitID)

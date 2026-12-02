@@ -10,7 +10,7 @@ import RagnarokCore
 import RagnarokRendering
 import simd
 
-/// Charging savage spirit sprite projectile (`ef_unk_1128`).
+/// Charging savage spirit sprite projectile (`ef_su_svg_spirit_effect`).
 final class SvgSpiritEffect: ParticleEffect {
     private var emitter: SpriteParticle?
     private var directionDegrees: Float = 0.0

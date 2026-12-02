@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import RagnarokConstants
 import RagnarokRendering
 import simd
 
@@ -62,15 +63,15 @@ final class RandomOptEffect: ParticleEffect {
                     particle.setColor(255, 200, 255)
                     speedParameter = 120.0 - level * 12.0
                     scale = level * 0.24 + 0.6
-                case .ef_unk_1187:
+                case .ef_randomopt_silver:
                     particle.setColor(192, 192, 192)
-                case .ef_unk_1188:
+                case .ef_randomopt_blue:
                     particle.setColor(0, 100, 150)
                 case .ef_dropitem_yellow:
                     particle.setColor(255, 255, 128)
                 case .ef_dropitem_purple:
                     particle.setColor(128, 0, 255)
-                case .ef_unk_1191:
+                case .ef_randomopt_orange:
                     particle.setColor(255, 128, 0)
                 default:
                     break

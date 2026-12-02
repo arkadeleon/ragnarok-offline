@@ -6,11 +6,12 @@
 //
 
 import Foundation
+import RagnarokConstants
 import RagnarokCore
 import RagnarokRendering
 import simd
 
-/// Falling sprite meteor shower and carrot-beat meteor effects (`ef_unk_1099`, `ef_unk_1111`, `ef_unk_1106`, `ef_unk_1112`).
+/// Falling sprite meteor shower and carrot-beat meteor effects (`ef_su_lunatic_carrot_beat_meteor_shower`, `ef_su_lunatic_carrot_beat_meteor_shower2`, `ef_su_cn_meteor_fall`, `ef_su_cn_meteor_fall2`).
 final class MeteorEffect: ParticleEffect {
     private var particles: [SpriteParticle] = []
     private var quakeFrame: Int = -1
@@ -20,19 +21,19 @@ final class MeteorEffect: ParticleEffect {
         quakeFrame = -1
 
         switch effectID {
-        case .ef_unk_1106, .ef_unk_1112:
+        case .ef_su_cn_meteor_fall, .ef_su_cn_meteor_fall2:
             let particle = SpriteParticle(position: position)
             particle.setSprite(K2L("이팩트\\su_cn_meteor\\su_cn_meteor.spr"))
             particle.setAction(K2L("이팩트\\su_cn_meteor\\su_cn_meteor.act"))
             particle.frameDelay = 4.0
             particle.loopMode = .oneTime
-            if effectID == .ef_unk_1106 {
+            if effectID == .ef_su_cn_meteor_fall {
                 particle.alpha = 100
             }
             particles.append(particle)
             quakeFrame = 16
 
-        case .ef_unk_1099, .ef_unk_1111:
+        case .ef_su_lunatic_carrot_beat_meteor_shower, .ef_su_lunatic_carrot_beat_meteor_shower2:
             let counts = [3, 3, 5, 5, 7]
             let clampedLevel = max(1, min(effectLevel, counts.count))
             let count = counts[clampedLevel - 1]
@@ -51,7 +52,7 @@ final class MeteorEffect: ParticleEffect {
                 particle.setAction(K2L("이팩트\\su_lunaticcarrotbeat\\su_lunaticcarrotbeat.act"))
                 particle.frameDelay = 4.0
                 particle.loopMode = .oneTime
-                if effectID == .ef_unk_1099 {
+                if effectID == .ef_su_lunatic_carrot_beat_meteor_shower {
                     particle.alpha = 100
                 }
                 particles.append(particle)

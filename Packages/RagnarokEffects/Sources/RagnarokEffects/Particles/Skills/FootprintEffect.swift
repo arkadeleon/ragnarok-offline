@@ -9,7 +9,7 @@ import Foundation
 import RagnarokRendering
 import simd
 
-/// Ground-conforming alternating left/right textured footprint trail (`ef_unk_2411`).
+/// Ground-conforming alternating left/right textured footprint trail (`ef_footprint`).
 final class FootprintEffect: ParticleEffect {
     private struct FootprintState {
         let particle: Particle

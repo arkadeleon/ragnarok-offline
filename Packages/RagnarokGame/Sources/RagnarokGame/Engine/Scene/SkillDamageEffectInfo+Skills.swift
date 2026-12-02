@@ -500,11 +500,11 @@ extension SkillDamageEffectInfo {
             effects.append(EffectSpawn(effectID: .ef_hitline4, anchor: .target))
         case .su_sv_stemspear:
             effects.append(EffectSpawn(effectID: .ef_su_sv_stemspear, anchor: .source))
-            effects.append(EffectSpawn(effectID: .ef_unk_1100, anchor: .source))
+            effects.append(EffectSpawn(effectID: .ef_su_sv_stemspear_effect, anchor: .source))
         case .mt_a_machine:
             sounds.append(SoundCue(name: "effect\\MT_A_MACHINE.wav"))
         case .su_svg_spirit:
-            effects.append(EffectSpawn(effectID: .ef_unk_1128, anchor: .source))
+            effects.append(EffectSpawn(effectID: .ef_su_svg_spirit_effect, anchor: .source))
             effects.append(EffectSpawn(effectID: .ef_su_svg_spirit, anchor: .target))
         case .hfli_moon:
             effects.append(EffectSpawn(effectID: .ef_hflimoon1, anchor: .target))

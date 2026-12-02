@@ -9,7 +9,7 @@ import Foundation
 import RagnarokRendering
 import simd
 
-/// Curved Bezier throw for Wind Bomb (`ef_unk_2468`).
+/// Curved Bezier throw for Wind Bomb (`ef_dr_wind_bomb`).
 final class WindBombEffect: BezierArcThrowEffect {
     override var strPath: String {
         "DRUID\\DR_WIND_BOMB\\wind_bomb_tornado\\wind_bomb_tornado.str"

@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import RagnarokConstants
 
 extension RagEffect {
     private nonisolated static let proceduralEffectIDs: [EffectID] =

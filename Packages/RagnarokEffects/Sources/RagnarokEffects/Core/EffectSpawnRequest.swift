@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import RagnarokConstants
 import simd
 
 /// Request payload used to spawn an effect through `EffectManager`.

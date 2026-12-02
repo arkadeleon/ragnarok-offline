@@ -9,7 +9,7 @@ import Foundation
 import RagnarokRendering
 import simd
 
-/// Ten scattered looping ground-height STR cast particles (`ef_unk_1851`).
+/// Ten scattered looping ground-height STR cast particles (`ef_competentia_effect`).
 final class CompetentiaEffect: ParticleEffect {
     private var emitters: [STRParticle] = []
     private var remainingLifetimeTicks: Int?

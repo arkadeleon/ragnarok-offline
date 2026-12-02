@@ -10,7 +10,7 @@ import RagnarokCore
 import RagnarokRendering
 import simd
 
-/// Four-wave staggered flying stem spear sprite volley (`ef_unk_1100`).
+/// Four-wave staggered flying stem spear sprite volley (`ef_su_sv_stemspear_effect`).
 final class StemSpearEffect: ParticleEffect {
     private struct SpearState {
         let particle: SpriteParticle

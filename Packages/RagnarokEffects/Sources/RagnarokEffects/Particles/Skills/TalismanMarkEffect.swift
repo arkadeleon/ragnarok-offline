@@ -9,7 +9,7 @@ import Foundation
 import RagnarokRendering
 import simd
 
-/// Orbiting four-guardian Soul Ascetic talisman STR marks (`ef_unk_2355`).
+/// Orbiting four-guardian Soul Ascetic talisman STR marks (`ef_talisman_mark`).
 final class TalismanMarkEffect: ParticleEffect {
     private enum Phase {
         case start

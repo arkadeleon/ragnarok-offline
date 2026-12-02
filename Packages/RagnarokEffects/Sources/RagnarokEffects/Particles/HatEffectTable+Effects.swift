@@ -5,17 +5,16 @@
 //  Created by Leon Li on 2026/11/27.
 //
 
+import RagnarokConstants
 import RagnarokScript
 
 extension HatEffectTable {
-    public static let baseEffectID: Int = 2485
-
     public var effectIDs: [EffectID] {
         entries.map(\.effectID)
     }
 
     public func entry(for effectID: EffectID) -> HatEffectTable.Entry? {
-        let hatEffectID = effectID.rawValue - Self.baseEffectID
+        let hatEffectID = effectID.rawValue - EffectID.ef_hat_effect_base.rawValue
         guard hatEffectID >= 0 else {
             return nil
         }
@@ -25,7 +24,7 @@ extension HatEffectTable {
 
 extension HatEffectTable.Entry {
     public var effectID: EffectID {
-        EffectID(rawValue: HatEffectTable.baseEffectID + hatEffectID)
+        EffectID(rawValue: EffectID.ef_hat_effect_base.rawValue + hatEffectID)
     }
 
     var definition: EZ2STRScreenEffectDefinition {

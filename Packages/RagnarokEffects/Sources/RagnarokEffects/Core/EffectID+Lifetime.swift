@@ -5,6 +5,8 @@
 //  Created by Leon Li on 2026/11/20.
 //
 
+import RagnarokConstants
+
 extension EffectID {
     /// Default lifetime in 60Hz ticks, ported 1:1 from `BuildLifetimes()` / `EffectLifetime(int)` in `EffectTypes.cpp`.
     /// Returns `0` for effects not present in `BuildLifetimes()` (or explicitly mapped to `0`).
@@ -1109,21 +1111,21 @@ extension EffectID {
         case .ef_spritemable: return 1096
         case .ef_tunaparty: return 1097
         case .ef_freshshrimp: return 1098
-        case .ef_unk_1099: return 1099
-        case .ef_unk_1100: return 1100
+        case .ef_su_lunatic_carrot_beat_meteor_shower: return 1099
+        case .ef_su_sv_stemspear_effect: return 1100
         case .ef_su_sv_stemspear: return 1101
         case .ef_su_tunabelly: return 1102
         case .ef_su_scratch: return 1103
         case .ef_su_cn_powdering: return 1104
         case .ef_su_bite: return 1105
-        case .ef_unk_1106: return 1106
+        case .ef_su_cn_meteor_fall: return 1106
         case .ef_su_scaroftarou: return 1107
         case .ef_su_arclousedash: return 1108
         case .ef_su_pickypeck: return 1109
         case .ef_su_sv_roottwist: return 9999
-        case .ef_unk_1111: return 1111
-        case .ef_unk_1112: return 1112
-        case .ef_unk_1113: return 100
+        case .ef_su_lunatic_carrot_beat_meteor_shower2: return 1111
+        case .ef_su_cn_meteor_fall2: return 1112
+        case .ef_heal_purple: return 100
         case .ef_warning_plane: return 1114
         case .ef_su_cn_meteor: return 99999999
         case .ef_su_bunchofshrimp: return 1116
@@ -1138,7 +1140,7 @@ extension EffectID {
         case .ef_su_lope: return 1125
         case .ef_su_hiss: return 1126
         case .ef_su_powerofflock: return 1127
-        case .ef_unk_1128: return 1128
+        case .ef_su_svg_spirit_effect: return 1128
         case .ef_su_svg_spirit: return 1129
         case .ef_bakuretsu_hadou: return 1130
         case .ef_su_spirit_of_life: return 99
@@ -1153,10 +1155,10 @@ extension EffectID {
         case .ef_fallen_angel: return 1140
         case .ef_we_oneforever: return 1141
         case .ef_we_cheerup: return 1142
-        case .ef_unk_1143: return 100
-        case .ef_unk_1144: return 100
+        case .ef_heal_cyan: return 100
+        case .ef_heal_yellow: return 100
         case .ef_rl_hammer_of_god: return 99999999
-        case .ef_unk_1146: return 1146
+        case .ef_map_cloud: return 1146
         case .ef_popcorn: return 99999999
         case .ef_rl_r_trip: return 9999999
         case .ef_immune_property: return 99999
@@ -1174,44 +1176,44 @@ extension EffectID {
         case .ef_quagmire_visual: return 150
         case .ef_lord_of_vermillion_visual: return 9999
         case .ef_meteor_storm_visual: return 9999
-        case .ef_unk_1164: return 99999999
-        case .ef_unk_1165: return 99999999
-        case .ef_unk_1166: return 99999999
-        case .ef_unk_1167: return 99999999
-        case .ef_unk_1168: return 99999999
-        case .ef_unk_1169: return 99999999
-        case .ef_unk_1170: return 99999999
-        case .ef_unk_1171: return 99999999
-        case .ef_unk_1172: return 99999999
-        case .ef_unk_1173: return 99999999
-        case .ef_unk_1174: return 99999999
-        case .ef_unk_1175: return 99999999
-        case .ef_unk_1176: return 99999999
-        case .ef_unk_1177: return 99999999
-        case .ef_unk_1178: return 99999999
-        case .ef_unk_1179: return 99999999
-        case .ef_unk_1180: return 99999999
-        case .ef_unk_1181: return 99999999
-        case .ef_unk_1182: return 99999999
-        case .ef_unk_1183: return 99999999
+        case .ef_level99_red: return 99999999
+        case .ef_level99_ultramarine: return 99999999
+        case .ef_level99_cyan: return 99999999
+        case .ef_level99_lime: return 99999999
+        case .ef_level99_violet: return 99999999
+        case .ef_level99_lilac: return 99999999
+        case .ef_level99_sun_orange: return 99999999
+        case .ef_level99_deep_pink: return 99999999
+        case .ef_level99_black: return 99999999
+        case .ef_level99_white: return 99999999
+        case .ef_level160_red: return 99999999
+        case .ef_level160_ultramarine: return 99999999
+        case .ef_level160_cyan: return 99999999
+        case .ef_level160_lime: return 99999999
+        case .ef_level160_violet: return 99999999
+        case .ef_level160_lilac: return 99999999
+        case .ef_level160_sun_orange: return 99999999
+        case .ef_level160_deep_pink: return 99999999
+        case .ef_level160_black: return 99999999
+        case .ef_level160_white: return 99999999
         case .ef_unk_1184: return 1184
         case .ef_warpzone3: return 99999999
         case .ef_dropitem_pink: return 1186
-        case .ef_unk_1187: return 1187
-        case .ef_unk_1188: return 1188
+        case .ef_randomopt_silver: return 1187
+        case .ef_randomopt_blue: return 1188
         case .ef_dropitem_yellow: return 1189
         case .ef_dropitem_purple: return 1190
-        case .ef_unk_1191: return 1191
+        case .ef_randomopt_orange: return 1191
         case .ef_random_opt_yellow: return 1192
-        case .ef_unk_1193: return 1193
-        case .ef_unk_1194: return 1194
+        case .ef_brysinggamen: return 1193
+        case .ef_magingiorde: return 1194
         case .ef_autoshadowspell_active: return 1195
         case .ef_new_cloud_kill: return 1196
         case .ef_lightsphere_sun: return 1197
         case .ef_lightsphere_moon: return 1198
         case .ef_lightsphere_star: return 1199
         case .ef_thunder_plazma_blast: return 1200
-        case .ef_unk_1201: return 1201
+        case .ef_gravity_control: return 1201
         case .ef_novaexplosing: return 1202
         case .ef_star_emperor: return 1203
         case .ef_sma_black: return 100
@@ -1251,7 +1253,7 @@ extension EffectID {
         case .ef_soul_curse: return 1238
         case .ef_prominence_kick: return 1239
         case .ef_soul_reaper_collect: return 1240
-        case .ef_unk_1241: return 1241
+        case .ef_sleipnir: return 1241
         case .ef_soul_explosion: return 1242
         case .ef_soul_revolve: return 1243
         case .ef_test_effect_00: return 1244
@@ -1266,7 +1268,7 @@ extension EffectID {
         case .ef_test_effect_09: return 1253
         case .ef_new_meteorstorm: return 1254
         case .ef_new_meteorstorm_bottom: return 1255
-        case .ef_unk_1256: return 1256
+        case .ef_npc_lightning_judgement_hit: return 1256
         case .ef_unk_1257: return 1257
         case .ef_new_adoramus: return 1258
         case .ef_new_adoramus_bottom: return 1259
@@ -1301,8 +1303,8 @@ extension EffectID {
         case .ef_new_psychicwave: return 1288
         case .ef_new_psychicwave_bottom: return 1289
         case .ef_new_psychicwave_cast: return 1290
-        case .ef_unk_1291: return 99999999
-        case .ef_unk_1292: return 99999999
+        case .ef_level99_tiger: return 99999999
+        case .ef_level160_tiger: return 99999999
         case .ef_new_arrowstorm_00: return 1293
         case .ef_new_arrowstorm_01: return 1294
         case .ef_new_secrament_aura: return 1295
@@ -1335,28 +1337,28 @@ extension EffectID {
         case .ef_new_crossripperslasher_11: return 1322
         case .ef_new_tigercannon: return 1323
         case .ef_new_triangleshot_arrow: return 1324
-        case .ef_unk_1325: return 99999999
-        case .ef_unk_1326: return 99999999
-        case .ef_unk_1327: return 99999999
-        case .ef_unk_1328: return 99999999
-        case .ef_unk_1329: return 99999999
-        case .ef_unk_1330: return 99999999
-        case .ef_unk_1331: return 99999999
-        case .ef_unk_1332: return 99999999
-        case .ef_unk_1333: return 99999999
-        case .ef_unk_1334: return 99999999
-        case .ef_unk_1335: return 99999999
-        case .ef_unk_1336: return 99999999
-        case .ef_unk_1337: return 99999999
-        case .ef_unk_1338: return 99999999
-        case .ef_unk_1339: return 99999999
-        case .ef_unk_1340: return 99999999
-        case .ef_unk_1341: return 99999999
-        case .ef_unk_1342: return 99999999
-        case .ef_unk_1343: return 99999999
-        case .ef_unk_1344: return 99999999
-        case .ef_unk_1345: return 99999999
-        case .ef_unk_1346: return 99999999
+        case .ef_99lv_rune_red: return 99999999
+        case .ef_99lv_royal_guard_blue: return 99999999
+        case .ef_99lv_warlock_violet: return 99999999
+        case .ef_99lv_sorcerer_lblue: return 99999999
+        case .ef_99lv_ranger_green: return 99999999
+        case .ef_99lv_minstrel_pink: return 99999999
+        case .ef_99lv_archbishop_white: return 99999999
+        case .ef_99lv_guill_silver: return 99999999
+        case .ef_99lv_shadowc_black: return 99999999
+        case .ef_99lv_mechanic_gold: return 99999999
+        case .ef_99lv_genetic_ygreen: return 99999999
+        case .ef_160lv_rune_red: return 99999999
+        case .ef_160lv_royal_g_blue: return 99999999
+        case .ef_160lv_warlock_violet: return 99999999
+        case .ef_160lv_sorcerer_lblue: return 99999999
+        case .ef_160lv_ranger_green: return 99999999
+        case .ef_160lv_minstrel_pink: return 99999999
+        case .ef_160lv_archb_white: return 99999999
+        case .ef_160lv_guill_silver: return 99999999
+        case .ef_160lv_shadowc_black: return 99999999
+        case .ef_160lv_mechanic_gold: return 99999999
+        case .ef_160lv_genetic_ygreen: return 99999999
         case .ef_new_armscannon_01_up: return 1347
         case .ef_new_armscannon_01_down: return 1348
         case .ef_new_armscannon_05_up: return 1349
@@ -1408,7 +1410,7 @@ extension EffectID {
         case .ef_new_fatal_menace_bottom: return 1395
         case .ef_new_fatal_menace_cast: return 1396
         case .ef_new_fatal_menace_cast_bottom: return 1397
-        case .ef_unk_1398: return 99999999
+        case .ef_earthshaker_body: return 99999999
         case .ef_new_heavens_drive: return 75
         case .ef_new_cannon_spear_12: return 1400
         case .ef_new_cannon_spear_01: return 1401
@@ -1762,7 +1764,7 @@ extension EffectID {
         case .ef_rockdown_hit: return 1749
         case .ef_vigor_cast: return 1750
         case .ef_vigor_buff: return 1751
-        case .ef_unk_1752: return 1752
+        case .ef_rain_of_crystal_particles: return 1752
         case .ef_rain_of_crystal: return 1753
         case .ef_rain_of_crystal_bottom: return 1754
         case .ef_storm_cannon: return 1755
@@ -1808,7 +1810,7 @@ extension EffectID {
         case .ef_all_bloom_bottom: return 1795
         case .ef_all_bloom_cast: return 1796
         case .ef_all_bloom_cast_bottom: return 1797
-        case .ef_unk_1798: return 1798
+        case .ef_all_bloom_ground: return 1798
         case .ef_all_bloom_hit: return 1799
         case .ef_climax: return 1800
         case .ef_climax_light: return 1801
@@ -1861,7 +1863,7 @@ extension EffectID {
         case .ef_effligo_hit: return 1848
         case .ef_competentia: return 1849
         case .ef_competentia_bottom: return 1850
-        case .ef_unk_1851: return 1851
+        case .ef_competentia_effect: return 1851
         case .ef_competentia_loop: return 1852
         case .ef_competentia_loop_bottom: return 1853
         case .ef_crystal_impact: return 1854
@@ -2087,7 +2089,7 @@ extension EffectID {
         case .ef_rhythmshooting_shot: return 2074
         case .ef_niflheim: return 2075
         case .ef_niflheim_cast: return 2076
-        case .ef_unk_2077: return 2077
+        case .ef_niflheim_cast_cylinder: return 2077
         case .ef_second_faith: return 2078
         case .ef_second_faith_aura: return 2079
         case .ef_second_faith_hit: return 2080
@@ -2119,7 +2121,7 @@ extension EffectID {
         case .ef_terremotus_cast_bottom: return 2106
         case .ef_terremotus_hit: return 2107
         case .ef_terremotus_protect: return 2108
-        case .ef_unk_2109: return 2109
+        case .ef_from_the_abyss_effect: return 2109
         case .ef_from_the_abyss: return 2110
         case .ef_abyss_strike_hit_2: return 2111
         case .ef_third_punish: return 2095
@@ -2287,14 +2289,14 @@ extension EffectID {
         case .ef_state_deadlypoison: return 2274
         case .ef_level4th: return 2275
         case .ef_level4th_sub: return 2276
-        case .ef_unk_2277: return 99999
-        case .ef_unk_2278: return 99999
+        case .ef_cloud_poison_body: return 99999
+        case .ef_spore_explosion_debuff_body: return 99999
         case .ef_third_consecration_bottom: return 2279
         case .ef_servant_sign_bottom: return 2280
-        case .ef_unk_2281: return 2281
-        case .ef_unk_2282: return 2281
-        case .ef_unk_2283: return 2282
-        case .ef_unk_2284: return 2283
+        case .ef_subject_aura_black: return 2281
+        case .ef_160lv_star_e_mblue: return 2281
+        case .ef_99lv_soul_r_gray: return 2282
+        case .ef_160lv_soul_r_gray: return 2283
         case .ef_unk_2285: return 2284
         case .ef_unk_2286: return 2285
         case .ef_unk_2287: return 2286
@@ -2311,16 +2313,16 @@ extension EffectID {
         case .ef_status_smatk_up: return 100
         case .ef_status_smatk_down: return 100
         case .ef_status_patk_smatk_up: return 100
-        case .ef_unk_2301: return 2301
+        case .ef_subject_aura_navy: return 2301
         case .ef_npc_killing_aura: return 2302
         case .ef_npc_killing_aura_end: return 2303
         case .ef_npc_killing_aura_hit: return 2304
         case .ef_npc_curse_of_red_cube: return 2305
         case .ef_npc_curse_of_blue_cube: return 2306
-        case .ef_unk_2307: return 2307
+        case .ef_cane_of_evil_eye: return 2307
         case .ef_npc_cane_of_evil_eye: return 2308
-        case .ef_unk_2309: return 99999999
-        case .ef_unk_2310: return 99999999
+        case .ef_diabolus_ring: return 99999999
+        case .ef_poison_master: return 99999999
         case .ef_ui_enchant_intro_yellow: return 2311
         case .ef_ui_enchant_success: return 2312
         case .ef_ui_enchant_fail: return 2313
@@ -2359,13 +2361,13 @@ extension EffectID {
         case .ef_pok_94: return 99999999
         case .ef_pok_95: return 99999999
         case .ef_ske_twinkling_galaxy: return 2348
-        case .ef_unk_2349: return 2349
+        case .ef_ske_twinkling_galaxy_star: return 2349
         case .ef_ske_star_cannon: return 2350
         case .ef_nw_grenades_dropping: return 2351
         case .ef_ss_fuumashouaku: return 2352
         case .ef_unk_2353: return 2353
         case .ef_nw_mission_bombard: return 2354
-        case .ef_unk_2355: return 2355
+        case .ef_talisman_mark: return 2355
         case .ef_pok_96: return 99999999
         case .ef_pok_97: return 99999999
         case .ef_pok_98: return 99999999
@@ -2380,12 +2382,12 @@ extension EffectID {
         case .ef_beginspell_ring_yellow: return 40
         case .ef_beginspell_swirl: return 100
         case .ef_beginspell_ring_white: return 40
-        case .ef_unk_2370: return 2370
+        case .ef_subject_aura_white_alpha: return 2370
         case .ef_tetra_vortex_water_sub_2: return 2371
         case .ef_tetra_vortex_earth_sub_2: return 2372
         case .ef_volcano_black: return 300
         case .ef_change_size: return 99999999
-        case .ef_unk_2375: return 99999999
+        case .ef_show_effect: return 99999999
         case .ef_npc_20th_crystal_s: return 2376
         case .ef_npc_20th_crystal_m: return 2377
         case .ef_npc_20th_crystal_l: return 2378
@@ -2412,7 +2414,7 @@ extension EffectID {
         case .ef_rune_broken: return 2399
         case .ef_alpha_down_anim: return 2415
         case .ef_glow_black: return 99999999
-        case .ef_unk_2413: return 99999999
+        case .ef_rainbow_poison_master: return 99999999
         case .ef_unk_2414: return 99999999
         case .ef_unk_2415: return 99999999
         case .ef_abc_chasing_line: return 300
@@ -2434,10 +2436,10 @@ extension EffectID {
         case .ef_unk_2438: return 2438
         case .ef_cruel_bite_line: return 300
         case .ef_unk_2440: return 99999999
-        case .ef_unk_2441: return 300
+        case .ef_kr_thundering_orb: return 300
         case .ef_quill_spear_line: return 300
         case .ef_c_2025rosfesta: return 99999999
-        case .ef_unk_2444: return 500
+        case .ef_kr_chop_chop_whirlwind: return 500
         case .ef_unk_2445: return 2435
         case .ef_unk_2446: return 2436
         case .ef_unk_2447: return 40
@@ -2455,20 +2457,20 @@ extension EffectID {
         case .ef_unk_2464: return 100
         case .ef_unk_2465: return 100
         case .ef_kr_chop_chop: return 1000
-        case .ef_unk_2468: return 300
+        case .ef_dr_wind_bomb: return 300
         case .ef_unk_2469: return 40
         case .ef_unk_2470: return 250
         case .ef_unk_2471: return 29999
-        case .ef_unk_2472: return 9999
-        case .ef_unk_2473: return 9999
+        case .ef_kr_ice_pillar_loop: return 9999
+        case .ef_kr_ice_pillar_loop_bottom: return 9999
         case .ef_unk_2474: return 100
         case .ef_unk_2477: return 250
         case .ef_unk_2478: return 100
         case .ef_unk_2479: return 999
         case .ef_unk_2480: return 499
         case .ef_unk_2481: return 200
-        case .ef_unk_2482: return 99999999
-        case .ef_unk_2483: return 99999999
+        case .ef_c_eye_of_necromancer: return 99999999
+        case .ef_c_jaow_pirun: return 99999999
         default: return 0
         }
     }

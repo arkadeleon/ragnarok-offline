@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import RagnarokConstants
 import RagnarokCore
 import simd
 
@@ -53,7 +54,7 @@ extension RagEffect {
         .ef_soul_reaper_collect,
         .ef_new_severerainstorm_hit,
         .ef_new_cart_tornado,
-        .ef_unk_1398,
+        .ef_earthshaker_body,
         .ef_new_heavens_drive,
         .ef_new_tripleattack,
         .ef_new_moon_slash,
@@ -100,8 +101,8 @@ extension RagEffect {
         .ef_research_report_ring,
         .ef_wooden_warrior_ring,
         .ef_wooden_fairy_ring,
-        .ef_unk_2277,
-        .ef_unk_2278,
+        .ef_cloud_poison_body,
+        .ef_spore_explosion_debuff_body,
         .ef_status_crate_up,
         .ef_status_crate_down,
         .ef_status_hplus_up,
@@ -174,7 +175,7 @@ extension RagEffect {
             cloudSpread(context: context)
         case .ef_maxpain:
             kyrieGuard(texturePath: "effect\\guardK.tga", kind: 3, context: context)
-        case .ef_yellobody, .ef_unk_2278:
+        case .ef_yellobody, .ef_spore_explosion_debuff_body:
             if let targetID = targetObjectID ?? ownerObjectID {
                 context.world.applyTargetModifier(
                     .tint(color: [251.0 / 255.0, 200.0 / 255.0, 4.0 / 255.0, 1.0], durationTicks: 2),
@@ -439,7 +440,7 @@ extension RagEffect {
                 let spinYaw = Float(((stateCnt + 1) * 30) % 360)
                 context.world.applyTargetModifier(.facingYaw(degrees: spinYaw, durationTicks: 2), to: targetID)
             }
-        case .ef_unk_1398:
+        case .ef_earthshaker_body:
             if let targetID = targetObjectID ?? ownerObjectID {
                 let phase = stateCnt <= 200 ? Int(Float(stateCnt) * 0.125) : 25
                 if let alpha = Self.tintedOverlayAlpha(phase: phase) {
@@ -837,7 +838,7 @@ extension RagEffect {
                 texturedQuadRingSized(baseAlpha: 45, texturePath: "effect\\ring_white.tga", kind: 50, context: context)
                 texturedQuadRingSized(baseAlpha: 25, texturePath: "effect\\ring_white.tga", kind: 50, context: context)
             }
-        case .ef_unk_2277:
+        case .ef_cloud_poison_body:
             if let targetID = targetObjectID ?? ownerObjectID {
                 let gray: Float = 105.0 / 255.0
                 context.world.applyTargetModifier(

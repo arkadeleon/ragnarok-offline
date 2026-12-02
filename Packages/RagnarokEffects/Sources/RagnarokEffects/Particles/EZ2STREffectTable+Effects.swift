@@ -5,6 +5,7 @@
 //  Created by Leon Li on 2026/11/27.
 //
 
+import RagnarokConstants
 import RagnarokResources
 
 extension EZ2STREffectTable {

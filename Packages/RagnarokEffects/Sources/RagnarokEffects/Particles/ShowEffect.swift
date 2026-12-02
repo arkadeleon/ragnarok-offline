@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import RagnarokConstants
 
 /// Container effect tracking tagged child effects attached to an actor (`EF_SHOW_EFFECT` / 2375).
 final class ShowEffect: ParticleEffect {

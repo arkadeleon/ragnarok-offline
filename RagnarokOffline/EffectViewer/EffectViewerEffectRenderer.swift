@@ -10,6 +10,7 @@ import Foundation
 import Metal
 import Observation
 import QuartzCore
+import RagnarokConstants
 import RagnarokCore
 import RagnarokEffects
 import RagnarokRenderAssets

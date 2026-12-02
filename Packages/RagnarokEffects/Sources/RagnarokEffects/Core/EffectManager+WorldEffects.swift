@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import RagnarokConstants
 import RagnarokRenderAssets
 import RagnarokScript
 import simd

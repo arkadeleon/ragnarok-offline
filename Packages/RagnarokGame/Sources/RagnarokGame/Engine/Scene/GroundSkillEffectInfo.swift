@@ -167,13 +167,13 @@ extension GroundSkillEffectInfo {
         case .npc_magma_eruption, .nc_magma_eruption:
             effects.append(EffectSpawn(effectID: .ef_crashearth, durationTicks: EffectID.ef_crashearth.defaultLifetimeTicks + 10))
         case .su_cn_meteor:
-            effects.append(EffectSpawn(effectID: .ef_unk_1106))
+            effects.append(EffectSpawn(effectID: .ef_su_cn_meteor_fall))
         case .su_cn_meteor2:
-            effects.append(EffectSpawn(effectID: .ef_unk_1112))
+            effects.append(EffectSpawn(effectID: .ef_su_cn_meteor_fall2))
         case .ag_violent_quake_atk:
             effects.append(EffectSpawn(effectID: .ef_violentquake))
         case .ag_all_bloom_atk:
-            effects.append(EffectSpawn(effectID: .ef_unk_1798))
+            effects.append(EffectSpawn(effectID: .ef_all_bloom_ground))
         case .abc_abyss_strike:
             effects.append(EffectSpawn(effectID: .ef_abyss_strike))
             effects.append(EffectSpawn(effectID: .ef_abyss_strike_bottom))

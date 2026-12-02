@@ -9,7 +9,7 @@ import Foundation
 import RagnarokRendering
 import simd
 
-/// Switches a looping STR effect into its closing STR effect upon trigger (`ef_unk_2472`, `ef_unk_2473`).
+/// Switches a looping STR effect into its closing STR effect upon trigger (`ef_kr_ice_pillar_loop`, `ef_kr_ice_pillar_loop_bottom`).
 final class EffectResourceSwitcher: ParticleEffect {
     private(set) var sourceName: String = ""
     private(set) var targetName: String = ""

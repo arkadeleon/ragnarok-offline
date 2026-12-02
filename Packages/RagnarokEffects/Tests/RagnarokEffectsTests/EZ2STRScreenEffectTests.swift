@@ -7,6 +7,7 @@
 
 import Foundation
 import Metal
+import RagnarokConstants
 import RagnarokCore
 import RagnarokFileFormats
 import RagnarokRendering
@@ -538,7 +539,7 @@ struct EZ2STRScreenEffectTests {
         #expect(!hatEffectTable.entries.isEmpty)
 
         let firstEntry = hatEffectTable.entries[0]
-        #expect(firstEntry.effectID.rawValue == HatEffectTable.baseEffectID + firstEntry.hatEffectID)
+        #expect(firstEntry.effectID.rawValue == EffectID.ef_hat_effect_base.rawValue + firstEntry.hatEffectID)
         #expect(!firstEntry.resourceName.isEmpty)
 
         let manager = EffectManager(hatEffectTable: hatEffectTable)

@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import RagnarokConstants
 import simd
 
 /// ACT/SPR animated sprite particle rendered through `EffectPrimitiveBatchCollector`.

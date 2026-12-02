@@ -6,10 +6,11 @@
 //
 
 import Foundation
+import RagnarokConstants
 import RagnarokRendering
 import simd
 
-/// Rotating 21-segment tapered cast cylinder (`ef_unk_2077`).
+/// Rotating 21-segment tapered cast cylinder (`ef_niflheim_cast_cylinder`).
 final class CylinderEffect: ParticleEffect {
     private var segments: [Particle] = []
 
@@ -22,7 +23,7 @@ final class CylinderEffect: ParticleEffect {
             particle.rowIndex = 0
             particle.groupIndex = 1
             particle.angleY = 0.0
-            if effectID == .ef_unk_2077 {
+            if effectID == .ef_niflheim_cast_cylinder {
                 particle.setTexture("effect\\nipelheim\\nipelheim_cast\\nip_cast.tga")
                 particle.scale = 4.5
                 particle.animationParameter = 25.0

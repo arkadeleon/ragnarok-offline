@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import RagnarokConstants
 import RagnarokCore
 import RagnarokRendering
 import simd
@@ -29,13 +30,13 @@ final class SevereRainStormEffect: ParticleEffect {
 
     override func evaluateIsAlive() -> Bool {
         switch effectID {
-        case .ef_unk_1752, .ef_cross_rain, .ef_ig_cross_rain:
+        case .ef_rain_of_crystal_particles, .ef_cross_rain, .ef_ig_cross_rain:
             return actorExists
         case .ef_new_severerainstorm:
             return elapsedFrames <= 240
         case .ef_diamond_storm:
             return elapsedFrames <= effectLifetime
-        case .ef_ske_twinkling_galaxy, .ef_unk_2349, .ef_ske_star_cannon,
+        case .ef_ske_twinkling_galaxy, .ef_ske_twinkling_galaxy_star, .ef_ske_star_cannon,
              .ef_nw_grenades_dropping, .ef_nw_mission_bombard:
             return actorExists || !emitters.isEmpty
         default:
@@ -82,7 +83,7 @@ final class SevereRainStormEffect: ParticleEffect {
         let level = max(1, effectLevel)
 
         switch effectID {
-        case .ef_unk_1752:
+        case .ef_rain_of_crystal_particles:
             let interval = max(1, 4 - (level + 1) / 2)
             if elapsedFrames % interval == 0 {
                 spawnCrystalRain(level: level)
@@ -139,7 +140,7 @@ final class SevereRainStormEffect: ParticleEffect {
                 spawnTwinklingGalaxy(index: (elapsedFrames / 15) % 4)
             }
 
-        case .ef_unk_2349:
+        case .ef_ske_twinkling_galaxy_star:
             if actorExists && elapsedFrames % 18 == 0 {
                 spawnGalaxyStar(level: level)
             }

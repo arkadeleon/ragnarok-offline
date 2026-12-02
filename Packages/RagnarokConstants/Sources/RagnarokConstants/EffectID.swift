@@ -1,25 +1,13 @@
 //
 //  EffectID.swift
-//  RagnarokEffects
+//  RagnarokConstants
 //
 //  Created by Leon Li on 2026/11/20.
 //
 
 /// Effect identifier covering built-in IDs (`-1...2483`), hat effects (`2485...`),
 /// and data-driven `EZ2STREffect.bson` entries (`10000...`).
-public struct EffectID: RawRepresentable, Hashable, Comparable, Sendable {
-    public let rawValue: Int
-
-    public init(rawValue: Int) {
-        self.rawValue = rawValue
-    }
-
-    public static func < (lhs: EffectID, rhs: EffectID) -> Bool {
-        lhs.rawValue < rhs.rawValue
-    }
-}
-
-extension EffectID {
+public struct EffectID: RawRepresentable, Comparable, Hashable, Sendable {
     public static let ef_none = EffectID(rawValue: -1)
     public static let ef_hit1 = EffectID(rawValue: 0)
     public static let ef_hit2 = EffectID(rawValue: 1)
@@ -1120,21 +1108,21 @@ extension EffectID {
     public static let ef_spritemable = EffectID(rawValue: 1096)
     public static let ef_tunaparty = EffectID(rawValue: 1097)
     public static let ef_freshshrimp = EffectID(rawValue: 1098)
-    public static let ef_unk_1099 = EffectID(rawValue: 1099)
-    public static let ef_unk_1100 = EffectID(rawValue: 1100)
+    public static let ef_su_lunatic_carrot_beat_meteor_shower = EffectID(rawValue: 1099)
+    public static let ef_su_sv_stemspear_effect = EffectID(rawValue: 1100)
     public static let ef_su_sv_stemspear = EffectID(rawValue: 1101)
     public static let ef_su_tunabelly = EffectID(rawValue: 1102)
     public static let ef_su_scratch = EffectID(rawValue: 1103)
     public static let ef_su_cn_powdering = EffectID(rawValue: 1104)
     public static let ef_su_bite = EffectID(rawValue: 1105)
-    public static let ef_unk_1106 = EffectID(rawValue: 1106)
+    public static let ef_su_cn_meteor_fall = EffectID(rawValue: 1106)
     public static let ef_su_scaroftarou = EffectID(rawValue: 1107)
     public static let ef_su_arclousedash = EffectID(rawValue: 1108)
     public static let ef_su_pickypeck = EffectID(rawValue: 1109)
     public static let ef_su_sv_roottwist = EffectID(rawValue: 1110)
-    public static let ef_unk_1111 = EffectID(rawValue: 1111)
-    public static let ef_unk_1112 = EffectID(rawValue: 1112)
-    public static let ef_unk_1113 = EffectID(rawValue: 1113)
+    public static let ef_su_lunatic_carrot_beat_meteor_shower2 = EffectID(rawValue: 1111)
+    public static let ef_su_cn_meteor_fall2 = EffectID(rawValue: 1112)
+    public static let ef_heal_purple = EffectID(rawValue: 1113)
     public static let ef_warning_plane = EffectID(rawValue: 1114)
     public static let ef_su_cn_meteor = EffectID(rawValue: 1115)
     public static let ef_su_bunchofshrimp = EffectID(rawValue: 1116)
@@ -1149,7 +1137,7 @@ extension EffectID {
     public static let ef_su_lope = EffectID(rawValue: 1125)
     public static let ef_su_hiss = EffectID(rawValue: 1126)
     public static let ef_su_powerofflock = EffectID(rawValue: 1127)
-    public static let ef_unk_1128 = EffectID(rawValue: 1128)
+    public static let ef_su_svg_spirit_effect = EffectID(rawValue: 1128)
     public static let ef_su_svg_spirit = EffectID(rawValue: 1129)
     public static let ef_bakuretsu_hadou = EffectID(rawValue: 1130)
     public static let ef_su_spirit_of_life = EffectID(rawValue: 1131)
@@ -1164,10 +1152,10 @@ extension EffectID {
     public static let ef_fallen_angel = EffectID(rawValue: 1140)
     public static let ef_we_oneforever = EffectID(rawValue: 1141)
     public static let ef_we_cheerup = EffectID(rawValue: 1142)
-    public static let ef_unk_1143 = EffectID(rawValue: 1143)
-    public static let ef_unk_1144 = EffectID(rawValue: 1144)
+    public static let ef_heal_cyan = EffectID(rawValue: 1143)
+    public static let ef_heal_yellow = EffectID(rawValue: 1144)
     public static let ef_rl_hammer_of_god = EffectID(rawValue: 1145)
-    public static let ef_unk_1146 = EffectID(rawValue: 1146)
+    public static let ef_map_cloud = EffectID(rawValue: 1146)
     public static let ef_popcorn = EffectID(rawValue: 1147)
     public static let ef_rl_r_trip = EffectID(rawValue: 1148)
     public static let ef_immune_property = EffectID(rawValue: 1149)
@@ -1185,44 +1173,44 @@ extension EffectID {
     public static let ef_quagmire_visual = EffectID(rawValue: 1161)
     public static let ef_lord_of_vermillion_visual = EffectID(rawValue: 1162)
     public static let ef_meteor_storm_visual = EffectID(rawValue: 1163)
-    public static let ef_unk_1164 = EffectID(rawValue: 1164)
-    public static let ef_unk_1165 = EffectID(rawValue: 1165)
-    public static let ef_unk_1166 = EffectID(rawValue: 1166)
-    public static let ef_unk_1167 = EffectID(rawValue: 1167)
-    public static let ef_unk_1168 = EffectID(rawValue: 1168)
-    public static let ef_unk_1169 = EffectID(rawValue: 1169)
-    public static let ef_unk_1170 = EffectID(rawValue: 1170)
-    public static let ef_unk_1171 = EffectID(rawValue: 1171)
-    public static let ef_unk_1172 = EffectID(rawValue: 1172)
-    public static let ef_unk_1173 = EffectID(rawValue: 1173)
-    public static let ef_unk_1174 = EffectID(rawValue: 1174)
-    public static let ef_unk_1175 = EffectID(rawValue: 1175)
-    public static let ef_unk_1176 = EffectID(rawValue: 1176)
-    public static let ef_unk_1177 = EffectID(rawValue: 1177)
-    public static let ef_unk_1178 = EffectID(rawValue: 1178)
-    public static let ef_unk_1179 = EffectID(rawValue: 1179)
-    public static let ef_unk_1180 = EffectID(rawValue: 1180)
-    public static let ef_unk_1181 = EffectID(rawValue: 1181)
-    public static let ef_unk_1182 = EffectID(rawValue: 1182)
-    public static let ef_unk_1183 = EffectID(rawValue: 1183)
+    public static let ef_level99_red = EffectID(rawValue: 1164)
+    public static let ef_level99_ultramarine = EffectID(rawValue: 1165)
+    public static let ef_level99_cyan = EffectID(rawValue: 1166)
+    public static let ef_level99_lime = EffectID(rawValue: 1167)
+    public static let ef_level99_violet = EffectID(rawValue: 1168)
+    public static let ef_level99_lilac = EffectID(rawValue: 1169)
+    public static let ef_level99_sun_orange = EffectID(rawValue: 1170)
+    public static let ef_level99_deep_pink = EffectID(rawValue: 1171)
+    public static let ef_level99_black = EffectID(rawValue: 1172)
+    public static let ef_level99_white = EffectID(rawValue: 1173)
+    public static let ef_level160_red = EffectID(rawValue: 1174)
+    public static let ef_level160_ultramarine = EffectID(rawValue: 1175)
+    public static let ef_level160_cyan = EffectID(rawValue: 1176)
+    public static let ef_level160_lime = EffectID(rawValue: 1177)
+    public static let ef_level160_violet = EffectID(rawValue: 1178)
+    public static let ef_level160_lilac = EffectID(rawValue: 1179)
+    public static let ef_level160_sun_orange = EffectID(rawValue: 1180)
+    public static let ef_level160_deep_pink = EffectID(rawValue: 1181)
+    public static let ef_level160_black = EffectID(rawValue: 1182)
+    public static let ef_level160_white = EffectID(rawValue: 1183)
     public static let ef_unk_1184 = EffectID(rawValue: 1184)
     public static let ef_warpzone3 = EffectID(rawValue: 1185)
     public static let ef_dropitem_pink = EffectID(rawValue: 1186)
-    public static let ef_unk_1187 = EffectID(rawValue: 1187)
-    public static let ef_unk_1188 = EffectID(rawValue: 1188)
+    public static let ef_randomopt_silver = EffectID(rawValue: 1187)
+    public static let ef_randomopt_blue = EffectID(rawValue: 1188)
     public static let ef_dropitem_yellow = EffectID(rawValue: 1189)
     public static let ef_dropitem_purple = EffectID(rawValue: 1190)
-    public static let ef_unk_1191 = EffectID(rawValue: 1191)
+    public static let ef_randomopt_orange = EffectID(rawValue: 1191)
     public static let ef_random_opt_yellow = EffectID(rawValue: 1192)
-    public static let ef_unk_1193 = EffectID(rawValue: 1193)
-    public static let ef_unk_1194 = EffectID(rawValue: 1194)
+    public static let ef_brysinggamen = EffectID(rawValue: 1193)
+    public static let ef_magingiorde = EffectID(rawValue: 1194)
     public static let ef_autoshadowspell_active = EffectID(rawValue: 1195)
     public static let ef_new_cloud_kill = EffectID(rawValue: 1196)
     public static let ef_lightsphere_sun = EffectID(rawValue: 1197)
     public static let ef_lightsphere_moon = EffectID(rawValue: 1198)
     public static let ef_lightsphere_star = EffectID(rawValue: 1199)
     public static let ef_thunder_plazma_blast = EffectID(rawValue: 1200)
-    public static let ef_unk_1201 = EffectID(rawValue: 1201)
+    public static let ef_gravity_control = EffectID(rawValue: 1201)
     public static let ef_novaexplosing = EffectID(rawValue: 1202)
     public static let ef_star_emperor = EffectID(rawValue: 1203)
     public static let ef_sma_black = EffectID(rawValue: 1204)
@@ -1262,7 +1250,7 @@ extension EffectID {
     public static let ef_soul_curse = EffectID(rawValue: 1238)
     public static let ef_prominence_kick = EffectID(rawValue: 1239)
     public static let ef_soul_reaper_collect = EffectID(rawValue: 1240)
-    public static let ef_unk_1241 = EffectID(rawValue: 1241)
+    public static let ef_sleipnir = EffectID(rawValue: 1241)
     public static let ef_soul_explosion = EffectID(rawValue: 1242)
     public static let ef_soul_revolve = EffectID(rawValue: 1243)
     public static let ef_test_effect_00 = EffectID(rawValue: 1244)
@@ -1277,7 +1265,7 @@ extension EffectID {
     public static let ef_test_effect_09 = EffectID(rawValue: 1253)
     public static let ef_new_meteorstorm = EffectID(rawValue: 1254)
     public static let ef_new_meteorstorm_bottom = EffectID(rawValue: 1255)
-    public static let ef_unk_1256 = EffectID(rawValue: 1256)
+    public static let ef_npc_lightning_judgement_hit = EffectID(rawValue: 1256)
     public static let ef_unk_1257 = EffectID(rawValue: 1257)
     public static let ef_new_adoramus = EffectID(rawValue: 1258)
     public static let ef_new_adoramus_bottom = EffectID(rawValue: 1259)
@@ -1312,8 +1300,8 @@ extension EffectID {
     public static let ef_new_psychicwave = EffectID(rawValue: 1288)
     public static let ef_new_psychicwave_bottom = EffectID(rawValue: 1289)
     public static let ef_new_psychicwave_cast = EffectID(rawValue: 1290)
-    public static let ef_unk_1291 = EffectID(rawValue: 1291)
-    public static let ef_unk_1292 = EffectID(rawValue: 1292)
+    public static let ef_level99_tiger = EffectID(rawValue: 1291)
+    public static let ef_level160_tiger = EffectID(rawValue: 1292)
     public static let ef_new_arrowstorm_00 = EffectID(rawValue: 1293)
     public static let ef_new_arrowstorm_01 = EffectID(rawValue: 1294)
     public static let ef_new_secrament_aura = EffectID(rawValue: 1295)
@@ -1346,28 +1334,28 @@ extension EffectID {
     public static let ef_new_crossripperslasher_11 = EffectID(rawValue: 1322)
     public static let ef_new_tigercannon = EffectID(rawValue: 1323)
     public static let ef_new_triangleshot_arrow = EffectID(rawValue: 1324)
-    public static let ef_unk_1325 = EffectID(rawValue: 1325)
-    public static let ef_unk_1326 = EffectID(rawValue: 1326)
-    public static let ef_unk_1327 = EffectID(rawValue: 1327)
-    public static let ef_unk_1328 = EffectID(rawValue: 1328)
-    public static let ef_unk_1329 = EffectID(rawValue: 1329)
-    public static let ef_unk_1330 = EffectID(rawValue: 1330)
-    public static let ef_unk_1331 = EffectID(rawValue: 1331)
-    public static let ef_unk_1332 = EffectID(rawValue: 1332)
-    public static let ef_unk_1333 = EffectID(rawValue: 1333)
-    public static let ef_unk_1334 = EffectID(rawValue: 1334)
-    public static let ef_unk_1335 = EffectID(rawValue: 1335)
-    public static let ef_unk_1336 = EffectID(rawValue: 1336)
-    public static let ef_unk_1337 = EffectID(rawValue: 1337)
-    public static let ef_unk_1338 = EffectID(rawValue: 1338)
-    public static let ef_unk_1339 = EffectID(rawValue: 1339)
-    public static let ef_unk_1340 = EffectID(rawValue: 1340)
-    public static let ef_unk_1341 = EffectID(rawValue: 1341)
-    public static let ef_unk_1342 = EffectID(rawValue: 1342)
-    public static let ef_unk_1343 = EffectID(rawValue: 1343)
-    public static let ef_unk_1344 = EffectID(rawValue: 1344)
-    public static let ef_unk_1345 = EffectID(rawValue: 1345)
-    public static let ef_unk_1346 = EffectID(rawValue: 1346)
+    public static let ef_99lv_rune_red = EffectID(rawValue: 1325)
+    public static let ef_99lv_royal_guard_blue = EffectID(rawValue: 1326)
+    public static let ef_99lv_warlock_violet = EffectID(rawValue: 1327)
+    public static let ef_99lv_sorcerer_lblue = EffectID(rawValue: 1328)
+    public static let ef_99lv_ranger_green = EffectID(rawValue: 1329)
+    public static let ef_99lv_minstrel_pink = EffectID(rawValue: 1330)
+    public static let ef_99lv_archbishop_white = EffectID(rawValue: 1331)
+    public static let ef_99lv_guill_silver = EffectID(rawValue: 1332)
+    public static let ef_99lv_shadowc_black = EffectID(rawValue: 1333)
+    public static let ef_99lv_mechanic_gold = EffectID(rawValue: 1334)
+    public static let ef_99lv_genetic_ygreen = EffectID(rawValue: 1335)
+    public static let ef_160lv_rune_red = EffectID(rawValue: 1336)
+    public static let ef_160lv_royal_g_blue = EffectID(rawValue: 1337)
+    public static let ef_160lv_warlock_violet = EffectID(rawValue: 1338)
+    public static let ef_160lv_sorcerer_lblue = EffectID(rawValue: 1339)
+    public static let ef_160lv_ranger_green = EffectID(rawValue: 1340)
+    public static let ef_160lv_minstrel_pink = EffectID(rawValue: 1341)
+    public static let ef_160lv_archb_white = EffectID(rawValue: 1342)
+    public static let ef_160lv_guill_silver = EffectID(rawValue: 1343)
+    public static let ef_160lv_shadowc_black = EffectID(rawValue: 1344)
+    public static let ef_160lv_mechanic_gold = EffectID(rawValue: 1345)
+    public static let ef_160lv_genetic_ygreen = EffectID(rawValue: 1346)
     public static let ef_new_armscannon_01_up = EffectID(rawValue: 1347)
     public static let ef_new_armscannon_01_down = EffectID(rawValue: 1348)
     public static let ef_new_armscannon_05_up = EffectID(rawValue: 1349)
@@ -1419,7 +1407,7 @@ extension EffectID {
     public static let ef_new_fatal_menace_bottom = EffectID(rawValue: 1395)
     public static let ef_new_fatal_menace_cast = EffectID(rawValue: 1396)
     public static let ef_new_fatal_menace_cast_bottom = EffectID(rawValue: 1397)
-    public static let ef_unk_1398 = EffectID(rawValue: 1398)
+    public static let ef_earthshaker_body = EffectID(rawValue: 1398)
     public static let ef_new_heavens_drive = EffectID(rawValue: 1399)
     public static let ef_new_cannon_spear_12 = EffectID(rawValue: 1400)
     public static let ef_new_cannon_spear_01 = EffectID(rawValue: 1401)
@@ -1773,7 +1761,7 @@ extension EffectID {
     public static let ef_rockdown_hit = EffectID(rawValue: 1749)
     public static let ef_vigor_cast = EffectID(rawValue: 1750)
     public static let ef_vigor_buff = EffectID(rawValue: 1751)
-    public static let ef_unk_1752 = EffectID(rawValue: 1752)
+    public static let ef_rain_of_crystal_particles = EffectID(rawValue: 1752)
     public static let ef_rain_of_crystal = EffectID(rawValue: 1753)
     public static let ef_rain_of_crystal_bottom = EffectID(rawValue: 1754)
     public static let ef_storm_cannon = EffectID(rawValue: 1755)
@@ -1819,7 +1807,7 @@ extension EffectID {
     public static let ef_all_bloom_bottom = EffectID(rawValue: 1795)
     public static let ef_all_bloom_cast = EffectID(rawValue: 1796)
     public static let ef_all_bloom_cast_bottom = EffectID(rawValue: 1797)
-    public static let ef_unk_1798 = EffectID(rawValue: 1798)
+    public static let ef_all_bloom_ground = EffectID(rawValue: 1798)
     public static let ef_all_bloom_hit = EffectID(rawValue: 1799)
     public static let ef_climax = EffectID(rawValue: 1800)
     public static let ef_climax_light = EffectID(rawValue: 1801)
@@ -1872,7 +1860,7 @@ extension EffectID {
     public static let ef_effligo_hit = EffectID(rawValue: 1848)
     public static let ef_competentia = EffectID(rawValue: 1849)
     public static let ef_competentia_bottom = EffectID(rawValue: 1850)
-    public static let ef_unk_1851 = EffectID(rawValue: 1851)
+    public static let ef_competentia_effect = EffectID(rawValue: 1851)
     public static let ef_competentia_loop = EffectID(rawValue: 1852)
     public static let ef_competentia_loop_bottom = EffectID(rawValue: 1853)
     public static let ef_crystal_impact = EffectID(rawValue: 1854)
@@ -2098,7 +2086,7 @@ extension EffectID {
     public static let ef_rhythmshooting_shot = EffectID(rawValue: 2074)
     public static let ef_niflheim = EffectID(rawValue: 2075)
     public static let ef_niflheim_cast = EffectID(rawValue: 2076)
-    public static let ef_unk_2077 = EffectID(rawValue: 2077)
+    public static let ef_niflheim_cast_cylinder = EffectID(rawValue: 2077)
     public static let ef_second_faith = EffectID(rawValue: 2078)
     public static let ef_second_faith_aura = EffectID(rawValue: 2079)
     public static let ef_second_faith_hit = EffectID(rawValue: 2080)
@@ -2130,7 +2118,7 @@ extension EffectID {
     public static let ef_terremotus_cast_bottom = EffectID(rawValue: 2106)
     public static let ef_terremotus_hit = EffectID(rawValue: 2107)
     public static let ef_terremotus_protect = EffectID(rawValue: 2108)
-    public static let ef_unk_2109 = EffectID(rawValue: 2109)
+    public static let ef_from_the_abyss_effect = EffectID(rawValue: 2109)
     public static let ef_from_the_abyss = EffectID(rawValue: 2110)
     public static let ef_abyss_strike_hit_2 = EffectID(rawValue: 2111)
     public static let ef_third_punish = EffectID(rawValue: 2112)
@@ -2298,14 +2286,14 @@ extension EffectID {
     public static let ef_state_deadlypoison = EffectID(rawValue: 2274)
     public static let ef_level4th = EffectID(rawValue: 2275)
     public static let ef_level4th_sub = EffectID(rawValue: 2276)
-    public static let ef_unk_2277 = EffectID(rawValue: 2277)
-    public static let ef_unk_2278 = EffectID(rawValue: 2278)
+    public static let ef_cloud_poison_body = EffectID(rawValue: 2277)
+    public static let ef_spore_explosion_debuff_body = EffectID(rawValue: 2278)
     public static let ef_third_consecration_bottom = EffectID(rawValue: 2279)
     public static let ef_servant_sign_bottom = EffectID(rawValue: 2280)
-    public static let ef_unk_2281 = EffectID(rawValue: 2281)
-    public static let ef_unk_2282 = EffectID(rawValue: 2282)
-    public static let ef_unk_2283 = EffectID(rawValue: 2283)
-    public static let ef_unk_2284 = EffectID(rawValue: 2284)
+    public static let ef_subject_aura_black = EffectID(rawValue: 2281)
+    public static let ef_160lv_star_e_mblue = EffectID(rawValue: 2282)
+    public static let ef_99lv_soul_r_gray = EffectID(rawValue: 2283)
+    public static let ef_160lv_soul_r_gray = EffectID(rawValue: 2284)
     public static let ef_unk_2285 = EffectID(rawValue: 2285)
     public static let ef_unk_2286 = EffectID(rawValue: 2286)
     public static let ef_unk_2287 = EffectID(rawValue: 2287)
@@ -2322,16 +2310,16 @@ extension EffectID {
     public static let ef_status_smatk_up = EffectID(rawValue: 2298)
     public static let ef_status_smatk_down = EffectID(rawValue: 2299)
     public static let ef_status_patk_smatk_up = EffectID(rawValue: 2300)
-    public static let ef_unk_2301 = EffectID(rawValue: 2301)
+    public static let ef_subject_aura_navy = EffectID(rawValue: 2301)
     public static let ef_npc_killing_aura = EffectID(rawValue: 2302)
     public static let ef_npc_killing_aura_end = EffectID(rawValue: 2303)
     public static let ef_npc_killing_aura_hit = EffectID(rawValue: 2304)
     public static let ef_npc_curse_of_red_cube = EffectID(rawValue: 2305)
     public static let ef_npc_curse_of_blue_cube = EffectID(rawValue: 2306)
-    public static let ef_unk_2307 = EffectID(rawValue: 2307)
+    public static let ef_cane_of_evil_eye = EffectID(rawValue: 2307)
     public static let ef_npc_cane_of_evil_eye = EffectID(rawValue: 2308)
-    public static let ef_unk_2309 = EffectID(rawValue: 2309)
-    public static let ef_unk_2310 = EffectID(rawValue: 2310)
+    public static let ef_diabolus_ring = EffectID(rawValue: 2309)
+    public static let ef_poison_master = EffectID(rawValue: 2310)
     public static let ef_ui_enchant_intro_yellow = EffectID(rawValue: 2311)
     public static let ef_ui_enchant_success = EffectID(rawValue: 2312)
     public static let ef_ui_enchant_fail = EffectID(rawValue: 2313)
@@ -2370,13 +2358,13 @@ extension EffectID {
     public static let ef_pok_94 = EffectID(rawValue: 2346)
     public static let ef_pok_95 = EffectID(rawValue: 2347)
     public static let ef_ske_twinkling_galaxy = EffectID(rawValue: 2348)
-    public static let ef_unk_2349 = EffectID(rawValue: 2349)
+    public static let ef_ske_twinkling_galaxy_star = EffectID(rawValue: 2349)
     public static let ef_ske_star_cannon = EffectID(rawValue: 2350)
     public static let ef_nw_grenades_dropping = EffectID(rawValue: 2351)
     public static let ef_ss_fuumashouaku = EffectID(rawValue: 2352)
     public static let ef_unk_2353 = EffectID(rawValue: 2353)
     public static let ef_nw_mission_bombard = EffectID(rawValue: 2354)
-    public static let ef_unk_2355 = EffectID(rawValue: 2355)
+    public static let ef_talisman_mark = EffectID(rawValue: 2355)
     public static let ef_pok_96 = EffectID(rawValue: 2356)
     public static let ef_pok_97 = EffectID(rawValue: 2357)
     public static let ef_pok_98 = EffectID(rawValue: 2358)
@@ -2391,12 +2379,12 @@ extension EffectID {
     public static let ef_beginspell_ring_yellow = EffectID(rawValue: 2367)
     public static let ef_beginspell_swirl = EffectID(rawValue: 2368)
     public static let ef_beginspell_ring_white = EffectID(rawValue: 2369)
-    public static let ef_unk_2370 = EffectID(rawValue: 2370)
+    public static let ef_subject_aura_white_alpha = EffectID(rawValue: 2370)
     public static let ef_tetra_vortex_water_sub_2 = EffectID(rawValue: 2371)
     public static let ef_tetra_vortex_earth_sub_2 = EffectID(rawValue: 2372)
     public static let ef_volcano_black = EffectID(rawValue: 2373)
     public static let ef_change_size = EffectID(rawValue: 2374)
-    public static let ef_unk_2375 = EffectID(rawValue: 2375)
+    public static let ef_show_effect = EffectID(rawValue: 2375)
     public static let ef_npc_20th_crystal_s = EffectID(rawValue: 2376)
     public static let ef_npc_20th_crystal_m = EffectID(rawValue: 2377)
     public static let ef_npc_20th_crystal_l = EffectID(rawValue: 2378)
@@ -2421,20 +2409,20 @@ extension EffectID {
     public static let ef_runeset_upgrade_success = EffectID(rawValue: 2397)
     public static let ef_runeset_upgrade_fail = EffectID(rawValue: 2398)
     public static let ef_rune_broken = EffectID(rawValue: 2399)
-    public static let ef_unk_2400 = EffectID(rawValue: 2400)
+    public static let ef_block_seal_gravity_control = EffectID(rawValue: 2400)
     public static let ef_alpha_down_anim = EffectID(rawValue: 2401)
     public static let ef_glow_black = EffectID(rawValue: 2402)
     public static let ef_new_battle_w_hit_2 = EffectID(rawValue: 2403)
-    public static let ef_unk_2404 = EffectID(rawValue: 2404)
+    public static let ef_spr_arrow = EffectID(rawValue: 2404)
     public static let ef_new_pramen_reuse = EffectID(rawValue: 2405)
     public static let ef_the_w_protection_reuse = EffectID(rawValue: 2406)
     public static let ef_elemental_buster_fire_reuse = EffectID(rawValue: 2407)
     public static let ef_destructive_hurricane_bottom_reuse = EffectID(rawValue: 2408)
     public static let ef_crystal_impact_bottom_reuse = EffectID(rawValue: 2409)
     public static let ef_new_judex_target_reuse = EffectID(rawValue: 2410)
-    public static let ef_unk_2411 = EffectID(rawValue: 2411)
-    public static let ef_unk_2412 = EffectID(rawValue: 2412)
-    public static let ef_unk_2413 = EffectID(rawValue: 2413)
+    public static let ef_footprint = EffectID(rawValue: 2411)
+    public static let ef_footprint_str = EffectID(rawValue: 2412)
+    public static let ef_rainbow_poison_master = EffectID(rawValue: 2413)
     public static let ef_unk_2414 = EffectID(rawValue: 2414)
     public static let ef_unk_2415 = EffectID(rawValue: 2415)
     public static let ef_abc_chasing_line = EffectID(rawValue: 2416)
@@ -2462,10 +2450,10 @@ extension EffectID {
     public static let ef_unk_2438 = EffectID(rawValue: 2438)
     public static let ef_cruel_bite_line = EffectID(rawValue: 2439)
     public static let ef_unk_2440 = EffectID(rawValue: 2440)
-    public static let ef_unk_2441 = EffectID(rawValue: 2441)
+    public static let ef_kr_thundering_orb = EffectID(rawValue: 2441)
     public static let ef_quill_spear_line = EffectID(rawValue: 2442)
     public static let ef_c_2025rosfesta = EffectID(rawValue: 2443)
-    public static let ef_unk_2444 = EffectID(rawValue: 2444)
+    public static let ef_kr_chop_chop_whirlwind = EffectID(rawValue: 2444)
     public static let ef_unk_2445 = EffectID(rawValue: 2445)
     public static let ef_unk_2446 = EffectID(rawValue: 2446)
     public static let ef_unk_2447 = EffectID(rawValue: 2447)
@@ -2488,20 +2476,31 @@ extension EffectID {
     public static let ef_unk_2465 = EffectID(rawValue: 2465)
     public static let ef_kr_chop_chop = EffectID(rawValue: 2466)
     public static let ef_shc_shadow_exceed = EffectID(rawValue: 2467)
-    public static let ef_unk_2468 = EffectID(rawValue: 2468)
+    public static let ef_dr_wind_bomb = EffectID(rawValue: 2468)
     public static let ef_unk_2469 = EffectID(rawValue: 2469)
     public static let ef_unk_2470 = EffectID(rawValue: 2470)
     public static let ef_unk_2471 = EffectID(rawValue: 2471)
-    public static let ef_unk_2472 = EffectID(rawValue: 2472)
-    public static let ef_unk_2473 = EffectID(rawValue: 2473)
+    public static let ef_kr_ice_pillar_loop = EffectID(rawValue: 2472)
+    public static let ef_kr_ice_pillar_loop_bottom = EffectID(rawValue: 2473)
     public static let ef_unk_2474 = EffectID(rawValue: 2474)
     public static let ef_unk_2477 = EffectID(rawValue: 2477)
     public static let ef_unk_2478 = EffectID(rawValue: 2478)
     public static let ef_unk_2479 = EffectID(rawValue: 2479)
     public static let ef_unk_2480 = EffectID(rawValue: 2480)
     public static let ef_unk_2481 = EffectID(rawValue: 2481)
-    public static let ef_unk_2482 = EffectID(rawValue: 2482)
-    public static let ef_unk_2483 = EffectID(rawValue: 2483)
+    public static let ef_c_eye_of_necromancer = EffectID(rawValue: 2482)
+    public static let ef_c_jaow_pirun = EffectID(rawValue: 2483)
+    public static let ef_hat_effect_base = EffectID(rawValue: 2485)
+
+    public static func < (lhs: EffectID, rhs: EffectID) -> Bool {
+        lhs.rawValue < rhs.rawValue
+    }
+
+    public let rawValue: Int
+
+    public init(rawValue: Int) {
+        self.rawValue = rawValue
+    }
 }
 
 extension EffectID {
@@ -3607,21 +3606,21 @@ extension EffectID {
         case 1096: "ef_spritemable"
         case 1097: "ef_tunaparty"
         case 1098: "ef_freshshrimp"
-        case 1099: "ef_unk_1099"
-        case 1100: "ef_unk_1100"
+        case 1099: "ef_su_lunatic_carrot_beat_meteor_shower"
+        case 1100: "ef_su_sv_stemspear_effect"
         case 1101: "ef_su_sv_stemspear"
         case 1102: "ef_su_tunabelly"
         case 1103: "ef_su_scratch"
         case 1104: "ef_su_cn_powdering"
         case 1105: "ef_su_bite"
-        case 1106: "ef_unk_1106"
+        case 1106: "ef_su_cn_meteor_fall"
         case 1107: "ef_su_scaroftarou"
         case 1108: "ef_su_arclousedash"
         case 1109: "ef_su_pickypeck"
         case 1110: "ef_su_sv_roottwist"
-        case 1111: "ef_unk_1111"
-        case 1112: "ef_unk_1112"
-        case 1113: "ef_unk_1113"
+        case 1111: "ef_su_lunatic_carrot_beat_meteor_shower2"
+        case 1112: "ef_su_cn_meteor_fall2"
+        case 1113: "ef_heal_purple"
         case 1114: "ef_warning_plane"
         case 1115: "ef_su_cn_meteor"
         case 1116: "ef_su_bunchofshrimp"
@@ -3636,7 +3635,7 @@ extension EffectID {
         case 1125: "ef_su_lope"
         case 1126: "ef_su_hiss"
         case 1127: "ef_su_powerofflock"
-        case 1128: "ef_unk_1128"
+        case 1128: "ef_su_svg_spirit_effect"
         case 1129: "ef_su_svg_spirit"
         case 1130: "ef_bakuretsu_hadou"
         case 1131: "ef_su_spirit_of_life"
@@ -3651,10 +3650,10 @@ extension EffectID {
         case 1140: "ef_fallen_angel"
         case 1141: "ef_we_oneforever"
         case 1142: "ef_we_cheerup"
-        case 1143: "ef_unk_1143"
-        case 1144: "ef_unk_1144"
+        case 1143: "ef_heal_cyan"
+        case 1144: "ef_heal_yellow"
         case 1145: "ef_rl_hammer_of_god"
-        case 1146: "ef_unk_1146"
+        case 1146: "ef_map_cloud"
         case 1147: "ef_popcorn"
         case 1148: "ef_rl_r_trip"
         case 1149: "ef_immune_property"
@@ -3672,44 +3671,44 @@ extension EffectID {
         case 1161: "ef_quagmire_visual"
         case 1162: "ef_lord_of_vermillion_visual"
         case 1163: "ef_meteor_storm_visual"
-        case 1164: "ef_unk_1164"
-        case 1165: "ef_unk_1165"
-        case 1166: "ef_unk_1166"
-        case 1167: "ef_unk_1167"
-        case 1168: "ef_unk_1168"
-        case 1169: "ef_unk_1169"
-        case 1170: "ef_unk_1170"
-        case 1171: "ef_unk_1171"
-        case 1172: "ef_unk_1172"
-        case 1173: "ef_unk_1173"
-        case 1174: "ef_unk_1174"
-        case 1175: "ef_unk_1175"
-        case 1176: "ef_unk_1176"
-        case 1177: "ef_unk_1177"
-        case 1178: "ef_unk_1178"
-        case 1179: "ef_unk_1179"
-        case 1180: "ef_unk_1180"
-        case 1181: "ef_unk_1181"
-        case 1182: "ef_unk_1182"
-        case 1183: "ef_unk_1183"
+        case 1164: "ef_level99_red"
+        case 1165: "ef_level99_ultramarine"
+        case 1166: "ef_level99_cyan"
+        case 1167: "ef_level99_lime"
+        case 1168: "ef_level99_violet"
+        case 1169: "ef_level99_lilac"
+        case 1170: "ef_level99_sun_orange"
+        case 1171: "ef_level99_deep_pink"
+        case 1172: "ef_level99_black"
+        case 1173: "ef_level99_white"
+        case 1174: "ef_level160_red"
+        case 1175: "ef_level160_ultramarine"
+        case 1176: "ef_level160_cyan"
+        case 1177: "ef_level160_lime"
+        case 1178: "ef_level160_violet"
+        case 1179: "ef_level160_lilac"
+        case 1180: "ef_level160_sun_orange"
+        case 1181: "ef_level160_deep_pink"
+        case 1182: "ef_level160_black"
+        case 1183: "ef_level160_white"
         case 1184: "ef_unk_1184"
         case 1185: "ef_warpzone3"
         case 1186: "ef_dropitem_pink"
-        case 1187: "ef_unk_1187"
-        case 1188: "ef_unk_1188"
+        case 1187: "ef_randomopt_silver"
+        case 1188: "ef_randomopt_blue"
         case 1189: "ef_dropitem_yellow"
         case 1190: "ef_dropitem_purple"
-        case 1191: "ef_unk_1191"
+        case 1191: "ef_randomopt_orange"
         case 1192: "ef_random_opt_yellow"
-        case 1193: "ef_unk_1193"
-        case 1194: "ef_unk_1194"
+        case 1193: "ef_brysinggamen"
+        case 1194: "ef_magingiorde"
         case 1195: "ef_autoshadowspell_active"
         case 1196: "ef_new_cloud_kill"
         case 1197: "ef_lightsphere_sun"
         case 1198: "ef_lightsphere_moon"
         case 1199: "ef_lightsphere_star"
         case 1200: "ef_thunder_plazma_blast"
-        case 1201: "ef_unk_1201"
+        case 1201: "ef_gravity_control"
         case 1202: "ef_novaexplosing"
         case 1203: "ef_star_emperor"
         case 1204: "ef_sma_black"
@@ -3749,7 +3748,7 @@ extension EffectID {
         case 1238: "ef_soul_curse"
         case 1239: "ef_prominence_kick"
         case 1240: "ef_soul_reaper_collect"
-        case 1241: "ef_unk_1241"
+        case 1241: "ef_sleipnir"
         case 1242: "ef_soul_explosion"
         case 1243: "ef_soul_revolve"
         case 1244: "ef_test_effect_00"
@@ -3764,7 +3763,7 @@ extension EffectID {
         case 1253: "ef_test_effect_09"
         case 1254: "ef_new_meteorstorm"
         case 1255: "ef_new_meteorstorm_bottom"
-        case 1256: "ef_unk_1256"
+        case 1256: "ef_npc_lightning_judgement_hit"
         case 1257: "ef_unk_1257"
         case 1258: "ef_new_adoramus"
         case 1259: "ef_new_adoramus_bottom"
@@ -3799,8 +3798,8 @@ extension EffectID {
         case 1288: "ef_new_psychicwave"
         case 1289: "ef_new_psychicwave_bottom"
         case 1290: "ef_new_psychicwave_cast"
-        case 1291: "ef_unk_1291"
-        case 1292: "ef_unk_1292"
+        case 1291: "ef_level99_tiger"
+        case 1292: "ef_level160_tiger"
         case 1293: "ef_new_arrowstorm_00"
         case 1294: "ef_new_arrowstorm_01"
         case 1295: "ef_new_secrament_aura"
@@ -3833,28 +3832,28 @@ extension EffectID {
         case 1322: "ef_new_crossripperslasher_11"
         case 1323: "ef_new_tigercannon"
         case 1324: "ef_new_triangleshot_arrow"
-        case 1325: "ef_unk_1325"
-        case 1326: "ef_unk_1326"
-        case 1327: "ef_unk_1327"
-        case 1328: "ef_unk_1328"
-        case 1329: "ef_unk_1329"
-        case 1330: "ef_unk_1330"
-        case 1331: "ef_unk_1331"
-        case 1332: "ef_unk_1332"
-        case 1333: "ef_unk_1333"
-        case 1334: "ef_unk_1334"
-        case 1335: "ef_unk_1335"
-        case 1336: "ef_unk_1336"
-        case 1337: "ef_unk_1337"
-        case 1338: "ef_unk_1338"
-        case 1339: "ef_unk_1339"
-        case 1340: "ef_unk_1340"
-        case 1341: "ef_unk_1341"
-        case 1342: "ef_unk_1342"
-        case 1343: "ef_unk_1343"
-        case 1344: "ef_unk_1344"
-        case 1345: "ef_unk_1345"
-        case 1346: "ef_unk_1346"
+        case 1325: "ef_99lv_rune_red"
+        case 1326: "ef_99lv_royal_guard_blue"
+        case 1327: "ef_99lv_warlock_violet"
+        case 1328: "ef_99lv_sorcerer_lblue"
+        case 1329: "ef_99lv_ranger_green"
+        case 1330: "ef_99lv_minstrel_pink"
+        case 1331: "ef_99lv_archbishop_white"
+        case 1332: "ef_99lv_guill_silver"
+        case 1333: "ef_99lv_shadowc_black"
+        case 1334: "ef_99lv_mechanic_gold"
+        case 1335: "ef_99lv_genetic_ygreen"
+        case 1336: "ef_160lv_rune_red"
+        case 1337: "ef_160lv_royal_g_blue"
+        case 1338: "ef_160lv_warlock_violet"
+        case 1339: "ef_160lv_sorcerer_lblue"
+        case 1340: "ef_160lv_ranger_green"
+        case 1341: "ef_160lv_minstrel_pink"
+        case 1342: "ef_160lv_archb_white"
+        case 1343: "ef_160lv_guill_silver"
+        case 1344: "ef_160lv_shadowc_black"
+        case 1345: "ef_160lv_mechanic_gold"
+        case 1346: "ef_160lv_genetic_ygreen"
         case 1347: "ef_new_armscannon_01_up"
         case 1348: "ef_new_armscannon_01_down"
         case 1349: "ef_new_armscannon_05_up"
@@ -3906,7 +3905,7 @@ extension EffectID {
         case 1395: "ef_new_fatal_menace_bottom"
         case 1396: "ef_new_fatal_menace_cast"
         case 1397: "ef_new_fatal_menace_cast_bottom"
-        case 1398: "ef_unk_1398"
+        case 1398: "ef_earthshaker_body"
         case 1399: "ef_new_heavens_drive"
         case 1400: "ef_new_cannon_spear_12"
         case 1401: "ef_new_cannon_spear_01"
@@ -4260,7 +4259,7 @@ extension EffectID {
         case 1749: "ef_rockdown_hit"
         case 1750: "ef_vigor_cast"
         case 1751: "ef_vigor_buff"
-        case 1752: "ef_unk_1752"
+        case 1752: "ef_rain_of_crystal_particles"
         case 1753: "ef_rain_of_crystal"
         case 1754: "ef_rain_of_crystal_bottom"
         case 1755: "ef_storm_cannon"
@@ -4306,7 +4305,7 @@ extension EffectID {
         case 1795: "ef_all_bloom_bottom"
         case 1796: "ef_all_bloom_cast"
         case 1797: "ef_all_bloom_cast_bottom"
-        case 1798: "ef_unk_1798"
+        case 1798: "ef_all_bloom_ground"
         case 1799: "ef_all_bloom_hit"
         case 1800: "ef_climax"
         case 1801: "ef_climax_light"
@@ -4359,7 +4358,7 @@ extension EffectID {
         case 1848: "ef_effligo_hit"
         case 1849: "ef_competentia"
         case 1850: "ef_competentia_bottom"
-        case 1851: "ef_unk_1851"
+        case 1851: "ef_competentia_effect"
         case 1852: "ef_competentia_loop"
         case 1853: "ef_competentia_loop_bottom"
         case 1854: "ef_crystal_impact"
@@ -4585,7 +4584,7 @@ extension EffectID {
         case 2074: "ef_rhythmshooting_shot"
         case 2075: "ef_niflheim"
         case 2076: "ef_niflheim_cast"
-        case 2077: "ef_unk_2077"
+        case 2077: "ef_niflheim_cast_cylinder"
         case 2078: "ef_second_faith"
         case 2079: "ef_second_faith_aura"
         case 2080: "ef_second_faith_hit"
@@ -4617,7 +4616,7 @@ extension EffectID {
         case 2106: "ef_terremotus_cast_bottom"
         case 2107: "ef_terremotus_hit"
         case 2108: "ef_terremotus_protect"
-        case 2109: "ef_unk_2109"
+        case 2109: "ef_from_the_abyss_effect"
         case 2110: "ef_from_the_abyss"
         case 2111: "ef_abyss_strike_hit_2"
         case 2112: "ef_third_punish"
@@ -4785,14 +4784,14 @@ extension EffectID {
         case 2274: "ef_state_deadlypoison"
         case 2275: "ef_level4th"
         case 2276: "ef_level4th_sub"
-        case 2277: "ef_unk_2277"
-        case 2278: "ef_unk_2278"
+        case 2277: "ef_cloud_poison_body"
+        case 2278: "ef_spore_explosion_debuff_body"
         case 2279: "ef_third_consecration_bottom"
         case 2280: "ef_servant_sign_bottom"
-        case 2281: "ef_unk_2281"
-        case 2282: "ef_unk_2282"
-        case 2283: "ef_unk_2283"
-        case 2284: "ef_unk_2284"
+        case 2281: "ef_subject_aura_black"
+        case 2282: "ef_160lv_star_e_mblue"
+        case 2283: "ef_99lv_soul_r_gray"
+        case 2284: "ef_160lv_soul_r_gray"
         case 2285: "ef_unk_2285"
         case 2286: "ef_unk_2286"
         case 2287: "ef_unk_2287"
@@ -4809,16 +4808,16 @@ extension EffectID {
         case 2298: "ef_status_smatk_up"
         case 2299: "ef_status_smatk_down"
         case 2300: "ef_status_patk_smatk_up"
-        case 2301: "ef_unk_2301"
+        case 2301: "ef_subject_aura_navy"
         case 2302: "ef_npc_killing_aura"
         case 2303: "ef_npc_killing_aura_end"
         case 2304: "ef_npc_killing_aura_hit"
         case 2305: "ef_npc_curse_of_red_cube"
         case 2306: "ef_npc_curse_of_blue_cube"
-        case 2307: "ef_unk_2307"
+        case 2307: "ef_cane_of_evil_eye"
         case 2308: "ef_npc_cane_of_evil_eye"
-        case 2309: "ef_unk_2309"
-        case 2310: "ef_unk_2310"
+        case 2309: "ef_diabolus_ring"
+        case 2310: "ef_poison_master"
         case 2311: "ef_ui_enchant_intro_yellow"
         case 2312: "ef_ui_enchant_success"
         case 2313: "ef_ui_enchant_fail"
@@ -4857,13 +4856,13 @@ extension EffectID {
         case 2346: "ef_pok_94"
         case 2347: "ef_pok_95"
         case 2348: "ef_ske_twinkling_galaxy"
-        case 2349: "ef_unk_2349"
+        case 2349: "ef_ske_twinkling_galaxy_star"
         case 2350: "ef_ske_star_cannon"
         case 2351: "ef_nw_grenades_dropping"
         case 2352: "ef_ss_fuumashouaku"
         case 2353: "ef_unk_2353"
         case 2354: "ef_nw_mission_bombard"
-        case 2355: "ef_unk_2355"
+        case 2355: "ef_talisman_mark"
         case 2356: "ef_pok_96"
         case 2357: "ef_pok_97"
         case 2358: "ef_pok_98"
@@ -4878,12 +4877,12 @@ extension EffectID {
         case 2367: "ef_beginspell_ring_yellow"
         case 2368: "ef_beginspell_swirl"
         case 2369: "ef_beginspell_ring_white"
-        case 2370: "ef_unk_2370"
+        case 2370: "ef_subject_aura_white_alpha"
         case 2371: "ef_tetra_vortex_water_sub_2"
         case 2372: "ef_tetra_vortex_earth_sub_2"
         case 2373: "ef_volcano_black"
         case 2374: "ef_change_size"
-        case 2375: "ef_unk_2375"
+        case 2375: "ef_show_effect"
         case 2376: "ef_npc_20th_crystal_s"
         case 2377: "ef_npc_20th_crystal_m"
         case 2378: "ef_npc_20th_crystal_l"
@@ -4908,20 +4907,20 @@ extension EffectID {
         case 2397: "ef_runeset_upgrade_success"
         case 2398: "ef_runeset_upgrade_fail"
         case 2399: "ef_rune_broken"
-        case 2400: "ef_unk_2400"
+        case 2400: "ef_block_seal_gravity_control"
         case 2401: "ef_alpha_down_anim"
         case 2402: "ef_glow_black"
         case 2403: "ef_new_battle_w_hit_2"
-        case 2404: "ef_unk_2404"
+        case 2404: "ef_spr_arrow"
         case 2405: "ef_new_pramen_reuse"
         case 2406: "ef_the_w_protection_reuse"
         case 2407: "ef_elemental_buster_fire_reuse"
         case 2408: "ef_destructive_hurricane_bottom_reuse"
         case 2409: "ef_crystal_impact_bottom_reuse"
         case 2410: "ef_new_judex_target_reuse"
-        case 2411: "ef_unk_2411"
-        case 2412: "ef_unk_2412"
-        case 2413: "ef_unk_2413"
+        case 2411: "ef_footprint"
+        case 2412: "ef_footprint_str"
+        case 2413: "ef_rainbow_poison_master"
         case 2414: "ef_unk_2414"
         case 2415: "ef_unk_2415"
         case 2416: "ef_abc_chasing_line"
@@ -4949,10 +4948,10 @@ extension EffectID {
         case 2438: "ef_unk_2438"
         case 2439: "ef_cruel_bite_line"
         case 2440: "ef_unk_2440"
-        case 2441: "ef_unk_2441"
+        case 2441: "ef_kr_thundering_orb"
         case 2442: "ef_quill_spear_line"
         case 2443: "ef_c_2025rosfesta"
-        case 2444: "ef_unk_2444"
+        case 2444: "ef_kr_chop_chop_whirlwind"
         case 2445: "ef_unk_2445"
         case 2446: "ef_unk_2446"
         case 2447: "ef_unk_2447"
@@ -4975,20 +4974,21 @@ extension EffectID {
         case 2465: "ef_unk_2465"
         case 2466: "ef_kr_chop_chop"
         case 2467: "ef_shc_shadow_exceed"
-        case 2468: "ef_unk_2468"
+        case 2468: "ef_dr_wind_bomb"
         case 2469: "ef_unk_2469"
         case 2470: "ef_unk_2470"
         case 2471: "ef_unk_2471"
-        case 2472: "ef_unk_2472"
-        case 2473: "ef_unk_2473"
+        case 2472: "ef_kr_ice_pillar_loop"
+        case 2473: "ef_kr_ice_pillar_loop_bottom"
         case 2474: "ef_unk_2474"
         case 2477: "ef_unk_2477"
         case 2478: "ef_unk_2478"
         case 2479: "ef_unk_2479"
         case 2480: "ef_unk_2480"
         case 2481: "ef_unk_2481"
-        case 2482: "ef_unk_2482"
-        case 2483: "ef_unk_2483"
+        case 2482: "ef_c_eye_of_necromancer"
+        case 2483: "ef_c_jaow_pirun"
+        case 2485: "ef_hat_effect_base"
         default: nil
         }
     }

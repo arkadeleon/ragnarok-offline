@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import RagnarokConstants
 import simd
 import Testing
 @testable import RagnarokEffects
