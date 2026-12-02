@@ -43,7 +43,6 @@ public final class RSMModelRenderer {
 
     public func render(
         resources: [RSMModelRenderResource],
-        atTime time: TimeInterval,
         fog: Fog,
         modelMatrix: simd_float4x4,
         camera: RenderCamera,
@@ -91,14 +90,7 @@ public final class RSMModelRenderer {
                 index: 0
             )
 
-            let boneMatrices: [ModelBoneUniforms]
-            if resource.hasAnyKeyframes {
-                let animator = RSMModelAnimator(asset: resource.asset)
-                let frame = animator.frame(atTime: time)
-                boneMatrices = animator.evaluateBoneMatrices(atFrame: frame)
-            } else {
-                boneMatrices = resource.restPoseBoneMatrices
-            }
+            let boneMatrices = resource.currentBoneMatrices
 
             for node in resource.nodes {
                 guard node.nodeIndex < boneMatrices.count else {

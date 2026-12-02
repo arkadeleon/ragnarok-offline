@@ -118,6 +118,12 @@ final class SkillUnitModelStore {
         return resources
     }
 
+    func stepOneTick() {
+        for resource in cachedResources.values {
+            resource.stepOneTick()
+        }
+    }
+
     func removeAll() {
         for state in prototypes.values {
             if case .loading(let task) = state {

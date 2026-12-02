@@ -12,7 +12,7 @@ import simd
 public final class WorldRenderer {
     public enum RenderPayload {
         case ground(resource: GroundRenderResource, time: TimeInterval, fog: Fog, modelMatrix: simd_float4x4)
-        case models(resources: [RSMModelRenderResource], time: TimeInterval, fog: Fog, modelMatrix: simd_float4x4)
+        case models(resources: [RSMModelRenderResource], fog: Fog, modelMatrix: simd_float4x4)
         case water(resource: WaterRenderResource, fog: Fog, modelMatrix: simd_float4x4)
     }
 
@@ -66,7 +66,7 @@ public final class WorldRenderer {
         queue.submit(
             bucket: .opaque,
             modelMatrix: modelMatrix,
-            payload: transform(.models(resources: resource.modelResources, time: time, fog: fog, modelMatrix: modelMatrix))
+            payload: transform(.models(resources: resource.modelResources, fog: fog, modelMatrix: modelMatrix))
         )
 
         if includeWater, resource.hasWater {
@@ -94,10 +94,9 @@ public final class WorldRenderer {
                 camera: camera,
                 renderCommandEncoder: renderCommandEncoder
             )
-        case .models(let resources, let time, let fog, let modelMatrix):
+        case .models(let resources, let fog, let modelMatrix):
             modelRenderer.render(
                 resources: resources,
-                atTime: time,
                 fog: fog,
                 modelMatrix: modelMatrix,
                 camera: camera,

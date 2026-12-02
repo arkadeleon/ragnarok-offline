@@ -32,6 +32,10 @@ public class RSMModelRenderResource {
 
     var light: WorldLight
 
+    private let animator: RSMModelAnimator?
+    private var animationTicks: Int = 0
+    private(set) var currentBoneMatrices: [ModelBoneUniforms]
+
     public convenience init(device: any MTLDevice, asset: RSMModelRenderAsset, light: WorldLight) {
         self.init(device: device, prototype: asset, instances: [asset.instance], light: light)
     }
@@ -57,16 +61,37 @@ public class RSMModelRenderResource {
                 }
             )
         }
-        self.restPoseBoneMatrices = asset.makeRestPoseBoneMatrices()
-        self.hasAnyKeyframes = asset.nodes.contains { node in
+        let restPoseBoneMatrices = asset.makeRestPoseBoneMatrices()
+        let hasAnyKeyframes = asset.nodes.contains { node in
             !node.positionKeyframes.isEmpty
                 || !node.rotationKeyframes.isEmpty
                 || !node.scaleKeyframes.isEmpty
+        }
+        self.restPoseBoneMatrices = restPoseBoneMatrices
+        self.hasAnyKeyframes = hasAnyKeyframes
+        if hasAnyKeyframes {
+            let animator = RSMModelAnimator(asset: asset)
+            self.animator = animator
+            self.currentBoneMatrices = animator.evaluateBoneMatrices(atFrame: 0)
+        } else {
+            self.animator = nil
+            self.currentBoneMatrices = restPoseBoneMatrices
         }
         self.instanceCount = instances.count
         self.instanceBuffer = Self.makeInstanceBuffer(device: device, asset: asset, instances: instances)
 
         self.light = light
+    }
+
+    public func stepOneTick() {
+        guard let animator else {
+            return
+        }
+
+        animationTicks += 1
+        let time = Double(animationTicks) / FrameTimer.defaultTickRate
+        let frame = animator.frame(atTime: time)
+        currentBoneMatrices = animator.evaluateBoneMatrices(atFrame: frame)
     }
 }
 

@@ -962,7 +962,6 @@ extension MapScene {
 
             if unit.isVisible, let modelName = SkillUnitEffectInfo.trapModelName(for: unitID) {
                 unit.modelName = modelName
-                unit.modelAnimationStartTime = CACurrentMediaTime()
             }
         }
     }

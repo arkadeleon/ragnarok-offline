@@ -20,6 +20,7 @@ public class RSMFilePreviewRenderer: Renderer {
     let modelResource: RSMModelRenderResource
     let modelBoundingBox: RSMModelBoundingBox
     let fog: Fog
+    private var frameTimer: FrameTimer = .default
 
     public let camera: Camera
 
@@ -45,6 +46,11 @@ public class RSMFilePreviewRenderer: Renderer {
     }
 
     public func render(frame: RenderFrame) {
+        let ticks = frameTimer.advance(atTime: frame.time)
+        for _ in 0..<ticks {
+            modelResource.stepOneTick()
+        }
+
         let renderPassDescriptor = frame.renderPassDescriptor
         renderPassDescriptor.colorAttachments[0].loadAction = .clear
         renderPassDescriptor.colorAttachments[0].storeAction = .store
@@ -66,7 +72,6 @@ public class RSMFilePreviewRenderer: Renderer {
 
             modelRenderer.render(
                 resources: [modelResource],
-                atTime: frame.time,
                 fog: fog,
                 modelMatrix: modelMatrix,
                 camera: view.camera,

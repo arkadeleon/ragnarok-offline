@@ -33,7 +33,6 @@ final class MapSceneSkillUnit {
     var detonationEffectID: EffectID?
 
     var modelName: String?
-    var modelAnimationStartTime: TimeInterval?
 
     init(
         objectID: GameObjectID,

@@ -175,7 +175,6 @@ final class MapSceneRenderer {
                 modelMatrix: matrix_identity_float4x4,
                 payload: .world(.models(
                     resources: snapshot.skillUnitModels,
-                    time: time,
                     fog: snapshot.fog,
                     modelMatrix: matrix_identity_float4x4
                 ))
