@@ -29,4 +29,8 @@ public class WorldRenderResource {
             )
         }
     }
+
+    public func stepOneTick() {
+        waterResource.stepOneTick()
+    }
 }

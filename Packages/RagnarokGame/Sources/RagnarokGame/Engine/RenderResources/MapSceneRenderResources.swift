@@ -98,6 +98,7 @@ final class MapSceneRenderResources {
     }
 
     func stepOneTick(world: any EffectWorldContext) {
+        self.world?.stepOneTick()
         effectManager.stepOneTick(world: world)
     }
 

@@ -13,7 +13,7 @@ public final class WorldRenderer {
     public enum RenderPayload {
         case ground(resource: GroundRenderResource, time: TimeInterval, fog: Fog, modelMatrix: simd_float4x4)
         case models(resources: [RSMModelRenderResource], time: TimeInterval, fog: Fog, modelMatrix: simd_float4x4)
-        case water(resource: WaterRenderResource, time: TimeInterval, fog: Fog, modelMatrix: simd_float4x4)
+        case water(resource: WaterRenderResource, fog: Fog, modelMatrix: simd_float4x4)
     }
 
     public let device: any MTLDevice
@@ -74,7 +74,7 @@ public final class WorldRenderer {
                 bucket: .translucent,
                 worldCenter: resource.waterResource.worldCenter,
                 modelMatrix: modelMatrix,
-                payload: transform(.water(resource: resource.waterResource, time: time, fog: fog, modelMatrix: modelMatrix))
+                payload: transform(.water(resource: resource.waterResource, fog: fog, modelMatrix: modelMatrix))
             )
         }
     }
@@ -103,10 +103,9 @@ public final class WorldRenderer {
                 camera: camera,
                 renderCommandEncoder: renderCommandEncoder
             )
-        case .water(let resource, let time, let fog, let modelMatrix):
+        case .water(let resource, let fog, let modelMatrix):
             waterRenderer.render(
                 resource: resource,
-                atTime: time,
                 fog: fog,
                 modelMatrix: modelMatrix,
                 camera: camera,
@@ -117,14 +116,12 @@ public final class WorldRenderer {
 
     public func renderWaterDepth(
         resource: WorldRenderResource,
-        atTime time: TimeInterval,
         modelMatrix: simd_float4x4,
         camera: RenderCamera,
         renderCommandEncoder: any MTLRenderCommandEncoder
     ) {
         waterRenderer.renderDepth(
             resource: resource.waterResource,
-            atTime: time,
             modelMatrix: modelMatrix,
             camera: camera,
             renderCommandEncoder: renderCommandEncoder
@@ -133,7 +130,6 @@ public final class WorldRenderer {
 
     public func renderWater(
         resource: WorldRenderResource,
-        atTime time: TimeInterval,
         fog: Fog,
         modelMatrix: simd_float4x4,
         camera: RenderCamera,
@@ -141,7 +137,6 @@ public final class WorldRenderer {
     ) {
         waterRenderer.render(
             resource: resource.waterResource,
-            atTime: time,
             fog: fog,
             modelMatrix: modelMatrix,
             camera: camera,

@@ -83,7 +83,6 @@ final class MapSceneRenderer {
 
             renderSnapshot(
                 snapshot,
-                atTime: frame.time,
                 viewport: view.viewport,
                 camera: view.camera,
                 waterDepthTexture: activeWaterDepthTexture,
@@ -118,7 +117,6 @@ final class MapSceneRenderer {
             waterDepthEncoder.setViewport(view.viewport)
             worldRenderer.renderWaterDepth(
                 resource: world,
-                atTime: frame.time,
                 modelMatrix: matrix_identity_float4x4,
                 camera: view.camera,
                 renderCommandEncoder: waterDepthEncoder
@@ -251,7 +249,6 @@ final class MapSceneRenderer {
 
     private func renderSnapshot(
         _ snapshot: MapSceneRenderSnapshot,
-        atTime time: TimeInterval,
         viewport: MTLViewport,
         camera: RenderCamera,
         waterDepthTexture: (any MTLTexture)?,
@@ -288,7 +285,6 @@ final class MapSceneRenderer {
             // Stage 2: water surface
             worldRenderer.renderWater(
                 resource: world,
-                atTime: time,
                 fog: snapshot.fog,
                 modelMatrix: matrix_identity_float4x4,
                 camera: camera,

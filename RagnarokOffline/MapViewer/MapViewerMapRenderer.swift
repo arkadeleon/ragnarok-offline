@@ -159,6 +159,12 @@ final class MapViewerMapRenderer: Renderer {
             [-Float(groundAsset.width / 2), 0, Float(groundAsset.height / 2)]
         )
 
+        let ticks = frameTimer.advance(atTime: frame.time)
+        for _ in 0..<ticks {
+            worldResource.stepOneTick()
+            effectManager.stepOneTick(world: effectWorldContext)
+        }
+
         renderQueue.removeAll()
         worldRenderer.submit(
             resource: worldResource,
@@ -169,11 +175,6 @@ final class MapViewerMapRenderer: Renderer {
             into: renderQueue,
             transform: RenderPayload.world
         )
-
-        let ticks = frameTimer.advance(atTime: frame.time)
-        for _ in 0..<ticks {
-            effectManager.stepOneTick(world: effectWorldContext)
-        }
 
         for payload in effectManager.collectSTRPayloads(fog: fog, modelMatrix: modelMatrix, world: effectWorldContext) {
             strEffectRenderer.submit(

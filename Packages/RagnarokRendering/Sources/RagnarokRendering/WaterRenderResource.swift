@@ -26,6 +26,19 @@ public class WaterRenderResource {
 
     var light: WorldLight
 
+    private var currentTick: Int = 0
+    private var wavePhase: Float = 0
+
+    public private(set) var waterOffset: Float = -180
+    public private(set) var currentTextureIndex: Int = 0
+
+    var currentTexture: (any MTLTexture)? {
+        guard !textures.isEmpty else {
+            return nil
+        }
+        return textures[currentTextureIndex]
+    }
+
     public init(device: any MTLDevice, asset: WaterRenderAsset, light: WorldLight) {
         let vertices = asset.mesh.vertices
         vertexCount = vertices.count
@@ -64,5 +77,19 @@ public class WaterRenderResource {
         waterOpacity = asset.parameters.opacity
 
         self.light = light
+    }
+
+    public func stepOneTick() {
+        guard vertexCount > 0 else {
+            return
+        }
+
+        currentTick += 1
+        wavePhase = (wavePhase + waveSpeed).truncatingRemainder(dividingBy: 360)
+        waterOffset = wavePhase - 180
+
+        if !textures.isEmpty {
+            currentTextureIndex = Int(Double(currentTick) / Double(waterAnimationSpeed)) % textures.count
+        }
     }
 }

@@ -21,6 +21,7 @@ public class RSWFilePreviewRenderer: Renderer {
     private let worldResource: WorldRenderResource
     private let groundAsset: GroundRenderAsset
     private let fog: Fog
+    private var frameTimer: FrameTimer = .default
 
     public let camera: OrbitalCamera
 
@@ -71,6 +72,11 @@ public class RSWFilePreviewRenderer: Renderer {
             matrix_identity_float4x4,
             [-Float(groundAsset.width / 2), 0, Float(groundAsset.height / 2)]
         )
+
+        let ticks = frameTimer.advance(atTime: frame.time)
+        for _ in 0..<ticks {
+            worldResource.stepOneTick()
+        }
 
         renderQueue.removeAll()
         worldRenderer.submit(

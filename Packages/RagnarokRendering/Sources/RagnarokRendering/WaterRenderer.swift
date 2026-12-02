@@ -57,7 +57,6 @@ public final class WaterRenderer {
 
     public func renderDepth(
         resource: WaterRenderResource,
-        atTime time: TimeInterval,
         modelMatrix: simd_float4x4,
         camera: RenderCamera,
         renderCommandEncoder: any MTLRenderCommandEncoder
@@ -68,7 +67,6 @@ public final class WaterRenderer {
 
         var vertexUniforms = makeVertexUniforms(
             resource: resource,
-            atTime: time,
             modelMatrix: modelMatrix,
             camera: camera
         )
@@ -86,21 +84,17 @@ public final class WaterRenderer {
 
     public func render(
         resource: WaterRenderResource,
-        atTime time: TimeInterval,
         fog: Fog,
         modelMatrix: simd_float4x4,
         camera: RenderCamera,
         renderCommandEncoder: any MTLRenderCommandEncoder
     ) {
-        let frame = Float(time * 60)
-
-        guard resource.vertexCount > 0, !resource.textures.isEmpty else {
+        guard resource.vertexCount > 0, let texture = resource.currentTexture else {
             return
         }
 
         var vertexUniforms = makeVertexUniforms(
             resource: resource,
-            atTime: time,
             modelMatrix: modelMatrix,
             camera: camera
         )
@@ -115,8 +109,6 @@ public final class WaterRenderer {
             fogFar: fog.far,
             fogColor: fog.color
         )
-
-        let texture = resource.textures[Int(frame / resource.waterAnimationSpeed) % resource.textures.count]
 
         renderCommandEncoder.setRenderPipelineState(renderPipelineState)
         renderCommandEncoder.setDepthStencilState(depthStencilState)
@@ -138,18 +130,16 @@ public final class WaterRenderer {
 
     private func makeVertexUniforms(
         resource: WaterRenderResource,
-        atTime time: TimeInterval,
         modelMatrix: simd_float4x4,
         camera: RenderCamera
     ) -> WaterVertexUniforms {
-        let frame = Float(time * 60)
-        return WaterVertexUniforms(
+        WaterVertexUniforms(
             modelMatrix: modelMatrix,
             viewMatrix: camera.viewMatrix,
             projectionMatrix: camera.projectionMatrix,
             waveHeight: resource.waveHeight,
             wavePitch: resource.wavePitch,
-            waterOffset: (frame * resource.waveSpeed).truncatingRemainder(dividingBy: 360) - 180
+            waterOffset: resource.waterOffset
         )
     }
 }
