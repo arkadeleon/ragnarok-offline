@@ -29,7 +29,8 @@ extension ResourceManager {
         return try await imageResourceCache.resource(forIdentifier: resourceIdentifier) { [self] in
             let data = try await self.contentsOfResource(at: path)
 
-            guard var cgImage = CGImageCreateWithData(data) else {
+            let isTGA = path.components.last?.lowercased().hasSuffix(".tga") == true
+            guard var cgImage = (isTGA ? CGImageCreateWithTGAData(data) : nil) ?? CGImageCreateWithData(data) else {
                 throw ImageResourceError.cannotCreateImage
             }
 
