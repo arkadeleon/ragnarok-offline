@@ -126,7 +126,6 @@ extension MapScene {
             break
         case .dead:
             mapObject.death = MapObjectDeath(
-                startTime: CACurrentMediaTime(),
                 fadeDuration: object.type == .pc ? nil : 5
             )
             mapObject.perform(.die, completion: .indefinite)
@@ -230,7 +229,6 @@ extension MapScene {
         let wasFrozen = object.bodyState == .freeze
         object.showsHPSPBar = false
         object.death = MapObjectDeath(
-            startTime: CACurrentMediaTime(),
             fadeDuration: object.type == .pc ? nil : 5
         )
         object.movement = nil

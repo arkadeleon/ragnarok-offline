@@ -58,9 +58,9 @@ final class MapWorld {
         }
     }
 
-    func vanishedObjectIDs(atTime currentTime: TimeInterval) -> [GameObjectID] {
+    func vanishedObjectIDs() -> [GameObjectID] {
         objects.compactMap { objectID, object in
-            object.death?.isVanished(atTime: currentTime) == true ? objectID : nil
+            object.death?.isVanished == true ? objectID : nil
         }
     }
 

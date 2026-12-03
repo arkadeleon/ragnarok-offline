@@ -227,6 +227,9 @@ extension MapScene {
         }
         targetSelector?.tick()
         world.tickObjects()
+        for objectID in world.vanishedObjectIDs() {
+            removeObject(objectID: objectID)
+        }
         world.tickCombatTexts(cameraAzimuth: camera.azimuth)
         tickSkillUnits()
     }
@@ -235,10 +238,6 @@ extension MapScene {
         let currentTime = worldTime.time
 
         updateThumbstickMovement(atTime: currentTime)
-
-        for objectID in world.vanishedObjectIDs(atTime: currentTime) {
-            removeObject(objectID: objectID)
-        }
 
         world.updateObjects(atTime: currentTime)
 

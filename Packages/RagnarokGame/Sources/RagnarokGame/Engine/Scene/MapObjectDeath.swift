@@ -6,26 +6,32 @@
 //
 
 import Foundation
+import RagnarokRendering
 
 struct MapObjectDeath {
-    var startTime: TimeInterval
-    var fadeDuration: TimeInterval?
+    let fadeDurationTicks: Int?
 
+    private(set) var elapsedTicks = 0
     private(set) var opacity: Float = 1
 
-    mutating func update(atTime time: TimeInterval) {
-        guard let fadeDuration, fadeDuration > 0 else {
+    var isVanished: Bool {
+        guard let fadeDurationTicks else {
+            return false
+        }
+        return elapsedTicks >= fadeDurationTicks
+    }
+
+    init(fadeDuration: TimeInterval?) {
+        self.fadeDurationTicks = fadeDuration.map { max(0, Int(($0 * FrameTimer.defaultTickRate).rounded())) }
+    }
+
+    mutating func tick() {
+        guard let fadeDurationTicks, fadeDurationTicks > 0 else {
             opacity = 1
             return
         }
-        let progress = Float((time - startTime) / fadeDuration)
+        elapsedTicks += 1
+        let progress = Float(elapsedTicks) / Float(fadeDurationTicks)
         opacity = 1 - min(max(progress, 0), 1)
-    }
-
-    func isVanished(atTime time: TimeInterval) -> Bool {
-        guard let fadeDuration else {
-            return false
-        }
-        return time - startTime >= fadeDuration
     }
 }

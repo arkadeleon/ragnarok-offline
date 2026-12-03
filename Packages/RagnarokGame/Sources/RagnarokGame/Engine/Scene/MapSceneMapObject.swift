@@ -354,6 +354,8 @@ final class MapSceneMapObject {
         } else {
             angelusBlurTicks = 0
         }
+
+        death?.tick()
     }
 
     func update(atTime currentTime: TimeInterval, mapGrid: MapGrid) {
@@ -381,7 +383,6 @@ final class MapSceneMapObject {
         } else {
             mapGrid.worldPosition(for: gridPosition)
         }
-        death?.update(atTime: currentTime)
     }
 
     func resolveAction(cameraAzimuth: Float) -> ResolvedSpriteAction? {
