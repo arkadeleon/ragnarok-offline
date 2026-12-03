@@ -26,9 +26,9 @@ struct MapObjectMovementPlanner {
         var origin = MapObjectMovement.Location(position: currentPosition, point: SIMD2<Float>(currentPosition))
         var animationElapsedOffset: TimeInterval = 0
         if let existingMovement {
-            if let location = existingMovement.location(atTime: currentTime) {
-                origin = location
-                animationElapsedOffset = existingMovement.animationElapsedOffset + (currentTime - existingMovement.startTime)
+            if existingMovement.isMoving {
+                origin = existingMovement.currentLocation
+                animationElapsedOffset = existingMovement.animationElapsedTime
             } else {
                 let endPosition = existingMovement.endPosition
                 origin = MapObjectMovement.Location(position: endPosition, point: SIMD2<Float>(endPosition))
@@ -75,22 +75,21 @@ struct MapObjectMovementPlanner {
             origin: origin,
             waypoints: waypoints,
             stepDurations: stepDurations,
-            startTime: currentTime,
             animationElapsedOffset: animationElapsedOffset
         )
     }
 
-    /// Returns a short walk from where the object is at `time` to `position`, the cell where the server stopped it.
+    /// Returns a short walk from where the object currently is to `position`, the cell where the server stopped it.
     /// Returns `nil` if there is no walk or it is over, or if `position` is where the object already is or more than 1 cell away.
     func stop(
         existingMovement: MapObjectMovement?,
         on position: SIMD2<Int>,
-        speed: Int,
-        atTime time: TimeInterval
+        speed: Int
     ) -> MapObjectMovement? {
-        guard let existingMovement, let origin = existingMovement.location(atTime: time) else {
+        guard let existingMovement, existingMovement.isMoving else {
             return nil
         }
+        let origin = existingMovement.currentLocation
 
         let delta = abs(SIMD2<Float>(position) - origin.point)
         guard delta != .zero && max(delta.x, delta.y) <= 1 else {
@@ -101,8 +100,7 @@ struct MapObjectMovementPlanner {
             origin: MapObjectMovement.Location(position: position, point: origin.point),
             waypoints: [position],
             stepDurations: [stepDuration(from: origin.point, to: position, speed: speed)],
-            startTime: time,
-            animationElapsedOffset: existingMovement.animationElapsedOffset + (time - existingMovement.startTime)
+            animationElapsedOffset: existingMovement.animationElapsedTime
         )
     }
 

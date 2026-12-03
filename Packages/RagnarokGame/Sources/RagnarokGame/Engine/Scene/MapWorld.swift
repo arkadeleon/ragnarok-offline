@@ -48,13 +48,7 @@ final class MapWorld {
 
     func tickObjects() {
         for object in objects.values {
-            object.tick()
-        }
-    }
-
-    func updateObjects(atTime currentTime: TimeInterval) {
-        for object in objects.values {
-            object.update(atTime: currentTime, mapGrid: mapGrid)
+            object.tick(mapGrid: mapGrid)
         }
     }
 

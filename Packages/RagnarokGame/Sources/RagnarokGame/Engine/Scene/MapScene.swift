@@ -93,7 +93,7 @@ public final class MapScene {
     /// It changes only when the thumbstick turns 10 degrees past the boundary, so it does not flicker near the boundary.
     private(set) var thumbstickOctant: Int?
 
-    private var thumbstickRequest: (target: SIMD2<Int>, octant: Int, time: TimeInterval)?
+    private var thumbstickRequest: (target: SIMD2<Int>, octant: Int, cooldownTicks: Int)?
 
     /// The cell where the player stops after the thumbstick is let go. It is kept until the server agrees.
     /// Until then, a late reply to an earlier request must not walk past this cell.
@@ -219,29 +219,34 @@ public final class MapScene {
 
 extension MapScene {
     func tick() {
+        tickThumbstickMovement()
+
         camera.tick()
+
         if tileSelector != nil {
             tileSelector?.tick()
             if tileSelector?.isExpired == true {
                 tileSelector = nil
             }
         }
+
         targetSelector?.tick()
+
         world.tickObjects()
+
         for objectID in world.vanishedObjectIDs() {
             removeObject(objectID: objectID)
         }
+
         world.tickCombatTexts(cameraAzimuth: camera.azimuth)
+
         tickSkillUnits()
+
         tickSounds()
     }
 
     func update(atTime worldTime: MapWorldTime) {
         let currentTime = worldTime.time
-
-        updateThumbstickMovement(atTime: currentTime)
-
-        world.updateObjects(atTime: currentTime)
 
         camera.update(playerPosition: world.player.worldPosition, atTime: currentTime)
 
@@ -387,8 +392,7 @@ extension MapScene {
         object.worldPosition = movement.isMoving
             ? world.mapGrid.worldPosition(at: movement.currentLocation.point)
             : world.mapGrid.worldPosition(for: object.gridPosition)
-        let remainingDuration = movement.remainingDuration(atTime: currentTime)
-        object.perform(.walk, completion: .after(remainingDuration, nextActionType: .idle))
+        object.perform(.walk, completion: .after(movement.remainingDuration, nextActionType: .idle))
         if let finalDirection = movement.finalDirection {
             object.setDirection(finalDirection)
         }
@@ -603,7 +607,7 @@ extension MapScene {
             return
         }
 
-        let remainingDuration = world.player.movement?.remainingDuration(atTime: CACurrentMediaTime()) ?? 0
+        let remainingDuration = world.player.movement?.remainingDuration ?? 0
 
         arrivalTask?.cancel()
         arrivalTask = Task { @MainActor [weak self] in
@@ -679,7 +683,7 @@ extension MapScene {
 
     /// Walks in the thumbstick direction, like holding the mouse button in the official client.
     /// It keeps asking for a cell a few steps ahead. When the thumbstick is let go, it stops at the next cell.
-    private func updateThumbstickMovement(atTime currentTime: TimeInterval) {
+    private func tickThumbstickMovement() {
         updateThumbstickOctant()
 
         guard let octant = thumbstickOctant else {
@@ -688,9 +692,9 @@ extension MapScene {
 
                 // Stop one cell after the next cell, so the server tells other players.
                 // Stop now, because the server stops a little late.
-                let upcomingPositions = world.player.movement?.upcomingPositions(atTime: currentTime) ?? []
+                let upcomingPositions = world.player.movement?.upcomingPositions ?? []
                 if let stopPosition = upcomingPositions.dropFirst().first ?? upcomingPositions.first {
-                    world.player.truncateMovement(to: stopPosition, atTime: currentTime)
+                    world.player.truncateMovement(to: stopPosition)
                     playSession.requestMove(to: stopPosition)
                     thumbstickStopPosition = stopPosition
                 }
@@ -703,13 +707,14 @@ extension MapScene {
         }
 
         if let thumbstickRequest {
-            guard currentTime - thumbstickRequest.time >= 0.2 else {
+            if thumbstickRequest.cooldownTicks > 0 {
+                self.thumbstickRequest?.cooldownTicks -= 1
                 return
             }
 
             // Ask again when the direction changes, or when the path is almost done.
             let isTurning = octant != thumbstickRequest.octant
-            let remainingDuration = world.player.movement?.remainingDuration(atTime: currentTime) ?? 0
+            let remainingDuration = world.player.movement?.remainingDuration ?? 0
             let isRunningOut = remainingDuration < TimeInterval(world.player.speed * 3) / 1000
             guard isTurning || isRunningOut else {
                 return
@@ -720,12 +725,13 @@ extension MapScene {
         }
 
         // The server only changes its path when it gets to the next cell, so start looking from that cell.
-        let origin = world.player.nextPosition(atTime: currentTime) ?? world.player.gridPosition
+        let origin = world.player.nextPosition ?? world.player.gridPosition
         let target = thumbstickTarget(from: origin, toward: octant)
         if let target, target != thumbstickRequest?.target {
             requestMove(to: target)
         }
-        thumbstickRequest = (target ?? origin, octant, currentTime)
+        let cooldownTicks = Int((0.2 * FrameTimer.defaultTickRate).rounded())
+        thumbstickRequest = (target ?? origin, octant, cooldownTicks)
     }
 
     private func updateThumbstickOctant() {

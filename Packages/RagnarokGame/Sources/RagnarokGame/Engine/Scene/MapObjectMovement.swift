@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import RagnarokRendering
 import RagnarokSprite
 import simd
 
@@ -49,9 +50,9 @@ struct MapObjectMovement: Sendable {
     let waypoints: [SIMD2<Int>]
 
     let stepDurations: [TimeInterval]
-    let startTime: TimeInterval
     let animationElapsedOffset: TimeInterval
 
+    private(set) var elapsedTime: TimeInterval
     private(set) var currentLocation: MapObjectMovement.Location
     private(set) var direction: SpriteDirection?
     private(set) var animationElapsedTime: TimeInterval = 0
@@ -63,6 +64,19 @@ struct MapObjectMovement: Sendable {
 
     var duration: TimeInterval {
         stepDurations.reduce(0, +)
+    }
+
+    var remainingDuration: TimeInterval {
+        max(duration - max(elapsedTime, 0), 0)
+    }
+
+    /// The cells the object has not reached yet, starting with the cell it is walking to.
+    var upcomingPositions: ArraySlice<SIMD2<Int>> {
+        guard let step = currentStep() else {
+            return []
+        }
+
+        return waypoints[step.index...]
     }
 
     var finalDirection: SpriteDirection? {
@@ -78,21 +92,22 @@ struct MapObjectMovement: Sendable {
         origin: MapObjectMovement.Location,
         waypoints: [SIMD2<Int>],
         stepDurations: [TimeInterval],
-        startTime: TimeInterval,
+        elapsedTime: TimeInterval = 0,
         animationElapsedOffset: TimeInterval
     ) {
         self.origin = origin
         self.waypoints = waypoints
         self.stepDurations = stepDurations
-        self.startTime = startTime
+        self.elapsedTime = elapsedTime
         self.animationElapsedOffset = animationElapsedOffset
         self.currentLocation = origin
+        applyCurrentStep()
     }
 
     /// Returns this walk, but ending at `position`. The timing of each step stays the same.
-    /// Returns `nil` if the object does not walk into `position` after `time`.
-    func truncated(to position: SIMD2<Int>, atTime time: TimeInterval) -> MapObjectMovement? {
-        guard let step = step(atTime: time), let index = waypoints[step.index...].firstIndex(of: position) else {
+    /// Returns `nil` if the object does not walk into `position` after the current progress.
+    func truncated(to position: SIMD2<Int>) -> MapObjectMovement? {
+        guard let step = currentStep(), let index = waypoints[step.index...].firstIndex(of: position) else {
             return nil
         }
 
@@ -100,17 +115,22 @@ struct MapObjectMovement: Sendable {
             origin: origin,
             waypoints: Array(waypoints[...index]),
             stepDurations: Array(stepDurations[...index]),
-            startTime: startTime,
+            elapsedTime: elapsedTime,
             animationElapsedOffset: animationElapsedOffset
         )
     }
 
-    mutating func update(atTime time: TimeInterval) {
-        if let step = step(atTime: time) {
+    mutating func tick() {
+        elapsedTime += 1 / FrameTimer.defaultTickRate
+        applyCurrentStep()
+    }
+
+    private mutating func applyCurrentStep() {
+        if let step = currentStep() {
             let point = mix(step.source.point, SIMD2<Float>(step.targetPosition), t: step.fraction)
             currentLocation = MapObjectMovement.Location(position: step.source.position, point: point)
             direction = SpriteDirection(sourcePosition: step.source.point, targetPosition: SIMD2<Float>(step.targetPosition))
-            animationElapsedTime = max(time - startTime, 0) + animationElapsedOffset
+            animationElapsedTime = max(elapsedTime, 0) + animationElapsedOffset
             isMoving = true
         } else {
             currentLocation = MapObjectMovement.Location(position: endPosition, point: SIMD2<Float>(endPosition))
@@ -120,31 +140,7 @@ struct MapObjectMovement: Sendable {
         }
     }
 
-    func location(atTime time: TimeInterval) -> MapObjectMovement.Location? {
-        guard let step = step(atTime: time) else {
-            return nil
-        }
-
-        let point = mix(step.source.point, SIMD2<Float>(step.targetPosition), t: step.fraction)
-        return MapObjectMovement.Location(position: step.source.position, point: point)
-    }
-
-    /// The cells the object has not reached yet, starting with the cell it is walking to.
-    func upcomingPositions(atTime time: TimeInterval) -> ArraySlice<SIMD2<Int>> {
-        guard let step = step(atTime: time) else {
-            return []
-        }
-
-        return waypoints[step.index...]
-    }
-
-    func remainingDuration(atTime time: TimeInterval) -> TimeInterval {
-        let elapsedTime = max(time - startTime, 0)
-        return max(duration - elapsedTime, 0)
-    }
-
-    private func step(atTime time: TimeInterval) -> MapObjectMovement.Step? {
-        let elapsedTime = time - startTime
+    private func currentStep() -> MapObjectMovement.Step? {
         guard !waypoints.isEmpty, elapsedTime < duration else {
             return nil
         }

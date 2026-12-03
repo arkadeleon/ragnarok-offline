@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import QuartzCore
 import RagnarokConstants
 import RagnarokModels
 import RagnarokSprite
@@ -134,6 +133,10 @@ final class MapSceneMapObject {
 
     var opacity: Float {
         (death?.opacity ?? 1) * effectModifiers.effectiveAlphaMultiplier
+    }
+
+    var nextPosition: SIMD2<Int>? {
+        movement?.upcomingPositions.first
     }
 
     init(
@@ -293,10 +296,10 @@ final class MapSceneMapObject {
         endPosition: SIMD2<Int>,
         speed: Int,
         pathFinder: PathFinder,
-        atTime currentTime: TimeInterval = CACurrentMediaTime()
+        atTime currentTime: TimeInterval
     ) -> MapObjectMovement {
         let planner = MapObjectMovementPlanner()
-        var planned = planner.replan(
+        let planned = planner.replan(
             existingMovement: movement,
             currentPosition: gridPosition,
             incomingStartTime: startTime,
@@ -306,32 +309,29 @@ final class MapSceneMapObject {
             pathFinder: pathFinder,
             atTime: currentTime
         )
-        planned.update(atTime: currentTime)
         movement = planned
         return planned
     }
 
-    func truncateMovement(to position: SIMD2<Int>, atTime time: TimeInterval = CACurrentMediaTime()) {
-        guard var movement = movement?.truncated(to: position, atTime: time) else {
+    func truncateMovement(to position: SIMD2<Int>) {
+        guard let movement = movement?.truncated(to: position) else {
             return
         }
 
-        movement.update(atTime: time)
         self.movement = movement
-        perform(.walk, completion: .after(movement.remainingDuration(atTime: time), nextActionType: .idle))
+        perform(.walk, completion: .after(movement.remainingDuration, nextActionType: .idle))
         if let finalDirection = movement.finalDirection {
             setDirection(finalDirection)
         }
     }
 
-    func stopMovement(on position: SIMD2<Int>, atTime time: TimeInterval = CACurrentMediaTime()) {
+    func stopMovement(on position: SIMD2<Int>) {
         let planner = MapObjectMovementPlanner()
-        movement = planner.stop(existingMovement: movement, on: position, speed: speed, atTime: time)
-        movement?.update(atTime: time)
+        movement = planner.stop(existingMovement: movement, on: position, speed: speed)
         gridPosition = position
     }
 
-    func tick() {
+    func tick(mapGrid: MapGrid) {
         if !isMotionFrozen {
             let onceDuration: TimeInterval?
             if case .once = action.completion {
@@ -346,6 +346,16 @@ final class MapSceneMapObject {
             }
 
             action.tick(onceDuration: onceDuration)
+        }
+
+        movement?.tick()
+        if let movement {
+            gridPosition = movement.currentLocation.position
+        }
+        worldPosition = if let movement, movement.isMoving {
+            mapGrid.worldPosition(at: movement.currentLocation.point)
+        } else {
+            mapGrid.worldPosition(for: gridPosition)
         }
 
         if cast != nil {
@@ -369,18 +379,6 @@ final class MapSceneMapObject {
         }
 
         death?.tick()
-    }
-
-    func update(atTime currentTime: TimeInterval, mapGrid: MapGrid) {
-        movement?.update(atTime: currentTime)
-        if let movement {
-            gridPosition = movement.currentLocation.position
-        }
-        worldPosition = if let movement, movement.isMoving {
-            mapGrid.worldPosition(at: movement.currentLocation.point)
-        } else {
-            mapGrid.worldPosition(for: gridPosition)
-        }
     }
 
     func resolveAction(cameraAzimuth: Float) -> ResolvedSpriteAction? {
@@ -418,9 +416,5 @@ final class MapSceneMapObject {
             elapsedTime: action.elapsedTime,
             frameIndex: frameIndex ?? 0
         )
-    }
-
-    func nextPosition(atTime time: TimeInterval) -> SIMD2<Int>? {
-        movement?.upcomingPositions(atTime: time).first
     }
 }
