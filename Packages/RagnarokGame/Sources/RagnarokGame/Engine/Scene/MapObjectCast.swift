@@ -9,22 +9,22 @@ import Foundation
 import RagnarokRendering
 
 struct MapObjectCast {
-    let totalTicks: Int
+    let durationTicks: Int
     private(set) var elapsedTicks: Int = 0
 
     var progress: Float {
-        guard totalTicks > 0 else {
+        guard durationTicks > 0 else {
             return 1
         }
-        return min(max(Float(elapsedTicks) / Float(totalTicks), 0), 1)
+        return min(max(Float(elapsedTicks) / Float(durationTicks), 0), 1)
     }
 
     var isFinished: Bool {
-        elapsedTicks >= totalTicks
+        elapsedTicks >= durationTicks
     }
 
     init(duration: TimeInterval) {
-        self.totalTicks = max(0, Int((duration * FrameTimer.defaultTickRate).rounded()))
+        self.durationTicks = max(0, Int((duration * FrameTimer.defaultTickRate).rounded()))
     }
 
     mutating func tick() {

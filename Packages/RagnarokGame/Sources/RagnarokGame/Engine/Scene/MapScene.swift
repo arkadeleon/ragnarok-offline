@@ -80,7 +80,7 @@ public final class MapScene {
         }
     }
 
-    private var arrivalCountdownTicks: Int?
+    private var arrivalRemainingTicks: Int?
     private var pendingArrivalAction: (@MainActor () -> Void)?
 
     var thumbstickValue: CGPoint = .zero {
@@ -595,7 +595,7 @@ extension MapScene {
         }
 
         let remainingDuration = world.player.movement?.remainingDuration ?? 0
-        arrivalCountdownTicks = max(1, Int(((remainingDuration + 0.05) * FrameTimer.defaultTickRate).rounded()))
+        arrivalRemainingTicks = max(1, Int(((remainingDuration + 0.05) * FrameTimer.defaultTickRate).rounded()))
     }
 
     func performArrivalAction() {
@@ -603,27 +603,27 @@ extension MapScene {
             return
         }
 
-        arrivalCountdownTicks = nil
+        arrivalRemainingTicks = nil
         action()
     }
 
     private func tickArrivalAction() {
-        guard let remainingTicks = arrivalCountdownTicks else {
+        guard let remainingTicks = arrivalRemainingTicks else {
             return
         }
 
         if remainingTicks <= 1 {
-            arrivalCountdownTicks = nil
+            arrivalRemainingTicks = nil
             if let action = pendingArrivalAction.take() {
                 action()
             }
         } else {
-            arrivalCountdownTicks = remainingTicks - 1
+            arrivalRemainingTicks = remainingTicks - 1
         }
     }
 
     private func cancelArrivalAction() {
-        arrivalCountdownTicks = nil
+        arrivalRemainingTicks = nil
         pendingArrivalAction = nil
     }
 
@@ -638,7 +638,7 @@ extension MapScene {
         case .alreadyInRange:
             onArrival()
         case .moveTo(let destination):
-            arrivalCountdownTicks = nil
+            arrivalRemainingTicks = nil
             pendingArrivalAction = onArrival
             requestMove(to: destination)
         case .noPath:
@@ -779,7 +779,7 @@ extension MapScene {
         case .alreadyInRange:
             playSession.requestAction(._repeat, onTarget: targetID)
         case .moveTo(let destination):
-            arrivalCountdownTicks = nil
+            arrivalRemainingTicks = nil
             pendingArrivalAction = { [weak self] in
                 self?.attackMonster(targetID: targetID)
             }

@@ -14,7 +14,7 @@ struct MapObjectEffectModifiers: Sendable {
     struct Timed<Value: Sendable>: Sendable {
         var value: Value
         var remainingTicks: Int
-        var totalTicks: Int
+        var durationTicks: Int
     }
 
     struct AfterimageRequest: Sendable, Equatable {
@@ -70,7 +70,7 @@ struct MapObjectEffectModifiers: Sendable {
             color *= [tint.value.x, tint.value.y, tint.value.z]
         }
         if let flash {
-            let ratio = Float(flash.remainingTicks) / Float(max(flash.totalTicks, 1))
+            let ratio = Float(flash.remainingTicks) / Float(max(flash.durationTicks, 1))
             let weight = min(max(flash.value.w, 0), 1) * min(max(ratio, 0), 1)
             let flashRGB = SIMD3<Float>(flash.value.x, flash.value.y, flash.value.z)
             color = simd_mix(color, flashRGB, SIMD3<Float>(repeating: weight))
@@ -121,7 +121,7 @@ struct MapObjectEffectModifiers: Sendable {
         guard let shake else {
             return .zero
         }
-        let decay = Float(shake.remainingTicks) / Float(max(shake.totalTicks, 1))
+        let decay = Float(shake.remainingTicks) / Float(max(shake.durationTicks, 1))
         let magnitude = shake.value * max(decay, 0) * 0.05
         let elapsed = Float(shakeElapsedTicks) / Float(FrameTimer.defaultTickRate)
         return [sin(elapsed * 60) * magnitude, 0, cos(elapsed * 47) * magnitude]
@@ -131,41 +131,41 @@ struct MapObjectEffectModifiers: Sendable {
         switch modifier {
         case .tint(let color, let durationTicks):
             let ticks = max(1, durationTicks)
-            tint = Timed(value: color, remainingTicks: ticks, totalTicks: ticks)
+            tint = Timed(value: color, remainingTicks: ticks, durationTicks: ticks)
         case .flash(let color, let durationTicks):
             let ticks = max(1, durationTicks)
-            flash = Timed(value: color, remainingTicks: ticks, totalTicks: ticks)
+            flash = Timed(value: color, remainingTicks: ticks, durationTicks: ticks)
         case .alpha(let value, let durationTicks):
             let ticks = max(1, durationTicks)
             let clamped = min(max(value, 0), 1)
-            alpha = Timed(value: clamped, remainingTicks: ticks, totalTicks: ticks)
+            alpha = Timed(value: clamped, remainingTicks: ticks, durationTicks: ticks)
         case .cloaking(let value):
             let clamped = min(max(value, 0), 1)
-            cloakingAlpha = Timed(value: clamped, remainingTicks: 2, totalTicks: 2)
+            cloakingAlpha = Timed(value: clamped, remainingTicks: 2, durationTicks: 2)
         case .scale(let value, let durationTicks):
             let ticks = max(1, durationTicks)
             let clamped = simd_max(value, SIMD3<Float>(repeating: 0.01))
-            scale = Timed(value: clamped, remainingTicks: ticks, totalTicks: ticks)
+            scale = Timed(value: clamped, remainingTicks: ticks, durationTicks: ticks)
         case .facingYaw(let degrees, let durationTicks):
             let ticks = max(1, durationTicks)
-            facingYawDegrees = Timed(value: degrees, remainingTicks: ticks, totalTicks: ticks)
+            facingYawDegrees = Timed(value: degrees, remainingTicks: ticks, durationTicks: ticks)
         case .spriteRoll(let degrees, let durationTicks):
             let ticks = max(1, durationTicks)
-            spriteRollDegrees = Timed(value: degrees, remainingTicks: ticks, totalTicks: ticks)
+            spriteRollDegrees = Timed(value: degrees, remainingTicks: ticks, durationTicks: ticks)
         case .spriteOffset(let offset, let durationTicks):
             let ticks = max(1, durationTicks)
-            spriteOffset = Timed(value: offset, remainingTicks: ticks, totalTicks: ticks)
+            spriteOffset = Timed(value: offset, remainingTicks: ticks, durationTicks: ticks)
         case .outline(let color, let spread, let layers, let durationTicks):
             let ticks = max(1, durationTicks)
             let value = Outline(color: color, spread: max(spread, 0), layers: max(layers, 1))
-            outline = Timed(value: value, remainingTicks: ticks, totalTicks: ticks)
+            outline = Timed(value: value, remainingTicks: ticks, durationTicks: ticks)
         case .fourWaySplit(let spread, let alpha, let durationTicks):
             let ticks = max(1, durationTicks)
             let value = FourWaySplit(spread: max(spread, 0), alpha: min(max(alpha, 0), 1))
-            fourWaySplit = Timed(value: value, remainingTicks: ticks, totalTicks: ticks)
+            fourWaySplit = Timed(value: value, remainingTicks: ticks, durationTicks: ticks)
         case .shake(let amplitude, let durationTicks):
             let ticks = max(1, durationTicks)
-            shake = Timed(value: amplitude, remainingTicks: ticks, totalTicks: ticks)
+            shake = Timed(value: amplitude, remainingTicks: ticks, durationTicks: ticks)
         case .afterimage(let style, let tint, let durationTicks):
             let ticks = max(1, durationTicks)
             pendingAfterimages.append(AfterimageRequest(style: style, tint: tint, durationTicks: ticks))

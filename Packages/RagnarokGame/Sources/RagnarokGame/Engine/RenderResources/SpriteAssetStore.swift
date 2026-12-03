@@ -24,7 +24,7 @@ final class SpriteAssetStore {
         let tint: SIMD3<Float>
         let initialAlpha: Float
         var remainingTicks: Int
-        let totalTicks: Int
+        let durationTicks: Int
     }
 
     private let device: any MTLDevice
@@ -88,7 +88,7 @@ final class SpriteAssetStore {
                     tint: tint,
                     initialAlpha: initialAlpha,
                     remainingTicks: request.durationTicks,
-                    totalTicks: request.durationTicks
+                    durationTicks: request.durationTicks
                 )
                 afterimages.append(afterimage)
             }
@@ -114,7 +114,7 @@ final class SpriteAssetStore {
         }
 
         for afterimage in afterimages {
-            let ratio = Float(afterimage.remainingTicks) / Float(max(afterimage.totalTicks, 1))
+            let ratio = Float(afterimage.remainingTicks) / Float(max(afterimage.durationTicks, 1))
             let alphaMultiplier = afterimage.initialAlpha * min(max(ratio, 0), 1)
             let drawable = makeAfterimageDrawable(
                 from: afterimage.baseDrawable,

@@ -64,7 +64,7 @@ final class CombatText {
     let delayTicks: Int
     let durationTicks: Int
 
-    private var totalTicks: Int = 0
+    private var currentTick: Int = 0
     private var lockedOrigin: SIMD3<Float>?
     private var lockedDrift: SIMD3<Float>?
 
@@ -74,11 +74,11 @@ final class CombatText {
     private(set) var isVisible: Bool = false
 
     var isStarted: Bool {
-        totalTicks > 0 && totalTicks >= delayTicks
+        currentTick > 0 && currentTick >= delayTicks
     }
 
     var elapsedTicks: Int {
-        totalTicks - delayTicks
+        currentTick - delayTicks
     }
 
     var isExpired: Bool {
@@ -124,7 +124,7 @@ final class CombatText {
     }
 
     func tick(anchor: SIMD3<Float>, cameraAzimuth: Float) {
-        totalTicks += 1
+        currentTick += 1
 
         guard elapsedTicks >= 0, elapsedTicks <= durationTicks else {
             isVisible = false
