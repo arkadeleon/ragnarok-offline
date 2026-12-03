@@ -38,13 +38,29 @@ public class RSMModelRenderResource {
         animator?.boneMatrices ?? staticBoneMatrices
     }
 
-    public convenience init(device: any MTLDevice, asset: RSMModelRenderAsset, light: WorldLight) {
-        self.init(device: device, prototype: asset, instances: [asset.instance], light: light)
+    public convenience init(
+        device: any MTLDevice,
+        asset: RSMModelRenderAsset,
+        light: WorldLight,
+        textureCache: MetalTextureCache? = nil
+    ) {
+        self.init(
+            device: device,
+            prototype: asset,
+            instances: [asset.instance],
+            light: light,
+            textureCache: textureCache
+        )
     }
 
-    public init(device: any MTLDevice, prototype asset: RSMModelRenderAsset, instances: [RSMModelInstance], light: WorldLight) {
-        let textures = Self.makeTextures(from: asset, device: device)
-        let textureNamespace = Self.textureNamespace(for: asset)
+    public init(
+        device: any MTLDevice,
+        prototype asset: RSMModelRenderAsset,
+        instances: [RSMModelInstance],
+        light: WorldLight,
+        textureCache: MetalTextureCache? = nil
+    ) {
+        let textureCache = textureCache ?? MetalTextureCache(device: device)
 
         self.asset = asset
         self.nodes = asset.nodes.map { node in
@@ -58,7 +74,11 @@ public class RSMModelRenderResource {
                             length: mesh.vertices.count * MemoryLayout<ModelVertex>.stride,
                             options: []
                         ),
-                        texture: textures[textureNamespace + mesh.textureName]
+                        texture: textureCache.texture(
+                            forName: mesh.textureName,
+                            image: asset.textureImages[mesh.textureName],
+                            mipmapped: true
+                        )
                     )
                 }
             )
@@ -112,36 +132,5 @@ extension RSMModelRenderResource {
             length: instanceUniforms.count * MemoryLayout<ModelInstanceUniforms>.stride,
             options: []
         )
-    }
-
-    private static func makeTextures(
-        from asset: RSMModelRenderAsset,
-        device: any MTLDevice
-    ) -> [String : any MTLTexture] {
-        var textures: [String : any MTLTexture] = [:]
-
-        let namespace = textureNamespace(for: asset)
-        for (textureName, textureImage) in asset.textureImages {
-            let namespacedTextureName = namespace + textureName
-            if textures[namespacedTextureName] != nil {
-                continue
-            }
-
-            let texture = MetalTextureFactory.makeTexture(
-                from: textureImage,
-                mipmapped: true,
-                device: device,
-                label: namespacedTextureName
-            )
-            if let texture {
-                textures[namespacedTextureName] = texture
-            }
-        }
-
-        return textures
-    }
-
-    private static func textureNamespace(for asset: RSMModelRenderAsset) -> String {
-        "\(asset.name)::"
     }
 }

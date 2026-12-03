@@ -39,7 +39,14 @@ public class WaterRenderResource {
         return textures[currentTextureIndex]
     }
 
-    public init(device: any MTLDevice, asset: WaterRenderAsset, light: WorldLight) {
+    public init(
+        device: any MTLDevice,
+        asset: WaterRenderAsset,
+        light: WorldLight,
+        textureCache: MetalTextureCache? = nil
+    ) {
+        let textureCache = textureCache ?? MetalTextureCache(device: device)
+
         let vertices = asset.mesh.vertices
         vertexCount = vertices.count
         if vertexCount > 0 {
@@ -60,12 +67,12 @@ public class WaterRenderResource {
             vertexBuffer = nil
         }
 
-        textures = asset.textureImages.compactMap {
-            MetalTextureFactory.makeTexture(
-                from: $0,
-                mipmapped: true,
-                device: device,
-                label: "water"
+        let waterType = asset.parameters.type
+        textures = asset.textureImages.enumerated().compactMap { index, image in
+            textureCache.texture(
+                forName: String(format: "water/water%d%02d", waterType, index),
+                image: image,
+                mipmapped: true
             )
         }
 

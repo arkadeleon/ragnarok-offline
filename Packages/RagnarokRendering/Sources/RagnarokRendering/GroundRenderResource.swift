@@ -23,7 +23,14 @@ public class GroundRenderResource {
 
     var light: WorldLight
 
-    public init(device: any MTLDevice, asset: GroundRenderAsset, light: WorldLight) {
+    public init(
+        device: any MTLDevice,
+        asset: GroundRenderAsset,
+        light: WorldLight,
+        textureCache: MetalTextureCache? = nil
+    ) {
+        let textureCache = textureCache ?? MetalTextureCache(device: device)
+
         let vertices = asset.meshes.flatMap(\.vertices)
         vertexBuffer = device.makeBuffer(
             bytes: vertices,
@@ -33,11 +40,10 @@ public class GroundRenderResource {
 
         var textures: [String : any MTLTexture] = [:]
         for (textureName, textureImage) in asset.textureImages {
-            textures[textureName] = MetalTextureFactory.makeTexture(
-                from: textureImage,
-                mipmapped: true,
-                device: device,
-                label: textureName
+            textures[textureName] = textureCache.texture(
+                forName: textureName,
+                image: textureImage,
+                mipmapped: true
             )
         }
 

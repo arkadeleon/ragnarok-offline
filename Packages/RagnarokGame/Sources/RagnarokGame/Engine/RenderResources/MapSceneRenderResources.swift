@@ -17,6 +17,7 @@ import simd
 @MainActor
 final class MapSceneRenderResources {
     let device: any MTLDevice
+    let textureCache: MetalTextureCache
 
     private(set) var world: WorldRenderResource?
 
@@ -36,11 +37,12 @@ final class MapSceneRenderResources {
 
     init(device: any MTLDevice) {
         self.device = device
+        self.textureCache = MetalTextureCache(device: device)
         self.textTextureCache = TextTextureCache(device: device)
     }
 
     func loadWorld(_ asset: WorldAsset) {
-        world = WorldRenderResource(device: device, asset: asset)
+        world = WorldRenderResource(device: device, asset: asset, textureCache: textureCache)
     }
 
     func prepareSprites(shadowmap: GroundShadowmap) {
@@ -57,7 +59,12 @@ final class MapSceneRenderResources {
 
     func prepareSkillUnitModels(resourceManager: ResourceManager, light: WorldLight) {
         skillUnitModelStore?.removeAll()
-        skillUnitModelStore = SkillUnitModelStore(device: device, resourceManager: resourceManager, light: light)
+        skillUnitModelStore = SkillUnitModelStore(
+            device: device,
+            resourceManager: resourceManager,
+            light: light,
+            textureCache: textureCache
+        )
         skillUnitModels.removeAll()
     }
 
@@ -141,6 +148,7 @@ final class MapSceneRenderResources {
         effectAssetStore = nil
 
         textTextureCache.removeAll()
+        textureCache.removeAll()
 
         world = nil
     }

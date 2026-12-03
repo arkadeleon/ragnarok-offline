@@ -17,15 +17,32 @@ public class WorldRenderResource {
         waterResource.vertexCount > 0
     }
 
-    public init(device: any MTLDevice, asset: WorldAsset) {
-        groundResource = GroundRenderResource(device: device, asset: asset.ground, light: asset.light)
-        waterResource = WaterRenderResource(device: device, asset: asset.water, light: asset.light)
+    public init(
+        device: any MTLDevice,
+        asset: WorldAsset,
+        textureCache: MetalTextureCache? = nil
+    ) {
+        let textureCache = textureCache ?? MetalTextureCache(device: device)
+
+        groundResource = GroundRenderResource(
+            device: device,
+            asset: asset.ground,
+            light: asset.light,
+            textureCache: textureCache
+        )
+        waterResource = WaterRenderResource(
+            device: device,
+            asset: asset.water,
+            light: asset.light,
+            textureCache: textureCache
+        )
         modelResources = asset.modelGroups.map { modelGroup in
             RSMModelRenderResource(
                 device: device,
                 prototype: modelGroup.prototype,
                 instances: modelGroup.instances,
-                light: asset.light
+                light: asset.light,
+                textureCache: textureCache
             )
         }
     }

@@ -33,16 +33,23 @@ final class SkillUnitModelStore {
     private let device: any MTLDevice
     private let resourceManager: ResourceManager
     private let light: WorldLight
+    private let textureCache: MetalTextureCache
 
     private var prototypes: [String : PrototypeState] = [:]
     private var cachedSignatures: [String : [InstanceSignature]] = [:]
     private var cachedResources: [String : RSMModelRenderResource] = [:]
     private var activeModelNames: [String] = []
 
-    init(device: any MTLDevice, resourceManager: ResourceManager, light: WorldLight) {
+    init(
+        device: any MTLDevice,
+        resourceManager: ResourceManager,
+        light: WorldLight,
+        textureCache: MetalTextureCache? = nil
+    ) {
         self.device = device
         self.resourceManager = resourceManager
         self.light = light
+        self.textureCache = textureCache ?? MetalTextureCache(device: device)
     }
 
     func sync(skillUnits: [GameObjectID : MapSceneSkillUnit]) -> [RSMModelRenderResource] {
@@ -102,7 +109,8 @@ final class SkillUnitModelStore {
                         device: device,
                         prototype: prototype,
                         instances: instances,
-                        light: light
+                        light: light,
+                        textureCache: textureCache
                     )
                     cachedSignatures[modelName] = signatures
                     cachedResources[modelName] = resource
