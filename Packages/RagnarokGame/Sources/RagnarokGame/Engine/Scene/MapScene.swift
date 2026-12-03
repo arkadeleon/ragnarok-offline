@@ -80,8 +80,8 @@ public final class MapScene {
         }
     }
 
+    private var arrivalCountdownTicks: Int?
     private var pendingArrivalAction: (@MainActor () -> Void)?
-    private var arrivalTask: Task<Void, any Error>?
 
     var thumbstickValue: CGPoint = .zero {
         didSet {
@@ -225,6 +225,7 @@ extension MapScene {
         for objectID in world.vanishedObjectIDs() {
             removeObject(objectID: objectID)
         }
+        tickArrivalAction()
         tickSkillUnits()
 
         camera.tick(playerPosition: world.player.worldPosition)
@@ -594,17 +595,7 @@ extension MapScene {
         }
 
         let remainingDuration = world.player.movement?.remainingDuration ?? 0
-
-        arrivalTask?.cancel()
-        arrivalTask = Task { @MainActor [weak self] in
-            try await Task.sleep(for: .seconds(remainingDuration + 0.05))
-            guard let self else {
-                return
-            }
-            if let action = pendingArrivalAction.take() {
-                action()
-            }
-        }
+        arrivalCountdownTicks = max(1, Int(((remainingDuration + 0.05) * FrameTimer.defaultTickRate).rounded()))
     }
 
     func performArrivalAction() {
@@ -612,16 +603,27 @@ extension MapScene {
             return
         }
 
-        arrivalTask?.cancel()
-        arrivalTask = nil
-
+        arrivalCountdownTicks = nil
         action()
     }
 
-    private func cancelArrivalAction() {
-        arrivalTask?.cancel()
-        arrivalTask = nil
+    private func tickArrivalAction() {
+        guard let remainingTicks = arrivalCountdownTicks else {
+            return
+        }
 
+        if remainingTicks <= 1 {
+            arrivalCountdownTicks = nil
+            if let action = pendingArrivalAction.take() {
+                action()
+            }
+        } else {
+            arrivalCountdownTicks = remainingTicks - 1
+        }
+    }
+
+    private func cancelArrivalAction() {
+        arrivalCountdownTicks = nil
         pendingArrivalAction = nil
     }
 
@@ -636,7 +638,7 @@ extension MapScene {
         case .alreadyInRange:
             onArrival()
         case .moveTo(let destination):
-            arrivalTask?.cancel()
+            arrivalCountdownTicks = nil
             pendingArrivalAction = onArrival
             requestMove(to: destination)
         case .noPath:
@@ -777,7 +779,7 @@ extension MapScene {
         case .alreadyInRange:
             playSession.requestAction(._repeat, onTarget: targetID)
         case .moveTo(let destination):
-            arrivalTask?.cancel()
+            arrivalCountdownTicks = nil
             pendingArrivalAction = { [weak self] in
                 self?.attackMonster(targetID: targetID)
             }

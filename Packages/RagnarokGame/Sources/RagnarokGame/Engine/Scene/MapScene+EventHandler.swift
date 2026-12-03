@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import QuartzCore
 import RagnarokConstants
 import RagnarokEffects
 import RagnarokModels
@@ -344,8 +343,7 @@ extension MapScene {
                         hook,
                         sourceObject: mapObject,
                         targetObject: mapObject,
-                        attachmentKey: attachmentKey,
-                        currentTime: CACurrentMediaTime()
+                        attachmentKey: attachmentKey
                     )
                 }
             }
@@ -536,8 +534,6 @@ extension MapScene {
             sourceObject.setDirection(SpriteDirection(sourcePosition: sourceObject.gridPosition, targetPosition: gridPosition))
         }
 
-        let currentTime = CACurrentMediaTime()
-
         cancelCast(for: sourceObject)
 
         guard castTime > 0 || skillID == .mo_extremityfist else {
@@ -571,8 +567,7 @@ extension MapScene {
             targetObject: targetObjectID.flatMap { world.objects[$0] },
             gridPosition: gridPosition,
             castTime: castTime,
-            castEffectID: actionInfo.effectID,
-            currentTime: currentTime
+            castEffectID: actionInfo.effectID
         )
     }
 
@@ -589,7 +584,6 @@ extension MapScene {
         targetObjectID: GameObjectID,
         isSuccess: Bool
     ) {
-        let currentTime = CACurrentMediaTime()
         let sourceObject = world.objects[sourceObjectID]
         let targetObject = world.objects[targetObjectID]
         let useInfo = SkillUseEffectInfo.info(for: skillID, level: level, result: isSuccess)
@@ -621,8 +615,7 @@ extension MapScene {
             sourceObject: sourceObject,
             targetObject: targetObject,
             sourceObjectID: sourceObjectID,
-            targetObjectID: targetObjectID,
-            currentTime: currentTime
+            targetObjectID: targetObjectID
         )
 
         guard isSuccess else {
@@ -636,14 +629,11 @@ extension MapScene {
             targetObject: targetObject,
             sourceObjectID: sourceObjectID,
             targetObjectID: targetObjectID,
-            useInfo: useInfo,
-            currentTime: currentTime
+            useInfo: useInfo
         )
     }
 
     public func onMapObjectSkillPerformed(objectSkill: MapObjectSkill) {
-        let currentTime = CACurrentMediaTime()
-
         let beginEffectID = objectSkill.skillID
             .flatMap { skillEffectInfoTable?.entry(forSkillID: $0.rawValue)?.beginEffectID }
             .map(EffectID.init(rawValue:))
@@ -683,8 +673,7 @@ extension MapScene {
         addSkillPerformedEffects(
             for: objectSkill,
             hits: hits,
-            performCastEffectID: performActionInfo?.effectID ?? .ef_none,
-            currentTime: currentTime
+            performCastEffectID: performActionInfo?.effectID ?? .ef_none
         )
     }
 
@@ -796,7 +785,6 @@ extension MapScene {
             return
         }
 
-        let currentTime = CACurrentMediaTime()
         let worldPosition = world.mapGrid.worldPosition(for: position)
         let sourceObject = world.objects[sourceObjectID]
         let groundInfo = GroundSkillEffectInfo.info(for: skillID, level: level)
@@ -822,8 +810,7 @@ extension MapScene {
             sourceObjectID: sourceObjectID,
             position: position,
             worldPosition: worldPosition,
-            groundInfo: groundInfo,
-            currentTime: currentTime
+            groundInfo: groundInfo
         )
     }
 
@@ -1066,8 +1053,7 @@ extension MapScene {
         targetObject: MapSceneMapObject?,
         gridPosition: SIMD2<Int>?,
         castTime: TimeInterval,
-        castEffectID: EffectID,
-        currentTime: TimeInterval
+        castEffectID: EffectID
     ) {
         // Hook path (SkillActionHook)
         let castHook = SkillActionHook.castHook(for: skillID, castTime: castTime)
@@ -1085,16 +1071,14 @@ extension MapScene {
                     sourceObject: sourceObject,
                     targetObject: targetObject,
                     groundWorldPosition: gridPosition.map { world.mapGrid.worldPosition(for: $0) },
-                    attachmentKey: .cast,
-                    currentTime: currentTime
+                    attachmentKey: .cast
                 )
             }
             if !targetCastHook.isEmpty {
                 spawnSkillActionHook(
                     targetCastHook,
                     sourceObject: sourceObject,
-                    targetObject: targetObject,
-                    currentTime: currentTime
+                    targetObject: targetObject
                 )
             }
             if !groundCastHook.isEmpty, let gridPosition {
@@ -1102,8 +1086,7 @@ extension MapScene {
                     groundCastHook,
                     sourceObject: sourceObject,
                     targetObject: nil,
-                    groundWorldPosition: world.mapGrid.worldPosition(for: gridPosition),
-                    currentTime: currentTime
+                    groundWorldPosition: world.mapGrid.worldPosition(for: gridPosition)
                 )
             }
             return
@@ -1130,8 +1113,7 @@ extension MapScene {
         targetObject: MapSceneMapObject?,
         sourceObjectID: GameObjectID,
         targetObjectID: GameObjectID,
-        useInfo: SkillUseEffectInfo,
-        currentTime: TimeInterval
+        useInfo: SkillUseEffectInfo
     ) {
         // Hook path (SkillActionHook)
         let effectHook = SkillActionHook.effectHook(for: skillID, level: level)
@@ -1139,8 +1121,7 @@ extension MapScene {
             spawnSkillActionHook(
                 effectHook,
                 sourceObject: sourceObject,
-                targetObject: targetObject,
-                currentTime: currentTime
+                targetObject: targetObject
             )
             return
         }
@@ -1227,8 +1208,7 @@ extension MapScene {
             sourceObject: sourceObject,
             targetObject: targetObject,
             sourceObjectID: sourceObjectID,
-            targetObjectID: targetObjectID,
-            currentTime: currentTime
+            targetObjectID: targetObjectID
         )
     }
 
@@ -1238,8 +1218,7 @@ extension MapScene {
         sourceObject: MapSceneMapObject?,
         targetObject: MapSceneMapObject?,
         sourceObjectID: GameObjectID,
-        targetObjectID: GameObjectID,
-        currentTime: TimeInterval
+        targetObjectID: GameObjectID
     ) {
         for effectSpawn in effectSpawns {
             let effectLevel = effectSpawn.usesSkillLevel ? level : 0
@@ -1314,8 +1293,7 @@ extension MapScene {
     private func addSkillPerformedEffects(
         for objectSkill: MapObjectSkill,
         hits: [MapObjectHit],
-        performCastEffectID: EffectID,
-        currentTime: TimeInterval
+        performCastEffectID: EffectID
     ) {
         if let skillID = objectSkill.skillID {
             let sourceObject = world.objects[objectSkill.sourceObjectID]
@@ -1342,16 +1320,14 @@ extension MapScene {
                     spawnSkillActionHook(
                         effectHook,
                         sourceObject: sourceObject,
-                        targetObject: targetObject,
-                        currentTime: currentTime
+                        targetObject: targetObject
                     )
                 }
                 if !hitHook.isEmpty {
                     spawnSkillActionHook(
                         hitHook,
                         sourceObject: sourceObject,
-                        targetObject: targetObject,
-                        currentTime: currentTime
+                        targetObject: targetObject
                     )
                 }
                 for (delay, damageHook) in damageHooks {
@@ -1359,8 +1335,7 @@ extension MapScene {
                         damageHook,
                         sourceObject: sourceObject,
                         targetObject: targetObject,
-                        extraDelay: delay,
-                        currentTime: currentTime
+                        extraDelay: delay
                     )
                 }
                 return
@@ -1368,7 +1343,7 @@ extension MapScene {
 
             // Non-hook path (Lua SkillEffectInfoTable)
             if let entry = skillEffectInfoTable?.entry(forSkillID: skillID.rawValue) {
-                addSkillEffectInfoEffects(entry, for: objectSkill, hits: hits, currentTime: currentTime)
+                addSkillEffectInfoEffects(entry, for: objectSkill, hits: hits)
                 return
             }
         }
@@ -1376,8 +1351,7 @@ extension MapScene {
         // Non-hook path (classic SkillDamageEffectInfo)
         addSkillDamageEffects(
             for: objectSkill,
-            performCastEffectID: performCastEffectID,
-            currentTime: currentTime
+            performCastEffectID: performCastEffectID
         )
     }
 
@@ -1388,8 +1362,7 @@ extension MapScene {
         sourceObjectID: GameObjectID,
         position: SIMD2<Int>,
         worldPosition: SIMD3<Float>,
-        groundInfo: GroundSkillEffectInfo,
-        currentTime: TimeInterval
+        groundInfo: GroundSkillEffectInfo
     ) {
         // Hook path (SkillActionHook)
         let groundEffectHook = SkillActionHook.groundEffectHook(for: skillID, level: level)
@@ -1398,8 +1371,7 @@ extension MapScene {
                 groundEffectHook,
                 sourceObject: sourceObject,
                 targetObject: nil,
-                groundWorldPosition: worldPosition,
-                currentTime: currentTime
+                groundWorldPosition: worldPosition
             )
             return
         }
@@ -1497,8 +1469,7 @@ extension MapScene {
     private func addSkillEffectInfoEffects(
         _ entry: SkillEffectInfoTable.Entry,
         for objectSkill: MapObjectSkill,
-        hits: [MapObjectHit],
-        currentTime: TimeInterval
+        hits: [MapObjectHit]
     ) {
         let sourceObject = world.objects[objectSkill.sourceObjectID]
         let targetObject = world.objects[objectSkill.targetObjectID]
@@ -1552,8 +1523,7 @@ extension MapScene {
 
     private func addSkillDamageEffects(
         for objectSkill: MapObjectSkill,
-        performCastEffectID: EffectID,
-        currentTime: TimeInterval
+        performCastEffectID: EffectID
     ) {
         let sourceObject = world.objects[objectSkill.sourceObjectID]
         let targetObject = world.objects[objectSkill.targetObjectID]
@@ -1671,8 +1641,7 @@ extension MapScene {
         targetObject: MapSceneMapObject?,
         groundWorldPosition: SIMD3<Float>? = nil,
         attachmentKey: EffectAttachmentKey = .untagged,
-        extraDelay: TimeInterval = 0,
-        currentTime: TimeInterval
+        extraDelay: TimeInterval = 0
     ) {
         for sound in hook.sounds {
             let anchorPosition = targetObject?.worldPosition ?? groundWorldPosition ?? sourceObject?.worldPosition
