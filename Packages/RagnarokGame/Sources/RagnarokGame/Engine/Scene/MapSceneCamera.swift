@@ -6,19 +6,20 @@
 //
 
 import Foundation
+import RagnarokRendering
 import simd
 
 /// Decaying back-and-forth world-space camera shake offset.
 struct CameraShake: Sendable {
     private var amplitude: Float = 0
-    private var duration: TimeInterval = 0
+    private var durationTicks = 0
     private var frequency: Float = 35
-    private var elapsedTime: TimeInterval = 0
+    private var elapsedTicks = 0
 
     private(set) var offset: SIMD3<Float> = .zero
 
     var isActive: Bool {
-        amplitude > 0 && duration > 0 && elapsedTime < duration
+        amplitude > 0 && durationTicks > 0 && elapsedTicks < durationTicks
     }
 
     mutating func trigger(amplitude: Float, duration: TimeInterval, frequency: Float = 35) {
@@ -27,7 +28,7 @@ struct CameraShake: Sendable {
         }
 
         let currentRemainingAmplitude: Float = if isActive {
-            self.amplitude * Float(1 - elapsedTime / self.duration)
+            self.amplitude * (1 - Float(elapsedTicks) / Float(self.durationTicks))
         } else {
             0
         }
@@ -37,36 +38,36 @@ struct CameraShake: Sendable {
         }
 
         self.amplitude = amplitude
-        self.duration = duration
+        self.durationTicks = max(1, Int((duration * FrameTimer.defaultTickRate).rounded()))
         self.frequency = frequency
-        self.elapsedTime = 0
+        self.elapsedTicks = 0
         self.offset = .zero
     }
 
-    mutating func update(deltaTime: TimeInterval) {
-        guard isActive, deltaTime >= 0 else {
-            if offset != .zero || amplitude > 0 || duration > 0 {
+    mutating func tick() {
+        guard isActive else {
+            if offset != .zero || amplitude > 0 || durationTicks > 0 {
                 reset()
             }
             return
         }
 
-        elapsedTime += deltaTime
-        guard elapsedTime < duration else {
+        elapsedTicks += 1
+        guard elapsedTicks < durationTicks else {
             reset()
             return
         }
 
-        let progress = Float(elapsedTime / duration)
+        let progress = Float(elapsedTicks) / Float(durationTicks)
         let decay = 1 - progress
-        let angle = Float(elapsedTime) * frequency
+        let angle = Float(elapsedTicks) / Float(FrameTimer.defaultTickRate) * frequency
         offset = SIMD3<Float>(sin(angle), cos(angle * 1.3), sin(angle * 0.7)) * (amplitude * decay)
     }
 
     mutating func reset() {
         amplitude = 0
-        duration = 0
-        elapsedTime = 0
+        durationTicks = 0
+        elapsedTicks = 0
         offset = .zero
     }
 }
@@ -202,8 +203,10 @@ struct MapSceneCamera: Sendable {
             currentState.elevation += (desiredState.elevation - currentState.elevation) * fraction
             currentState.distance += (desiredState.distance - currentState.distance) * fraction
         }
+    }
 
-        cameraShake.update(deltaTime: deltaTime)
+    mutating func tick() {
+        cameraShake.tick()
     }
 
     mutating func shake(amplitude: Float, duration: TimeInterval, frequency: Float = 35) {

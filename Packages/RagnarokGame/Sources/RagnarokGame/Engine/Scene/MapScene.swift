@@ -219,6 +219,7 @@ public final class MapScene {
 
 extension MapScene {
     func tick() {
+        camera.tick()
         if tileSelector != nil {
             tileSelector?.tick()
             if tileSelector?.isExpired == true {
