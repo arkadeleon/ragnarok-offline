@@ -226,6 +226,7 @@ extension MapScene {
             }
         }
         targetSelector?.tick()
+        world.tickObjects()
         world.tickCombatTexts(cameraAzimuth: camera.azimuth)
         tickSkillUnits()
     }

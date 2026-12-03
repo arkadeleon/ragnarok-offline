@@ -334,6 +334,15 @@ final class MapSceneMapObject {
         gridPosition = position
     }
 
+    func tick() {
+        if cast != nil {
+            cast?.tick()
+            if cast?.isFinished == true {
+                cast = nil
+            }
+        }
+    }
+
     func update(atTime currentTime: TimeInterval, deltaTime: TimeInterval = 0, mapGrid: MapGrid) {
         effectModifiers.update(deltaTime: deltaTime)
 
@@ -373,10 +382,6 @@ final class MapSceneMapObject {
             mapGrid.worldPosition(for: gridPosition)
         }
         death?.update(atTime: currentTime)
-
-        if cast?.isFinished(atTime: currentTime) == true {
-            cast = nil
-        }
     }
 
     func resolveAction(cameraAzimuth: Float) -> ResolvedSpriteAction? {

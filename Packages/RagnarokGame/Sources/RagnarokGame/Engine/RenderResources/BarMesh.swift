@@ -59,7 +59,7 @@ struct BarMesh {
     }
 
     /// A caster's skill cast progress bar, sitting above its anchor.
-    static func mesh(cast: MapObjectCast, atTime time: TimeInterval) -> BarMesh {
+    static func mesh(cast: MapObjectCast) -> BarMesh {
         let barTop: Float = 90
         let barHeight: Float = 6
         let castColor = SIMD4<Float>(0, 1, 0, 1)
@@ -67,7 +67,7 @@ struct BarMesh {
         let vertices = makeBarVertices(
             top: barTop,
             height: barHeight,
-            percentage: cast.progress(atTime: time),
+            percentage: cast.progress,
             fillColor: castColor
         )
         return BarMesh(vertices: vertices)

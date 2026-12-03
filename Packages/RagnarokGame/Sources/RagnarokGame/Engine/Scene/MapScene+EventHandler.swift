@@ -560,10 +560,7 @@ extension MapScene {
         }
 
         if castTime > 0 {
-            sourceObject.cast = MapObjectCast(
-                startTime: currentTime,
-                duration: castTime
-            )
+            sourceObject.cast = MapObjectCast(duration: castTime)
 
             if let actionType = actionInfo.resolvedSpriteActionType(forJobID: sourceObject.job) {
                 sourceObject.perform(actionType, completion: .after(castTime, nextActionType: .idle))

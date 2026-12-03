@@ -148,7 +148,7 @@ final class MapSceneRuntime {
         snapshot.spriteDrawables = renderResources.spriteDrawables
         snapshot.strEffectPayloads = renderResources.collectSTRPayloads(fog: scene.world.fog, world: scene)
         snapshot.primitiveEffectPayloads = renderResources.collectPrimitivePayloads(fog: scene.world.fog, world: scene)
-        snapshot.bars = makeBars(atTime: currentTime)
+        snapshot.bars = makeBars()
         snapshot.texts = makeTexts()
         snapshot.combatTexts = makeCombatTexts()
         snapshot.combatTextTexture = renderResources.combatTextTexture
@@ -187,7 +187,7 @@ final class MapSceneRuntime {
         )
     }
 
-    private func makeBars(atTime currentTime: TimeInterval) -> [MapSceneRenderSnapshot.Bar] {
+    private func makeBars() -> [MapSceneRenderSnapshot.Bar] {
         let hpspBars = scene.world.objects.values.compactMap { object -> MapSceneRenderSnapshot.Bar? in
             guard object.showsHPSPBar, !object.effectState.contains(.cloak) else {
                 return nil
@@ -212,7 +212,7 @@ final class MapSceneRuntime {
             guard let cast = object.cast, !object.effectState.contains(.cloak) else {
                 return nil
             }
-            let mesh = BarMesh.mesh(cast: cast, atTime: currentTime)
+            let mesh = BarMesh.mesh(cast: cast)
             return MapSceneRenderSnapshot.Bar(
                 vertices: mesh.vertices,
                 worldPosition: object.worldPosition

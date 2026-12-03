@@ -6,20 +6,28 @@
 //
 
 import Foundation
+import RagnarokRendering
 
 struct MapObjectCast {
-    var startTime: TimeInterval
-    var duration: TimeInterval
+    let totalTicks: Int
+    private(set) var elapsedTicks: Int = 0
 
-    func progress(atTime time: TimeInterval) -> Float {
-        guard duration > 0 else {
+    var progress: Float {
+        guard totalTicks > 0 else {
             return 1
         }
-        let progress = Float((time - startTime) / duration)
-        return min(max(progress, 0), 1)
+        return min(max(Float(elapsedTicks) / Float(totalTicks), 0), 1)
     }
 
-    func isFinished(atTime time: TimeInterval) -> Bool {
-        time - startTime >= duration
+    var isFinished: Bool {
+        elapsedTicks >= totalTicks
+    }
+
+    init(duration: TimeInterval) {
+        self.totalTicks = max(0, Int((duration * FrameTimer.defaultTickRate).rounded()))
+    }
+
+    mutating func tick() {
+        elapsedTicks += 1
     }
 }
