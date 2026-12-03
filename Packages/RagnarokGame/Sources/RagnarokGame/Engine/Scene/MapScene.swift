@@ -221,48 +221,39 @@ extension MapScene {
     func tick() {
         tickThumbstickMovement()
 
+        world.tickObjects()
+        for objectID in world.vanishedObjectIDs() {
+            removeObject(objectID: objectID)
+        }
+        tickSkillUnits()
+
+        camera.tick(playerPosition: world.player.worldPosition)
+
         if tileSelector != nil {
             tileSelector?.tick()
             if tileSelector?.isExpired == true {
                 tileSelector = nil
             }
         }
-
         targetSelector?.tick()
-
-        world.tickObjects()
-
-        for objectID in world.vanishedObjectIDs() {
-            removeObject(objectID: objectID)
-        }
-
-        camera.tick(playerPosition: world.player.worldPosition)
-
         world.tickCombatTexts(cameraAzimuth: camera.azimuth)
 
-        tickSkillUnits()
-
-        tickSounds()
-    }
-
-    func update(atTime worldTime: MapWorldTime) {
+        audioPlayer.setListenerPosition(world.player.worldPosition)
         for object in world.objects.values {
             let previousAction = object.resolvedAction
             object.resolvedAction = object.resolveAction(cameraAzimuth: camera.azimuth)
             playActionSound(for: object, previousAction: previousAction)
         }
+        tickSounds()
 
         let playerPosition = world.player.gridPosition
         if state.playerPosition != playerPosition {
             state.playerPosition = playerPosition
         }
-
         let playerDirection = world.player.movement?.direction ?? world.player.action.direction
         if state.playerDirection != playerDirection {
             state.playerDirection = playerDirection
         }
-
-        audioPlayer.setListenerPosition(world.player.worldPosition)
     }
 
     private func playActionSound(for object: MapSceneMapObject, previousAction: ResolvedSpriteAction?) {
@@ -302,7 +293,6 @@ extension MapScene {
 
     private func tickSounds() {
         let listenerPosition = world.player.worldPosition
-        audioPlayer.setListenerPosition(listenerPosition)
 
         for sound in world.sounds {
             sound.tick()

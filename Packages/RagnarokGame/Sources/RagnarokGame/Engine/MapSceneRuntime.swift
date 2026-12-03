@@ -22,7 +22,6 @@ final class MapSceneRuntime {
     let world: WorldResource
     let renderResources: MapSceneRenderResources
     var lastCamera: RenderCamera?
-    private var lastUpdateTime: TimeInterval?
     private var frameTimer: FrameTimer = .default
 
     init(
@@ -67,22 +66,15 @@ final class MapSceneRuntime {
         scene.unload()
         renderResources.removeAll()
         lastCamera = nil
-        lastUpdateTime = nil
         frameTimer.reset()
     }
 
     func update(atTime currentTime: TimeInterval) {
-        let deltaTime = lastUpdateTime.map { min(max(currentTime - $0, 0), 0.1) } ?? 0
-        lastUpdateTime = currentTime
-
-        let ticks = frameTimer.advance(deltaTime: deltaTime)
+        let ticks = frameTimer.advance(atTime: currentTime, maxDeltaTime: 0.1)
         for _ in 0..<ticks {
             scene.tick()
             renderResources.tick(world: scene)
         }
-
-        let worldTime = MapWorldTime(time: currentTime, deltaTime: deltaTime)
-        scene.update(atTime: worldTime)
 
         renderResources.synchronizeSprites(objects: scene.world.objects, items: scene.world.items)
         renderResources.synchronizeSkillUnitModels(skillUnits: scene.world.skillUnits)
