@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import RagnarokRendering
 import RagnarokSprite
 
 struct SpriteAction: Sendable {
@@ -18,7 +19,6 @@ struct SpriteAction: Sendable {
     var actionType: SpriteActionType
     var direction: SpriteDirection
     var headDirection: SpriteHeadDirection
-    var startTime: TimeInterval
     var elapsedTime: TimeInterval = 0
     var completion: SpriteAction.Completion
 
@@ -26,20 +26,18 @@ struct SpriteAction: Sendable {
         actionType: SpriteActionType,
         direction: SpriteDirection,
         headDirection: SpriteHeadDirection,
-        startTime: TimeInterval,
         completion: SpriteAction.Completion
     ) {
         self.actionType = actionType
         self.direction = direction
         self.headDirection = headDirection
-        self.startTime = startTime
         self.completion = completion
     }
 
     /// `onceDuration` is how long the current action takes to play through once, which
     /// only the sprite knows. A `.once` action cannot end without it.
-    mutating func update(atTime time: TimeInterval, onceDuration: TimeInterval?) {
-        let elapsed = time - startTime
+    mutating func tick(onceDuration: TimeInterval?) {
+        let elapsed = elapsedTime + 1 / FrameTimer.defaultTickRate
 
         let nextAction: (actionType: SpriteActionType, duration: TimeInterval)? = switch completion {
         case .indefinite:
@@ -53,7 +51,6 @@ struct SpriteAction: Sendable {
         if let nextAction, elapsed >= nextAction.duration {
             let overflow = elapsed - nextAction.duration
             actionType = nextAction.actionType
-            startTime = time - overflow
             elapsedTime = overflow
             completion = .indefinite
         } else {

@@ -388,11 +388,7 @@ extension MapScene {
             ? world.mapGrid.worldPosition(at: movement.currentLocation.point)
             : world.mapGrid.worldPosition(for: object.gridPosition)
         let remainingDuration = movement.remainingDuration(atTime: currentTime)
-        object.perform(
-            .walk,
-            completion: .after(remainingDuration, nextActionType: .idle),
-            atTime: currentTime
-        )
+        object.perform(.walk, completion: .after(remainingDuration, nextActionType: .idle))
         if let finalDirection = movement.finalDirection {
             object.setDirection(finalDirection)
         }

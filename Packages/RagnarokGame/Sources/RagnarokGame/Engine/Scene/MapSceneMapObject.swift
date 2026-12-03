@@ -176,7 +176,6 @@ final class MapSceneMapObject {
             actionType: .idle,
             direction: direction,
             headDirection: headDirection,
-            startTime: CACurrentMediaTime(),
             completion: .indefinite
         )
     }
@@ -224,14 +223,12 @@ final class MapSceneMapObject {
             actionType: .idle,
             direction: direction,
             headDirection: headDirection,
-            startTime: CACurrentMediaTime(),
             completion: .indefinite
         )
     }
 
-    func perform(_ actionType: SpriteActionType, completion: SpriteAction.Completion, atTime time: TimeInterval = CACurrentMediaTime()) {
+    func perform(_ actionType: SpriteActionType, completion: SpriteAction.Completion) {
         action.actionType = actionType
-        action.startTime = time
         action.elapsedTime = .zero
         action.completion = completion
     }
@@ -321,7 +318,7 @@ final class MapSceneMapObject {
 
         movement.update(atTime: time)
         self.movement = movement
-        perform(.walk, completion: .after(movement.remainingDuration(atTime: time), nextActionType: .idle), atTime: time)
+        perform(.walk, completion: .after(movement.remainingDuration(atTime: time), nextActionType: .idle))
         if let finalDirection = movement.finalDirection {
             setDirection(finalDirection)
         }
@@ -335,6 +332,22 @@ final class MapSceneMapObject {
     }
 
     func tick() {
+        if !isMotionFrozen {
+            let onceDuration: TimeInterval?
+            if case .once = action.completion {
+                onceDuration = composedSprite?.duration(
+                    forActionType: action.actionType,
+                    direction: action.direction,
+                    headDirection: action.headDirection,
+                    attackDelay: attackDelay
+                )
+            } else {
+                onceDuration = nil
+            }
+
+            action.tick(onceDuration: onceDuration)
+        }
+
         if cast != nil {
             cast?.tick()
             if cast?.isFinished == true {
@@ -359,21 +372,6 @@ final class MapSceneMapObject {
     }
 
     func update(atTime currentTime: TimeInterval, mapGrid: MapGrid) {
-        if !isMotionFrozen {
-            let onceDuration: TimeInterval?
-            if case .once = action.completion {
-                onceDuration = composedSprite?.duration(
-                    forActionType: action.actionType,
-                    direction: action.direction,
-                    headDirection: action.headDirection,
-                    attackDelay: attackDelay
-                )
-            } else {
-                onceDuration = nil
-            }
-
-            action.update(atTime: currentTime, onceDuration: onceDuration)
-        }
         movement?.update(atTime: currentTime)
         if let movement {
             gridPosition = movement.currentLocation.position
