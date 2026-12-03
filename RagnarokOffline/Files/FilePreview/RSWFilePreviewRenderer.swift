@@ -19,7 +19,8 @@ public class RSWFilePreviewRenderer: Renderer {
     private let renderQueue = RenderQueue<WorldRenderer.RenderPayload>()
     private let worldRenderer: WorldRenderer
     private let worldResource: WorldRenderResource
-    private let groundAsset: GroundRenderAsset
+    private let groundWidth: Int
+    private let groundHeight: Int
     private let fog: Fog
     private var frameTimer: FrameTimer = .default
 
@@ -35,10 +36,11 @@ public class RSWFilePreviewRenderer: Renderer {
 
         worldRenderer = try WorldRenderer(device: device, configuration: configuration)
         worldResource = WorldRenderResource(device: device, asset: worldAsset)
-        groundAsset = worldAsset.ground
+        groundWidth = worldAsset.ground.width
+        groundHeight = worldAsset.ground.height
         fog = Fog()
 
-        let defaultDistance = -groundAsset.altitude / 5 + 200
+        let defaultDistance = -worldAsset.ground.altitude / 5 + 200
         camera = OrbitalCamera(distance: defaultDistance)
         camera.elevation = .pi / 2
         camera.minimumDistance = defaultDistance - 190
@@ -70,7 +72,7 @@ public class RSWFilePreviewRenderer: Renderer {
 
         let modelMatrix = matrix_translate(
             matrix_identity_float4x4,
-            [-Float(groundAsset.width / 2), 0, Float(groundAsset.height / 2)]
+            [-Float(groundWidth / 2), 0, Float(groundHeight / 2)]
         )
 
         let ticks = frameTimer.advance(atTime: frame.time)

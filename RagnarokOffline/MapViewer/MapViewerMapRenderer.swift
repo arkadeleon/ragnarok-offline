@@ -60,7 +60,8 @@ final class MapViewerMapRenderer: Renderer {
     private let renderQueue = RenderQueue<RenderPayload>()
     private let worldRenderer: WorldRenderer
     private let worldResource: WorldRenderResource
-    private let groundAsset: GroundRenderAsset
+    private let groundWidth: Int
+    private let groundHeight: Int
     private let fog: Fog
 
     private let strEffectRenderer: STREffectRenderer
@@ -88,7 +89,8 @@ final class MapViewerMapRenderer: Renderer {
 
         worldRenderer = try WorldRenderer(device: device, configuration: configuration)
         worldResource = WorldRenderResource(device: device, asset: worldAsset)
-        groundAsset = worldAsset.ground
+        groundWidth = worldAsset.ground.width
+        groundHeight = worldAsset.ground.height
         fog = Fog()
 
         let assetStore = EffectAssetStore(device: device, resourceManager: resourceManager)
@@ -106,7 +108,7 @@ final class MapViewerMapRenderer: Renderer {
         strEffectRenderer = try STREffectRenderer(device: device, configuration: configuration)
         primitiveBatchRenderer = try EffectPrimitiveBatchRenderer(device: device, configuration: configuration)
 
-        let defaultDistance = -groundAsset.altitude / 5 + 200
+        let defaultDistance = -worldAsset.ground.altitude / 5 + 200
         camera = OrbitalCamera(distance: defaultDistance)
         camera.elevation = .pi / 2
         camera.minimumDistance = defaultDistance - 190
@@ -156,7 +158,7 @@ final class MapViewerMapRenderer: Renderer {
 
         let modelMatrix = matrix_translate(
             matrix_identity_float4x4,
-            [-Float(groundAsset.width / 2), 0, Float(groundAsset.height / 2)]
+            [-Float(groundWidth / 2), 0, Float(groundHeight / 2)]
         )
 
         let ticks = frameTimer.advance(atTime: frame.time)
@@ -256,8 +258,8 @@ extension MapViewerMapRenderer {
         let localHit = localOrigin + localDirection * distance
         let tileX = Int(floor(localHit.x / 2))
         let tileY = Int(floor(-localHit.z / 2))
-        let gndWidth = groundAsset.width / 2
-        let gndHeight = groundAsset.height / 2
+        let gndWidth = groundWidth / 2
+        let gndHeight = groundHeight / 2
 
         guard (0..<gndWidth).contains(tileX), (0..<gndHeight).contains(tileY) else {
             return nil

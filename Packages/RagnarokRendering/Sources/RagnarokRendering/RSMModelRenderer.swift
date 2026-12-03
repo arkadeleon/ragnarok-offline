@@ -68,7 +68,7 @@ public final class RSMModelRenderer {
                 lightDirection: resource.light.direction,
                 lightAmbient: resource.light.ambient,
                 lightDiffuse: resource.light.diffuse,
-                shadeType: resource.asset.shadeType
+                shadeType: resource.shadeType
             )
 
             var fragmentUniforms = ModelFragmentUniforms(

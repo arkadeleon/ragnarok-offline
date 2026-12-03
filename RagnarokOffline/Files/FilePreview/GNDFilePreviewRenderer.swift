@@ -16,10 +16,11 @@ class GNDFilePreviewRenderer: Renderer {
     let device: any MTLDevice
     let configuration: RenderConfiguration
 
-    let groundRenderer: GroundRenderer
-    let groundResource: GroundRenderResource
-    let groundAsset: GroundRenderAsset
-    let fog: Fog
+    private let groundRenderer: GroundRenderer
+    private let groundResource: GroundRenderResource
+    private let groundWidth: Int
+    private let groundHeight: Int
+    private let fog: Fog
 
     let camera: OrbitalCamera
 
@@ -29,7 +30,8 @@ class GNDFilePreviewRenderer: Renderer {
 
         groundRenderer = try GroundRenderer(device: device, configuration: configuration)
         groundResource = GroundRenderResource(device: device, asset: asset, light: .preview)
-        groundAsset = asset
+        groundWidth = asset.width
+        groundHeight = asset.height
         fog = Fog()
 
         let defaultDistance = -asset.altitude / 5 + 200
@@ -64,7 +66,7 @@ class GNDFilePreviewRenderer: Renderer {
 
         let modelMatrix = matrix_translate(
             matrix_identity_float4x4,
-            [-Float(groundAsset.width / 2), 0, Float(groundAsset.height / 2)]
+            [-Float(groundWidth / 2), 0, Float(groundHeight / 2)]
         )
 
         for view in frame.views {

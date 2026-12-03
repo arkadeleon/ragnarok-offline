@@ -23,7 +23,7 @@ public class RSMModelRenderResource {
         let meshes: [RSMModelRenderResource.MeshResource]
     }
 
-    let asset: RSMModelRenderAsset
+    let shadeType: Int32
     let nodes: [RSMModelRenderResource.NodeResource]
     let hasAnyKeyframes: Bool
     let instanceCount: Int
@@ -62,7 +62,7 @@ public class RSMModelRenderResource {
     ) {
         let textureCache = textureCache ?? MetalTextureCache(device: device)
 
-        self.asset = asset
+        self.shadeType = asset.shadeType
         self.nodes = asset.nodes.map { node in
             NodeResource(
                 nodeIndex: node.index,
