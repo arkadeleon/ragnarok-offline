@@ -7,6 +7,7 @@
 
 import Foundation
 import RagnarokFileFormats
+import RagnarokRendering
 
 final class MapSceneSound {
     let name: String
@@ -17,11 +18,15 @@ final class MapSceneSound {
     /// How far the sound carries, in cells.
     let range: Float
 
-    /// How long to wait between two plays.
-    let playInterval: TimeInterval
+    /// How many 60Hz ticks to wait between two plays.
+    let playIntervalTicks: Int
 
-    /// When the sound may play again. It plays as soon as the player walks into range.
-    var nextPlayTime: TimeInterval?
+    /// Remaining 60Hz ticks before the sound may play again. It plays as soon as the player walks into range.
+    private(set) var cooldownTicks = 0
+
+    var isReadyToPlay: Bool {
+        cooldownTicks <= 0
+    }
 
     init(sound: RSW.Objects.Sound, gnd: GND) {
         name = sound.waveName
@@ -35,6 +40,17 @@ final class MapSceneSound {
         range = sound.range / 5
 
         // RSW before 2.0 carries no cycle, and repeat every 7 seconds.
-        playInterval = sound.cycle > 0 ? TimeInterval(sound.cycle) : 7
+        let playInterval = sound.cycle > 0 ? TimeInterval(sound.cycle) : 7
+        playIntervalTicks = max(1, Int((playInterval * FrameTimer.defaultTickRate).rounded()))
+    }
+
+    func tick() {
+        if cooldownTicks > 0 {
+            cooldownTicks -= 1
+        }
+    }
+
+    func markPlayed() {
+        cooldownTicks = playIntervalTicks
     }
 }

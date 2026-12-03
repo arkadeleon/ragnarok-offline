@@ -233,6 +233,7 @@ extension MapScene {
         }
         world.tickCombatTexts(cameraAzimuth: camera.azimuth)
         tickSkillUnits()
+        tickSounds()
     }
 
     func update(atTime worldTime: MapWorldTime) {
@@ -260,7 +261,7 @@ extension MapScene {
             state.playerDirection = playerDirection
         }
 
-        updateSounds(atTime: currentTime)
+        audioPlayer.setListenerPosition(world.player.worldPosition)
     }
 
     private func playActionSound(for object: MapSceneMapObject, previousAction: ResolvedSpriteAction?) {
@@ -298,12 +299,14 @@ extension MapScene {
         audioPlayer.playSoundEffect(named: soundName, from: source)
     }
 
-    private func updateSounds(atTime currentTime: TimeInterval) {
+    private func tickSounds() {
         let listenerPosition = world.player.worldPosition
         audioPlayer.setListenerPosition(listenerPosition)
 
         for sound in world.sounds {
-            if let nextPlayTime = sound.nextPlayTime, currentTime < nextPlayTime {
+            sound.tick()
+
+            guard sound.isReadyToPlay else {
                 continue
             }
 
@@ -317,7 +320,7 @@ extension MapScene {
                 from: source
             )
 
-            sound.nextPlayTime = currentTime + sound.playInterval
+            sound.markPlayed()
         }
     }
 }
