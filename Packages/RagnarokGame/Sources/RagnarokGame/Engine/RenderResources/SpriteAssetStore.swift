@@ -23,8 +23,8 @@ final class SpriteAssetStore {
         let baseDrawable: SpriteDrawable
         let tint: SIMD3<Float>
         let initialAlpha: Float
-        var remainingTime: TimeInterval
-        let totalTime: TimeInterval
+        var remainingTicks: Int
+        let totalTicks: Int
     }
 
     private let device: any MTLDevice
@@ -39,18 +39,21 @@ final class SpriteAssetStore {
         self.shadowmap = shadowmap
     }
 
+    func tick() {
+        guard !afterimages.isEmpty else {
+            return
+        }
+        afterimages = afterimages.compactMap { afterimage in
+            var afterimage = afterimage
+            afterimage.remainingTicks -= 1
+            return afterimage.remainingTicks > 0 ? afterimage : nil
+        }
+    }
+
     func sync(
         objects: [GameObjectID : MapSceneMapObject],
-        items: [GameObjectID : MapSceneDroppedItem],
-        deltaTime: TimeInterval = 0
+        items: [GameObjectID : MapSceneDroppedItem]
     ) -> [SpriteDrawable] {
-        if deltaTime > 0 && !afterimages.isEmpty {
-            afterimages = afterimages.compactMap { afterimage in
-                var afterimage = afterimage
-                afterimage.remainingTime -= deltaTime
-                return afterimage.remainingTime > 0 ? afterimage : nil
-            }
-        }
 
         var sprites: [SpriteDrawable] = []
         sprites.reserveCapacity(objects.count + items.count + afterimages.count)
@@ -84,8 +87,8 @@ final class SpriteAssetStore {
                     baseDrawable: drawable,
                     tint: tint,
                     initialAlpha: initialAlpha,
-                    remainingTime: request.duration,
-                    totalTime: request.duration
+                    remainingTicks: request.durationTicks,
+                    totalTicks: request.durationTicks
                 )
                 afterimages.append(afterimage)
             }
@@ -111,7 +114,7 @@ final class SpriteAssetStore {
         }
 
         for afterimage in afterimages {
-            let ratio = Float(afterimage.remainingTime / max(afterimage.totalTime, 1e-6))
+            let ratio = Float(afterimage.remainingTicks) / Float(max(afterimage.totalTicks, 1))
             let alphaMultiplier = afterimage.initialAlpha * min(max(ratio, 0), 1)
             let drawable = makeAfterimageDrawable(
                 from: afterimage.baseDrawable,

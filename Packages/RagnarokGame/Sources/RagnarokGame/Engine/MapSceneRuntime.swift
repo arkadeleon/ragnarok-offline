@@ -84,7 +84,7 @@ final class MapSceneRuntime {
         let worldTime = MapWorldTime(time: currentTime, deltaTime: deltaTime)
         scene.update(atTime: worldTime)
 
-        renderResources.synchronizeSprites(objects: scene.world.objects, items: scene.world.items, deltaTime: deltaTime)
+        renderResources.synchronizeSprites(objects: scene.world.objects, items: scene.world.items)
         renderResources.synchronizeSkillUnitModels(skillUnits: scene.world.skillUnits)
     }
 

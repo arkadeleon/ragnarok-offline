@@ -50,10 +50,9 @@ final class MapSceneRenderResources {
 
     func synchronizeSprites(
         objects: [GameObjectID : MapSceneMapObject],
-        items: [GameObjectID : MapSceneDroppedItem],
-        deltaTime: TimeInterval = 0
+        items: [GameObjectID : MapSceneDroppedItem]
     ) {
-        spriteDrawables = spriteAssetStore?.sync(objects: objects, items: items, deltaTime: deltaTime) ?? []
+        spriteDrawables = spriteAssetStore?.sync(objects: objects, items: items) ?? []
     }
 
     func prepareSkillUnitModels(resourceManager: ResourceManager, light: WorldLight) {
@@ -99,6 +98,7 @@ final class MapSceneRenderResources {
 
     func tick(world: any EffectWorldContext) {
         self.world?.tick()
+        spriteAssetStore?.tick()
         skillUnitModelStore?.tick()
         effectManager.tick(world: world)
     }

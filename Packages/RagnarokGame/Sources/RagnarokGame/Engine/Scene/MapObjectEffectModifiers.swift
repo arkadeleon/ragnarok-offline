@@ -20,7 +20,7 @@ struct MapObjectEffectModifiers: Sendable {
     struct AfterimageRequest: Sendable, Equatable {
         let style: EffectAfterimageStyle
         let tint: SIMD4<Float>?
-        let duration: TimeInterval
+        let durationTicks: Int
     }
 
     struct Outline: Sendable, Equatable {
@@ -167,8 +167,8 @@ struct MapObjectEffectModifiers: Sendable {
             let ticks = max(1, durationTicks)
             shake = Timed(value: amplitude, remainingTicks: ticks, totalTicks: ticks)
         case .afterimage(let style, let tint, let durationTicks):
-            let duration = TimeInterval(max(1, durationTicks)) / FrameTimer.defaultTickRate
-            pendingAfterimages.append(AfterimageRequest(style: style, tint: tint, duration: duration))
+            let ticks = max(1, durationTicks)
+            pendingAfterimages.append(AfterimageRequest(style: style, tint: tint, durationTicks: ticks))
         }
     }
 
