@@ -336,35 +336,42 @@ private func calcNormal_SMOOTH(
     groupUsed: [Bool],
     group: inout [[SIMD3<Float>]]
 ) {
-    for smoothGroupIndex in 0..<32 {
-        if groupUsed[smoothGroupIndex] == false {
+    for smoothGroupIndex in 0..<32 where groupUsed[smoothGroupIndex] {
+        group[smoothGroupIndex] = [SIMD3<Float>](repeating: .zero, count: rsmNode.vertices.count)
+    }
+
+    for (faceIndex, face) in rsmNode.faces.enumerated() {
+        let smoothGroupIndex = Int(face.smoothGroup[0])
+        guard smoothGroupIndex >= 0 && smoothGroupIndex < 32 && groupUsed[smoothGroupIndex] else {
             continue
         }
 
-        group[smoothGroupIndex] = [SIMD3<Float>](repeating: .zero, count: rsmNode.vertices.count)
-        var groupNormals = group[smoothGroupIndex]
-
-        for vertexIndex in rsmNode.vertices.indices {
-            var x: Float = 0
-            var y: Float = 0
-            var z: Float = 0
-
-            for (faceIndex, face) in rsmNode.faces.enumerated() {
-                if face.smoothGroup[0] == smoothGroupIndex &&
-                    (face.vertexIndices[0] == vertexIndex ||
-                     face.vertexIndices[1] == vertexIndex ||
-                     face.vertexIndices[2] == vertexIndex) {
-                    x += normal[faceIndex].x
-                    y += normal[faceIndex].y
-                    z += normal[faceIndex].z
-                }
-            }
-
-            let length = 1 / sqrtf(x * x + y * y + z * z)
-            groupNormals[vertexIndex] = [x * length, y * length, z * length]
+        let faceNormal = normal[faceIndex]
+        guard faceNormal.x.isFinite && faceNormal.y.isFinite && faceNormal.z.isFinite else {
+            continue
         }
 
-        group[smoothGroupIndex] = groupNormals
+        let i0 = Int(face.vertexIndices[0])
+        let i1 = Int(face.vertexIndices[1])
+        let i2 = Int(face.vertexIndices[2])
+
+        group[smoothGroupIndex][i0] += faceNormal
+        if i1 != i0 {
+            group[smoothGroupIndex][i1] += faceNormal
+        }
+        if i2 != i0 && i2 != i1 {
+            group[smoothGroupIndex][i2] += faceNormal
+        }
+    }
+
+    for smoothGroupIndex in 0..<32 where groupUsed[smoothGroupIndex] {
+        for vertexIndex in group[smoothGroupIndex].indices {
+            let v = group[smoothGroupIndex][vertexIndex]
+            let lengthSquared = simd_length_squared(v)
+            if lengthSquared > 0 {
+                group[smoothGroupIndex][vertexIndex] = v * (1 / sqrtf(lengthSquared))
+            }
+        }
     }
 }
 
