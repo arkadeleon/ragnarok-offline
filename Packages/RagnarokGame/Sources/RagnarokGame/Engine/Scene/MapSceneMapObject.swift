@@ -91,7 +91,7 @@ final class MapSceneMapObject {
     var activeStatusFreezes: Set<Int> = []
     var activeLevelAura: LevelAura?
     var activeHatEffectIDs: Set<Int> = []
-    private var angelusBlurTimer: TimeInterval = 0
+    private var angelusBlurTicks = 0
 
     /// How long one attack takes.
     var attackDelay: TimeInterval = 0.3
@@ -341,22 +341,22 @@ final class MapSceneMapObject {
                 cast = nil
             }
         }
-    }
 
-    func update(atTime currentTime: TimeInterval, deltaTime: TimeInterval = 0, mapGrid: MapGrid) {
-        effectModifiers.update(deltaTime: deltaTime)
+        effectModifiers.tick()
 
         if !isDead, healthState.contains(.angelus) {
-            let interval: TimeInterval = 34.0 / 60.0
-            angelusBlurTimer += deltaTime
-            if angelusBlurTimer >= interval {
-                angelusBlurTimer = angelusBlurTimer.truncatingRemainder(dividingBy: interval)
+            let intervalTicks = 34
+            angelusBlurTicks += 1
+            if angelusBlurTicks >= intervalTicks {
+                angelusBlurTicks = 0
                 effectModifiers.apply(.afterimage(style: .blur, durationTicks: 18))
             }
         } else {
-            angelusBlurTimer = 0
+            angelusBlurTicks = 0
         }
+    }
 
+    func update(atTime currentTime: TimeInterval, mapGrid: MapGrid) {
         if !isMotionFrozen {
             let onceDuration: TimeInterval?
             if case .once = action.completion {

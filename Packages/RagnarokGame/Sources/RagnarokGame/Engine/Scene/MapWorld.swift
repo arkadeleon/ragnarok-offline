@@ -52,9 +52,9 @@ final class MapWorld {
         }
     }
 
-    func updateObjects(atTime currentTime: TimeInterval, deltaTime: TimeInterval = 0) {
+    func updateObjects(atTime currentTime: TimeInterval) {
         for object in objects.values {
-            object.update(atTime: currentTime, deltaTime: deltaTime, mapGrid: mapGrid)
+            object.update(atTime: currentTime, mapGrid: mapGrid)
         }
     }
 

@@ -240,7 +240,7 @@ extension MapScene {
             removeObject(objectID: objectID)
         }
 
-        world.updateObjects(atTime: currentTime, deltaTime: worldTime.deltaTime)
+        world.updateObjects(atTime: currentTime)
 
         camera.update(playerPosition: world.player.worldPosition, atTime: currentTime)
 
