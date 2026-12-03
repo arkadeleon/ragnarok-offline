@@ -42,7 +42,6 @@ public final class GroundRenderer {
 
     public func render(
         resource: GroundRenderResource,
-        atTime time: TimeInterval,
         fog: Fog,
         modelMatrix: simd_float4x4,
         camera: RenderCamera,

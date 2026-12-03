@@ -90,7 +90,7 @@ final class MapLayerRenderer {
         frame.startUpdate()
         let currentTime = CACurrentMediaTime()
         runtime.update(atTime: currentTime)
-        let snapshot = runtime.makeRenderSnapshot(atTime: currentTime)
+        let snapshot = runtime.makeRenderSnapshot()
         frame.endUpdate()
 
         guard let timing = frame.predictTiming() else {

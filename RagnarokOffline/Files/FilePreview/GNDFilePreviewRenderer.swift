@@ -72,7 +72,6 @@ class GNDFilePreviewRenderer: Renderer {
 
             groundRenderer.render(
                 resource: groundResource,
-                atTime: frame.time,
                 fog: fog,
                 modelMatrix: modelMatrix,
                 camera: view.camera,

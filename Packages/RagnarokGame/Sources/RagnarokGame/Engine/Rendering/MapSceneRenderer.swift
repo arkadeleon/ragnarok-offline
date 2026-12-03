@@ -76,7 +76,7 @@ final class MapSceneRenderer {
             return
         }
 
-        collectSnapshot(snapshot, atTime: frame.time, includeWater: activeWaterDepthTexture == nil)
+        collectSnapshot(snapshot, includeWater: activeWaterDepthTexture == nil)
 
         for view in frame.views {
             renderCommandEncoder.setViewport(view.viewport)
@@ -154,13 +154,12 @@ final class MapSceneRenderer {
         return waterDepthTexture
     }
 
-    private func collectSnapshot(_ snapshot: MapSceneRenderSnapshot, atTime time: TimeInterval,includeWater: Bool) {
+    private func collectSnapshot(_ snapshot: MapSceneRenderSnapshot, includeWater: Bool) {
         renderQueue.removeAll()
 
         if let world = snapshot.world {
             worldRenderer.submit(
                 resource: world,
-                atTime: time,
                 fog: snapshot.fog,
                 modelMatrix: matrix_identity_float4x4,
                 includeWater: includeWater,

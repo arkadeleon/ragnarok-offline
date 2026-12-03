@@ -81,7 +81,6 @@ public class RSWFilePreviewRenderer: Renderer {
         renderQueue.removeAll()
         worldRenderer.submit(
             resource: worldResource,
-            atTime: frame.time,
             fog: fog,
             modelMatrix: modelMatrix,
             includeWater: true,

@@ -139,7 +139,7 @@ final class MapSceneRuntime {
         )
     }
 
-    func makeRenderSnapshot(atTime currentTime: TimeInterval) -> MapSceneRenderSnapshot {
+    func makeRenderSnapshot() -> MapSceneRenderSnapshot {
         var snapshot = MapSceneRenderSnapshot(fog: scene.world.fog)
         snapshot.world = renderResources.world
         snapshot.skillUnitModels = renderResources.skillUnitModels

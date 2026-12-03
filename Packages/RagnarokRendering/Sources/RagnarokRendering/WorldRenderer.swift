@@ -11,7 +11,7 @@ import simd
 
 public final class WorldRenderer {
     public enum RenderPayload {
-        case ground(resource: GroundRenderResource, time: TimeInterval, fog: Fog, modelMatrix: simd_float4x4)
+        case ground(resource: GroundRenderResource, fog: Fog, modelMatrix: simd_float4x4)
         case models(resources: [RSMModelRenderResource], fog: Fog, modelMatrix: simd_float4x4)
         case water(resource: WaterRenderResource, fog: Fog, modelMatrix: simd_float4x4)
     }
@@ -32,7 +32,6 @@ public final class WorldRenderer {
 
     public func submit(
         resource: WorldRenderResource,
-        atTime time: TimeInterval,
         fog: Fog,
         modelMatrix: simd_float4x4,
         includeWater: Bool = true,
@@ -40,7 +39,6 @@ public final class WorldRenderer {
     ) {
         submit(
             resource: resource,
-            atTime: time,
             fog: fog,
             modelMatrix: modelMatrix,
             includeWater: includeWater,
@@ -50,7 +48,6 @@ public final class WorldRenderer {
 
     public func submit<Payload>(
         resource: WorldRenderResource,
-        atTime time: TimeInterval,
         fog: Fog,
         modelMatrix: simd_float4x4,
         includeWater: Bool = true,
@@ -60,7 +57,7 @@ public final class WorldRenderer {
         queue.submit(
             bucket: .opaque,
             modelMatrix: modelMatrix,
-            payload: transform(.ground(resource: resource.groundResource, time: time, fog: fog, modelMatrix: modelMatrix))
+            payload: transform(.ground(resource: resource.groundResource, fog: fog, modelMatrix: modelMatrix))
         )
 
         queue.submit(
@@ -85,10 +82,9 @@ public final class WorldRenderer {
         renderCommandEncoder: any MTLRenderCommandEncoder
     ) {
         switch payload {
-        case .ground(let resource, let time, let fog, let modelMatrix):
+        case .ground(let resource, let fog, let modelMatrix):
             groundRenderer.render(
                 resource: resource,
-                atTime: time,
                 fog: fog,
                 modelMatrix: modelMatrix,
                 camera: camera,

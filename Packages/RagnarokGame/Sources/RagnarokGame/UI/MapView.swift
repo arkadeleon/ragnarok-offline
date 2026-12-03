@@ -140,7 +140,7 @@ final class MapViewController: UIViewController, MTKViewDelegate, UIGestureRecog
         let currentTime = CACurrentMediaTime()
 
         runtime.update(atTime: currentTime)
-        let snapshot = runtime.makeRenderSnapshot(atTime: currentTime)
+        let snapshot = runtime.makeRenderSnapshot()
 
         let viewport = MTLViewport(size: view.drawableSize)
         let camera = runtime.makeCamera(viewport: viewport)
@@ -410,7 +410,7 @@ final class MapViewController: NSViewController, MTKViewDelegate {
         let currentTime = CACurrentMediaTime()
 
         runtime.update(atTime: currentTime)
-        let snapshot = runtime.makeRenderSnapshot(atTime: currentTime)
+        let snapshot = runtime.makeRenderSnapshot()
 
         let viewport = MTLViewport(size: view.drawableSize)
         let camera = runtime.makeCamera(viewport: viewport)
