@@ -221,8 +221,6 @@ extension MapScene {
     func tick() {
         tickThumbstickMovement()
 
-        camera.tick()
-
         if tileSelector != nil {
             tileSelector?.tick()
             if tileSelector?.isExpired == true {
@@ -238,6 +236,8 @@ extension MapScene {
             removeObject(objectID: objectID)
         }
 
+        camera.tick(playerPosition: world.player.worldPosition)
+
         world.tickCombatTexts(cameraAzimuth: camera.azimuth)
 
         tickSkillUnits()
@@ -246,10 +246,6 @@ extension MapScene {
     }
 
     func update(atTime worldTime: MapWorldTime) {
-        let currentTime = worldTime.time
-
-        camera.update(playerPosition: world.player.worldPosition, atTime: currentTime)
-
         for object in world.objects.values {
             let previousAction = object.resolvedAction
             object.resolvedAction = object.resolveAction(cameraAzimuth: camera.azimuth)

@@ -144,7 +144,6 @@ struct MapSceneCamera: Sendable {
 
     private var cameraShake = CameraShake()
     private var lastPlayerPosition: SIMD3<Float>?
-    private var lastUpdateTime: TimeInterval?
 
     init() {
         #if os(visionOS)
@@ -167,25 +166,23 @@ struct MapSceneCamera: Sendable {
         currentState = initialState
     }
 
-    mutating func update(playerPosition: SIMD3<Float>, atTime time: TimeInterval) {
+    mutating func tick(playerPosition: SIMD3<Float>) {
         defer {
             lastPlayerPosition = playerPosition
-            lastUpdateTime = time
         }
 
         desiredState.target = playerPosition
 
-        guard let currentTarget = currentState.target, let lastPlayerPosition, let lastUpdateTime else {
+        guard let currentTarget = currentState.target, let lastPlayerPosition else {
             currentState.target = playerPosition
             currentState.azimuth = desiredState.azimuth
             currentState.elevation = desiredState.elevation
             currentState.distance = desiredState.distance
+            cameraShake.tick()
             return
         }
 
-        let deltaTime = time - lastUpdateTime
-        guard deltaTime >= 0, deltaTime < 0.5,
-              simd_distance(lastPlayerPosition, playerPosition) < 8 else {
+        guard simd_distance(lastPlayerPosition, playerPosition) < 8 else {
             currentState.target = playerPosition
             currentState.azimuth = desiredState.azimuth
             currentState.elevation = desiredState.elevation
@@ -194,7 +191,7 @@ struct MapSceneCamera: Sendable {
             return
         }
 
-        let fraction = Float(-expm1(-Self.dampingRate * deltaTime))
+        let fraction = Float(-expm1(-Self.dampingRate / FrameTimer.defaultTickRate))
         currentState.target = currentTarget + (playerPosition - currentTarget) * fraction
 
         if !isFixedCamera {
@@ -203,9 +200,7 @@ struct MapSceneCamera: Sendable {
             currentState.elevation += (desiredState.elevation - currentState.elevation) * fraction
             currentState.distance += (desiredState.distance - currentState.distance) * fraction
         }
-    }
 
-    mutating func tick() {
         cameraShake.tick()
     }
 
@@ -233,7 +228,6 @@ struct MapSceneCamera: Sendable {
         currentState.target = nil
         cameraShake.reset()
         lastPlayerPosition = nil
-        lastUpdateTime = nil
     }
 
     /// Wraps an angle into `[-π, π)` for shortest-arc interpolation.
