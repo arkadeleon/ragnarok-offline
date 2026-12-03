@@ -75,7 +75,7 @@ public class RSWFilePreviewRenderer: Renderer {
 
         let ticks = frameTimer.advance(atTime: frame.time)
         for _ in 0..<ticks {
-            worldResource.stepOneTick()
+            worldResource.tick()
         }
 
         renderQueue.removeAll()

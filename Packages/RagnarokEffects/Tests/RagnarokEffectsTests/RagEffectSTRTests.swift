@@ -273,14 +273,14 @@ struct RagEffectSTRTests {
         // MeteorStorm: sound at tick 0, camera shake at tick 40
         manager.spawn(EffectSpawnRequest(effectID: .ef_meteorstorm, worldPosition: [10, 0, -20], duration: 45.0 / 60.0))
         for _ in 0..<41 {
-            manager.stepOneTick(world: world)
+            manager.tick(world: world)
         }
         #expect(world.playedSounds.map(\.name) == ["effect\\wizard_meteor.wav"])
         #expect(world.shakeCount == 1)
 
         // Expire MeteorStorm after 45 ticks
         for _ in 0..<4 {
-            manager.stepOneTick(world: world)
+            manager.tick(world: world)
         }
         #expect(!manager.hasEffects)
 
@@ -291,12 +291,12 @@ struct RagEffectSTRTests {
         world.targets[targetID] = EffectTargetState(objectID: targetID, worldPosition: [8, 0, -4])
 
         manager.spawn(EffectSpawnRequest(effectID: .ef_lkconcentration, worldPosition: .zero, ownerObjectID: ownerID, duration: 2.0 / 60.0))
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         #expect(world.appliedModifiers.contains { $0.targetID == ownerID })
 
         // Suicide: tracks targetObjectID position when usesTargetPosition == true
         manager.spawn(EffectSpawnRequest(effectID: .ef_suicide, worldPosition: .zero, ownerObjectID: ownerID, targetObjectID: targetID, duration: 2.0 / 60.0))
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         let suicide = manager.activeEffects.compactMap { $0 as? RagEffect }.first { $0.effectID == .ef_suicide }
         #expect(suicide?.worldPosition == SIMD3<Float>(8, 0, -4))
     }

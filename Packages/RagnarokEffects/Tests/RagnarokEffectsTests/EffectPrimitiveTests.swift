@@ -296,13 +296,13 @@ struct EffectPrimitiveTests {
         #expect(manager.hasEffects)
 
         // Tick 1: host launches primitives (pp_2dcircle + 20 pp_2dflash).
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         let payloads = manager.collectPrimitivePayloads(fog: Fog(), world: world)
         #expect(!payloads.isEmpty)
         #expect(payloads.reduce(0) { $0 + $1.vertices.count } > 0)
 
         // Tick 2: host and primitives remain active.
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         let ragEffect = manager.activeEffects.first as? RagEffect
         #expect(ragEffect != nil)
         #expect(ragEffect?.isMasterAlive == true)
@@ -311,7 +311,7 @@ struct EffectPrimitiveTests {
         #expect(manager.hasEffects)
 
         // Tick 3: host retires at stateCnt == 3, detaching primitives, which retire on the same tick.
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         #expect(ragEffect?.isMasterAlive == false)
         #expect(ragEffect?.primitives.isEmpty == true)
         #expect(!manager.hasEffects)
@@ -375,7 +375,7 @@ struct EffectPrimitiveTests {
         // EF_STEAL (18): unified billboard3D sprite batching across 10 bouncing particles
         let stealManager = EffectManager(assetStore: assets)
         #expect(stealManager.spawn(EffectSpawnRequest(effectID: .ef_steal, worldPosition: .zero)) != nil)
-        stealManager.stepOneTick(world: world)
+        stealManager.tick(world: world)
         #expect(world.playedSoundNames == ["effect\\EF_Steal.wav"])
         let stealHost = stealManager.activeEffects.first as? RagEffect
         #expect(stealHost?.primitives.count == 10)
@@ -397,7 +397,7 @@ struct EffectPrimitiveTests {
             )
         ) != nil)
         for _ in 0..<7 {
-            soulManager.stepOneTick(world: world)
+            soulManager.tick(world: world)
         }
         #expect(world.playedSoundNames == ["effect\\EF_SoulStrike.wav"])
         let soulHost = soulManager.activeEffects.first as? RagEffect

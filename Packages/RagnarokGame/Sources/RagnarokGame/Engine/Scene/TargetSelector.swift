@@ -23,7 +23,7 @@ struct TargetSelector {
         self.objectID = objectID
     }
 
-    mutating func stepOneTick() {
+    mutating func tick() {
         elapsedTicks += 1
 
         let frame = Double(elapsedTicks) / Self.ticksPerKeyframe

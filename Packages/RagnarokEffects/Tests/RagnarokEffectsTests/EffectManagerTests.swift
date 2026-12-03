@@ -40,9 +40,9 @@ struct EffectManagerTests {
         #expect(manager.activeEffects[0] is HealEffect)
         #expect(manager.activeEffects[1] is RagEffect)
 
-        manager.stepOneTick(world: world)
-        manager.stepOneTick(world: world)
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
+        manager.tick(world: world)
+        manager.tick(world: world)
         #expect(!manager.activeEffects.contains { $0.effectID == .ef_fireball })
     }
 
@@ -64,8 +64,8 @@ struct EffectManagerTests {
         manager.removeEffects(ownedBy: ownerA, key: .cast)
         #expect(manager.activeEffects.count == 2)
 
-        manager.stepOneTick(world: world)
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
+        manager.tick(world: world)
         #expect(manager.activeEffects.count == 3)
         #expect(delayedID.map(manager.contains(instanceID:)) == true)
 
@@ -114,7 +114,7 @@ struct EffectManagerTests {
 
         manager.spawn(EffectSpawnRequest(effectID: .ef_kg_kagehumi, worldPosition: [0, 0, 0]))
         manager.spawn(EffectSpawnRequest(effectID: .ef_kg_kagehumi, worldPosition: [20, 0, -10]))
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
 
         let payloads = manager.collectPrimitivePayloads(fog: Fog(), world: world)
         #expect(payloads.count == 2)
@@ -142,7 +142,7 @@ struct EffectManagerTests {
         #expect(particleEffect?.forceRender == true)
         #expect(ragEffect?.forceRender == true)
 
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         #expect(particleEffect?.outsideRange == true)
         #expect(particleEffect?.frame == 1)
 
@@ -202,7 +202,7 @@ struct EffectManagerTests {
             ownerObjectID: owner
         )
 
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
 
         let stun = manager.activeEffects.first { $0.id == stunID } as? StatusSpriteEffect
         let curse = manager.activeEffects.first { $0.id == curseID } as? StatusSpriteEffect
@@ -226,13 +226,13 @@ struct EffectManagerTests {
             worldPosition: [4, 0, -6],
             facingAngle: 225
         )
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         #expect(curse?.particle.animation == 3)
         #expect(curse?.particle.depthOffset == 0.001)
 
         // Removing the owner retires following status sprites while leaving anchored smoke alive.
         world.targets.removeValue(forKey: owner)
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         #expect(!manager.contains(instanceID: stunID))
         #expect(!manager.contains(instanceID: curseID))
         #expect(manager.contains(instanceID: smokeID))
@@ -258,7 +258,7 @@ struct EffectManagerTests {
         #expect(id != nil)
 
         for _ in 0..<40 {
-            manager.stepOneTick(world: world)
+            manager.tick(world: world)
         }
 
         let effect = manager.activeEffects.first { $0.id == id } as? RagEffect
@@ -291,9 +291,9 @@ struct EffectManagerTests {
         #expect(screenEffect?.followCamera == true)
         #expect(screenEffect?.particle.transform.angle == 90)
 
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         world.cameraYawDegrees = 30
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         #expect(screenEffect?.particle.transform.angle == 60)
     }
 
@@ -311,12 +311,12 @@ struct EffectManagerTests {
         )
 
         let id = manager.spawn(request)
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         #expect(id.map { manager.contains(instanceID: $0) } == true)
 
         manager.removeEffects(ownedBy: unitID, key: .skillUnit(unitID))
         world.targets.removeValue(forKey: unitID)
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         #expect(id.map { manager.contains(instanceID: $0) } == true)
 
         manager.removeDynamicEffects()

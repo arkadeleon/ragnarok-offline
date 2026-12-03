@@ -97,10 +97,10 @@ final class MapSceneRenderResources {
         )
     }
 
-    func stepOneTick(world: any EffectWorldContext) {
-        self.world?.stepOneTick()
-        skillUnitModelStore?.stepOneTick()
-        effectManager.stepOneTick(world: world)
+    func tick(world: any EffectWorldContext) {
+        self.world?.tick()
+        skillUnitModelStore?.tick()
+        effectManager.tick(world: world)
     }
 
     func collectSTRPayloads(fog: Fog, world: any EffectWorldContext) -> [STREffectRenderer.RenderPayload] {

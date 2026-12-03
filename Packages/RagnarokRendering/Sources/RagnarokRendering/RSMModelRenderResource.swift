@@ -84,7 +84,7 @@ public class RSMModelRenderResource {
         self.light = light
     }
 
-    public func stepOneTick() {
+    public func tick() {
         animator?.step(tickRate: FrameTimer.defaultTickRate)
     }
 }

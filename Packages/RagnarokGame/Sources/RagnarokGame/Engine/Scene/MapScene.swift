@@ -218,16 +218,16 @@ public final class MapScene {
 // MARK: - Update
 
 extension MapScene {
-    func stepOneTick() {
+    func tick() {
         if tileSelector != nil {
-            tileSelector?.stepOneTick()
+            tileSelector?.tick()
             if tileSelector?.isExpired == true {
                 tileSelector = nil
             }
         }
-        targetSelector?.stepOneTick()
-        world.stepCombatTextsOneTick(cameraAzimuth: camera.azimuth)
-        stepSkillUnitsOneTick()
+        targetSelector?.tick()
+        world.tickCombatTexts(cameraAzimuth: camera.azimuth)
+        tickSkillUnits()
     }
 
     func update(atTime worldTime: MapWorldTime) {

@@ -48,7 +48,7 @@ public class RSMFilePreviewRenderer: Renderer {
     public func render(frame: RenderFrame) {
         let ticks = frameTimer.advance(atTime: frame.time)
         for _ in 0..<ticks {
-            modelResource.stepOneTick()
+            modelResource.tick()
         }
 
         let renderPassDescriptor = frame.renderPassDescriptor

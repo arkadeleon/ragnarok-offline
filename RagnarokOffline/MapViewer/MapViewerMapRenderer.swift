@@ -161,8 +161,8 @@ final class MapViewerMapRenderer: Renderer {
 
         let ticks = frameTimer.advance(atTime: frame.time)
         for _ in 0..<ticks {
-            worldResource.stepOneTick()
-            effectManager.stepOneTick(world: effectWorldContext)
+            worldResource.tick()
+            effectManager.tick(world: effectWorldContext)
         }
 
         renderQueue.removeAll()

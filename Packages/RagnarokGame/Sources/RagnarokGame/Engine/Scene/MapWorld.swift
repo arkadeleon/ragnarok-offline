@@ -58,10 +58,10 @@ final class MapWorld {
         }
     }
 
-    func stepCombatTextsOneTick(cameraAzimuth: Float) {
+    func tickCombatTexts(cameraAzimuth: Float) {
         for combatText in combatTexts {
             let anchor = objects[combatText.target.objectID]?.worldPosition ?? combatText.target.initialWorldPosition
-            combatText.stepOneTick(anchor: anchor, cameraAzimuth: cameraAzimuth)
+            combatText.tick(anchor: anchor, cameraAzimuth: cameraAzimuth)
         }
         combatTexts.removeAll { combatText in
             combatText.isExpired

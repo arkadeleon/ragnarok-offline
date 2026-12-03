@@ -2320,7 +2320,7 @@ extension MapScene {
 // MARK: - Skill Unit
 
 extension MapScene {
-    func stepSkillUnitsOneTick() {
+    func tickSkillUnits() {
         for unit in world.skillUnits.values {
             guard let unitID = unit.unitID else {
                 unit.effectTimerTicks += 1

@@ -489,7 +489,7 @@ struct EZ2STRScreenEffectTests {
         #expect(spawnedID != nil)
         #expect(manager.activeEffects.first is EZ2STRScreenEffect)
 
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         #expect(world.playedSounds.map(\.name) == ["_heal_effect.wav"])
     }
 

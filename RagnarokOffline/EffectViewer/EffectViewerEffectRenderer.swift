@@ -426,7 +426,7 @@ final class EffectViewerEffectRenderer: Renderer {
 
     private func simulateNextTick() {
         world.targetModifiers.update(deltaTime: frameTimer.tickDuration)
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         let targetPayloads = world.collectTargetPayloads()
         let strPayloads = manager.collectSTRPayloads(fog: fog, world: world)
         let primitivePayloads = manager.collectPrimitivePayloads(fog: fog, world: world)

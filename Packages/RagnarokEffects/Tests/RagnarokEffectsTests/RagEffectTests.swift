@@ -445,7 +445,7 @@ struct RagEffectTests {
         // .ef_pressedbody -> .scale
         manager.spawn(EffectSpawnRequest(effectID: .ef_pressedbody, worldPosition: .zero, targetObjectID: targetID, duration: 1.0))
         for _ in 0..<19 {
-            manager.stepOneTick(world: world)
+            manager.tick(world: world)
         }
         #expect(world.appliedModifiers.contains {
             guard $0.targetID == targetID, case .scale(let scale, durationTicks: 2) = $0.modifier else {
@@ -459,7 +459,7 @@ struct RagEffectTests {
         world.appliedModifiers.removeAll()
         manager.spawn(EffectSpawnRequest(effectID: .ef_kickedbody, worldPosition: .zero, targetObjectID: targetID, duration: 2.0))
         for _ in 0..<40 {
-            manager.stepOneTick(world: world)
+            manager.tick(world: world)
         }
         #expect(world.appliedModifiers.contains {
             guard $0.targetID == targetID, case .spriteOffset(let offset, durationTicks: 2) = $0.modifier else {
@@ -473,7 +473,7 @@ struct RagEffectTests {
         world.appliedModifiers.removeAll()
         manager.spawn(EffectSpawnRequest(effectID: .ef_hitbody, worldPosition: .zero, targetObjectID: targetID, duration: 1.0))
         for _ in 0..<8 {
-            manager.stepOneTick(world: world)
+            manager.tick(world: world)
         }
         #expect(world.appliedModifiers.contains {
             $0.targetID == targetID && $0.modifier == .flash(color: [1, 1, 1, 1], durationTicks: 2)
@@ -483,7 +483,7 @@ struct RagEffectTests {
         // .ef_spinedbody -> .spriteRoll + .spriteOffset
         world.appliedModifiers.removeAll()
         manager.spawn(EffectSpawnRequest(effectID: .ef_spinedbody, worldPosition: .zero, targetObjectID: targetID, duration: 1.0))
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         #expect(world.appliedModifiers.contains {
             guard $0.targetID == targetID, case .spriteRoll = $0.modifier else {
                 return false
@@ -501,7 +501,7 @@ struct RagEffectTests {
         // .ef_quakebody -> .shake
         world.appliedModifiers.removeAll()
         manager.spawn(EffectSpawnRequest(effectID: .ef_quakebody, worldPosition: .zero, targetObjectID: targetID, duration: 1.0))
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         #expect(world.appliedModifiers.contains {
             $0.targetID == targetID && $0.modifier == .shake(amplitude: 2.0, durationTicks: 2)
         })
@@ -510,8 +510,8 @@ struct RagEffectTests {
         // .ef_asurabody -> .outline
         world.appliedModifiers.removeAll()
         manager.spawn(EffectSpawnRequest(effectID: .ef_asurabody, worldPosition: .zero, targetObjectID: targetID, duration: 1.0))
-        manager.stepOneTick(world: world)
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
+        manager.tick(world: world)
         #expect(world.appliedModifiers.contains {
             guard $0.targetID == targetID, case .outline = $0.modifier else {
                 return false
@@ -524,7 +524,7 @@ struct RagEffectTests {
         world.appliedModifiers.removeAll()
         manager.spawn(EffectSpawnRequest(effectID: .ef_4waybody, worldPosition: .zero, targetObjectID: targetID, duration: 2.0))
         for _ in 0..<32 {
-            manager.stepOneTick(world: world)
+            manager.tick(world: world)
         }
         #expect(world.appliedModifiers.contains {
             guard $0.targetID == targetID, case .fourWaySplit = $0.modifier else {
@@ -538,7 +538,7 @@ struct RagEffectTests {
         world.appliedModifiers.removeAll()
         manager.spawn(EffectSpawnRequest(effectID: .ef_blackbody, worldPosition: .zero, targetObjectID: targetID, duration: 2.0))
         for _ in 0..<8 {
-            manager.stepOneTick(world: world)
+            manager.tick(world: world)
         }
         #expect((manager.activeEffects.first as? RagEffect)?.primitives.first?.id == .pp_3dtexture)
         #expect(world.appliedModifiers.contains {
@@ -549,7 +549,7 @@ struct RagEffectTests {
         // Minimal effects gating on .ef_bash
         world.playedSounds.removeAll()
         manager.spawn(EffectSpawnRequest(effectID: .ef_bash, worldPosition: .zero))
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         let bashHost = manager.activeEffects.first as? RagEffect
         #expect(bashHost?.primitives.contains { $0.id == .pp_2dcircle } == true)
         #expect(bashHost?.primitives.contains { $0.id == .pp_2dflash } == true)
@@ -558,26 +558,26 @@ struct RagEffectTests {
 
         let minimalManager = EffectManager(usesMinimalEffects: true)
         minimalManager.spawn(EffectSpawnRequest(effectID: .ef_bash, worldPosition: .zero))
-        minimalManager.stepOneTick(world: world)
+        minimalManager.tick(world: world)
         #expect((minimalManager.activeEffects.first as? RagEffect)?.primitives.isEmpty == true)
 
         // Large-GID target tracking in .ef_linelink2, .ef_soullink, and .ef_sma without Float precision loss
         manager.spawn(EffectSpawnRequest(effectID: .ef_linelink2, worldPosition: .zero, targetObjectID: targetID, duration: 1.0))
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         let lineLinkHost = manager.activeEffects.first as? RagEffect
         #expect(lineLinkHost?.primitives.first?.id == .pp_linelink)
         #expect(lineLinkHost?.primitives.first?.state.slots[0].targetObjectID == targetID)
         manager.removeAll()
 
         manager.spawn(EffectSpawnRequest(effectID: .ef_soullink, worldPosition: .zero, targetObjectID: targetID, duration: 1.0))
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         let soulLinkHost = manager.activeEffects.first as? RagEffect
         #expect(soulLinkHost?.primitives.first?.id == .pp_soullink)
         #expect(soulLinkHost?.primitives.first?.state.slots[0].targetObjectID == targetID)
         manager.removeAll()
 
         manager.spawn(EffectSpawnRequest(effectID: .ef_sma, worldPosition: .zero, targetObjectID: targetID, duration: 1.0))
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         let smaHost = manager.activeEffects.first as? RagEffect
         #expect(smaHost?.primitives.first?.id == .pp_sma)
         #expect(smaHost?.primitives.first?.state.slots[0].targetObjectID == targetID)

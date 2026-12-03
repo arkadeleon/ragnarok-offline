@@ -123,7 +123,7 @@ final class CombatText {
         self.worldPosition = target.initialWorldPosition
     }
 
-    func stepOneTick(anchor: SIMD3<Float>, cameraAzimuth: Float) {
+    func tick(anchor: SIMD3<Float>, cameraAzimuth: Float) {
         totalTicks += 1
 
         guard elapsedTicks >= 0, elapsedTicks <= durationTicks else {

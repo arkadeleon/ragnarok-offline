@@ -22,7 +22,7 @@ struct TileSelector {
         self.remainingTicks = max(1, Int((duration * FrameTimer.defaultTickRate).rounded()))
     }
 
-    mutating func stepOneTick() {
+    mutating func tick() {
         remainingTicks -= 1
     }
 }

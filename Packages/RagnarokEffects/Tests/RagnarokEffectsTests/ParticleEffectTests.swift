@@ -135,7 +135,7 @@ struct ParticleEffectTests {
         #expect(emitterID != nil)
 
         for _ in 0..<30 {
-            manager.stepOneTick(world: world)
+            manager.tick(world: world)
         }
 
         let payloads = manager.collectPrimitivePayloads(fog: Fog(), world: world)
@@ -160,7 +160,7 @@ struct ParticleEffectTests {
         )
         #expect(animatedID != nil)
         for _ in 0..<90 {
-            animatedManager.stepOneTick(world: world)
+            animatedManager.tick(world: world)
         }
         let animatedPayloads = animatedManager.collectPrimitivePayloads(fog: Fog(), world: world)
         #expect(!animatedPayloads.isEmpty)
@@ -185,7 +185,7 @@ struct ParticleEffectTests {
             )
         )
 
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         let payloads = manager.collectPrimitivePayloads(fog: Fog(), world: world)
         let totalVertices = payloads.reduce(0) { $0 + $1.vertices.count }
         // 3x3 = 9 cells (54 vertices) + 1 square range quad (6 vertices) = 60 vertices.
@@ -223,7 +223,7 @@ struct ParticleEffectTests {
             #expect(spawnedID != nil, "Failed to spawn \(effectID)")
 
             for _ in 0..<65 {
-                manager.stepOneTick(world: world)
+                manager.tick(world: world)
             }
 
             let primitivePayloads = manager.collectPrimitivePayloads(fog: Fog(), world: world)
@@ -391,7 +391,7 @@ struct ParticleEffectTests {
             #expect(spawnedID != nil)
             #expect(manager.activeEffects.count == 1)
 
-            manager.stepOneTick(world: world)
+            manager.tick(world: world)
             #expect(manager.activeEffects.count == 1, "\(effectID) should stay alive after first tick open")
             if let effect = manager.activeEffects.first as? ParticleEffect {
                 #expect(effect.frame == 1)
@@ -636,7 +636,7 @@ struct ParticleEffectTests {
         #expect(wind.height == 40.0)
 
         for _ in 0..<10 {
-            manager.stepOneTick(world: world)
+            manager.tick(world: world)
         }
         let payloads = manager.collectPrimitivePayloads(fog: Fog(), world: world)
         #expect(!payloads.isEmpty)
@@ -659,7 +659,7 @@ struct ParticleEffectTests {
         let immediateArrow = try #require(manager.activeEffects.first { $0.id == immediateID } as? ArrowEffect)
         #expect(immediateArrow.sourceJobID == 1500)
 
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
         #expect(immediateArrow.isAlive)
 
         let delayedID = manager.spawnArrowProjectile(
@@ -674,7 +674,7 @@ struct ParticleEffectTests {
         #expect(!manager.activeEffects.contains { $0.id == delayedID })
 
         for _ in 0..<6 {
-            manager.stepOneTick(world: world)
+            manager.tick(world: world)
         }
         let delayedArrow = try #require(manager.activeEffects.first { $0.id == delayedID } as? ArrowEffect)
         #expect(delayedArrow.sourceJobID == 4218)
@@ -710,13 +710,13 @@ struct ParticleEffectTests {
 
         // Out of activation range (130.0 in effect space = 26 world units): nothing spawns.
         for _ in 0..<40 {
-            manager.stepOneTick(world: world)
+            manager.tick(world: world)
         }
         #expect(manager.activeEffects.isEmpty)
 
         // Move within range: the overdue torch maker spawns immediately with parameters forwarded.
         world.cameraWorldPosition = [5, 0, 0]
-        manager.stepOneTick(world: world)
+        manager.tick(world: world)
 
         let spawnedTorch = try #require(manager.activeEffects.compactMap { $0 as? RagEffect }.first { $0.effectID == .ef_torch })
         #expect(spawnedTorch.param == [1, 2, 3, 4])

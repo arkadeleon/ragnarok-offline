@@ -30,10 +30,10 @@ public class WorldRenderResource {
         }
     }
 
-    public func stepOneTick() {
-        waterResource.stepOneTick()
+    public func tick() {
+        waterResource.tick()
         for modelResource in modelResources {
-            modelResource.stepOneTick()
+            modelResource.tick()
         }
     }
 }

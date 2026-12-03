@@ -194,7 +194,7 @@ public final class EffectManager {
         activeEffects.removeAll()
     }
 
-    public func stepOneTick(world: any EffectWorldContext) {
+    public func tick(world: any EffectWorldContext) {
         currentTick += 1
         processPendingSpawns()
         processWorldEffectMakers(world: world)

@@ -118,9 +118,9 @@ final class SkillUnitModelStore {
         return resources
     }
 
-    func stepOneTick() {
+    func tick() {
         for resource in cachedResources.values {
-            resource.stepOneTick()
+            resource.tick()
         }
     }
 

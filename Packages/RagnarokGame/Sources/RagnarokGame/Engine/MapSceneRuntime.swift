@@ -77,8 +77,8 @@ final class MapSceneRuntime {
 
         let ticks = frameTimer.advance(deltaTime: deltaTime)
         for _ in 0..<ticks {
-            scene.stepOneTick()
-            renderResources.stepOneTick(world: scene)
+            scene.tick()
+            renderResources.tick(world: scene)
         }
 
         let worldTime = MapWorldTime(time: currentTime, deltaTime: deltaTime)

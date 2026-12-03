@@ -79,7 +79,7 @@ public class WaterRenderResource {
         self.light = light
     }
 
-    public func stepOneTick() {
+    public func tick() {
         guard vertexCount > 0 else {
             return
         }
