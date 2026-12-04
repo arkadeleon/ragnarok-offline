@@ -17,18 +17,12 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../RagnarokCore"),
-        .package(path: "../RagnarokFileFormats"),
-        .package(path: "../RagnarokRenderAssets"),
-        .package(path: "../RagnarokShaders"),
     ],
     targets: [
         .target(
             name: "RagnarokRendering",
             dependencies: [
                 "RagnarokCore",
-                "RagnarokFileFormats",
-                "RagnarokRenderAssets",
-                "RagnarokShaders",
             ]
         ),
         .testTarget(
