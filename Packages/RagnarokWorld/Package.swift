@@ -19,7 +19,6 @@ let package = Package(
         .package(path: "../RagnarokCore"),
         .package(path: "../RagnarokRenderAssets"),
         .package(path: "../RagnarokRendering"),
-        .package(path: "../RagnarokShaders"),
     ],
     targets: [
         .target(
@@ -28,7 +27,11 @@ let package = Package(
                 "RagnarokCore",
                 "RagnarokRenderAssets",
                 "RagnarokRendering",
-                "RagnarokShaders",
+            ],
+            resources: [
+                .process("GroundShaders.metal"),
+                .process("RSMModelShaders.metal"),
+                .process("WaterShaders.metal"),
             ]
         ),
         .testTarget(

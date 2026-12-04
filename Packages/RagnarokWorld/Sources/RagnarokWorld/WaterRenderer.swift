@@ -8,8 +8,30 @@
 import Foundation
 import Metal
 import RagnarokRendering
-import RagnarokShaders
 import simd
+
+struct WaterVertexUniforms {
+    var modelMatrix: simd_float4x4
+    var viewMatrix: simd_float4x4
+    var projectionMatrix: simd_float4x4
+
+    var waveHeight: Float
+    var wavePitch: Float
+    var waterOffset: Float
+}
+
+struct WaterFragmentUniforms {
+    var lightAmbient: SIMD3<Float>
+    var lightDiffuse: SIMD3<Float>
+    var lightOpacity: Float
+
+    var opacity: Float
+
+    var fogUse: Int32
+    var fogNear: Float
+    var fogFar: Float
+    var fogColor: SIMD3<Float>
+}
 
 public final class WaterRenderer {
     public let device: any MTLDevice
@@ -22,7 +44,7 @@ public final class WaterRenderer {
     public init(device: any MTLDevice, configuration: RenderConfiguration) throws {
         self.device = device
 
-        let library = RagnarokShadersLibrary(device)!
+        let library = try device.makeDefaultLibrary(bundle: .module)
 
         let renderPipelineDescriptor = MTLRenderPipelineDescriptor()
         renderPipelineDescriptor.vertexFunction = library.makeFunction(name: "waterVertexShader")

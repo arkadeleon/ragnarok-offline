@@ -8,8 +8,26 @@
 import Foundation
 import Metal
 import RagnarokRendering
-import RagnarokShaders
 import simd
+
+struct GroundVertexUniforms {
+    var modelMatrix: simd_float4x4
+    var viewMatrix: simd_float4x4
+    var projectionMatrix: simd_float4x4
+
+    var lightDirection: SIMD3<Float>
+    var lightAmbient: SIMD3<Float>
+    var lightDiffuse: SIMD3<Float>
+}
+
+struct GroundFragmentUniforms {
+    var lightMapUse: Int32
+
+    var fogUse: Int32
+    var fogNear: Float
+    var fogFar: Float
+    var fogColor: SIMD3<Float>
+}
 
 public final class GroundRenderer {
     public let device: any MTLDevice
@@ -20,7 +38,7 @@ public final class GroundRenderer {
     public init(device: any MTLDevice, configuration: RenderConfiguration) throws {
         self.device = device
 
-        let library = RagnarokShadersLibrary(device)!
+        let library = try device.makeDefaultLibrary(bundle: .module)
 
         let renderPipelineDescriptor = MTLRenderPipelineDescriptor()
         renderPipelineDescriptor.vertexFunction = library.makeFunction(name: "groundVertexShader")

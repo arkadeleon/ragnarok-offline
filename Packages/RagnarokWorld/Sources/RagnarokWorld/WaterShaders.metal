@@ -1,6 +1,6 @@
 //
 //  WaterShaders.metal
-//  RagnarokShaders
+//  RagnarokWorld
 //
 //  Created by Leon Li on 2020/6/28.
 //
@@ -8,7 +8,33 @@
 #include <metal_stdlib>
 using namespace metal;
 
-#include "WaterShaderTypes.h"
+struct WaterVertex {
+    float3 position;
+    float2 textureCoordinate;
+};
+
+struct WaterVertexUniforms {
+    float4x4 modelMatrix;
+    float4x4 viewMatrix;
+    float4x4 projectionMatrix;
+
+    float waveHeight;
+    float wavePitch;
+    float waterOffset;
+};
+
+struct WaterFragmentUniforms {
+    float3 lightAmbient;
+    float3 lightDiffuse;
+    float lightOpacity;
+
+    float opacity;
+
+    int fogUse;
+    float fogNear;
+    float fogFar;
+    float3 fogColor;
+};
 
 typedef struct {
     float4 position [[position]];

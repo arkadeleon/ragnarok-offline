@@ -9,8 +9,12 @@ import Metal
 import RagnarokCore
 import RagnarokRenderAssets
 import RagnarokRendering
-import RagnarokShaders
 import simd
+
+struct RSMModelInstanceUniforms {
+    var modelMatrix: simd_float4x4
+    var normalMatrix: simd_float3x3
+}
 
 public class RSMModelRenderResource {
     struct MeshResource {
@@ -122,7 +126,7 @@ extension RSMModelRenderResource {
 
         let instanceUniforms = instances.map { instance in
             let modelMatrix = instance.matrix * asset.assetTransformMatrix
-            return ModelInstanceUniforms(
+            return RSMModelInstanceUniforms(
                 modelMatrix: modelMatrix,
                 normalMatrix: simd_float3x3(modelMatrix).inverse.transpose
             )
@@ -130,7 +134,7 @@ extension RSMModelRenderResource {
 
         return device.makeBuffer(
             bytes: instanceUniforms,
-            length: instanceUniforms.count * MemoryLayout<ModelInstanceUniforms>.stride,
+            length: instanceUniforms.count * MemoryLayout<RSMModelInstanceUniforms>.stride,
             options: []
         )
     }

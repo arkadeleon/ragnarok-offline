@@ -9,8 +9,26 @@ import Foundation
 import Metal
 import RagnarokRenderAssets
 import RagnarokRendering
-import RagnarokShaders
 import simd
+
+struct RSMModelVertexUniforms {
+    var modelMatrix: simd_float4x4
+    var viewMatrix: simd_float4x4
+    var projectionMatrix: simd_float4x4
+
+    var lightDirection: SIMD3<Float>
+    var lightAmbient: SIMD3<Float>
+    var lightDiffuse: SIMD3<Float>
+
+    var shadeType: Int32
+}
+
+struct RSMModelFragmentUniforms {
+    var fogUse: Int32
+    var fogNear: Float
+    var fogFar: Float
+    var fogColor: SIMD3<Float>
+}
 
 public final class RSMModelRenderer {
     public let device: any MTLDevice
@@ -21,11 +39,11 @@ public final class RSMModelRenderer {
     public init(device: any MTLDevice, configuration: RenderConfiguration) throws {
         self.device = device
 
-        let library = RagnarokShadersLibrary(device)!
+        let library = try device.makeDefaultLibrary(bundle: .module)
 
         let renderPipelineDescriptor = MTLRenderPipelineDescriptor()
-        renderPipelineDescriptor.vertexFunction = library.makeFunction(name: "modelVertexShader")
-        renderPipelineDescriptor.fragmentFunction = library.makeFunction(name: "modelFragmentShader")
+        renderPipelineDescriptor.vertexFunction = library.makeFunction(name: "rsmModelVertexShader")
+        renderPipelineDescriptor.fragmentFunction = library.makeFunction(name: "rsmModelFragmentShader")
         renderPipelineDescriptor.maxVertexAmplificationCount = configuration.amplificationCount
         renderPipelineDescriptor.colorAttachments[0].pixelFormat = configuration.colorPixelFormat
         renderPipelineDescriptor.colorAttachments[0].isBlendingEnabled = true
@@ -62,7 +80,7 @@ public final class RSMModelRenderer {
                 continue
             }
 
-            var vertexUniforms = ModelVertexUniforms(
+            var vertexUniforms = RSMModelVertexUniforms(
                 modelMatrix: modelMatrix,
                 viewMatrix: camera.viewMatrix,
                 projectionMatrix: camera.projectionMatrix,
@@ -72,7 +90,7 @@ public final class RSMModelRenderer {
                 shadeType: resource.shadeType
             )
 
-            var fragmentUniforms = ModelFragmentUniforms(
+            var fragmentUniforms = RSMModelFragmentUniforms(
                 fogUse: fog.isEnabled ? 1 : 0,
                 fogNear: fog.near,
                 fogFar: fog.far,
@@ -81,13 +99,13 @@ public final class RSMModelRenderer {
 
             renderCommandEncoder.setVertexBytes(
                 &vertexUniforms,
-                length: MemoryLayout<ModelVertexUniforms>.stride,
+                length: MemoryLayout<RSMModelVertexUniforms>.stride,
                 index: 1
             )
             renderCommandEncoder.setVertexBuffer(instanceBuffer, offset: 0, index: 2)
             renderCommandEncoder.setFragmentBytes(
                 &fragmentUniforms,
-                length: MemoryLayout<ModelFragmentUniforms>.stride,
+                length: MemoryLayout<RSMModelFragmentUniforms>.stride,
                 index: 0
             )
 

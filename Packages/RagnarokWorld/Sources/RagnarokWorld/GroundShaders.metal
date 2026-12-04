@@ -1,6 +1,6 @@
 //
 //  GroundShaders.metal
-//  RagnarokShaders
+//  RagnarokWorld
 //
 //  Created by Leon Li on 2020/6/23.
 //
@@ -8,8 +8,32 @@
 #include <metal_stdlib>
 using namespace metal;
 
-#include "GroundShaderTypes.h"
-#include "../Shared/Lighting.h"
+struct GroundVertex {
+    float3 position;
+    float3 normal;
+    float2 textureCoordinate;
+    float2 lightmapCoordinate;
+    float3 color;
+};
+
+struct GroundVertexUniforms {
+    float4x4 modelMatrix;
+    float4x4 viewMatrix;
+    float4x4 projectionMatrix;
+
+    float3 lightDirection;
+    float3 lightAmbient;
+    float3 lightDiffuse;
+};
+
+struct GroundFragmentUniforms {
+    int lightMapUse;
+
+    int fogUse;
+    float fogNear;
+    float fogFar;
+    float3 fogColor;
+};
 
 typedef struct {
     float4 position [[position]];
@@ -19,6 +43,22 @@ typedef struct {
     float3 lightColor;
     float fogDepth;
 } RasterizerData;
+
+inline float3 lightMaxColor(float3 lightAmbient, float3 lightDiffuse) {
+    float3 maxLight = max(lightDiffuse, lightAmbient);
+    float3 minLight = min(lightDiffuse, lightAmbient);
+    return min(maxLight + (1.0 - maxLight) * minLight, 1.0);
+}
+
+inline float3 lightColor(float dotProduct, float3 lightAmbient, float3 lightDiffuse) {
+    float NL = clamp(dotProduct, 0.0, 1.0);
+    float3 ambientFactor = (1.0 - lightAmbient) * lightAmbient;
+    float3 ambient = lightAmbient - ambientFactor + ambientFactor * lightDiffuse;
+    float3 diffuseFactor = (1.0 - lightDiffuse) * lightDiffuse;
+    float3 diffuse = lightDiffuse - diffuseFactor + diffuseFactor * lightAmbient;
+    float3 lightColor = min(NL * diffuse + ambient, 1.0);
+    return clamp(min(lightColor, lightMaxColor(lightAmbient, lightDiffuse)), 0.0, 1.0);
+}
 
 vertex RasterizerData
 groundVertexShader(const device GroundVertex *vertices [[buffer(0)]],
