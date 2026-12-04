@@ -411,24 +411,6 @@ final class EffectViewerTargetRenderer {
         depthStencilState = device.makeDepthStencilState(descriptor: depthDescriptor)!
     }
 
-    func submit<Payload>(
-        payload: RenderPayload,
-        into queue: RenderQueue<Payload>,
-        transformPayload: (RenderPayload) -> Payload
-    ) {
-        guard payload.alpha > 0.001 else {
-            return
-        }
-
-        queue.submit(
-            bucket: .translucent,
-            translucentPasses: .all,
-            worldCenter: payload.worldPosition,
-            modelMatrix: matrix_identity_float4x4,
-            payload: transformPayload(payload)
-        )
-    }
-
     func render(
         payload: RenderPayload,
         targetSprite: EffectViewerTargetSprite,
@@ -597,5 +579,25 @@ final class EffectViewerTargetRenderer {
                 color: [vertex.color.x, vertex.color.y, vertex.color.z, vertex.color.w * alphaMultiplier]
             )
         }
+    }
+}
+
+extension RenderQueue {
+    func submit(
+        target payload: EffectViewerTargetRenderer.RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
+        transform: (EffectViewerTargetRenderer.RenderPayload) -> Payload
+    ) {
+        guard payload.alpha > 0.001 else {
+            return
+        }
+
+        submit(
+            bucket: .translucent,
+            translucentPasses: .all,
+            worldCenter: payload.worldPosition,
+            modelMatrix: modelMatrix,
+            payload: transform(payload)
+        )
     }
 }

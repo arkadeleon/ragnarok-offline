@@ -108,24 +108,6 @@ final class EffectPrimitiveBatchRenderer {
         }
     }
 
-    func submit<Payload>(
-        payload: RenderPayload,
-        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
-        into queue: RenderQueue<Payload>,
-        transform: (RenderPayload) -> Payload
-    ) {
-        guard !payload.vertices.isEmpty else {
-            return
-        }
-
-        queue.submit(
-            bucket: payload.renderState.bucket,
-            worldCenter: payload.worldCenter,
-            modelMatrix: modelMatrix,
-            payload: transform(payload)
-        )
-    }
-
     func render(
         payload: RenderPayload,
         modelMatrix: simd_float4x4 = matrix_identity_float4x4,
@@ -309,5 +291,24 @@ final class EffectPrimitiveBatchRenderer {
             bytesPerRow: 4
         )
         return texture
+    }
+}
+
+extension RenderQueue {
+    func submit(
+        effectPrimitive payload: EffectPrimitiveBatchRenderer.RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
+        transform: (EffectPrimitiveBatchRenderer.RenderPayload) -> Payload
+    ) {
+        guard !payload.vertices.isEmpty else {
+            return
+        }
+
+        submit(
+            bucket: payload.renderState.bucket,
+            worldCenter: payload.worldCenter,
+            modelMatrix: modelMatrix,
+            payload: transform(payload)
+        )
     }
 }

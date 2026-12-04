@@ -140,7 +140,7 @@ final class MapViewController: UIViewController, MTKViewDelegate, UIGestureRecog
         let currentTime = CACurrentMediaTime()
 
         runtime.update(atTime: currentTime)
-        let snapshot = runtime.makeRenderSnapshot()
+        let renderQueue = runtime.makeRenderQueue()
 
         let viewport = MTLViewport(size: view.drawableSize)
         let camera = runtime.makeCamera(viewport: viewport)
@@ -155,7 +155,7 @@ final class MapViewController: UIViewController, MTKViewDelegate, UIGestureRecog
             ],
             bounds: view.bounds
         )
-        renderer.render(frame: frame, snapshot: snapshot)
+        renderer.render(frame: frame, queue: renderQueue)
 
         commandBuffer.present(drawable)
         commandBuffer.commit()
@@ -410,7 +410,7 @@ final class MapViewController: NSViewController, MTKViewDelegate {
         let currentTime = CACurrentMediaTime()
 
         runtime.update(atTime: currentTime)
-        let snapshot = runtime.makeRenderSnapshot()
+        let renderQueue = runtime.makeRenderQueue()
 
         let viewport = MTLViewport(size: view.drawableSize)
         let camera = runtime.makeCamera(viewport: viewport)
@@ -425,7 +425,7 @@ final class MapViewController: NSViewController, MTKViewDelegate {
             ],
             bounds: view.bounds
         )
-        renderer.render(frame: frame, snapshot: snapshot)
+        renderer.render(frame: frame, queue: renderQueue)
 
         commandBuffer.present(drawable)
         commandBuffer.commit()

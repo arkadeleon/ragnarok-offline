@@ -310,18 +310,10 @@ final class EffectViewerEffectRenderer: Renderer {
             let cachedTick = tickHistory[historyIndex]
             if showsTarget, targetSprite != nil {
                 for payload in cachedTick.targetPayloads {
-                    targetRenderer.submit(
-                        payload: payload,
-                        into: renderQueue,
-                        transformPayload: RenderPayload.target
-                    )
+                    renderQueue.submit(target: payload, transform: RenderPayload.target)
                 }
             }
-            effectRenderer.submit(
-                payloads: cachedTick.effectPayloads,
-                into: renderQueue,
-                transform: RenderPayload.effect
-            )
+            renderQueue.submit(effects: cachedTick.effectPayloads, transform: RenderPayload.effect)
         }
 
         for view in frame.views {

@@ -11,6 +11,12 @@ import RagnarokShaders
 import simd
 
 final class TextRenderer {
+    struct RenderPayload {
+        let vertices: [SpriteVertex]
+        let worldPosition: SIMD3<Float>
+        let texture: any MTLTexture
+    }
+
     let device: any MTLDevice
 
     private let renderPipelineState: any MTLRenderPipelineState
@@ -42,50 +48,76 @@ final class TextRenderer {
     }
 
     func render(
-        texts: [MapSceneRenderSnapshot.Text],
-        modelMatrix: simd_float4x4,
+        payload: RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
         camera: RenderCamera,
         renderCommandEncoder: any MTLRenderCommandEncoder
     ) {
-        guard !texts.isEmpty else {
+        guard !payload.vertices.isEmpty else {
             return
         }
 
         renderCommandEncoder.setRenderPipelineState(renderPipelineState)
         renderCommandEncoder.setDepthStencilState(depthStencilState)
+        renderCommandEncoder.setFragmentTexture(payload.texture, index: 0)
 
-        for text in texts {
-            var uniforms = SpriteVertexUniforms(
-                modelMatrix: modelMatrix,
-                viewMatrix: camera.viewMatrix,
-                projectionMatrix: camera.projectionMatrix,
-                spriteWorldPosition: SIMD4<Float>(text.worldPosition, 0),
-                cameraPosition: SIMD4<Float>(camera.position, 0),
-                viewport: .zero,
-                shadow: 1,
-                fogUse: 0,
-                fogNear: 0,
-                fogFar: 0,
-                fogColor: .zero,
-                waterClipMode: 0,
-                isDepthReversed: 0
-            )
+        var uniforms = SpriteVertexUniforms(
+            modelMatrix: modelMatrix,
+            viewMatrix: camera.viewMatrix,
+            projectionMatrix: camera.projectionMatrix,
+            spriteWorldPosition: SIMD4<Float>(payload.worldPosition, 0),
+            cameraPosition: SIMD4<Float>(camera.position, 0),
+            viewport: .zero,
+            shadow: 1,
+            fogUse: 0,
+            fogNear: 0,
+            fogFar: 0,
+            fogColor: .zero,
+            waterClipMode: 0,
+            isDepthReversed: 0
+        )
 
-            renderCommandEncoder.setFragmentTexture(text.texture, index: 0)
-            text.vertices.withUnsafeBytes { bytes in
-                renderCommandEncoder.setVertexBytes(bytes.baseAddress!, length: bytes.count, index: 0)
-            }
-            renderCommandEncoder.setVertexBytes(
-                &uniforms,
-                length: MemoryLayout<SpriteVertexUniforms>.stride,
-                index: 1
-            )
-            renderCommandEncoder.setFragmentBytes(
-                &uniforms,
-                length: MemoryLayout<SpriteVertexUniforms>.stride,
-                index: 0
-            )
-            renderCommandEncoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: text.vertices.count)
+        payload.vertices.withUnsafeBytes { bytes in
+            renderCommandEncoder.setVertexBytes(bytes.baseAddress!, length: bytes.count, index: 0)
+        }
+        renderCommandEncoder.setVertexBytes(
+            &uniforms,
+            length: MemoryLayout<SpriteVertexUniforms>.stride,
+            index: 1
+        )
+        renderCommandEncoder.setFragmentBytes(
+            &uniforms,
+            length: MemoryLayout<SpriteVertexUniforms>.stride,
+            index: 0
+        )
+        renderCommandEncoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: payload.vertices.count)
+    }
+}
+
+extension RenderQueue {
+    func submit(
+        text payload: TextRenderer.RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
+        transform: (TextRenderer.RenderPayload) -> Payload
+    ) {
+        guard !payload.vertices.isEmpty else {
+            return
+        }
+
+        submit(
+            bucket: .overlay,
+            modelMatrix: modelMatrix,
+            payload: transform(payload)
+        )
+    }
+
+    func submit(
+        texts payloads: [TextRenderer.RenderPayload],
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
+        transform: (TextRenderer.RenderPayload) -> Payload
+    ) {
+        for payload in payloads {
+            submit(text: payload, modelMatrix: modelMatrix, transform: transform)
         }
     }
 }

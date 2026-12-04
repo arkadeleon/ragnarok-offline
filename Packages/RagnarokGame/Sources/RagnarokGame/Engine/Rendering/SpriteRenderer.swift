@@ -14,7 +14,6 @@ final class SpriteRenderer {
     struct RenderPayload {
         let drawable: SpriteDrawable
         let fog: Fog
-        let modelMatrix: simd_float4x4
     }
 
     let device: any MTLDevice
@@ -52,35 +51,9 @@ final class SpriteRenderer {
         depthStencilState = device.makeDepthStencilState(descriptor: depthStencilDescriptor)
     }
 
-    func submit<Payload>(
-        drawables: [SpriteDrawable],
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        into queue: RenderQueue<Payload>,
-        transform: (SpriteRenderer.RenderPayload) -> Payload
-    ) {
-        for drawable in drawables {
-            guard drawable.isVisible, !drawable.layers.isEmpty else {
-                continue
-            }
-
-            let payload = SpriteRenderer.RenderPayload(
-                drawable: drawable,
-                fog: fog,
-                modelMatrix: modelMatrix
-            )
-            queue.submit(
-                bucket: .translucent,
-                translucentPasses: .all,
-                worldCenter: drawable.worldPosition,
-                modelMatrix: modelMatrix,
-                payload: transform(payload)
-            )
-        }
-    }
-
     func render(
         payload: SpriteRenderer.RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
         viewport: MTLViewport,
         camera: RenderCamera,
         waterClipMode: Int32 = 0,
@@ -98,7 +71,7 @@ final class SpriteRenderer {
         let drawable = payload.drawable
         let fog = payload.fog
         var uniforms = SpriteVertexUniforms(
-            modelMatrix: payload.modelMatrix,
+            modelMatrix: modelMatrix,
             viewMatrix: camera.viewMatrix,
             projectionMatrix: camera.projectionMatrix,
             spriteWorldPosition: SIMD4<Float>(drawable.worldPosition, 0),
@@ -135,6 +108,33 @@ final class SpriteRenderer {
             }
             renderCommandEncoder.setFragmentTexture(layer.texture, index: 0)
             renderCommandEncoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 6)
+        }
+    }
+}
+
+extension RenderQueue {
+    func submit(
+        sprites drawables: [SpriteDrawable],
+        fog: Fog,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
+        transform: (SpriteRenderer.RenderPayload) -> Payload
+    ) {
+        for drawable in drawables {
+            guard drawable.isVisible, !drawable.layers.isEmpty else {
+                continue
+            }
+
+            let payload = SpriteRenderer.RenderPayload(
+                drawable: drawable,
+                fog: fog
+            )
+            submit(
+                bucket: .translucent,
+                translucentPasses: .all,
+                worldCenter: drawable.worldPosition,
+                modelMatrix: modelMatrix,
+                payload: transform(payload)
+            )
         }
     }
 }

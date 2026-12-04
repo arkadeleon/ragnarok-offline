@@ -8,6 +8,7 @@
 import Foundation
 import Metal
 import RagnarokCore
+import RagnarokEffects
 import RagnarokRenderAssets
 import RagnarokRendering
 import RagnarokResources
@@ -131,34 +132,59 @@ final class MapSceneRuntime {
         )
     }
 
-    func makeRenderSnapshot() -> MapSceneRenderSnapshot {
-        var snapshot = MapSceneRenderSnapshot(fog: scene.world.fog)
-        snapshot.world = renderResources.world
-        snapshot.skillUnitModels = renderResources.skillUnitModels
-        snapshot.tileSelector = makeTileSelector()
-        snapshot.targetSelector = makeTargetSelector()
-        snapshot.spriteDrawables = renderResources.spriteDrawables
-        snapshot.effectPayloads = renderResources.collectEffectPayloads(fog: scene.world.fog, world: scene)
-        snapshot.bars = makeBars()
-        snapshot.texts = makeTexts()
-        snapshot.combatTexts = makeCombatTexts()
-        snapshot.combatTextTexture = renderResources.combatTextTexture
-        return snapshot
+    func makeRenderQueue() -> RenderQueue<MapSceneRenderer.RenderPayload> {
+        let queue = RenderQueue<MapSceneRenderer.RenderPayload>()
+        let fog = scene.world.fog
+
+        if let world = renderResources.world {
+            queue.submit(world: world, fog: fog, transform: MapSceneRenderer.RenderPayload.world)
+        }
+
+        if !renderResources.skillUnitModels.isEmpty {
+            queue.submit(
+                bucket: .opaque,
+                payload: .world(.models(resources: renderResources.skillUnitModels, fog: fog))
+            )
+        }
+
+        queue.submit(sprites: renderResources.spriteDrawables, fog: fog, transform: MapSceneRenderer.RenderPayload.sprite)
+
+        let effectPayloads = renderResources.collectEffectPayloads(fog: fog, world: scene)
+        queue.submit(effects: effectPayloads, transform: MapSceneRenderer.RenderPayload.effect)
+
+        if let tileSelector = collectTileSelectorPayload(fog: fog) {
+            queue.submit(tileSelector: tileSelector, transform: MapSceneRenderer.RenderPayload.tileSelector)
+        }
+
+        if let targetSelector = collectTargetSelectorPayload() {
+            queue.submit(targetSelector: targetSelector, transform: MapSceneRenderer.RenderPayload.targetSelector)
+        }
+
+        queue.submit(bars: collectBarPayloads(), transform: MapSceneRenderer.RenderPayload.bar)
+
+        if let text = collectTextPayload() {
+            queue.submit(text: text, transform: MapSceneRenderer.RenderPayload.text)
+        }
+
+        queue.submit(combatTexts: collectCombatTextPayloads(), transform: MapSceneRenderer.RenderPayload.combatText)
+
+        return queue
     }
 
-    private func makeTileSelector() -> MapSceneRenderSnapshot.TileSelector? {
+    private func collectTileSelectorPayload(fog: Fog) -> TileSelectorRenderer.RenderPayload? {
         guard let tileSelector = scene.tileSelector,
               !tileSelector.isExpired,
               scene.world.mapGrid.contains(tileSelector.position) else {
             return nil
         }
-        return MapSceneRenderSnapshot.TileSelector(
+        return TileSelectorRenderer.RenderPayload(
             position: tileSelector.position,
-            cell: scene.world.mapGrid[tileSelector.position]
+            cell: scene.world.mapGrid[tileSelector.position],
+            fog: fog
         )
     }
 
-    private func makeTargetSelector() -> MapSceneRenderSnapshot.TargetSelector? {
+    private func collectTargetSelectorPayload() -> TargetSelectorRenderer.RenderPayload? {
         guard let targetSelector = scene.targetSelector,
               let object = scene.world.objects[targetSelector.objectID],
               !object.effectState.contains(.cloak),
@@ -171,15 +197,15 @@ final class MapSceneRuntime {
             .max() ?? 0
         // The ring's lowest point sits 6 pixels above the sprite, and the gem rests 11 pixels above the ring.
         let ringCenterHeight = spriteTop + 6 + 10
-        return MapSceneRenderSnapshot.TargetSelector(
+        return TargetSelectorRenderer.RenderPayload(
             worldPosition: drawable.worldPosition,
             ringCenterHeight: ringCenterHeight,
             gemTopHeight: ringCenterHeight + 10 + 11 + 10 - targetSelector.gemDrop
         )
     }
 
-    private func makeBars() -> [MapSceneRenderSnapshot.Bar] {
-        let hpspBars = scene.world.objects.values.compactMap { object -> MapSceneRenderSnapshot.Bar? in
+    private func collectBarPayloads() -> [BarRenderer.RenderPayload] {
+        let hpspBars = scene.world.objects.values.compactMap { object -> BarRenderer.RenderPayload? in
             guard object.showsHPSPBar, !object.effectState.contains(.cloak) else {
                 return nil
             }
@@ -193,18 +219,18 @@ final class MapSceneRuntime {
             guard !mesh.vertices.isEmpty else {
                 return nil
             }
-            return MapSceneRenderSnapshot.Bar(
+            return BarRenderer.RenderPayload(
                 vertices: mesh.vertices,
                 worldPosition: object.worldPosition + [0, -0.8, 0]
             )
         }
 
-        let castBars = scene.world.objects.values.compactMap { object -> MapSceneRenderSnapshot.Bar? in
+        let castBars = scene.world.objects.values.compactMap { object -> BarRenderer.RenderPayload? in
             guard let cast = object.cast, !object.effectState.contains(.cloak) else {
                 return nil
             }
             let mesh = BarMesh.mesh(cast: cast)
-            return MapSceneRenderSnapshot.Bar(
+            return BarRenderer.RenderPayload(
                 vertices: mesh.vertices,
                 worldPosition: object.worldPosition
             )
@@ -215,17 +241,17 @@ final class MapSceneRuntime {
 
     /// The target selector's object shows its name 2 points under its HP bar.
     /// Without a bar, the name is centered where the bar would be.
-    private func makeTexts() -> [MapSceneRenderSnapshot.Text] {
+    private func collectTextPayload() -> TextRenderer.RenderPayload? {
         guard let targetSelector = scene.targetSelector,
               let target = scene.world.objects[targetSelector.objectID],
               !target.effectState.contains(.cloak) else {
-            return []
+            return nil
         }
 
         let targetNameText = TextDescriptor(name: target.name, objectType: target.type)
         let textTextures = renderResources.textTextureCache.synchronize(texts: [targetNameText])
         guard let textTexture = textTextures[targetNameText] else {
-            return []
+            return nil
         }
 
         var barBottom: Float? = nil
@@ -246,16 +272,16 @@ final class MapSceneRuntime {
             targetNameText.size.y / 2
         }
         let textMesh = TextMesh(size: targetNameText.size, top: textTop)
-        let text = MapSceneRenderSnapshot.Text(
+        return TextRenderer.RenderPayload(
             vertices: textMesh.vertices,
             worldPosition: target.worldPosition + [0, -0.8, 0],
             texture: textTexture
         )
-        return [text]
     }
 
-    private func makeCombatTexts() -> [MapSceneRenderSnapshot.CombatText] {
-        guard let combatTextGlyphSet = renderResources.combatTextGlyphSet else {
+    private func collectCombatTextPayloads() -> [CombatTextRenderer.RenderPayload] {
+        guard let combatTextGlyphSet = renderResources.combatTextGlyphSet,
+              let combatTextTexture = renderResources.combatTextTexture else {
             return []
         }
 
@@ -279,7 +305,7 @@ final class MapSceneRuntime {
                     true
                 }
             }
-            .compactMap { combatText in
+            .compactMap { combatText -> CombatTextRenderer.RenderPayload? in
                 guard combatText.isVisible else {
                     return nil
                 }
@@ -294,9 +320,10 @@ final class MapSceneRuntime {
                     return nil
                 }
 
-                return MapSceneRenderSnapshot.CombatText(
+                return CombatTextRenderer.RenderPayload(
                     vertices: mesh.vertices,
-                    worldPosition: combatText.worldPosition
+                    worldPosition: combatText.worldPosition,
+                    texture: combatTextTexture
                 )
             }
     }

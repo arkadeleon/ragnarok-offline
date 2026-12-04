@@ -11,6 +11,12 @@ import RagnarokShaders
 import simd
 
 final class CombatTextRenderer {
+    struct RenderPayload {
+        let vertices: [SpriteVertex]
+        let worldPosition: SIMD3<Float>
+        let texture: any MTLTexture
+    }
+
     let device: any MTLDevice
 
     private let renderPipelineState: any MTLRenderPipelineState
@@ -42,51 +48,76 @@ final class CombatTextRenderer {
     }
 
     func render(
-        combatTexts: [MapSceneRenderSnapshot.CombatText],
-        texture: (any MTLTexture)?,
-        modelMatrix: simd_float4x4,
+        payload: RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
         camera: RenderCamera,
         renderCommandEncoder: any MTLRenderCommandEncoder
     ) {
-        guard !combatTexts.isEmpty, let texture else {
+        guard !payload.vertices.isEmpty else {
             return
         }
 
         renderCommandEncoder.setRenderPipelineState(renderPipelineState)
         renderCommandEncoder.setDepthStencilState(depthStencilState)
-        renderCommandEncoder.setFragmentTexture(texture, index: 0)
+        renderCommandEncoder.setFragmentTexture(payload.texture, index: 0)
 
-        for combatText in combatTexts {
-            var uniforms = SpriteVertexUniforms(
-                modelMatrix: modelMatrix,
-                viewMatrix: camera.viewMatrix,
-                projectionMatrix: camera.projectionMatrix,
-                spriteWorldPosition: SIMD4<Float>(combatText.worldPosition, 0),
-                cameraPosition: SIMD4<Float>(camera.position, 0),
-                viewport: .zero,
-                shadow: 1,
-                fogUse: 0,
-                fogNear: 0,
-                fogFar: 0,
-                fogColor: .zero,
-                waterClipMode: 0,
-                isDepthReversed: 0
-            )
+        var uniforms = SpriteVertexUniforms(
+            modelMatrix: modelMatrix,
+            viewMatrix: camera.viewMatrix,
+            projectionMatrix: camera.projectionMatrix,
+            spriteWorldPosition: SIMD4<Float>(payload.worldPosition, 0),
+            cameraPosition: SIMD4<Float>(camera.position, 0),
+            viewport: .zero,
+            shadow: 1,
+            fogUse: 0,
+            fogNear: 0,
+            fogFar: 0,
+            fogColor: .zero,
+            waterClipMode: 0,
+            isDepthReversed: 0
+        )
 
-            combatText.vertices.withUnsafeBytes { bytes in
-                renderCommandEncoder.setVertexBytes(bytes.baseAddress!, length: bytes.count, index: 0)
-            }
-            renderCommandEncoder.setVertexBytes(
-                &uniforms,
-                length: MemoryLayout<SpriteVertexUniforms>.stride,
-                index: 1
-            )
-            renderCommandEncoder.setFragmentBytes(
-                &uniforms,
-                length: MemoryLayout<SpriteVertexUniforms>.stride,
-                index: 0
-            )
-            renderCommandEncoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: combatText.vertices.count)
+        payload.vertices.withUnsafeBytes { bytes in
+            renderCommandEncoder.setVertexBytes(bytes.baseAddress!, length: bytes.count, index: 0)
+        }
+        renderCommandEncoder.setVertexBytes(
+            &uniforms,
+            length: MemoryLayout<SpriteVertexUniforms>.stride,
+            index: 1
+        )
+        renderCommandEncoder.setFragmentBytes(
+            &uniforms,
+            length: MemoryLayout<SpriteVertexUniforms>.stride,
+            index: 0
+        )
+        renderCommandEncoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: payload.vertices.count)
+    }
+}
+
+extension RenderQueue {
+    func submit(
+        combatText payload: CombatTextRenderer.RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
+        transform: (CombatTextRenderer.RenderPayload) -> Payload
+    ) {
+        guard !payload.vertices.isEmpty else {
+            return
+        }
+
+        submit(
+            bucket: .overlay,
+            modelMatrix: modelMatrix,
+            payload: transform(payload)
+        )
+    }
+
+    func submit(
+        combatTexts payloads: [CombatTextRenderer.RenderPayload],
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
+        transform: (CombatTextRenderer.RenderPayload) -> Payload
+    ) {
+        for payload in payloads {
+            submit(combatText: payload, modelMatrix: modelMatrix, transform: transform)
         }
     }
 }

@@ -90,7 +90,7 @@ final class MapLayerRenderer {
         frame.startUpdate()
         let currentTime = CACurrentMediaTime()
         runtime.update(atTime: currentTime)
-        let snapshot = runtime.makeRenderSnapshot()
+        let renderQueue = runtime.makeRenderQueue()
         frame.endUpdate()
 
         guard let timing = frame.predictTiming() else {
@@ -137,7 +137,7 @@ final class MapLayerRenderer {
                 renderPassDescriptor: makeRenderPassDescriptor(drawable: drawable),
                 views: views
             ),
-            snapshot: snapshot
+            queue: renderQueue
         )
 
         drawable.encodePresent(commandBuffer: commandBuffer)

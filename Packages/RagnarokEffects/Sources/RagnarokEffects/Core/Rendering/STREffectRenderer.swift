@@ -140,31 +140,6 @@ public final class STREffectRenderer {
         renderPipelineStates[commonBlendKey] = try makeRenderPipelineState(for: commonBlendKey)
     }
 
-    // MARK: - RenderQueue Submission
-
-    public func submit<Payload>(
-        payload: RenderPayload,
-        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
-        into queue: RenderQueue<Payload>,
-        transform: (RenderPayload) -> Payload
-    ) {
-        let bucket: RenderPassBucket = switch payload.mode {
-        case .ground:
-            .groundDecal
-        case .billboard:
-            .translucent
-        case .screen:
-            .overlay
-        }
-
-        queue.submit(
-            bucket: bucket,
-            worldCenter: payload.worldPosition,
-            modelMatrix: modelMatrix,
-            payload: transform(payload)
-        )
-    }
-
     public func render(
         payload: RenderPayload,
         modelMatrix: simd_float4x4 = matrix_identity_float4x4,
@@ -406,5 +381,29 @@ public final class STREffectRenderer {
         renderPipelineDescriptor.depthAttachmentPixelFormat = configuration.depthStencilPixelFormat
 
         return try device.makeRenderPipelineState(descriptor: renderPipelineDescriptor)
+    }
+}
+
+extension RenderQueue {
+    public func submit(
+        strEffect payload: STREffectRenderer.RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
+        transform: (STREffectRenderer.RenderPayload) -> Payload
+    ) {
+        let bucket: RenderPassBucket = switch payload.mode {
+        case .ground:
+            .groundDecal
+        case .billboard:
+            .translucent
+        case .screen:
+            .overlay
+        }
+
+        submit(
+            bucket: bucket,
+            worldCenter: payload.worldPosition,
+            modelMatrix: modelMatrix,
+            payload: transform(payload)
+        )
     }
 }

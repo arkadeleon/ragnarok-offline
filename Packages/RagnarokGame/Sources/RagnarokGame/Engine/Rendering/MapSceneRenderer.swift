@@ -16,24 +16,29 @@ import simd
 /// Draws the map.
 ///
 /// The renderer owns the Metal objects and nothing else. What to draw arrives in a
-/// `MapSceneRenderSnapshot`, which is built once per frame so every view of a frame
-/// draws the same contents from its own camera.
+/// `RenderQueue<RenderPayload>`, which is collected once per frame so every view of a
+/// frame draws the same contents from its own camera.
 final class MapSceneRenderer {
-    private enum RenderPayload {
+    enum RenderPayload {
         case world(WorldRenderer.RenderPayload)
         case sprite(SpriteRenderer.RenderPayload)
         case effect(EffectRenderer.RenderPayload)
-        case tileSelector(MapSceneRenderSnapshot.TileSelector, fog: Fog, modelMatrix: simd_float4x4)
-        case targetSelector(MapSceneRenderSnapshot.TargetSelector, modelMatrix: simd_float4x4)
-        case bars([MapSceneRenderSnapshot.Bar], modelMatrix: simd_float4x4)
-        case texts([MapSceneRenderSnapshot.Text], modelMatrix: simd_float4x4)
-        case combatTexts([MapSceneRenderSnapshot.CombatText], texture: (any MTLTexture)?, modelMatrix: simd_float4x4)
+        case tileSelector(TileSelectorRenderer.RenderPayload)
+        case targetSelector(TargetSelectorRenderer.RenderPayload)
+        case bar(BarRenderer.RenderPayload)
+        case text(TextRenderer.RenderPayload)
+        case combatText(CombatTextRenderer.RenderPayload)
+    }
+
+    private struct WaterPass {
+        let resource: WaterRenderResource
+        let fog: Fog
+        let modelMatrix: simd_float4x4
     }
 
     let device: any MTLDevice
     let configuration: RenderConfiguration
 
-    private let renderQueue = RenderQueue<RenderPayload>()
     private let worldRenderer: WorldRenderer
     private let spriteRenderer: SpriteRenderer
     private let textRenderer: TextRenderer
@@ -59,8 +64,9 @@ final class MapSceneRenderer {
         targetSelectorRenderer = try TargetSelectorRenderer(device: device, configuration: configuration)
     }
 
-    func render(frame: RenderFrame, snapshot: MapSceneRenderSnapshot) {
-        let activeWaterDepthTexture = renderWaterDepthIfNeeded(frame: frame, snapshot: snapshot)
+    func render(frame: RenderFrame, queue: RenderQueue<RenderPayload>) {
+        let waterPass = findWaterPass(in: queue)
+        let activeWaterDepthTexture = renderWaterDepthIfNeeded(frame: frame, waterPass: waterPass)
 
         let renderPassDescriptor = frame.renderPassDescriptor
         renderPassDescriptor.colorAttachments[0].loadAction = .clear
@@ -73,15 +79,14 @@ final class MapSceneRenderer {
             return
         }
 
-        collectSnapshot(snapshot, includeWater: activeWaterDepthTexture == nil)
-
         for view in frame.views {
             renderCommandEncoder.setViewport(view.viewport)
 
-            renderSnapshot(
-                snapshot,
+            renderQueue(
+                queue,
                 viewport: view.viewport,
                 camera: view.camera,
+                waterPass: waterPass,
                 waterDepthTexture: activeWaterDepthTexture,
                 renderCommandEncoder: renderCommandEncoder
             )
@@ -90,9 +95,18 @@ final class MapSceneRenderer {
         renderCommandEncoder.endEncoding()
     }
 
-    private func renderWaterDepthIfNeeded(frame: RenderFrame, snapshot: MapSceneRenderSnapshot) -> (any MTLTexture)? {
+    private func findWaterPass(in queue: RenderQueue<RenderPayload>) -> WaterPass? {
+        for item in queue.items(in: .translucent) {
+            if case .world(.water(let resource, let fog)) = item.payload {
+                return WaterPass(resource: resource, fog: fog, modelMatrix: item.modelMatrix)
+            }
+        }
+        return nil
+    }
+
+    private func renderWaterDepthIfNeeded(frame: RenderFrame, waterPass: WaterPass?) -> (any MTLTexture)? {
         let rasterizationRateMap = frame.renderPassDescriptor.rasterizationRateMap
-        guard let world = snapshot.world, world.hasWater,
+        guard let waterPass,
               let targetDepthTexture = frame.renderPassDescriptor.depthAttachment.texture,
               let depthTexture = ensureWaterDepthTexture(matching: targetDepthTexture, rasterizationRateMap: rasterizationRateMap) else {
             return nil
@@ -113,8 +127,8 @@ final class MapSceneRenderer {
         for view in frame.views {
             waterDepthEncoder.setViewport(view.viewport)
             worldRenderer.renderWaterDepth(
-                resource: world,
-                modelMatrix: matrix_identity_float4x4,
+                resource: waterPass.resource,
+                modelMatrix: waterPass.modelMatrix,
                 camera: view.camera,
                 renderCommandEncoder: waterDepthEncoder
             )
@@ -151,97 +165,18 @@ final class MapSceneRenderer {
         return waterDepthTexture
     }
 
-    private func collectSnapshot(_ snapshot: MapSceneRenderSnapshot, includeWater: Bool) {
-        renderQueue.removeAll()
-
-        if let world = snapshot.world {
-            worldRenderer.submit(
-                resource: world,
-                fog: snapshot.fog,
-                modelMatrix: matrix_identity_float4x4,
-                includeWater: includeWater,
-                into: renderQueue,
-                transform: RenderPayload.world
-            )
-        }
-
-        if !snapshot.skillUnitModels.isEmpty {
-            renderQueue.submit(
-                bucket: .opaque,
-                modelMatrix: matrix_identity_float4x4,
-                payload: .world(.models(
-                    resources: snapshot.skillUnitModels,
-                    fog: snapshot.fog,
-                    modelMatrix: matrix_identity_float4x4
-                ))
-            )
-        }
-
-        spriteRenderer.submit(
-            drawables: snapshot.spriteDrawables,
-            fog: snapshot.fog,
-            modelMatrix: matrix_identity_float4x4,
-            into: renderQueue,
-            transform: RenderPayload.sprite
-        )
-
-        effectRenderer.submit(
-            payloads: snapshot.effectPayloads,
-            into: renderQueue,
-            transform: RenderPayload.effect
-        )
-
-        if let tileSelector = snapshot.tileSelector {
-            renderQueue.submit(
-                bucket: .overlay,
-                payload: .tileSelector(tileSelector, fog: snapshot.fog, modelMatrix: matrix_identity_float4x4)
-            )
-        }
-
-        if let targetSelector = snapshot.targetSelector {
-            renderQueue.submit(
-                bucket: .overlay,
-                payload: .targetSelector(targetSelector, modelMatrix: matrix_identity_float4x4)
-            )
-        }
-
-        if !snapshot.bars.isEmpty {
-            renderQueue.submit(
-                bucket: .overlay,
-                payload: .bars(snapshot.bars, modelMatrix: matrix_identity_float4x4)
-            )
-        }
-
-        if !snapshot.texts.isEmpty {
-            renderQueue.submit(
-                bucket: .overlay,
-                payload: .texts(snapshot.texts, modelMatrix: matrix_identity_float4x4)
-            )
-        }
-
-        // Combat text submits last so nothing draws over it.
-        if !snapshot.combatTexts.isEmpty {
-            renderQueue.submit(
-                bucket: .overlay,
-                payload: .combatTexts(
-                    snapshot.combatTexts,
-                    texture: snapshot.combatTextTexture,
-                    modelMatrix: matrix_identity_float4x4
-                )
-            )
-        }
-    }
-
-    private func renderSnapshot(
-        _ snapshot: MapSceneRenderSnapshot,
+    private func renderQueue(
+        _ queue: RenderQueue<RenderPayload>,
         viewport: MTLViewport,
         camera: RenderCamera,
+        waterPass: WaterPass?,
         waterDepthTexture: (any MTLTexture)?,
         renderCommandEncoder: any MTLRenderCommandEncoder
     ) {
-        renderQueue.sort(camera: camera)
+        queue.sort(camera: camera)
 
         flush(
+            queue: queue,
             bucket: .opaque,
             viewport: viewport,
             camera: camera,
@@ -249,45 +184,51 @@ final class MapSceneRenderer {
         )
 
         flush(
+            queue: queue,
             bucket: .groundDecal,
             viewport: viewport,
             camera: camera,
             renderCommandEncoder: renderCommandEncoder
         )
 
-        if let waterDepthTexture, let world = snapshot.world {
+        if let waterDepthTexture, let waterPass {
             // Stage 1: fragments strictly behind the water surface
             flush(
+                queue: queue,
                 bucket: .translucent,
                 viewport: viewport,
                 camera: camera,
                 waterClipMode: 1,
                 waterDepthTexture: waterDepthTexture,
                 translucentPass: .behindWater,
+                skipsWater: true,
                 renderCommandEncoder: renderCommandEncoder
             )
 
             // Stage 2: water surface
             worldRenderer.renderWater(
-                resource: world,
-                fog: snapshot.fog,
-                modelMatrix: matrix_identity_float4x4,
+                resource: waterPass.resource,
+                fog: waterPass.fog,
+                modelMatrix: waterPass.modelMatrix,
                 camera: camera,
                 renderCommandEncoder: renderCommandEncoder
             )
 
             // Stage 3: fragments in front of (or outside) the water surface, plus effects
             flush(
+                queue: queue,
                 bucket: .translucent,
                 viewport: viewport,
                 camera: camera,
                 waterClipMode: 2,
                 waterDepthTexture: waterDepthTexture,
                 translucentPass: .inFrontOfWater,
+                skipsWater: true,
                 renderCommandEncoder: renderCommandEncoder
             )
         } else {
             flush(
+                queue: queue,
                 bucket: .translucent,
                 viewport: viewport,
                 camera: camera,
@@ -296,6 +237,7 @@ final class MapSceneRenderer {
         }
 
         flush(
+            queue: queue,
             bucket: .overlay,
             viewport: viewport,
             camera: camera,
@@ -304,29 +246,35 @@ final class MapSceneRenderer {
     }
 
     private func flush(
+        queue: RenderQueue<RenderPayload>,
         bucket: RenderPassBucket,
         viewport: MTLViewport,
         camera: RenderCamera,
         waterClipMode: Int32 = 0,
         waterDepthTexture: (any MTLTexture)? = nil,
         translucentPass: RenderTranslucentPasses? = nil,
+        skipsWater: Bool = false,
         renderCommandEncoder: any MTLRenderCommandEncoder
     ) {
-        for item in renderQueue.items(in: bucket) {
+        for item in queue.items(in: bucket) {
             if let translucentPass, !item.translucentPasses.contains(translucentPass) {
                 continue
             }
 
             switch item.payload {
+            case .world(.water) where skipsWater:
+                continue
             case .world(let payload):
                 worldRenderer.render(
                     payload: payload,
+                    modelMatrix: item.modelMatrix,
                     camera: camera,
                     renderCommandEncoder: renderCommandEncoder
                 )
             case .sprite(let payload):
                 spriteRenderer.render(
                     payload: payload,
+                    modelMatrix: item.modelMatrix,
                     viewport: viewport,
                     camera: camera,
                     waterClipMode: waterClipMode,
@@ -341,40 +289,38 @@ final class MapSceneRenderer {
                     camera: camera,
                     renderCommandEncoder: renderCommandEncoder
                 )
-            case .tileSelector(let tileSelector, let fog, let modelMatrix):
+            case .tileSelector(let payload):
                 tileSelectorRenderer.render(
-                    tileSelector: tileSelector,
-                    fog: fog,
-                    modelMatrix: modelMatrix,
+                    payload: payload,
+                    modelMatrix: item.modelMatrix,
                     camera: camera,
                     renderCommandEncoder: renderCommandEncoder
                 )
-            case .targetSelector(let targetSelector, let modelMatrix):
+            case .targetSelector(let payload):
                 targetSelectorRenderer.render(
-                    targetSelector: targetSelector,
-                    modelMatrix: modelMatrix,
+                    payload: payload,
+                    modelMatrix: item.modelMatrix,
                     camera: camera,
                     renderCommandEncoder: renderCommandEncoder
                 )
-            case .bars(let bars, let modelMatrix):
+            case .bar(let payload):
                 barRenderer.render(
-                    bars: bars,
-                    modelMatrix: modelMatrix,
+                    payload: payload,
+                    modelMatrix: item.modelMatrix,
                     camera: camera,
                     renderCommandEncoder: renderCommandEncoder
                 )
-            case .texts(let texts, let modelMatrix):
+            case .text(let payload):
                 textRenderer.render(
-                    texts: texts,
-                    modelMatrix: modelMatrix,
+                    payload: payload,
+                    modelMatrix: item.modelMatrix,
                     camera: camera,
                     renderCommandEncoder: renderCommandEncoder
                 )
-            case .combatTexts(let combatTexts, let texture, let modelMatrix):
+            case .combatText(let payload):
                 combatTextRenderer.render(
-                    combatTexts: combatTexts,
-                    texture: texture,
-                    modelMatrix: modelMatrix,
+                    payload: payload,
+                    modelMatrix: item.modelMatrix,
                     camera: camera,
                     renderCommandEncoder: renderCommandEncoder
                 )

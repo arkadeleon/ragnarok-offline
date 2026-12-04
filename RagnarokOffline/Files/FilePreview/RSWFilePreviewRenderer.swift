@@ -81,14 +81,7 @@ public class RSWFilePreviewRenderer: Renderer {
         }
 
         renderQueue.removeAll()
-        worldRenderer.submit(
-            resource: worldResource,
-            fog: fog,
-            modelMatrix: modelMatrix,
-            includeWater: true,
-            into: renderQueue,
-            transform: { $0 }
-        )
+        renderQueue.submit(world: worldResource, fog: fog, modelMatrix: modelMatrix, includeWater: true)
 
         for view in frame.views {
             renderCommandEncoder.setViewport(view.viewport)
@@ -99,6 +92,7 @@ public class RSWFilePreviewRenderer: Renderer {
                 for item in renderQueue.items(in: bucket) {
                     worldRenderer.render(
                         payload: item.payload,
+                        modelMatrix: item.modelMatrix,
                         camera: view.camera,
                         renderCommandEncoder: renderCommandEncoder
                     )

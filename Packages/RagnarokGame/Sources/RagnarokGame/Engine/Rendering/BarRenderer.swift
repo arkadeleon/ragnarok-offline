@@ -11,6 +11,11 @@ import RagnarokShaders
 import simd
 
 final class BarRenderer {
+    struct RenderPayload {
+        let vertices: [SpriteVertex]
+        let worldPosition: SIMD3<Float>
+    }
+
     let device: any MTLDevice
 
     private let renderPipelineState: any MTLRenderPipelineState
@@ -61,12 +66,12 @@ final class BarRenderer {
     }
 
     func render(
-        bars: [MapSceneRenderSnapshot.Bar],
-        modelMatrix: simd_float4x4,
+        payload: RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
         camera: RenderCamera,
         renderCommandEncoder: any MTLRenderCommandEncoder
     ) {
-        guard !bars.isEmpty, let whiteTexture else {
+        guard !payload.vertices.isEmpty, let whiteTexture else {
             return
         }
 
@@ -74,37 +79,63 @@ final class BarRenderer {
         renderCommandEncoder.setDepthStencilState(depthStencilState)
         renderCommandEncoder.setFragmentTexture(whiteTexture, index: 0)
 
-        for bar in bars {
-            var uniforms = SpriteVertexUniforms(
-                modelMatrix: modelMatrix,
-                viewMatrix: camera.viewMatrix,
-                projectionMatrix: camera.projectionMatrix,
-                spriteWorldPosition: SIMD4<Float>(bar.worldPosition, 0),
-                cameraPosition: SIMD4<Float>(camera.position, 0),
-                viewport: .zero,
-                shadow: 1,
-                fogUse: 0,
-                fogNear: 0,
-                fogFar: 0,
-                fogColor: .zero,
-                waterClipMode: 0,
-                isDepthReversed: 0
-            )
+        var uniforms = SpriteVertexUniforms(
+            modelMatrix: modelMatrix,
+            viewMatrix: camera.viewMatrix,
+            projectionMatrix: camera.projectionMatrix,
+            spriteWorldPosition: SIMD4<Float>(payload.worldPosition, 0),
+            cameraPosition: SIMD4<Float>(camera.position, 0),
+            viewport: .zero,
+            shadow: 1,
+            fogUse: 0,
+            fogNear: 0,
+            fogFar: 0,
+            fogColor: .zero,
+            waterClipMode: 0,
+            isDepthReversed: 0
+        )
 
-            bar.vertices.withUnsafeBytes { bytes in
-                renderCommandEncoder.setVertexBytes(bytes.baseAddress!, length: bytes.count, index: 0)
-            }
-            renderCommandEncoder.setVertexBytes(
-                &uniforms,
-                length: MemoryLayout<SpriteVertexUniforms>.stride,
-                index: 1
-            )
-            renderCommandEncoder.setFragmentBytes(
-                &uniforms,
-                length: MemoryLayout<SpriteVertexUniforms>.stride,
-                index: 0
-            )
-            renderCommandEncoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: bar.vertices.count)
+        payload.vertices.withUnsafeBytes { bytes in
+            renderCommandEncoder.setVertexBytes(bytes.baseAddress!, length: bytes.count, index: 0)
+        }
+        renderCommandEncoder.setVertexBytes(
+            &uniforms,
+            length: MemoryLayout<SpriteVertexUniforms>.stride,
+            index: 1
+        )
+        renderCommandEncoder.setFragmentBytes(
+            &uniforms,
+            length: MemoryLayout<SpriteVertexUniforms>.stride,
+            index: 0
+        )
+        renderCommandEncoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: payload.vertices.count)
+    }
+}
+
+extension RenderQueue {
+    func submit(
+        bar payload: BarRenderer.RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
+        transform: (BarRenderer.RenderPayload) -> Payload
+    ) {
+        guard !payload.vertices.isEmpty else {
+            return
+        }
+
+        submit(
+            bucket: .overlay,
+            modelMatrix: modelMatrix,
+            payload: transform(payload)
+        )
+    }
+
+    func submit(
+        bars payloads: [BarRenderer.RenderPayload],
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
+        transform: (BarRenderer.RenderPayload) -> Payload
+    ) {
+        for payload in payloads {
+            submit(bar: payload, modelMatrix: modelMatrix, transform: transform)
         }
     }
 }

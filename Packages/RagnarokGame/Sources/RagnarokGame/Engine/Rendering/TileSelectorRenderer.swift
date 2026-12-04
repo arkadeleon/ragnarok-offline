@@ -13,6 +13,12 @@ import RagnarokShaders
 import simd
 
 final class TileSelectorRenderer {
+    struct RenderPayload {
+        let position: SIMD2<Int>
+        let cell: MapGrid.Cell
+        let fog: Fog
+    }
+
     let device: any MTLDevice
 
     private let renderPipelineState: any MTLRenderPipelineState
@@ -43,13 +49,12 @@ final class TileSelectorRenderer {
     }
 
     func render(
-        tileSelector: MapSceneRenderSnapshot.TileSelector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
+        payload: RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
         camera: RenderCamera,
         renderCommandEncoder: any MTLRenderCommandEncoder
     ) {
-        let vertices = makeVertices(position: tileSelector.position, cell: tileSelector.cell)
+        let vertices = makeVertices(position: payload.position, cell: payload.cell)
 
         var vertexUniforms = TileVertexUniforms(
             modelMatrix: modelMatrix,
@@ -57,6 +62,7 @@ final class TileSelectorRenderer {
             projectionMatrix: camera.projectionMatrix
         )
 
+        let fog = payload.fog
         var fragmentUniforms = TileFragmentUniforms(
             color: [1, 1, 1, 1],
             fogUse: fog.isEnabled ? 1 : 0,
@@ -149,5 +155,19 @@ final class TileSelectorRenderer {
             altitude + 0.1,
             -(Float(position.y) + point.y)
         ]
+    }
+}
+
+extension RenderQueue {
+    func submit(
+        tileSelector payload: TileSelectorRenderer.RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
+        transform: (TileSelectorRenderer.RenderPayload) -> Payload
+    ) {
+        submit(
+            bucket: .overlay,
+            modelMatrix: modelMatrix,
+            payload: transform(payload)
+        )
     }
 }

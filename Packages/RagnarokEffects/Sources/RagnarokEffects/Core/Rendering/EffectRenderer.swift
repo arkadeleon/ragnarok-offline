@@ -36,35 +36,6 @@ public final class EffectRenderer {
         self.primitiveRenderer = try EffectPrimitiveBatchRenderer(device: device, configuration: configuration)
     }
 
-    public func submit<Payload>(
-        payload: RenderPayload,
-        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
-        into queue: RenderQueue<Payload>,
-        transform: (RenderPayload) -> Payload
-    ) {
-        switch payload.storage {
-        case .str(let strPayload):
-            strRenderer.submit(payload: strPayload, modelMatrix: modelMatrix, into: queue) {
-                transform(RenderPayload(storage: .str($0)))
-            }
-        case .primitive(let primitivePayload):
-            primitiveRenderer.submit(payload: primitivePayload, modelMatrix: modelMatrix, into: queue) {
-                transform(RenderPayload(storage: .primitive($0)))
-            }
-        }
-    }
-
-    public func submit<Payload>(
-        payloads: [RenderPayload],
-        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
-        into queue: RenderQueue<Payload>,
-        transform: (RenderPayload) -> Payload
-    ) {
-        for payload in payloads {
-            submit(payload: payload, modelMatrix: modelMatrix, into: queue, transform: transform)
-        }
-    }
-
     public func render(
         payload: RenderPayload,
         modelMatrix: simd_float4x4 = matrix_identity_float4x4,
@@ -88,6 +59,35 @@ public final class EffectRenderer {
                 camera: camera,
                 renderCommandEncoder: renderCommandEncoder
             )
+        }
+    }
+}
+
+extension RenderQueue {
+    public func submit(
+        effect payload: EffectRenderer.RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
+        transform: (EffectRenderer.RenderPayload) -> Payload
+    ) {
+        switch payload.storage {
+        case .str(let strPayload):
+            submit(strEffect: strPayload, modelMatrix: modelMatrix) {
+                transform(EffectRenderer.RenderPayload(storage: .str($0)))
+            }
+        case .primitive(let primitivePayload):
+            submit(effectPrimitive: primitivePayload, modelMatrix: modelMatrix) {
+                transform(EffectRenderer.RenderPayload(storage: .primitive($0)))
+            }
+        }
+    }
+
+    public func submit(
+        effects payloads: [EffectRenderer.RenderPayload],
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
+        transform: (EffectRenderer.RenderPayload) -> Payload
+    ) {
+        for payload in payloads {
+            submit(effect: payload, modelMatrix: modelMatrix, transform: transform)
         }
     }
 }

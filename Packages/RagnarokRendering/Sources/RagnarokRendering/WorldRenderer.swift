@@ -11,9 +11,9 @@ import simd
 
 public final class WorldRenderer {
     public enum RenderPayload {
-        case ground(resource: GroundRenderResource, fog: Fog, modelMatrix: simd_float4x4)
-        case models(resources: [RSMModelRenderResource], fog: Fog, modelMatrix: simd_float4x4)
-        case water(resource: WaterRenderResource, fog: Fog, modelMatrix: simd_float4x4)
+        case ground(resource: GroundRenderResource, fog: Fog)
+        case models(resources: [RSMModelRenderResource], fog: Fog)
+        case water(resource: WaterRenderResource, fog: Fog)
     }
 
     public let device: any MTLDevice
@@ -30,59 +30,14 @@ public final class WorldRenderer {
         modelRenderer = try RSMModelRenderer(device: device, configuration: configuration)
     }
 
-    public func submit(
-        resource: WorldRenderResource,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        includeWater: Bool = true,
-        into queue: RenderQueue<WorldRenderer.RenderPayload>
-    ) {
-        submit(
-            resource: resource,
-            fog: fog,
-            modelMatrix: modelMatrix,
-            includeWater: includeWater,
-            into: queue
-        ) { $0 }
-    }
-
-    public func submit<Payload>(
-        resource: WorldRenderResource,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        includeWater: Bool = true,
-        into queue: RenderQueue<Payload>,
-        transform: (WorldRenderer.RenderPayload) -> Payload
-    ) {
-        queue.submit(
-            bucket: .opaque,
-            modelMatrix: modelMatrix,
-            payload: transform(.ground(resource: resource.groundResource, fog: fog, modelMatrix: modelMatrix))
-        )
-
-        queue.submit(
-            bucket: .opaque,
-            modelMatrix: modelMatrix,
-            payload: transform(.models(resources: resource.modelResources, fog: fog, modelMatrix: modelMatrix))
-        )
-
-        if includeWater, resource.hasWater {
-            queue.submit(
-                bucket: .translucent,
-                worldCenter: resource.waterResource.worldCenter,
-                modelMatrix: modelMatrix,
-                payload: transform(.water(resource: resource.waterResource, fog: fog, modelMatrix: modelMatrix))
-            )
-        }
-    }
-
     public func render(
         payload: WorldRenderer.RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
         camera: RenderCamera,
         renderCommandEncoder: any MTLRenderCommandEncoder
     ) {
         switch payload {
-        case .ground(let resource, let fog, let modelMatrix):
+        case .ground(let resource, let fog):
             groundRenderer.render(
                 resource: resource,
                 fog: fog,
@@ -90,7 +45,7 @@ public final class WorldRenderer {
                 camera: camera,
                 renderCommandEncoder: renderCommandEncoder
             )
-        case .models(let resources, let fog, let modelMatrix):
+        case .models(let resources, let fog):
             modelRenderer.render(
                 resources: resources,
                 fog: fog,
@@ -98,7 +53,7 @@ public final class WorldRenderer {
                 camera: camera,
                 renderCommandEncoder: renderCommandEncoder
             )
-        case .water(let resource, let fog, let modelMatrix):
+        case .water(let resource, let fog):
             waterRenderer.render(
                 resource: resource,
                 fog: fog,
@@ -110,13 +65,13 @@ public final class WorldRenderer {
     }
 
     public func renderWaterDepth(
-        resource: WorldRenderResource,
-        modelMatrix: simd_float4x4,
+        resource: WaterRenderResource,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
         camera: RenderCamera,
         renderCommandEncoder: any MTLRenderCommandEncoder
     ) {
         waterRenderer.renderDepth(
-            resource: resource.waterResource,
+            resource: resource,
             modelMatrix: modelMatrix,
             camera: camera,
             renderCommandEncoder: renderCommandEncoder
@@ -124,18 +79,60 @@ public final class WorldRenderer {
     }
 
     public func renderWater(
-        resource: WorldRenderResource,
+        resource: WaterRenderResource,
         fog: Fog,
-        modelMatrix: simd_float4x4,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
         camera: RenderCamera,
         renderCommandEncoder: any MTLRenderCommandEncoder
     ) {
         waterRenderer.render(
-            resource: resource.waterResource,
+            resource: resource,
             fog: fog,
             modelMatrix: modelMatrix,
             camera: camera,
             renderCommandEncoder: renderCommandEncoder
         )
+    }
+}
+
+extension RenderQueue {
+    public func submit(
+        world resource: WorldRenderResource,
+        fog: Fog,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
+        includeWater: Bool = true,
+        transform: (WorldRenderer.RenderPayload) -> Payload
+    ) {
+        submit(
+            bucket: .opaque,
+            modelMatrix: modelMatrix,
+            payload: transform(.ground(resource: resource.groundResource, fog: fog))
+        )
+
+        submit(
+            bucket: .opaque,
+            modelMatrix: modelMatrix,
+            payload: transform(.models(resources: resource.modelResources, fog: fog))
+        )
+
+        if includeWater, resource.hasWater {
+            submit(
+                bucket: .translucent,
+                worldCenter: resource.waterResource.worldCenter,
+                modelMatrix: modelMatrix,
+                payload: transform(.water(resource: resource.waterResource, fog: fog))
+            )
+        }
+    }
+}
+
+extension RenderQueue where Payload == WorldRenderer.RenderPayload {
+    public func submit(
+        world resource: WorldRenderResource,
+        fog: Fog,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
+        includeWater: Bool = true
+    ) {
+        submit(world: resource, fog: fog, modelMatrix: modelMatrix, includeWater: includeWater) { $0 }
     }
 }

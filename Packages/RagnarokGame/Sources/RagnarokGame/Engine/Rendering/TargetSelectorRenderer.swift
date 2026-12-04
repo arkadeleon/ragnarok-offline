@@ -11,6 +11,12 @@ import RagnarokShaders
 import simd
 
 final class TargetSelectorRenderer {
+    struct RenderPayload {
+        let worldPosition: SIMD3<Float>
+        let ringCenterHeight: Float
+        let gemTopHeight: Float
+    }
+
     let device: any MTLDevice
 
     private let renderPipelineState: any MTLRenderPipelineState
@@ -61,8 +67,8 @@ final class TargetSelectorRenderer {
     }
 
     func render(
-        targetSelector: MapSceneRenderSnapshot.TargetSelector,
-        modelMatrix: simd_float4x4,
+        payload: RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
         camera: RenderCamera,
         renderCommandEncoder: any MTLRenderCommandEncoder
     ) {
@@ -74,15 +80,15 @@ final class TargetSelectorRenderer {
         renderCommandEncoder.setDepthStencilState(depthStencilState)
 
         let parts = [
-            (ringVertexBuffer, ringVertexCount, targetSelector.ringCenterHeight),
-            (gemVertexBuffer, gemVertexCount, targetSelector.gemTopHeight),
+            (ringVertexBuffer, ringVertexCount, payload.ringCenterHeight),
+            (gemVertexBuffer, gemVertexCount, payload.gemTopHeight),
         ]
         for (vertexBuffer, vertexCount, height) in parts {
             var uniforms = TargetSelectorVertexUniforms(
                 modelMatrix: modelMatrix,
                 viewMatrix: camera.viewMatrix,
                 projectionMatrix: camera.projectionMatrix,
-                worldPosition: targetSelector.worldPosition,
+                worldPosition: payload.worldPosition,
                 offset: [0, height]
             )
 
@@ -94,5 +100,19 @@ final class TargetSelectorRenderer {
             )
             renderCommandEncoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: vertexCount)
         }
+    }
+}
+
+extension RenderQueue {
+    func submit(
+        targetSelector payload: TargetSelectorRenderer.RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
+        transform: (TargetSelectorRenderer.RenderPayload) -> Payload
+    ) {
+        submit(
+            bucket: .overlay,
+            modelMatrix: modelMatrix,
+            payload: transform(payload)
+        )
     }
 }

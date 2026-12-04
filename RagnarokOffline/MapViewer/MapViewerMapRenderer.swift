@@ -165,21 +165,10 @@ final class MapViewerMapRenderer: Renderer {
         }
 
         renderQueue.removeAll()
-        worldRenderer.submit(
-            resource: worldResource,
-            fog: fog,
-            modelMatrix: modelMatrix,
-            includeWater: true,
-            into: renderQueue,
-            transform: RenderPayload.world
-        )
+        renderQueue.submit(world: worldResource, fog: fog, modelMatrix: modelMatrix, includeWater: true, transform: RenderPayload.world)
 
-        effectRenderer.submit(
-            payloads: effectManager.collectPayloads(fog: fog, world: effectWorldContext),
-            modelMatrix: modelMatrix,
-            into: renderQueue,
-            transform: RenderPayload.effect
-        )
+        let effectPayloads = effectManager.collectPayloads(fog: fog, world: effectWorldContext)
+        renderQueue.submit(effects: effectPayloads, modelMatrix: modelMatrix, transform: RenderPayload.effect)
 
         for view in frame.views {
             renderCommandEncoder.setViewport(view.viewport)
@@ -195,6 +184,7 @@ final class MapViewerMapRenderer: Renderer {
                     case .world(let payload):
                         worldRenderer.render(
                             payload: payload,
+                            modelMatrix: item.modelMatrix,
                             camera: view.camera,
                             renderCommandEncoder: renderCommandEncoder
                         )
