@@ -7,7 +7,7 @@
 
 import RagnarokConstants
 import RagnarokModels
-import RagnarokSprite
+import RagnarokSprites
 
 extension ComposedSprite.Configuration {
     init(character: CharacterInfo) {

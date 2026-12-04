@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import RagnarokSprite
+import RagnarokSprites
 
 struct ResolvedSpriteAction {
     var actionType: SpriteActionType

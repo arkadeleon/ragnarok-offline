@@ -7,7 +7,7 @@
 
 import CoreGraphics
 import RagnarokFileFormats
-import RagnarokSprite
+import RagnarokSprites
 
 struct AnimatedImage: Hashable, Sendable {
     var frames: [CGImage?]

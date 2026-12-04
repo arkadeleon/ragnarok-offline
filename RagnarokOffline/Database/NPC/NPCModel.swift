@@ -8,7 +8,7 @@
 import Observation
 import RagnarokDatabase
 import RagnarokResources
-import RagnarokSprite
+import RagnarokSprites
 
 @Observable
 final class NPCModel {

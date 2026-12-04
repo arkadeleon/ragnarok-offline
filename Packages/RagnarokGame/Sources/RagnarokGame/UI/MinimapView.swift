@@ -6,7 +6,7 @@
 //
 
 import CoreGraphics
-import RagnarokSprite
+import RagnarokSprites
 import SwiftUI
 
 private let mapSize: CGFloat = 96

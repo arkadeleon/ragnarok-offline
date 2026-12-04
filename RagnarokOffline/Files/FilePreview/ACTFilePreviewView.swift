@@ -6,7 +6,7 @@
 //
 
 import RagnarokFileFormats
-import RagnarokSprite
+import RagnarokSprites
 import SwiftUI
 
 struct ACTFilePreviewView: View {

@@ -8,7 +8,7 @@
 import Foundation
 import RagnarokConstants
 import RagnarokModels
-import RagnarokSprite
+import RagnarokSprites
 import simd
 
 final class MapSceneMapObject {

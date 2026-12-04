@@ -8,7 +8,7 @@
 import Metal
 import RagnarokFileFormats
 import RagnarokShaders
-import RagnarokSprite
+import RagnarokSprites
 import simd
 
 struct SpriteFrameResolver {

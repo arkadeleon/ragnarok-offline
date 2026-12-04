@@ -9,7 +9,7 @@ import Foundation
 import Metal
 import RagnarokEffects
 import RagnarokRenderAssets
-import RagnarokSprite
+import RagnarokSprites
 import simd
 
 @MainActor

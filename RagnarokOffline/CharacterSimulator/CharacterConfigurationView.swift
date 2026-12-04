@@ -7,7 +7,7 @@
 
 import RagnarokConstants
 import RagnarokResources
-import RagnarokSprite
+import RagnarokSprites
 import SwiftUI
 
 struct CharacterConfigurationView: View {

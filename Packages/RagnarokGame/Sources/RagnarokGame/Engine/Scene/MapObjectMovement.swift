@@ -7,7 +7,7 @@
 
 import Foundation
 import RagnarokRendering
-import RagnarokSprite
+import RagnarokSprites
 import simd
 
 /// The time the server takes to walk one cell. A diagonal step takes `speed * 14 / 10`, the same as on the server.

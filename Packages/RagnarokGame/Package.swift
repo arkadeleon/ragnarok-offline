@@ -31,7 +31,7 @@ let package = Package(
         .package(path: "../RagnarokResources"),
         .package(path: "../RagnarokScript"),
         .package(path: "../RagnarokShaders"),
-        .package(path: "../RagnarokSprite"),
+        .package(path: "../RagnarokSprites"),
         .package(path: "../RagnarokWorld"),
     ],
     targets: [
@@ -51,7 +51,7 @@ let package = Package(
                 "RagnarokResources",
                 "RagnarokScript",
                 "RagnarokShaders",
-                "RagnarokSprite",
+                "RagnarokSprites",
                 "RagnarokWorld",
             ]
         ),

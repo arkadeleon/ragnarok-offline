@@ -13,7 +13,7 @@ import RagnarokModels
 import RagnarokNetwork
 import RagnarokPackets
 import RagnarokResources
-import RagnarokSprite
+import RagnarokSprites
 
 @MainActor
 @Observable

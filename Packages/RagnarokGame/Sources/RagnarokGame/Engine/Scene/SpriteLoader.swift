@@ -6,7 +6,7 @@
 //
 
 import RagnarokResources
-import RagnarokSprite
+import RagnarokSprites
 
 @MainActor
 final class SpriteLoader {

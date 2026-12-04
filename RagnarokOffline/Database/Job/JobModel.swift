@@ -10,7 +10,7 @@ import Observation
 import RagnarokConstants
 import RagnarokDatabase
 import RagnarokResources
-import RagnarokSprite
+import RagnarokSprites
 import rAthenaCommon
 
 @Observable

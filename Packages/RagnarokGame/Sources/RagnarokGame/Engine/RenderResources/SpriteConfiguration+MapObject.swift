@@ -5,7 +5,7 @@
 //  Created by Leon Li on 2026/8/23.
 //
 
-import RagnarokSprite
+import RagnarokSprites
 
 extension ComposedSprite.Configuration {
     init(object: MapSceneMapObject) {

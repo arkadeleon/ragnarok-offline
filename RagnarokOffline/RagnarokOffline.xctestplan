@@ -21,9 +21,9 @@
     },
     {
       "target" : {
-        "containerPath" : "container:Packages\/RagnarokSprite",
-        "identifier" : "RagnarokSpriteTests",
-        "name" : "RagnarokSpriteTests"
+        "containerPath" : "container:Packages\/RagnarokSprites",
+        "identifier" : "RagnarokSpritesTests",
+        "name" : "RagnarokSpritesTests"
       }
     },
     {

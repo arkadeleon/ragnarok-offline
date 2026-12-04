@@ -8,7 +8,7 @@
 import RagnarokConstants
 import RagnarokCore
 import RagnarokEffects
-import RagnarokSprite
+import RagnarokSprites
 
 struct SkillActionInfo: Equatable, Sendable {
     var effectID: EffectID

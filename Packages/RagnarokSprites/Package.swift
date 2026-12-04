@@ -4,15 +4,15 @@
 import PackageDescription
 
 let package = Package(
-    name: "RagnarokSprite",
+    name: "RagnarokSprites",
     platforms: [
         .macOS(.v13),
         .iOS(.v16),
     ],
     products: [
         .library(
-            name: "RagnarokSprite",
-            targets: ["RagnarokSprite"]
+            name: "RagnarokSprites",
+            targets: ["RagnarokSprites"]
         ),
     ],
     dependencies: [
@@ -24,7 +24,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RagnarokSprite",
+            name: "RagnarokSprites",
             dependencies: [
                 "RagnarokConstants",
                 "RagnarokCore",
@@ -34,8 +34,8 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RagnarokSpriteTests",
-            dependencies: ["RagnarokSprite"]
+            name: "RagnarokSpritesTests",
+            dependencies: ["RagnarokSprites"]
         ),
     ]
 )

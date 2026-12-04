@@ -7,7 +7,7 @@
 
 import Observation
 import RagnarokModels
-import RagnarokSprite
+import RagnarokSprites
 
 @MainActor
 @Observable

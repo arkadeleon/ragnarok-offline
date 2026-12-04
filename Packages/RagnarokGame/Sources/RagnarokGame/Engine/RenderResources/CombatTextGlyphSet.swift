@@ -9,7 +9,7 @@ import CoreGraphics
 import Foundation
 import RagnarokCore
 import RagnarokResources
-import RagnarokSprite
+import RagnarokSprites
 import simd
 
 enum CombatTextGlyph: String, CaseIterable, Sendable {

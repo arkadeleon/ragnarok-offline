@@ -1,13 +1,13 @@
 //
 //  SpriteRendererTests.swift
-//  RagnarokSpriteTests
+//  RagnarokSpritesTests
 //
 //  Created by Leon Li on 2025/2/17.
 //
 
 import RagnarokResources
 import XCTest
-@testable import RagnarokSprite
+@testable import RagnarokSprites
 
 final class SpriteRendererTests: XCTestCase {
     let resourceManager = ResourceManager.testing

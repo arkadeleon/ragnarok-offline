@@ -7,7 +7,7 @@
 
 import Foundation
 import RagnarokFileFormats
-import RagnarokSprite
+import RagnarokSprites
 
 extension ComposedSprite {
     /// How long the slowest part takes to play the action through once.

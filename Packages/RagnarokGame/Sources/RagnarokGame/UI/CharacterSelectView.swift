@@ -8,7 +8,7 @@
 import RagnarokConstants
 import RagnarokLocalization
 import RagnarokModels
-import RagnarokSprite
+import RagnarokSprites
 import SwiftUI
 
 struct CharacterSelectView: View {

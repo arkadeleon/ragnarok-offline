@@ -1,6 +1,6 @@
 //
 //  SpritePathTests.swift
-//  RagnarokSpriteTests
+//  RagnarokSpritesTests
 //
 //  Created by Leon Li on 2025/2/13.
 //
@@ -9,7 +9,7 @@ import RagnarokCore
 import RagnarokResources
 import RagnarokScript
 import XCTest
-@testable import RagnarokSprite
+@testable import RagnarokSprites
 
 final class SpritePathTests: XCTestCase {
     let resourceManager = ResourceManager.testing

@@ -11,7 +11,7 @@ import RagnarokEffects
 import RagnarokModels
 import RagnarokRendering
 import RagnarokScript
-import RagnarokSprite
+import RagnarokSprites
 import simd
 
 extension MapScene {

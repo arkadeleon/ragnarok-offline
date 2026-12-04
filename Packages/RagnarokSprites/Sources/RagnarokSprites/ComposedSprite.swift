@@ -1,6 +1,6 @@
 //
 //  ComposedSprite.swift
-//  RagnarokSprite
+//  RagnarokSprites
 //
 //  Created by Leon Li on 2025/4/29.
 //

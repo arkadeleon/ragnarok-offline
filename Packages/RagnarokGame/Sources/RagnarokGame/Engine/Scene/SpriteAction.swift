@@ -7,7 +7,7 @@
 
 import Foundation
 import RagnarokRendering
-import RagnarokSprite
+import RagnarokSprites
 
 struct SpriteAction: Sendable {
     enum Completion: Sendable, Equatable {

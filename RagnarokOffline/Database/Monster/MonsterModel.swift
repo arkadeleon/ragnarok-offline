@@ -11,7 +11,7 @@ import Observation
 import RagnarokConstants
 import RagnarokDatabase
 import RagnarokResources
-import RagnarokSprite
+import RagnarokSprites
 
 @Observable
 @dynamicMemberLookup

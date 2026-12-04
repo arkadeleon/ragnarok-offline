@@ -12,7 +12,7 @@ import RagnarokConstants
 import RagnarokEffects
 import RagnarokRendering
 import RagnarokResources
-import RagnarokSprite
+import RagnarokSprites
 import simd
 
 struct EffectViewerTargetSprite: @unchecked Sendable {

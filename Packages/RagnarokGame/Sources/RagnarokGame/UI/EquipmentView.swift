@@ -8,7 +8,7 @@
 import RagnarokConstants
 import RagnarokModels
 import RagnarokResources
-import RagnarokSprite
+import RagnarokSprites
 import SwiftUI
 
 struct EquipmentView: View {

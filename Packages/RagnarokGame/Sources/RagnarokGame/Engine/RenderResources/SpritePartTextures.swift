@@ -8,7 +8,7 @@
 import Metal
 import RagnarokFileFormats
 import RagnarokRendering
-import RagnarokSprite
+import RagnarokSprites
 
 final class SpritePartTextures {
     private struct CacheKey: Hashable {

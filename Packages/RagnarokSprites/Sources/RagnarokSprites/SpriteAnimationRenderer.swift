@@ -1,6 +1,6 @@
 //
 //  SpriteAnimationRenderer.swift
-//  RagnarokSprite
+//  RagnarokSprites
 //
 //  Created by Leon Li on 2025/2/17.
 //

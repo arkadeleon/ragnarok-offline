@@ -6,7 +6,7 @@
 //
 
 import RagnarokModels
-import RagnarokSprite
+import RagnarokSprites
 import simd
 
 final class MapSceneDroppedItem {
