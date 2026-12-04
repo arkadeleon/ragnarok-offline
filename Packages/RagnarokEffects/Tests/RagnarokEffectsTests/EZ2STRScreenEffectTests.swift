@@ -290,10 +290,10 @@ struct EZ2STRScreenEffectTests {
         ground.tick(context: context)
 
         if store != nil {
-            let renderContext = EffectRenderContext(world: world, assets: store)
-            var billboardCollector = EffectRenderCollector()
+            let renderContext = EffectRenderContext(fog: Fog(), world: world, assets: store)
+            var billboardCollector = EffectRenderCollector(fog: Fog())
             billboard.collect(into: &billboardCollector, context: renderContext)
-            var groundCollector = EffectRenderCollector()
+            var groundCollector = EffectRenderCollector(fog: Fog())
             ground.collect(into: &groundCollector, context: renderContext)
             #expect(billboardCollector.strPayloads.first?.mode == .billboard)
             #expect(billboardCollector.strPayloads.first?.terrainHeight == nil)

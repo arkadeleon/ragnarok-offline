@@ -110,12 +110,8 @@ final class MapSceneRenderResources {
         effectManager.tick(world: world)
     }
 
-    func collectSTRPayloads(fog: Fog, world: any EffectWorldContext) -> [STREffectRenderer.RenderPayload] {
-        effectManager.collectSTRPayloads(fog: fog, world: world)
-    }
-
-    func collectPrimitivePayloads(fog: Fog, world: any EffectWorldContext) -> [EffectPrimitiveBatchRenderer.RenderPayload] {
-        effectManager.collectPrimitivePayloads(fog: fog, world: world)
+    func collectEffectPayloads(fog: Fog, world: any EffectWorldContext) -> [EffectRenderer.RenderPayload] {
+        effectManager.collectPayloads(fog: fog, world: world)
     }
 
     func loadWorldEffects(

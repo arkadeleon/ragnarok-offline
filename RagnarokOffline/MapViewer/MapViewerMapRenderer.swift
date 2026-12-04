@@ -50,8 +50,7 @@ private final class MapViewerEffectWorldContext: EffectWorldContext {
 final class MapViewerMapRenderer: Renderer {
     private enum RenderPayload {
         case world(WorldRenderer.RenderPayload)
-        case strEffect(STREffectRenderer.RenderPayload)
-        case primitiveEffect(EffectPrimitiveBatchRenderer.RenderPayload)
+        case effect(EffectRenderer.RenderPayload)
     }
 
     let device: any MTLDevice
@@ -64,8 +63,7 @@ final class MapViewerMapRenderer: Renderer {
     private let groundHeight: Int
     private let fog: Fog
 
-    private let strEffectRenderer: STREffectRenderer
-    private let primitiveBatchRenderer: EffectPrimitiveBatchRenderer
+    private let effectRenderer: EffectRenderer
     private let effectManager: EffectManager
     private let effectWorldContext: MapViewerEffectWorldContext
     private var frameTimer: FrameTimer = .default
@@ -105,8 +103,7 @@ final class MapViewerMapRenderer: Renderer {
             mapHeight: worldAsset.ground.height / 2
         )
         effectWorldContext = MapViewerEffectWorldContext()
-        strEffectRenderer = try STREffectRenderer(device: device, configuration: configuration)
-        primitiveBatchRenderer = try EffectPrimitiveBatchRenderer(device: device, configuration: configuration)
+        effectRenderer = try EffectRenderer(device: device, configuration: configuration)
 
         let defaultDistance = -worldAsset.ground.altitude / 5 + 200
         camera = OrbitalCamera(distance: defaultDistance)
@@ -177,21 +174,12 @@ final class MapViewerMapRenderer: Renderer {
             transform: RenderPayload.world
         )
 
-        for payload in effectManager.collectSTRPayloads(fog: fog, modelMatrix: modelMatrix, world: effectWorldContext) {
-            strEffectRenderer.submit(
-                payload: payload,
-                into: renderQueue,
-                transformPayload: RenderPayload.strEffect
-            )
-        }
-
-        for payload in effectManager.collectPrimitivePayloads(fog: fog, modelMatrix: modelMatrix, world: effectWorldContext) {
-            primitiveBatchRenderer.submit(
-                payload: payload,
-                into: renderQueue,
-                transformPayload: RenderPayload.primitiveEffect
-            )
-        }
+        effectRenderer.submit(
+            payloads: effectManager.collectPayloads(fog: fog, world: effectWorldContext),
+            modelMatrix: modelMatrix,
+            into: renderQueue,
+            transform: RenderPayload.effect
+        )
 
         for view in frame.views {
             renderCommandEncoder.setViewport(view.viewport)
@@ -210,15 +198,10 @@ final class MapViewerMapRenderer: Renderer {
                             camera: view.camera,
                             renderCommandEncoder: renderCommandEncoder
                         )
-                    case .strEffect(let payload):
-                        strEffectRenderer.render(
+                    case .effect(let payload):
+                        effectRenderer.render(
                             payload: payload,
-                            camera: view.camera,
-                            renderCommandEncoder: renderCommandEncoder
-                        )
-                    case .primitiveEffect(let payload):
-                        primitiveBatchRenderer.render(
-                            payload: payload,
+                            modelMatrix: item.modelMatrix,
                             viewport: view.viewport,
                             camera: view.camera,
                             renderCommandEncoder: renderCommandEncoder

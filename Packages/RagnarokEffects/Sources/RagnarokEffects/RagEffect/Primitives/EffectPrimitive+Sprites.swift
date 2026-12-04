@@ -1677,7 +1677,6 @@ extension EffectPrimitive {
         }
     }
 
-
     private func advanceTextured3DPrimitive(
         origin: SIMD3<Float>,
         context: EffectTickContext,

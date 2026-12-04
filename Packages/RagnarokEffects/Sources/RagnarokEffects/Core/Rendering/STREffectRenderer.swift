@@ -88,7 +88,6 @@ public final class STREffectRenderer {
         let worldPosition: SIMD3<Float>
         let transform: STREffectTransform
         let fog: Fog
-        let modelMatrix: simd_float4x4
         let terrainHeight: ((_ worldX: Float, _ worldZ: Float) -> Float)?
 
         init(
@@ -98,7 +97,6 @@ public final class STREffectRenderer {
             worldPosition: SIMD3<Float>,
             transform: STREffectTransform = .identity,
             fog: Fog,
-            modelMatrix: simd_float4x4 = matrix_identity_float4x4,
             terrainHeight: ((_ worldX: Float, _ worldZ: Float) -> Float)? = nil
         ) {
             self.asset = asset
@@ -107,7 +105,6 @@ public final class STREffectRenderer {
             self.worldPosition = worldPosition
             self.transform = transform
             self.fog = fog
-            self.modelMatrix = modelMatrix
             self.terrainHeight = terrainHeight
         }
     }
@@ -147,8 +144,9 @@ public final class STREffectRenderer {
 
     public func submit<Payload>(
         payload: RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
         into queue: RenderQueue<Payload>,
-        transformPayload: (RenderPayload) -> Payload
+        transform: (RenderPayload) -> Payload
     ) {
         let bucket: RenderPassBucket = switch payload.mode {
         case .ground:
@@ -162,13 +160,14 @@ public final class STREffectRenderer {
         queue.submit(
             bucket: bucket,
             worldCenter: payload.worldPosition,
-            modelMatrix: payload.modelMatrix,
-            payload: transformPayload(payload)
+            modelMatrix: modelMatrix,
+            payload: transform(payload)
         )
     }
 
     public func render(
         payload: RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
         camera: RenderCamera,
         renderCommandEncoder: any MTLRenderCommandEncoder
     ) {
@@ -179,7 +178,7 @@ public final class STREffectRenderer {
             worldPosition: payload.worldPosition,
             transform: payload.transform,
             fog: payload.fog,
-            modelMatrix: payload.modelMatrix,
+            modelMatrix: modelMatrix,
             terrainHeight: payload.terrainHeight,
             camera: camera,
             renderCommandEncoder: renderCommandEncoder

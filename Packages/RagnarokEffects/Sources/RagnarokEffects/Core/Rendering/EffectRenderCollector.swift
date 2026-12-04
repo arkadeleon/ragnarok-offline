@@ -6,14 +6,25 @@
 //
 
 import RagnarokRendering
-import simd
 
 struct EffectRenderCollector {
     var strPayloads: [STREffectRenderer.RenderPayload] = []
     var primitiveCollector: EffectPrimitiveBatchCollector
 
-    init(fog: Fog = Fog(), modelMatrix: simd_float4x4 = matrix_identity_float4x4) {
-        self.primitiveCollector = EffectPrimitiveBatchCollector(fog: fog, modelMatrix: modelMatrix)
+    var payloads: [EffectRenderer.RenderPayload] {
+        var payloads: [EffectRenderer.RenderPayload] = []
+        payloads.reserveCapacity(strPayloads.count + primitiveCollector.batches.count)
+        for strPayload in strPayloads {
+            payloads.append(EffectRenderer.RenderPayload(storage: .str(strPayload)))
+        }
+        for primitivePayload in primitiveCollector.batches {
+            payloads.append(EffectRenderer.RenderPayload(storage: .primitive(primitivePayload)))
+        }
+        return payloads
+    }
+
+    init(fog: Fog) {
+        self.primitiveCollector = EffectPrimitiveBatchCollector(fog: fog)
     }
 
     mutating func append(_ payload: STREffectRenderer.RenderPayload) {

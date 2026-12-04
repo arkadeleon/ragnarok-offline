@@ -126,7 +126,6 @@ final class STRParticle {
             worldPosition: resolvedWorldPosition,
             transform: transform,
             fog: context.fog,
-            modelMatrix: context.modelMatrix,
             terrainHeight: renderMode == .ground ? { context.world.worldTerrainHeight(atWorldX: $0, worldZ: $1) } : nil
         )
     }

@@ -12,12 +12,11 @@ import simd
 
 struct EffectPrimitiveBatchCollector {
     let fog: Fog
-    let modelMatrix: simd_float4x4
+
     private(set) var batches: [EffectPrimitiveBatchRenderer.RenderPayload] = []
 
-    init(fog: Fog = Fog(), modelMatrix: simd_float4x4 = matrix_identity_float4x4) {
+    init(fog: Fog) {
         self.fog = fog
-        self.modelMatrix = modelMatrix
     }
 
     @inlinable
@@ -303,7 +302,6 @@ struct EffectPrimitiveBatchCollector {
                     renderState: renderState,
                     worldCenter: worldCenter,
                     fog: fog,
-                    modelMatrix: modelMatrix,
                     vertices: vertices
                 )
             )

@@ -224,42 +224,17 @@ public final class EffectManager {
         }
     }
 
-    public func collectSTRPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
-        world: any EffectWorldContext
-    ) -> [STREffectRenderer.RenderPayload] {
+    public func collectPayloads(fog: Fog, world: any EffectWorldContext) -> [EffectRenderer.RenderPayload] {
         let context = EffectRenderContext(
             fog: fog,
-            modelMatrix: modelMatrix,
             world: world,
             assets: assetStore
         )
-        var payloads: [STREffectRenderer.RenderPayload] = []
+        var payloads: [EffectRenderer.RenderPayload] = []
         for effect in activeEffects {
-            var collector = EffectRenderCollector(fog: fog, modelMatrix: modelMatrix)
+            var collector = EffectRenderCollector(fog: fog)
             effect.collect(into: &collector, context: context)
-            payloads.append(contentsOf: collector.strPayloads)
-        }
-        return payloads
-    }
-
-    public func collectPrimitivePayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
-        world: any EffectWorldContext
-    ) -> [EffectPrimitiveBatchRenderer.RenderPayload] {
-        let context = EffectRenderContext(
-            fog: fog,
-            modelMatrix: modelMatrix,
-            world: world,
-            assets: assetStore
-        )
-        var payloads: [EffectPrimitiveBatchRenderer.RenderPayload] = []
-        for effect in activeEffects {
-            var collector = EffectRenderCollector(fog: fog, modelMatrix: modelMatrix)
-            effect.collect(into: &collector, context: context)
-            payloads.append(contentsOf: collector.primitiveCollector.batches)
+            payloads.append(contentsOf: collector.payloads)
         }
         return payloads
     }

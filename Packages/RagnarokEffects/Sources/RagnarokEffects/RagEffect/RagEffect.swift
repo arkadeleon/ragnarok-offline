@@ -348,8 +348,7 @@ final class RagEffect: EffectInstance {
                 mode: .billboard,
                 worldPosition: currentSTRWorldPosition ?? EffectSpace.toWorldPosition(position),
                 transform: STREffectTransform(offset: currentSTROffset),
-                fog: context.fog,
-                modelMatrix: context.modelMatrix
+                fog: context.fog
             )
             collector.append(payload)
         }

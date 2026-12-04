@@ -53,14 +53,12 @@ enum EffectViewerPlaybackRate: Double, CaseIterable, Identifiable {
 final class EffectViewerEffectRenderer: Renderer {
     private enum RenderPayload {
         case target(EffectViewerTargetRenderer.RenderPayload)
-        case str(STREffectRenderer.RenderPayload)
-        case primitive(EffectPrimitiveBatchRenderer.RenderPayload)
+        case effect(EffectRenderer.RenderPayload)
     }
 
     private struct CachedTick {
         let targetPayloads: [EffectViewerTargetRenderer.RenderPayload]
-        let strPayloads: [STREffectRenderer.RenderPayload]
-        let primitivePayloads: [EffectPrimitiveBatchRenderer.RenderPayload]
+        let effectPayloads: [EffectRenderer.RenderPayload]
     }
 
     private static let maxHistoryTicks = 1800
@@ -119,8 +117,7 @@ final class EffectViewerEffectRenderer: Renderer {
     @ObservationIgnored private let renderQueue = RenderQueue<RenderPayload>()
     @ObservationIgnored private let stageRenderer: EffectViewerStageRenderer
     @ObservationIgnored private let targetRenderer: EffectViewerTargetRenderer
-    @ObservationIgnored private let strRenderer: STREffectRenderer
-    @ObservationIgnored private let primitiveRenderer: EffectPrimitiveBatchRenderer
+    @ObservationIgnored private let effectRenderer: EffectRenderer
 
     @ObservationIgnored private var ez2strEffectTable: EZ2STREffectTable?
     @ObservationIgnored private var hatEffectTable: HatEffectTable?
@@ -147,8 +144,7 @@ final class EffectViewerEffectRenderer: Renderer {
         self.world = EffectViewerEffectWorldContext()
         self.stageRenderer = try EffectViewerStageRenderer(device: device, configuration: configuration)
         self.targetRenderer = try EffectViewerTargetRenderer(device: device, configuration: configuration)
-        self.strRenderer = try STREffectRenderer(device: device, configuration: configuration)
-        self.primitiveRenderer = try EffectPrimitiveBatchRenderer(device: device, configuration: configuration)
+        self.effectRenderer = try EffectRenderer(device: device, configuration: configuration)
 
         self.ez2strEffectTable = ez2strEffectTable
         self.hatEffectTable = hatEffectTable
@@ -321,20 +317,11 @@ final class EffectViewerEffectRenderer: Renderer {
                     )
                 }
             }
-            for payload in cachedTick.strPayloads {
-                strRenderer.submit(
-                    payload: payload,
-                    into: renderQueue,
-                    transformPayload: RenderPayload.str
-                )
-            }
-            for payload in cachedTick.primitivePayloads {
-                primitiveRenderer.submit(
-                    payload: payload,
-                    into: renderQueue,
-                    transformPayload: RenderPayload.primitive
-                )
-            }
+            effectRenderer.submit(
+                payloads: cachedTick.effectPayloads,
+                into: renderQueue,
+                transform: RenderPayload.effect
+            )
         }
 
         for view in frame.views {
@@ -357,15 +344,10 @@ final class EffectViewerEffectRenderer: Renderer {
                                 renderCommandEncoder: renderCommandEncoder
                             )
                         }
-                    case .str(let payload):
-                        strRenderer.render(
+                    case .effect(let payload):
+                        effectRenderer.render(
                             payload: payload,
-                            camera: view.camera,
-                            renderCommandEncoder: renderCommandEncoder
-                        )
-                    case .primitive(let payload):
-                        primitiveRenderer.render(
-                            payload: payload,
+                            modelMatrix: item.modelMatrix,
                             viewport: view.viewport,
                             camera: view.camera,
                             renderCommandEncoder: renderCommandEncoder
@@ -429,13 +411,11 @@ final class EffectViewerEffectRenderer: Renderer {
         world.targetModifiers.update(deltaTime: frameTimer.tickDuration)
         manager.tick(world: world)
         let targetPayloads = world.collectTargetPayloads()
-        let strPayloads = manager.collectSTRPayloads(fog: fog, world: world)
-        let primitivePayloads = manager.collectPrimitivePayloads(fog: fog, world: world)
+        let effectPayloads = manager.collectPayloads(fog: fog, world: world)
         tickHistory.append(
             CachedTick(
                 targetPayloads: targetPayloads,
-                strPayloads: strPayloads,
-                primitivePayloads: primitivePayloads
+                effectPayloads: effectPayloads
             )
         )
 

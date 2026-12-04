@@ -107,8 +107,8 @@ struct EffectManagerTests {
         store.removeAll()
     }
 
-    @Test("collectPrimitivePayloads keeps batches separate per effect instance for depth sorting")
-    func collectPrimitivePayloadsSeparatesEffects() {
+    @Test("collectPayloads keeps primitive batches separate per effect instance for depth sorting")
+    func collectPayloadsSeparatesEffects() {
         let manager = EffectManager()
         let world = RecordingWorldContext()
 
@@ -116,7 +116,12 @@ struct EffectManagerTests {
         manager.spawn(EffectSpawnRequest(effectID: .ef_kg_kagehumi, worldPosition: [20, 0, -10]))
         manager.tick(world: world)
 
-        let payloads = manager.collectPrimitivePayloads(fog: Fog(), world: world)
+        let payloads = manager.collectPayloads(fog: Fog(), world: world).compactMap {
+            if case .primitive(let payload) = $0.storage {
+                return payload
+            }
+            return nil
+        }
         #expect(payloads.count == 2)
         #expect(payloads[0].vertices.count == 6)
         #expect(payloads[1].vertices.count == 6)
@@ -146,7 +151,7 @@ struct EffectManagerTests {
         #expect(particleEffect?.outsideRange == true)
         #expect(particleEffect?.frame == 1)
 
-        let payloads = manager.collectPrimitivePayloads(fog: Fog(), world: world)
+        let payloads = manager.collectPayloads(fog: Fog(), world: world)
         #expect(!payloads.isEmpty)
     }
 

@@ -49,8 +49,7 @@ struct MapSceneRenderSnapshot {
     var tileSelector: TileSelector?
     var targetSelector: TargetSelector?
     var spriteDrawables: [SpriteDrawable] = []
-    var strEffectPayloads: [STREffectRenderer.RenderPayload] = []
-    var primitiveEffectPayloads: [EffectPrimitiveBatchRenderer.RenderPayload] = []
+    var effectPayloads: [EffectRenderer.RenderPayload] = []
     var bars: [Bar] = []
     var texts: [Text] = []
     var combatTexts: [CombatText] = []

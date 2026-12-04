@@ -297,7 +297,12 @@ struct EffectPrimitiveTests {
 
         // Tick 1: host launches primitives (pp_2dcircle + 20 pp_2dflash).
         manager.tick(world: world)
-        let payloads = manager.collectPrimitivePayloads(fog: Fog(), world: world)
+        let payloads = manager.collectPayloads(fog: Fog(), world: world).compactMap {
+            if case .primitive(let payload) = $0.storage {
+                return payload
+            }
+            return nil
+        }
         #expect(!payloads.isEmpty)
         #expect(payloads.reduce(0) { $0 + $1.vertices.count } > 0)
 
@@ -334,14 +339,14 @@ struct EffectPrimitiveTests {
 
         var anchoredCollector = EffectPrimitiveBatchCollector(fog: Fog())
         p0.currentMotion = 2
-        p0.collectBatches(into: &anchoredCollector, context: EffectRenderContext(world: world))
+        p0.collectBatches(into: &anchoredCollector, context: EffectRenderContext(fog: Fog(), world: world))
         #expect(p0.currentMotion == 2)
         #expect(anchoredCollector.batches.first?.mode == .screen2D)
         #expect(anchoredCollector.batches.reduce(0) { $0 + $1.vertices.count } == 6)
 
         p0.state.pattern |= 4
         var absoluteCollector = EffectPrimitiveBatchCollector(fog: Fog())
-        p0.collectBatches(into: &absoluteCollector, context: EffectRenderContext(world: world))
+        p0.collectBatches(into: &absoluteCollector, context: EffectRenderContext(fog: Fog(), world: world))
         #expect(absoluteCollector.batches.first?.mode == .screen2DAbsolute)
     }
 
@@ -381,7 +386,12 @@ struct EffectPrimitiveTests {
         #expect(stealHost?.primitives.count == 10)
         #expect(stealHost?.primitives.allSatisfy { $0.id == .pp_3dparticlegravity } == true)
         if assets != nil {
-            let stealPayloads = stealManager.collectPrimitivePayloads(fog: Fog(), world: world)
+            let stealPayloads = stealManager.collectPayloads(fog: Fog(), world: world).compactMap {
+                if case .primitive(let payload) = $0.storage {
+                    return payload
+                }
+                return nil
+            }
             #expect(stealPayloads.allSatisfy { $0.mode == .billboard3D })
             #expect(stealPayloads.reduce(0) { $0 + $1.vertices.count } == 10 * p7CellCount * 6)
         }
@@ -406,7 +416,12 @@ struct EffectPrimitiveTests {
         #expect(missile?.id == .pp_3dparticlespline)
         #expect(missile?.state.numSegment == 12)
         if assets != nil {
-            let soulPayloads = soulManager.collectPrimitivePayloads(fog: Fog(), world: world)
+            let soulPayloads = soulManager.collectPayloads(fog: Fog(), world: world).compactMap {
+                if case .primitive(let payload) = $0.storage {
+                    return payload
+                }
+                return nil
+            }
             #expect(soulPayloads.reduce(0) { $0 + $1.vertices.count } == 12 * p1CellCount * 6)
         }
     }
@@ -454,7 +469,7 @@ struct EffectPrimitiveTests {
         #expect(spawned.first?.targetObjectID == 110_000_042)
         #expect(spawned.first?.extraParams == SIMD3<Float>(8, 1, 0))
         var smaCollector = EffectPrimitiveBatchCollector(fog: Fog())
-        sma.collectBatches(into: &smaCollector, context: EffectRenderContext(world: world))
+        sma.collectBatches(into: &smaCollector, context: EffectRenderContext(fog: Fog(), world: world))
         #expect(smaCollector.batches.isEmpty)
 
         // PP_TANJI2 (97) spawns EF_AIRTEXTURE every 4 ticks
@@ -484,7 +499,7 @@ struct EffectPrimitiveTests {
         #expect(spawned.first?.targetObjectID == 110_000_042)
         let spawnedBeforeRender = spawned.count
         var soulCollector = EffectPrimitiveBatchCollector(fog: Fog())
-        soulLink.collectBatches(into: &soulCollector, context: EffectRenderContext(world: world))
+        soulLink.collectBatches(into: &soulCollector, context: EffectRenderContext(fog: Fog(), world: world))
         #expect(spawned.count == spawnedBeforeRender)
         #expect(soulCollector.batches.reduce(0) { $0 + $1.vertices.count } == 6)
     }
@@ -537,7 +552,7 @@ struct EffectPrimitiveTests {
 
             prim.tick(context: ctx)
             var collector = EffectPrimitiveBatchCollector(fog: Fog())
-            prim.collectBatches(into: &collector, context: EffectRenderContext(world: world))
+            prim.collectBatches(into: &collector, context: EffectRenderContext(fog: Fog(), world: world))
             for batch in collector.batches {
                 for vertex in batch.vertices {
                     #expect(vertex.position.x.isFinite && vertex.position.y.isFinite && vertex.position.z.isFinite)

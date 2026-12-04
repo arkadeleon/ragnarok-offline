@@ -138,8 +138,7 @@ final class MapSceneRuntime {
         snapshot.tileSelector = makeTileSelector()
         snapshot.targetSelector = makeTargetSelector()
         snapshot.spriteDrawables = renderResources.spriteDrawables
-        snapshot.strEffectPayloads = renderResources.collectSTRPayloads(fog: scene.world.fog, world: scene)
-        snapshot.primitiveEffectPayloads = renderResources.collectPrimitivePayloads(fog: scene.world.fog, world: scene)
+        snapshot.effectPayloads = renderResources.collectEffectPayloads(fog: scene.world.fog, world: scene)
         snapshot.bars = makeBars()
         snapshot.texts = makeTexts()
         snapshot.combatTexts = makeCombatTexts()

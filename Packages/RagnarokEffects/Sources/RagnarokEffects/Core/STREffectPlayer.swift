@@ -35,8 +35,7 @@ public struct STREffectPlayer: Sendable {
         mode: STREffectRenderMode = .billboard,
         worldPosition: SIMD3<Float> = .zero,
         transform: STREffectTransform = STREffectTransform(offset: [0, -80]),
-        fog: Fog = Fog(),
-        modelMatrix: simd_float4x4 = matrix_identity_float4x4
+        fog: Fog = Fog()
     ) -> STREffectRenderer.RenderPayload? {
         guard let currentFrame, !currentFrame.sprites.isEmpty else {
             return nil
@@ -48,8 +47,7 @@ public struct STREffectPlayer: Sendable {
             mode: mode,
             worldPosition: worldPosition,
             transform: transform,
-            fog: fog,
-            modelMatrix: modelMatrix
+            fog: fog
         )
     }
 

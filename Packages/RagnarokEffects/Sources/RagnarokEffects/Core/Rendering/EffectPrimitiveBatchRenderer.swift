@@ -41,14 +41,13 @@ struct EffectPrimitiveDepthStencilKey: Hashable, Sendable {
     let depthWrite: Bool
 }
 
-public final class EffectPrimitiveBatchRenderer {
-    public struct RenderPayload {
+final class EffectPrimitiveBatchRenderer {
+    struct RenderPayload {
         let mode: EffectPrimitiveRenderMode
         let texture: (any MTLTexture)?
         let renderState: EffectPrimitiveRenderState
         let worldCenter: SIMD3<Float>
         let fog: Fog
-        let modelMatrix: simd_float4x4
         var vertices: [EffectPrimitiveVertex]
 
         init(
@@ -57,7 +56,6 @@ public final class EffectPrimitiveBatchRenderer {
             renderState: EffectPrimitiveRenderState,
             worldCenter: SIMD3<Float>,
             fog: Fog,
-            modelMatrix: simd_float4x4 = matrix_identity_float4x4,
             vertices: [EffectPrimitiveVertex]
         ) {
             self.mode = mode
@@ -65,15 +63,14 @@ public final class EffectPrimitiveBatchRenderer {
             self.renderState = renderState
             self.worldCenter = worldCenter
             self.fog = fog
-            self.modelMatrix = modelMatrix
             self.vertices = vertices
         }
     }
 
     private static let inlineVertexBytesLimit = 4096
 
-    public let device: any MTLDevice
-    public let configuration: RenderConfiguration
+    let device: any MTLDevice
+    let configuration: RenderConfiguration
 
     private let library: any MTLLibrary
     private var renderPipelineStates: [EffectPrimitivePipelineKey : any MTLRenderPipelineState] = [:]
@@ -92,7 +89,7 @@ public final class EffectPrimitiveBatchRenderer {
         try device.makeDefaultLibrary(bundle: .module)
     }
 
-    public init(device: any MTLDevice, configuration: RenderConfiguration) throws {
+    init(device: any MTLDevice, configuration: RenderConfiguration) throws {
         self.device = device
         self.configuration = configuration
         self.library = try Self.makeShaderLibrary(device: device)
@@ -111,10 +108,11 @@ public final class EffectPrimitiveBatchRenderer {
         }
     }
 
-    public func submit<Payload>(
+    func submit<Payload>(
         payload: RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
         into queue: RenderQueue<Payload>,
-        transformPayload: (RenderPayload) -> Payload
+        transform: (RenderPayload) -> Payload
     ) {
         guard !payload.vertices.isEmpty else {
             return
@@ -123,13 +121,14 @@ public final class EffectPrimitiveBatchRenderer {
         queue.submit(
             bucket: payload.renderState.bucket,
             worldCenter: payload.worldCenter,
-            modelMatrix: payload.modelMatrix,
-            payload: transformPayload(payload)
+            modelMatrix: modelMatrix,
+            payload: transform(payload)
         )
     }
 
-    public func render(
+    func render(
         payload: RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
         viewport: MTLViewport? = nil,
         camera: RenderCamera,
         renderCommandEncoder: any MTLRenderCommandEncoder
@@ -200,7 +199,7 @@ public final class EffectPrimitiveBatchRenderer {
             viewportSize = [640, 480]
         }
         var vertexUniforms = EffectPrimitiveVertexUniforms(
-            modelMatrix: payload.modelMatrix,
+            modelMatrix: modelMatrix,
             viewMatrix: camera.viewMatrix,
             projectionMatrix: camera.projectionMatrix,
             depthBias: payload.renderState.depthBias,

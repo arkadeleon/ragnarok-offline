@@ -72,14 +72,14 @@ public class STRFilePreviewRenderer: Renderer {
             mode: .billboard,
             worldPosition: .zero,
             transform: STREffectTransform(offset: [0, -80]),
-            fog: fog,
-            modelMatrix: modelMatrix
+            fog: fog
         ) {
             for view in frame.views {
                 renderCommandEncoder.setViewport(view.viewport)
 
                 effectRenderer.render(
                     payload: payload,
+                    modelMatrix: modelMatrix,
                     camera: view.camera,
                     renderCommandEncoder: renderCommandEncoder
                 )

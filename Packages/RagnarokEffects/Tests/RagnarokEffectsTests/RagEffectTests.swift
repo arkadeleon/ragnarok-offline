@@ -202,8 +202,8 @@ struct RagEffectTests {
         #expect(ragEffect.defZ == 1)
         #expect(ragEffect.primitives.count == 1)
 
-        let renderContext = EffectRenderContext(world: world, assets: assets)
-        var collector = EffectRenderCollector()
+        let renderContext = EffectRenderContext(fog: Fog(), world: world, assets: assets)
+        var collector = EffectRenderCollector(fog: Fog())
         ragEffect.collect(into: &collector, context: renderContext)
         #expect(collector.strPayloads.count == 1)
         #expect(collector.strPayloads[0].transform.offset == SIMD2<Float>(12, -40))
@@ -217,7 +217,7 @@ struct RagEffectTests {
 
         #expect(ragEffect.isMasterAlive == false)
         #expect(ragEffect.primitives.isEmpty)
-        var finishedCollector = EffectRenderCollector()
+        var finishedCollector = EffectRenderCollector(fog: Fog())
         ragEffect.collect(into: &finishedCollector, context: renderContext)
         #expect(finishedCollector.strPayloads.isEmpty)
         #expect(!ragEffect.isAlive)
@@ -249,13 +249,13 @@ struct RagEffectTests {
         effect.tick(context: context)
         #expect(effect.strPath == "cure_min.str")
         #expect(effect.defZ == 0)
-        let renderContext = EffectRenderContext(world: world, assets: assets)
-        var activeCollector = EffectRenderCollector()
+        let renderContext = EffectRenderContext(fog: Fog(), world: world, assets: assets)
+        var activeCollector = EffectRenderCollector(fog: Fog())
         effect.collect(into: &activeCollector, context: renderContext)
         #expect(activeCollector.strPayloads.count == 1)
 
         effect.stop()
-        var stoppedCollector = EffectRenderCollector()
+        var stoppedCollector = EffectRenderCollector(fog: Fog())
         effect.collect(into: &stoppedCollector, context: renderContext)
         #expect(stoppedCollector.strPayloads.isEmpty)
     }
@@ -423,10 +423,10 @@ struct RagEffectTests {
                 effect.tick(context: context)
 
                 if tick == 1 || tick == 10 || tick == 30 || tick == 64 {
-                    var collector = EffectRenderCollector()
+                    var collector = EffectRenderCollector(fog: Fog())
                     effect.collect(
                         into: &collector,
-                        context: EffectRenderContext(world: world)
+                        context: EffectRenderContext(fog: Fog(), world: world)
                     )
                     for batch in collector.primitiveCollector.batches {
                         for vertex in batch.vertices {

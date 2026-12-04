@@ -22,8 +22,7 @@ final class MapSceneRenderer {
     private enum RenderPayload {
         case world(WorldRenderer.RenderPayload)
         case sprite(SpriteRenderer.RenderPayload)
-        case strEffect(STREffectRenderer.RenderPayload)
-        case primitiveEffect(EffectPrimitiveBatchRenderer.RenderPayload)
+        case effect(EffectRenderer.RenderPayload)
         case tileSelector(MapSceneRenderSnapshot.TileSelector, fog: Fog, modelMatrix: simd_float4x4)
         case targetSelector(MapSceneRenderSnapshot.TargetSelector, modelMatrix: simd_float4x4)
         case bars([MapSceneRenderSnapshot.Bar], modelMatrix: simd_float4x4)
@@ -40,8 +39,7 @@ final class MapSceneRenderer {
     private let textRenderer: TextRenderer
     private let combatTextRenderer: CombatTextRenderer
     private let barRenderer: BarRenderer
-    private let strEffectRenderer: STREffectRenderer
-    private let primitiveBatchRenderer: EffectPrimitiveBatchRenderer
+    private let effectRenderer: EffectRenderer
     private let tileSelectorRenderer: TileSelectorRenderer
     private let targetSelectorRenderer: TargetSelectorRenderer
 
@@ -56,8 +54,7 @@ final class MapSceneRenderer {
         textRenderer = try TextRenderer(device: device, configuration: configuration)
         combatTextRenderer = try CombatTextRenderer(device: device, configuration: configuration)
         barRenderer = try BarRenderer(device: device, configuration: configuration)
-        strEffectRenderer = try STREffectRenderer(device: device, configuration: configuration)
-        primitiveBatchRenderer = try EffectPrimitiveBatchRenderer(device: device, configuration: configuration)
+        effectRenderer = try EffectRenderer(device: device, configuration: configuration)
         tileSelectorRenderer = try TileSelectorRenderer(device: device, configuration: configuration)
         targetSelectorRenderer = try TargetSelectorRenderer(device: device, configuration: configuration)
     }
@@ -188,21 +185,11 @@ final class MapSceneRenderer {
             transform: RenderPayload.sprite
         )
 
-        for payload in snapshot.strEffectPayloads {
-            strEffectRenderer.submit(
-                payload: payload,
-                into: renderQueue,
-                transformPayload: RenderPayload.strEffect
-            )
-        }
-
-        for payload in snapshot.primitiveEffectPayloads {
-            primitiveBatchRenderer.submit(
-                payload: payload,
-                into: renderQueue,
-                transformPayload: RenderPayload.primitiveEffect
-            )
-        }
+        effectRenderer.submit(
+            payloads: snapshot.effectPayloads,
+            into: renderQueue,
+            transform: RenderPayload.effect
+        )
 
         if let tileSelector = snapshot.tileSelector {
             renderQueue.submit(
@@ -346,15 +333,10 @@ final class MapSceneRenderer {
                     waterDepthTexture: waterDepthTexture,
                     renderCommandEncoder: renderCommandEncoder
                 )
-            case .strEffect(let payload):
-                strEffectRenderer.render(
+            case .effect(let payload):
+                effectRenderer.render(
                     payload: payload,
-                    camera: camera,
-                    renderCommandEncoder: renderCommandEncoder
-                )
-            case .primitiveEffect(let payload):
-                primitiveBatchRenderer.render(
-                    payload: payload,
+                    modelMatrix: item.modelMatrix,
                     viewport: viewport,
                     camera: camera,
                     renderCommandEncoder: renderCommandEncoder

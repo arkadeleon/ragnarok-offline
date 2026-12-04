@@ -97,8 +97,8 @@ struct ParticleEffectTests {
         particle.alpha = 200
         particle.transform = EffectSpace.makeScaleMatrix(4, 4, 1)
 
-        var collector = EffectPrimitiveBatchCollector(fog: Fog(), modelMatrix: matrix_identity_float4x4)
-        let renderContext = EffectRenderContext(world: world)
+        var collector = EffectPrimitiveBatchCollector(fog: Fog())
+        let renderContext = EffectRenderContext(fog: Fog(), world: world)
         particle.collect(into: &collector, context: renderContext, usesTransformDirectly: false)
         particle.collect(into: &collector, context: renderContext, usesTransformDirectly: true)
 
@@ -139,7 +139,12 @@ struct ParticleEffectTests {
             manager.tick(world: world)
         }
 
-        let payloads = manager.collectPrimitivePayloads(fog: Fog(), world: world)
+        let payloads = manager.collectPayloads(fog: Fog(), world: world).compactMap {
+            if case .primitive(let payload) = $0.storage {
+                return payload
+            }
+            return nil
+        }
         #expect(!payloads.isEmpty)
         #expect(payloads.allSatisfy { !$0.vertices.isEmpty })
 
@@ -163,7 +168,7 @@ struct ParticleEffectTests {
         for _ in 0..<90 {
             animatedManager.tick(world: world)
         }
-        let animatedPayloads = animatedManager.collectPrimitivePayloads(fog: Fog(), world: world)
+        let animatedPayloads = animatedManager.collectPayloads(fog: Fog(), world: world)
         #expect(!animatedPayloads.isEmpty)
     }
 
@@ -187,7 +192,12 @@ struct ParticleEffectTests {
         )
 
         manager.tick(world: world)
-        let payloads = manager.collectPrimitivePayloads(fog: Fog(), world: world)
+        let payloads = manager.collectPayloads(fog: Fog(), world: world).compactMap {
+            if case .primitive(let payload) = $0.storage {
+                return payload
+            }
+            return nil
+        }
         let totalVertices = payloads.reduce(0) { $0 + $1.vertices.count }
         // 3x3 = 9 cells (54 vertices) + 1 square range quad (6 vertices) = 60 vertices.
         #expect(totalVertices == 60)
@@ -227,15 +237,15 @@ struct ParticleEffectTests {
                 manager.tick(world: world)
             }
 
-            let primitivePayloads = manager.collectPrimitivePayloads(fog: Fog(), world: world)
-            for payload in primitivePayloads {
-                for vertex in payload.vertices {
-                    #expect(vertex.position.x.isFinite)
-                    #expect(vertex.position.y.isFinite)
-                    #expect(vertex.position.z.isFinite)
+            for payload in manager.collectPayloads(fog: Fog(), world: world) {
+                if case .primitive(let primitivePayload) = payload.storage {
+                    for vertex in primitivePayload.vertices {
+                        #expect(vertex.position.x.isFinite)
+                        #expect(vertex.position.y.isFinite)
+                        #expect(vertex.position.z.isFinite)
+                    }
                 }
             }
-            _ = manager.collectSTRPayloads(fog: Fog(), world: world)
         }
     }
 
@@ -307,8 +317,8 @@ struct ParticleEffectTests {
         for _ in 0..<20 {
             volcano.tick(context: context)
         }
-        let renderContext = EffectRenderContext(world: world)
-        var collector = EffectRenderCollector()
+        let renderContext = EffectRenderContext(fog: Fog(), world: world)
+        var collector = EffectRenderCollector(fog: Fog())
         arrow.collect(into: &collector, context: renderContext)
         volcano.collect(into: &collector, context: renderContext)
         for batch in collector.primitiveCollector.batches {
@@ -344,8 +354,8 @@ struct ParticleEffectTests {
             SphereWind2Effect(request: request),
         ]
 
-        let renderContext = EffectRenderContext(world: world)
-        var collector = EffectRenderCollector()
+        let renderContext = EffectRenderContext(fog: Fog(), world: world)
+        var collector = EffectRenderCollector(fog: Fog())
         for effect in effects {
             for _ in 0..<30 {
                 effect.tick(context: context)
@@ -448,8 +458,8 @@ struct ParticleEffectTests {
         talisman.playEnd()
         talisman.tick(context: context)
 
-        let renderContext = EffectRenderContext(world: world)
-        var collector = EffectRenderCollector()
+        let renderContext = EffectRenderContext(fog: Fog(), world: world)
+        var collector = EffectRenderCollector(fog: Fog())
         energyOrb.collect(into: &collector, context: renderContext)
         coins.collect(into: &collector, context: renderContext)
         #expect(!collector.primitiveCollector.batches.isEmpty)
@@ -486,8 +496,8 @@ struct ParticleEffectTests {
             StarEffect(request: request),
         ]
 
-        let renderContext = EffectRenderContext(world: world)
-        var collector = EffectRenderCollector()
+        let renderContext = EffectRenderContext(fog: Fog(), world: world)
+        var collector = EffectRenderCollector(fog: Fog())
         for effect in effects {
             for _ in 0..<20 {
                 effect.tick(context: context)
@@ -638,7 +648,12 @@ struct ParticleEffectTests {
         for _ in 0..<10 {
             manager.tick(world: world)
         }
-        let payloads = manager.collectPrimitivePayloads(fog: Fog(), world: world)
+        let payloads = manager.collectPayloads(fog: Fog(), world: world).compactMap {
+            if case .primitive(let payload) = $0.storage {
+                return payload
+            }
+            return nil
+        }
         #expect(!payloads.isEmpty)
         #expect(payloads.allSatisfy { !$0.vertices.isEmpty })
     }
