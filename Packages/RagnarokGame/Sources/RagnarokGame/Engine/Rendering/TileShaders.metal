@@ -1,6 +1,6 @@
 //
 //  TileShaders.metal
-//  RagnarokShaders
+//  RagnarokGame
 //
 //  Created by Leon Li on 2026/3/23.
 //
@@ -8,7 +8,23 @@
 #include <metal_stdlib>
 using namespace metal;
 
-#include "TileShaderTypes.h"
+struct TileVertex {
+    float3 position;
+};
+
+struct TileVertexUniforms {
+    float4x4 modelMatrix;
+    float4x4 viewMatrix;
+    float4x4 projectionMatrix;
+};
+
+struct TileFragmentUniforms {
+    float4 color;
+    int fogUse;
+    float fogNear;
+    float fogFar;
+    float3 fogColor;
+};
 
 typedef struct {
     float4 position [[position]];

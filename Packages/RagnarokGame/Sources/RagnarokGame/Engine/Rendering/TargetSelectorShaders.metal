@@ -1,6 +1,6 @@
 //
 //  TargetSelectorShaders.metal
-//  RagnarokShaders
+//  RagnarokGame
 //
 //  Created by Leon Li on 2026/10/13.
 //
@@ -8,7 +8,18 @@
 #include <metal_stdlib>
 using namespace metal;
 
-#include "TargetSelectorShaderTypes.h"
+struct TargetSelectorVertex {
+    float2 position;                    // in pixels, 32 = 1 world unit, x right and y up on screen
+    float4 color;
+};
+
+struct TargetSelectorVertexUniforms {
+    float4x4 modelMatrix;
+    float4x4 viewMatrix;
+    float4x4 projectionMatrix;
+    float3 worldPosition;               // Y-up world position of the target's anchor
+    float2 offset;                      // in pixels, added to every vertex
+};
 
 typedef struct {
     float4 position [[position]];

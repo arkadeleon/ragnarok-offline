@@ -7,7 +7,6 @@
 
 import Metal
 import RagnarokModels
-import RagnarokShaders
 import simd
 
 struct SpriteDrawable {

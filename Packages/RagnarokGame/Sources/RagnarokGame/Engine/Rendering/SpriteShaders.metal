@@ -1,6 +1,6 @@
 //
 //  SpriteShaders.metal
-//  RagnarokShaders
+//  RagnarokGame
 //
 //  Created by Leon Li on 2026/3/23.
 //
@@ -8,7 +8,29 @@
 #include <metal_stdlib>
 using namespace metal;
 
-#include "SpriteShaderTypes.h"
+struct SpriteVertex {
+    float2 position;
+    float2 textureCoordinate;
+    float4 color;
+};
+
+struct SpriteVertexUniforms {
+    float4x4 modelMatrix;
+    float4x4 viewMatrix;
+    float4x4 projectionMatrix;
+    float4 spriteWorldPosition;         // xyz = world-space anchor, w = unused
+    float4 cameraPosition;              // xyz = render-space camera position, w = 1 outputs vertical-plane depth
+    float4 viewport;                    // origin and size of the viewport, in pixels
+    float shadow;                       // the ground's light reaching the sprite, 0...1
+
+    int fogUse;
+    float fogNear;
+    float fogFar;
+    float3 fogColor;
+
+    int waterClipMode;                  // 0 = none, 1 = behind water, 2 = in front of or equal to water
+    int isDepthReversed;                // 1 = reversed-Z (visionOS), 0 = normal-Z
+};
 
 typedef struct {
     float4 position [[position]];

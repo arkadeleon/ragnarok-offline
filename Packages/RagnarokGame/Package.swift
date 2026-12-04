@@ -30,7 +30,6 @@ let package = Package(
         .package(path: "../RagnarokRendering"),
         .package(path: "../RagnarokResources"),
         .package(path: "../RagnarokScript"),
-        .package(path: "../RagnarokShaders"),
         .package(path: "../RagnarokSprites"),
         .package(path: "../RagnarokWorld"),
     ],
@@ -50,9 +49,13 @@ let package = Package(
                 "RagnarokRendering",
                 "RagnarokResources",
                 "RagnarokScript",
-                "RagnarokShaders",
                 "RagnarokSprites",
                 "RagnarokWorld",
+            ],
+            resources: [
+                .process("Engine/Rendering/SpriteShaders.metal"),
+                .process("Engine/Rendering/TargetSelectorShaders.metal"),
+                .process("Engine/Rendering/TileShaders.metal"),
             ]
         ),
         .testTarget(

@@ -140,13 +140,6 @@
     },
     {
       "target" : {
-        "containerPath" : "container:Packages\/RagnarokShaders",
-        "identifier" : "RagnarokShadersTests",
-        "name" : "RagnarokShadersTests"
-      }
-    },
-    {
-      "target" : {
         "containerPath" : "container:Packages\/RagnarokScript",
         "identifier" : "RagnarokScriptTests",
         "name" : "RagnarokScriptTests"

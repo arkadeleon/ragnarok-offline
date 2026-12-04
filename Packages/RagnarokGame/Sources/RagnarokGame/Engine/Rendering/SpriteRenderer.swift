@@ -7,8 +7,31 @@
 
 import Metal
 import RagnarokRendering
-import RagnarokShaders
 import simd
+
+struct SpriteVertex {
+    var position: SIMD2<Float>
+    var textureCoordinate: SIMD2<Float>
+    var color: SIMD4<Float>
+}
+
+struct SpriteVertexUniforms {
+    var modelMatrix: simd_float4x4
+    var viewMatrix: simd_float4x4
+    var projectionMatrix: simd_float4x4
+    var spriteWorldPosition: SIMD4<Float>
+    var cameraPosition: SIMD4<Float>
+    var viewport: SIMD4<Float>
+    var shadow: Float
+
+    var fogUse: Int32
+    var fogNear: Float
+    var fogFar: Float
+    var fogColor: SIMD3<Float>
+
+    var waterClipMode: Int32
+    var isDepthReversed: Int32
+}
 
 final class SpriteRenderer {
     struct RenderPayload {
@@ -27,7 +50,7 @@ final class SpriteRenderer {
         self.device = device
         self.configuration = configuration
 
-        let library = RagnarokShadersLibrary(device)!
+        let library = try device.makeDefaultLibrary(bundle: .module)
 
         let renderPipelineDescriptor = MTLRenderPipelineDescriptor()
         renderPipelineDescriptor.vertexFunction = library.makeFunction(name: "spriteVertexShader")

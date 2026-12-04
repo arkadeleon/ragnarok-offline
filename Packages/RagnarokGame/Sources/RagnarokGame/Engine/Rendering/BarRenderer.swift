@@ -7,7 +7,6 @@
 
 import Metal
 import RagnarokRendering
-import RagnarokShaders
 import simd
 
 final class BarRenderer {
@@ -28,7 +27,7 @@ final class BarRenderer {
     init(device: any MTLDevice, configuration: RenderConfiguration) throws {
         self.device = device
 
-        let library = RagnarokShadersLibrary(device)!
+        let library = try device.makeDefaultLibrary(bundle: .module)
 
         let renderPipelineDescriptor = MTLRenderPipelineDescriptor()
         renderPipelineDescriptor.vertexFunction = library.makeFunction(name: "spriteVertexShader")

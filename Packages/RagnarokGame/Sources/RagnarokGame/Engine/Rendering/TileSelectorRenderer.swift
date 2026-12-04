@@ -9,8 +9,25 @@ import Foundation
 import Metal
 import QuartzCore
 import RagnarokRendering
-import RagnarokShaders
 import simd
+
+struct TileVertex {
+    var position: SIMD3<Float>
+}
+
+struct TileVertexUniforms {
+    var modelMatrix: simd_float4x4
+    var viewMatrix: simd_float4x4
+    var projectionMatrix: simd_float4x4
+}
+
+struct TileFragmentUniforms {
+    var color: SIMD4<Float>
+    var fogUse: Int32
+    var fogNear: Float
+    var fogFar: Float
+    var fogColor: SIMD3<Float>
+}
 
 final class TileSelectorRenderer {
     struct RenderPayload {
@@ -27,7 +44,7 @@ final class TileSelectorRenderer {
     init(device: any MTLDevice, configuration: RenderConfiguration) throws {
         self.device = device
 
-        let library = RagnarokShadersLibrary(device)!
+        let library = try device.makeDefaultLibrary(bundle: .module)
 
         let renderPipelineDescriptor = MTLRenderPipelineDescriptor()
         renderPipelineDescriptor.vertexFunction = library.makeFunction(name: "tileVertexShader")

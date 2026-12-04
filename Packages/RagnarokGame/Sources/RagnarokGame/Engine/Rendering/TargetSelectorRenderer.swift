@@ -7,8 +7,20 @@
 
 import Metal
 import RagnarokRendering
-import RagnarokShaders
 import simd
+
+struct TargetSelectorVertex {
+    var position: SIMD2<Float>
+    var color: SIMD4<Float>
+}
+
+struct TargetSelectorVertexUniforms {
+    var modelMatrix: simd_float4x4
+    var viewMatrix: simd_float4x4
+    var projectionMatrix: simd_float4x4
+    var worldPosition: SIMD3<Float>
+    var offset: SIMD2<Float>
+}
 
 final class TargetSelectorRenderer {
     struct RenderPayload {
@@ -30,7 +42,7 @@ final class TargetSelectorRenderer {
     init(device: any MTLDevice, configuration: RenderConfiguration) throws {
         self.device = device
 
-        let library = RagnarokShadersLibrary(device)!
+        let library = try device.makeDefaultLibrary(bundle: .module)
 
         let renderPipelineDescriptor = MTLRenderPipelineDescriptor()
         renderPipelineDescriptor.vertexFunction = library.makeFunction(name: "targetSelectorVertexShader")

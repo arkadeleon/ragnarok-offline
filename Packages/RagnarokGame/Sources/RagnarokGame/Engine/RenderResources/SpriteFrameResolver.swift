@@ -7,7 +7,6 @@
 
 import Metal
 import RagnarokFileFormats
-import RagnarokShaders
 import RagnarokSprites
 import simd
 
