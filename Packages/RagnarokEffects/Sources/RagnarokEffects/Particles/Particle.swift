@@ -130,7 +130,7 @@ final class Particle {
         } else {
             let cameraYawRadians = world.cameraYawDegrees / 180.0 * EffectSpace.clientPi
             let yawMatrix = EffectSpace.rotationY(radians: cameraYawRadians)
-            let translationMatrix = ParticleMath.makeTranslationMatrix(position)
+            let translationMatrix = EffectSpace.makeTranslationMatrix(position)
             placedTransform = translationMatrix * yawMatrix * transform
         }
 

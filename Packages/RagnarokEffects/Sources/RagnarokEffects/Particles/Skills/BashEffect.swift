@@ -43,7 +43,7 @@ final class BashEffect: ParticleEffect {
             particle.alpha = UInt8(max(Int(particle.alpha) - 6, 0))
             let rot = EffectSpace.rotationX(radians: pitchRadians)
                 * EffectSpace.rotationZ(radians: particle.angleZ / 180.0 * EffectSpace.clientPi)
-            particle.transform = rot * ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+            particle.transform = rot * EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
             particle.elapsedFrames += 1
         }
     }

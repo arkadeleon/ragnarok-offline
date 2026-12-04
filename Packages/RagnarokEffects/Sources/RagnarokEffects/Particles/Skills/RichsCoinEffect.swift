@@ -121,7 +121,7 @@ final class RichsCoinEffect: ParticleEffect {
                 light.setTexture("effect\\rl_richs_coin_b\\light.bmp")
                 light.animationParameter = Float(index * 72) / 180.0 * EffectSpace.clientPi - 10.0
                 light.scale = 1.5
-                light.transform = ParticleMath.makeScaleMatrix(1.5, 1.5, 1.0)
+                light.transform = EffectSpace.makeScaleMatrix(1.5, 1.5, 1.0)
                 light.alpha = 70
                 lights.append(light)
             }

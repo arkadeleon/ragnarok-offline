@@ -80,7 +80,7 @@ final class CellRangeEffect: ParticleEffect {
 
         let pitchRadians = world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
         let rotation = EffectSpace.rotationX(radians: -pitchRadians + EffectSpace.clientPi)
-        let scale = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+        let scale = EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
         particle.transform = rotation * scale
     }
 

@@ -45,8 +45,8 @@ final class SoulUnityEffect: ParticleEffect {
         let rotatedOffset = EffectSpace.transformVector(offset, by: billboard)
         let worldPos = position + rotatedOffset
 
-        let scaleMatrix = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
-        let translation = ParticleMath.makeTranslationMatrix(worldPos)
+        let scaleMatrix = EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+        let translation = EffectSpace.makeTranslationMatrix(worldPos)
         particle.position = worldPos
         particle.transform = translation * billboard * scaleMatrix
     }

@@ -943,7 +943,7 @@ extension RagEffect {
         primitive.state.slots[0].alphaB = 0
         primitive.state.slots[0].vecBNow = deltaPos
         primitive.state.slots[0].fullDisplayAngle = Int16(Int.random(in: 0..<360))
-        var rise = EffectPrimitive.angle(dx: deltaPos.x - position.x, dy: deltaPos.z - position.z) + 90
+        var rise = EffectSpace.angle(dx: deltaPos.x - position.x, dy: deltaPos.z - position.z) + 90
         if rise >= 360 {
             rise -= 360
         }
@@ -1129,7 +1129,7 @@ extension RagEffect {
         primitive.state.deltaPos = deltaPos
         primitive.position = position
 
-        let baseAngle = EffectPrimitive.angle(dx: position.x - deltaPos.x, dy: position.z - deltaPos.z)
+        let baseAngle = EffectSpace.angle(dx: position.x - deltaPos.x, dy: position.z - deltaPos.z)
         for index in 0..<4 {
             primitive.state.slots[index].life = 1
             if kind == 3 {
@@ -1218,7 +1218,7 @@ extension RagEffect {
         primitive.state.texturePaths = [texturePath]
         primitive.state.size = 0
 
-        let heading = EffectPrimitive.angle(dx: deltaPos.x - position.x, dy: deltaPos.z - position.z)
+        let heading = EffectSpace.angle(dx: deltaPos.x - position.x, dy: deltaPos.z - position.z)
         for index in 0..<4 {
             primitive.state.slots[index].life = 1
             primitive.state.slots[index].process = 0
@@ -1383,7 +1383,7 @@ extension RagEffect {
         primitive.state.duration = duration
         primitive.state.texturePaths = [texturePath]
 
-        let riseAngle = EffectPrimitive.angle(dx: deltaPos.x - position.x, dy: deltaPos.z - position.z)
+        let riseAngle = EffectSpace.angle(dx: deltaPos.x - position.x, dy: deltaPos.z - position.z)
         for i in 0..<4 {
             primitive.state.slots[i].life = 1
             primitive.state.slots[i].process = 0

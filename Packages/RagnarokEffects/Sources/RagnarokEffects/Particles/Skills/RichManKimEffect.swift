@@ -43,7 +43,7 @@ final class RichManKimEffect: ParticleEffect {
                 let spot = ParticleMath.randomDiscPoint(center: position, radius: 8.0)
                 particle.position = spot
             }
-            particle.transform = rotX * ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+            particle.transform = rotX * EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
             particle.elapsedFrames += 1
         }
     }

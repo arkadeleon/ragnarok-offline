@@ -1054,25 +1054,7 @@ final class EffectPrimitive {
         }
     }
 
-    // MARK: - Orientation & Camera-Facing Helpers (`Get_Angle` / `FaceCamera` / `Tei_TowardScreen`)
-
-    static func angle(dx: Float, dy: Float) -> Int16 {
-        let length = sqrtf(dx * dx + dy * dy)
-        guard length > 0 else {
-            return 0
-        }
-
-        let normalX = dx / length
-        let normalY = dy / length
-
-        for index in 0...180 {
-            if normalX >= EffectSpace.cosTable[index] {
-                return normalY >= 0 ? Int16(index) : Int16(360 - index)
-            }
-        }
-
-        return 180
-    }
+    // MARK: - Orientation & Camera-Facing Helpers (`FaceCamera` / `Tei_TowardScreen`)
 
     func faceCamera(world: any EffectWorldContext) {
         let yaw = Int(world.cameraYawDegrees)

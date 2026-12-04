@@ -208,7 +208,7 @@ final class MagicFloorEffect: ParticleEffect {
 
         let rotZ = EffectSpace.rotationZ(radians: Float(angle) / 180.0 * EffectSpace.clientPi)
         let rotX = EffectSpace.rotationX(radians: 90.0 / 180.0 * EffectSpace.clientPi)
-        let scale = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+        let scale = EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
         particle.transform = rotX * rotZ * scale
     }
 

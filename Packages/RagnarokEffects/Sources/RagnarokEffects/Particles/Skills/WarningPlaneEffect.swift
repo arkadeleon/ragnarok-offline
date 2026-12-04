@@ -82,7 +82,7 @@ final class WarningPlaneEffect: ParticleEffect {
             }
             particle.alpha = UInt8(clamping: nextAlpha)
 
-            let scale = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+            let scale = EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
             particle.transform = cancelYaw * rotX * scale
             particle.elapsedFrames += 1
         }

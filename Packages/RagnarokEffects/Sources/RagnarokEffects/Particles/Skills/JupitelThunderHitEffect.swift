@@ -70,7 +70,7 @@ final class JupitelThunderHitEffect: ParticleEffect {
                 } else {
                     let scale = Float(sparkParticle.elapsedFrames) * 2.5
                     sparkParticle.scale = scale
-                    sparkParticle.transform = rotX * ParticleMath.makeScaleMatrix(scale, scale, 1.0)
+                    sparkParticle.transform = rotX * EffectSpace.makeScaleMatrix(scale, scale, 1.0)
                     sparkParticle.position = elevated
                 }
             }
@@ -81,7 +81,7 @@ final class JupitelThunderHitEffect: ParticleEffect {
             if hitParticle.elapsedFrames >= 0 {
                 textureIndex = (textureIndex + 1) % textures.count
                 hitParticle.setTexture(textures[textureIndex])
-                hitParticle.transform = rotX * ParticleMath.makeScaleMatrix(hitParticle.scale, hitParticle.scale, 1.0)
+                hitParticle.transform = rotX * EffectSpace.makeScaleMatrix(hitParticle.scale, hitParticle.scale, 1.0)
                 hitParticle.position = elevated
             }
         }

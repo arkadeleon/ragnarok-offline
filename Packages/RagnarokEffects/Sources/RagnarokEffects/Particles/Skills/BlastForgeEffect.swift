@@ -47,7 +47,7 @@ final class BlastForgeEffect: ParticleEffect {
             spawnBlastPair()
         }
 
-        let viewOffset = ParticleMath.viewOffsetToEffectOffset(
+        let viewOffset = EffectSpace.viewOffsetToEffectOffset(
             [0, -8.0, 0],
             cameraYawDegrees: context.world.cameraYawDegrees,
             cameraPitchDegrees: context.world.cameraPitchDegrees

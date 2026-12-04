@@ -75,7 +75,7 @@ final class Level99Effect: ParticleEffect {
             let size = (EffectSpace.sine(degrees: phase) + 1.0) * (particle.scale * 0.1) + particle.scale
             let rotZ = EffectSpace.rotationZ(radians: sparkles[index].angle / 180.0 * EffectSpace.clientPi)
             let rotX = EffectSpace.rotationX(radians: halfPi)
-            let scale = ParticleMath.makeScaleMatrix(size, size, 1.0)
+            let scale = EffectSpace.makeScaleMatrix(size, size, 1.0)
             particle.transform = rotX * rotZ * scale
             particle.elapsedFrames += 1
         }

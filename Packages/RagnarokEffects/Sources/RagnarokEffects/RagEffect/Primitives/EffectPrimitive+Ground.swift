@@ -1460,7 +1460,7 @@ extension EffectPrimitive {
         }
 
         if process == 1 {
-            state.slots[0].rotStart = Self.angle(
+            state.slots[0].rotStart = EffectSpace.angle(
                 dx: state.deltaPos.x - position.x,
                 dy: state.deltaPos.z - position.z
             )
@@ -1511,7 +1511,7 @@ extension EffectPrimitive {
         }
 
         if process == 1, let targetPosition {
-            var rotStart = Self.angle(
+            var rotStart = EffectSpace.angle(
                 dx: targetPosition.x - position.x,
                 dy: targetPosition.z - position.z
             )
@@ -1536,7 +1536,7 @@ extension EffectPrimitive {
         if process > 5 {
             if state.slots[0].flag1[1] == 0 {
                 if let targetPosition {
-                    let heading = Self.angle(
+                    let heading = EffectSpace.angle(
                         dx: targetPosition.x - state.slots[0].vecBNow.x,
                         dy: targetPosition.z - state.slots[0].vecBNow.z
                     )
@@ -1554,7 +1554,7 @@ extension EffectPrimitive {
                 }
                 turnSlot0Heading(step: 1)
             } else if state.slots[0].flag1[1] == 20 {
-                let heading = Self.angle(
+                let heading = EffectSpace.angle(
                     dx: position.x - state.slots[0].vecBNow.x,
                     dy: position.z - state.slots[0].vecBNow.z
                 )
@@ -1602,7 +1602,7 @@ extension EffectPrimitive {
         }
 
         if process == 1, let targetPosition {
-            var rotStart = Self.angle(
+            var rotStart = EffectSpace.angle(
                 dx: targetPosition.x - position.x,
                 dy: targetPosition.z - position.z
             )
@@ -1627,7 +1627,7 @@ extension EffectPrimitive {
 
         if process > 5 {
             if state.slots[0].flag1[1] == 0, let targetPosition {
-                let heading = Self.angle(
+                let heading = EffectSpace.angle(
                     dx: targetPosition.x - state.slots[0].vecBNow.x,
                     dy: targetPosition.z - state.slots[0].vecBNow.z
                 )
@@ -2035,7 +2035,7 @@ extension EffectPrimitive {
 
             if previousProcess == 0 {
                 if recomputeInitialAngle {
-                    var rotStart = Self.angle(
+                    var rotStart = EffectSpace.angle(
                         dx: state.deltaPos.x - position.x,
                         dy: state.deltaPos.z - position.z
                     )

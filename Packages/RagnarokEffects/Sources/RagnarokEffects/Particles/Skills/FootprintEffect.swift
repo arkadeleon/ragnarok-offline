@@ -110,10 +110,10 @@ final class FootprintEffect: ParticleEffect {
         let headingRadians = atan2f(delta.x, delta.z)
         let halfPi = EffectSpace.clientPi * 0.5
         let scale = scaleParameter
-        let transform = ParticleMath.makeTranslationMatrix(position)
+        let transform = EffectSpace.makeTranslationMatrix(position)
             * EffectSpace.rotationY(radians: headingRadians)
             * EffectSpace.rotationX(radians: halfPi)
-            * ParticleMath.makeScaleMatrix(scale, scale, 0.0)
+            * EffectSpace.makeScaleMatrix(scale, scale, 0.0)
 
         let sourceVertices = [
             particle.localVertices.0,

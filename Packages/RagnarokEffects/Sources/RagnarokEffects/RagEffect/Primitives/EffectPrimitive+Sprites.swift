@@ -137,7 +137,7 @@ extension EffectPrimitive {
             [0, 0, state.speed - state.gravSpeed],
             by: state.transform
         )
-        state.rotTransform = Self.axisAngleRotation(
+        state.rotTransform = EffectSpace.rotation(
             axis: state.rotAxis,
             radians: EffectSpace.radian(degrees: Int(state.roll))
         )
@@ -680,7 +680,7 @@ extension EffectPrimitive {
         if process == 1 {
             let rx = state.deltaPos.x - state.slots[0].vecBNow.x
             let rz = state.deltaPos.z - state.slots[0].vecBNow.z
-            state.slots[0].rotStart = Self.angle(dx: rx, dy: rz)
+            state.slots[0].rotStart = EffectSpace.angle(dx: rx, dy: rz)
         }
 
         let denom = Float(max(1, Int(state.slots[0].flag1[1])))
@@ -1645,9 +1645,7 @@ extension EffectPrimitive {
 
         if checksMasterReach && (state.pattern & 0x100) != 0, let master {
             let destination = master.directionalEndpoints().destination
-            let dx = destination.x - position.x
-            let dz = destination.z - position.z
-            if hypotf(dx, dz) <= 3.0 {
+            if EffectSpace.distanceXZ(from: position, to: destination) <= 3.0 {
                 return false
             }
         }
@@ -1679,22 +1677,6 @@ extension EffectPrimitive {
         }
     }
 
-    static func axisAngleRotation(axis: SIMD3<Float>, radians: Float) -> simd_float4x4 {
-        let len = simd_length(axis)
-        guard len > 1e-6 else {
-            return matrix_identity_float4x4
-        }
-        let u = axis / len
-        let c = cosf(radians)
-        let s = sinf(radians)
-        let t = 1.0 - c
-        return simd_float4x4(
-            [t * u.x * u.x + c, t * u.x * u.y + s * u.z, t * u.x * u.z - s * u.y, 0],
-            [t * u.x * u.y - s * u.z, t * u.y * u.y + c, t * u.y * u.z + s * u.x, 0],
-            [t * u.x * u.z + s * u.y, t * u.y * u.z - s * u.x, t * u.z * u.z + c, 0],
-            [0, 0, 0, 1]
-        )
-    }
 
     private func advanceTextured3DPrimitive(
         origin: SIMD3<Float>,
@@ -1720,9 +1702,7 @@ extension EffectPrimitive {
 
         if (state.pattern & 0x400) != 0, let master {
             let destination = master.directionalEndpoints().destination
-            let dx = destination.x - position.x
-            let dz = destination.z - position.z
-            if hypotf(dx, dz) <= 3.0 {
+            if EffectSpace.distanceXZ(from: position, to: destination) <= 3.0 {
                 state.masterReached = true
                 return false
             }

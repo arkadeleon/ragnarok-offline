@@ -1543,7 +1543,7 @@ extension EffectPrimitive {
         }
 
         if process == 1 {
-            state.slots[0].rotStart = Self.angle(
+            state.slots[0].rotStart = EffectSpace.angle(
                 dx: state.deltaPos.x - position.x,
                 dy: state.deltaPos.z - position.z
             )

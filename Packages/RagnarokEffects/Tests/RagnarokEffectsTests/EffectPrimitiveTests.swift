@@ -166,12 +166,12 @@ struct EffectPrimitiveTests {
 
     @Test("Angle lookup, FaceCamera, and Tei_TowardScreen transform corners accurately")
     func orientationHelpers() {
-        #expect(EffectPrimitive.angle(dx: 1, dy: 0) == 0)
+        #expect(EffectSpace.angle(dx: 1, dy: 0) == 0)
         // Because EffectSpace.clientPi = 3.141592 < pi, cosTable[90] is slightly positive (~3.3e-7),
         // so normalX == 0 first matches cosTable[91] just like the official client lookup.
-        #expect(EffectPrimitive.angle(dx: 0, dy: 1) == 91)
-        #expect(EffectPrimitive.angle(dx: -1, dy: 0) == 180)
-        #expect(EffectPrimitive.angle(dx: 0, dy: -1) == 269)
+        #expect(EffectSpace.angle(dx: 0, dy: 1) == 91)
+        #expect(EffectSpace.angle(dx: -1, dy: 0) == 180)
+        #expect(EffectSpace.angle(dx: 0, dy: -1) == 269)
 
         let world = RecordingWorldContext(cameraWorldPosition: [0, 10, 20])
         world.cameraYawDegrees = 45

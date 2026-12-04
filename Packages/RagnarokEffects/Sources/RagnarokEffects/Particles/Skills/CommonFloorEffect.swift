@@ -110,7 +110,7 @@ final class CommonFloorEffect: ParticleEffect {
             layers[index].angle = Float(angle)
 
             let rotZ = EffectSpace.rotationZ(radians: Float(angle) / 180.0 * EffectSpace.clientPi)
-            let scale = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+            let scale = EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
             particle.transform = rotX * rotZ * scale
             particle.elapsedFrames += 1
         }

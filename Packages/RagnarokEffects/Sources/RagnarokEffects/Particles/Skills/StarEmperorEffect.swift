@@ -60,7 +60,7 @@ final class StarEmperorEffect: ParticleEffect {
 
             let acceleration = -(1.15 / Float(effectLifetime))
             let size = acceleration * 0.5 * Float((step + 1) * step / 2) + Float(step) * 1.15
-            let scaleMatrix = ParticleMath.makeScaleMatrix(size, size, size)
+            let scaleMatrix = EffectSpace.makeScaleMatrix(size, size, size)
             let rotY = EffectSpace.rotationY(radians: Float(step) * 3.0 / 180.0 * EffectSpace.clientPi)
             particle.transform = rotY * scaleMatrix
 

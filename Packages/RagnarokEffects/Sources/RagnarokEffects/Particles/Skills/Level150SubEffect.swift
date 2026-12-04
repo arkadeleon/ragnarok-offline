@@ -115,8 +115,8 @@ final class Level150SubEffect: ParticleEffect {
                 let rotY = EffectSpace.rotationY(
                     radians: (Float(angleDegrees) - Float(yawDegrees)) / 180.0 * EffectSpace.clientPi
                 )
-                let scaling = ParticleMath.makeScaleMatrix(size * 0.5, size * 0.5, 1.0)
-                let translation = ParticleMath.makeTranslationMatrix([0, -rings[index].height, 0])
+                let scaling = EffectSpace.makeScaleMatrix(size * 0.5, size * 0.5, 1.0)
+                let translation = EffectSpace.makeTranslationMatrix([0, -rings[index].height, 0])
                 particle.transform = translation * rotY * scaling
             }
 

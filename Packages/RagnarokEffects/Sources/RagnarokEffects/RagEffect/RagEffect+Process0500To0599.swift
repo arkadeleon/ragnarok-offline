@@ -1330,7 +1330,7 @@ extension RagEffect {
         }
 
         func cameraRelativeAngle() -> Int {
-            let raw = Int(EffectPrimitive.angle(dx: position.x - deltaPos.x, dy: position.z - deltaPos.z))
+            let raw = Int(EffectSpace.angle(dx: position.x - deltaPos.x, dy: position.z - deltaPos.z))
             var angle = (Int(context.world.cameraYawDegrees) + raw) % 360
             if angle < 0 {
                 angle += 360

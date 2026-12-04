@@ -61,7 +61,7 @@ final class WindEffect: ParticleEffect {
     override func onProcess(context: EffectTickContext) {
         let rotX = EffectSpace.rotationX(radians: rotation.x / 180.0 * EffectSpace.clientPi)
         let rotZ = EffectSpace.rotationZ(radians: rotation.z / 180.0 * EffectSpace.clientPi)
-        let translate = ParticleMath.makeTranslationMatrix(position)
+        let translate = EffectSpace.makeTranslationMatrix(position)
         let placement = translate * rotZ * rotX
 
         for index in segments.indices {

@@ -82,7 +82,7 @@ final class SoulCollectEffect: ParticleEffect {
                     maxAlpha = 255
                 }
 
-                let scaleMatrix = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+                let scaleMatrix = EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
                 particle.transform = rotMatrix * scaleMatrix
                 particle.alpha = UInt8(min(maxAlpha, Int(particle.alpha) + 2))
 

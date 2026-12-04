@@ -41,7 +41,7 @@ final class HitLineEffect: ParticleEffect {
             particle.scale += 0.35
             particle.alpha = UInt8(max(Int(particle.alpha) - 8, 0))
             let rotZ = EffectSpace.rotationZ(radians: particle.angleZ / 180.0 * EffectSpace.clientPi)
-            particle.transform = rotZ * ParticleMath.makeScaleMatrix(particle.scale, 1.0, 1.0)
+            particle.transform = rotZ * EffectSpace.makeScaleMatrix(particle.scale, 1.0, 1.0)
             particle.elapsedFrames += 1
         }
     }

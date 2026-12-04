@@ -1043,7 +1043,7 @@ extension RagEffect {
             primitive.state.size = 0
             primitive.state.deltaPos = deltaPos
 
-            let rotStart = EffectPrimitive.angle(dx: deltaPos.x - position.x, dy: deltaPos.z - position.z)
+            let rotStart = EffectSpace.angle(dx: deltaPos.x - position.x, dy: deltaPos.z - position.z)
             let cosVal = EffectSpace.cosine(degrees: Int(rotStart))
             let sinVal = EffectSpace.sine(degrees: Int(rotStart))
 
@@ -1225,7 +1225,7 @@ extension RagEffect {
         primitive.state.totalTexture = 1
         primitive.state.texturePaths = [texturePath]
 
-        let riseAngle = EffectPrimitive.angle(dx: deltaPos.x - position.x, dy: deltaPos.z - position.z)
+        let riseAngle = EffectSpace.angle(dx: deltaPos.x - position.x, dy: deltaPos.z - position.z)
         let mode = Int(kind) % 10
 
         for index in 0..<4 {
@@ -1305,7 +1305,7 @@ extension RagEffect {
         primitive.state.totalTexture = 1
         primitive.state.texturePaths = [texturePath]
 
-        let baseAngle = EffectPrimitive.angle(dx: deltaPos.x - position.x, dy: deltaPos.z - position.z)
+        let baseAngle = EffectSpace.angle(dx: deltaPos.x - position.x, dy: deltaPos.z - position.z)
         var rotStart = baseAngle + 195
         if rotStart >= 360 {
             rotStart -= 360
@@ -1456,7 +1456,7 @@ extension RagEffect {
         primitive.state.texturePaths = [texturePath]
 
         let direction: Float = clockwise ? 1.0 : -1.0
-        let riseAngle = EffectPrimitive.angle(dx: deltaPos.x - position.x, dy: deltaPos.z - position.z)
+        let riseAngle = EffectSpace.angle(dx: deltaPos.x - position.x, dy: deltaPos.z - position.z)
 
         for index in 0..<4 {
             primitive.state.slots[index].life = 1

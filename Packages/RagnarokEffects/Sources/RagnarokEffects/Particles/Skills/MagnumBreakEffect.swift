@@ -45,7 +45,7 @@ final class MagnumBreakEffect: ParticleEffect {
             particle.position = position
             particle.scale += index == 0 ? 1.2 : 0.8
             particle.alpha = UInt8(max(Int(particle.alpha) - 9, 0))
-            particle.transform = rotX * ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+            particle.transform = rotX * EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
             particle.elapsedFrames += 1
         }
     }

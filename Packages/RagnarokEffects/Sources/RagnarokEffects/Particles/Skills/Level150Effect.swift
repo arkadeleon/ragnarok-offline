@@ -107,7 +107,7 @@ final class Level150Effect: ParticleEffect {
             let segment = particle.columnIndex
             let denom = radius * EffectSpace.sine(degrees: segment * 9) * 0.15 + radius
             let scaleY = denom != 0 ? (radius * EffectSpace.sine(degrees: tilt) / denom) : 1.0
-            particle.transform = ParticleMath.makeScaleMatrix(scale * 0.5, scaleY, scale * 0.5)
+            particle.transform = EffectSpace.makeScaleMatrix(scale * 0.5, scaleY, scale * 0.5)
             particle.elapsedFrames += 1
         }
 
@@ -127,7 +127,7 @@ final class Level150Effect: ParticleEffect {
             let rotX = EffectSpace.rotationX(radians: halfPi)
             let rotYRadians = (Float(segment * 23) - 160.0 - Float(yawDegrees)) / 180.0 * EffectSpace.clientPi
             let rotY = EffectSpace.rotationY(radians: rotYRadians)
-            let scaling = ParticleMath.makeScaleMatrix(scaleValue, scaleValue, 1.0)
+            let scaling = EffectSpace.makeScaleMatrix(scaleValue, scaleValue, 1.0)
             particle.transform = rotY * rotX * scaling
             particle.elapsedFrames += 1
         }

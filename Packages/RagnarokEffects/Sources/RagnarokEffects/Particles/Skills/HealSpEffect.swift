@@ -51,7 +51,7 @@ final class HealSpEffect: ParticleEffect {
         if let column {
             column.position = [position.x, position.y - 10.0, position.z]
             column.alpha = UInt8(max(Int(column.alpha) - 2, 0))
-            column.transform = ParticleMath.makeScaleMatrix(column.scale, 14.0, 1.0)
+            column.transform = EffectSpace.makeScaleMatrix(column.scale, 14.0, 1.0)
             column.elapsedFrames += 1
         }
 

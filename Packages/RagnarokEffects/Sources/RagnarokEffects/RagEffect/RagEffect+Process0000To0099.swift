@@ -1081,13 +1081,8 @@ extension RagEffect {
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let (origin, destination) = directionalEndpoints()
-        let travelDistance = Self.effectDistanceXZ(from: origin, to: destination)
-        let facingDegrees = Self.effectHeading(
-            fromX: origin.x,
-            fromZ: origin.z,
-            toX: destination.x,
-            toZ: destination.z
-        )
+        let travelDistance = EffectSpace.distanceXZ(from: origin, to: destination)
+        let facingDegrees = EffectSpace.heading(from: origin, to: destination)
 
         let primitive = launchPrimitive(.pp_3dparticlespline)
         primitive.state.duration = 40
@@ -1426,7 +1421,7 @@ extension RagEffect {
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let (origin, destination) = directionalEndpoints()
-        let faceAngle = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
+        let faceAngle = EffectSpace.heading(from: origin, to: destination)
 
         let primitive = launchPrimitive(.pp_3dparticle)
         primitive.state.duration = 20
@@ -1438,7 +1433,7 @@ extension RagEffect {
             primAngle += 360.0
         }
         primitive.angle = primAngle
-        primitive.state.speed = -(Self.effectDistanceXZ(from: origin, to: destination) / Float(primitive.state.duration))
+        primitive.state.speed = -(EffectSpace.distanceXZ(from: origin, to: destination) / Float(primitive.state.duration))
         primitive.state.transform = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(primitive.state.longitude)))
         primitive.state.size = 1.3
         primitive.state.animSpeed = 1
@@ -1494,7 +1489,7 @@ extension RagEffect {
                     Float(spreadZ + 15)
                 ]
 
-                let angleY = -Self.effectHeading(
+                let angleY = -EffectSpace.heading(
                     fromX: arrow.state.deltaPos2.x,
                     fromZ: arrow.state.deltaPos2.z,
                     toX: Float(Int.random(in: 0..<4) - 2),
@@ -1506,7 +1501,7 @@ extension RagEffect {
                 let dx = fabsf(arrow.state.deltaPos2.x)
                 let dz = fabsf(arrow.state.deltaPos2.z)
                 let distXZ = sqrtf(dx * dx + dz * dz)
-                let angleX = Self.effectHeading(fromX: -fabsf(arrow.state.deltaPos2.y), fromZ: distXZ, toX: 0, toZ: 0)
+                let angleX = EffectSpace.heading(fromX: -fabsf(arrow.state.deltaPos2.y), fromZ: distXZ, toX: 0, toZ: 0)
                 arrow.state.latitude = angleX
                 latitude = angleX
 
@@ -1554,7 +1549,7 @@ extension RagEffect {
         let (origin, destination) = directionalEndpoints()
 
         if stateCnt == 0 {
-            let faceAngle = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
+            let faceAngle = EffectSpace.heading(from: origin, to: destination)
             longitude = faceAngle
             let rotY = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(-faceAngle)))
             let reach = EffectSpace.transformVector([0, 0, 5.0], by: rotY)
@@ -1566,7 +1561,7 @@ extension RagEffect {
             return
         }
 
-        if Self.effectDistanceXZ(from: position + deltaPos3, to: destination) <= 2.5 {
+        if EffectSpace.distanceXZ(from: position + deltaPos3, to: destination) <= 2.5 {
             flag = 1
         }
 
@@ -1680,7 +1675,7 @@ extension RagEffect {
                     -60.0,
                     Float(spreadZ + 15)
                 ]
-                let heading = Self.effectHeading(
+                let heading = EffectSpace.heading(
                     fromX: arrow.state.deltaPos2.x,
                     fromZ: arrow.state.deltaPos2.z,
                     toX: Float(Int.random(in: 0..<4) - 2),
@@ -1691,7 +1686,7 @@ extension RagEffect {
                 let dx = fabsf(arrow.state.deltaPos2.x)
                 let dz = fabsf(arrow.state.deltaPos2.z)
                 let run = sqrtf(dx * dx + dz * dz)
-                let pitch = Self.effectHeading(fromX: -fabsf(arrow.state.deltaPos2.y), fromZ: run, toX: 0, toZ: 0)
+                let pitch = EffectSpace.heading(fromX: -fabsf(arrow.state.deltaPos2.y), fromZ: run, toX: 0, toZ: 0)
                 arrow.state.latitude = pitch
                 latitude = pitch
 
@@ -2793,7 +2788,7 @@ extension RagEffect {
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let (origin, destination) = directionalEndpoints()
-        let faceAngle = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
+        let faceAngle = EffectSpace.heading(from: origin, to: destination)
 
         let spear = launchPrimitive(.pp_3dparticle)
         spear.state.duration = 15
@@ -2805,7 +2800,7 @@ extension RagEffect {
             primAngle += 360.0
         }
         spear.angle = primAngle
-        spear.state.speed = -(Self.effectDistanceXZ(from: origin, to: destination) / Float(spear.state.duration))
+        spear.state.speed = -(EffectSpace.distanceXZ(from: origin, to: destination) / Float(spear.state.duration))
         spear.state.transform = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(spear.state.longitude)))
         spear.state.size = 1.0
         spear.state.animSpeed = 1
@@ -3102,13 +3097,13 @@ extension RagEffect {
         )
 
         let (origin, destination) = directionalEndpoints()
-        let faceAngle = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
+        let faceAngle = EffectSpace.heading(from: origin, to: destination)
         var primAngle = 180.0 - faceAngle
         if primAngle < 0 {
             primAngle += 360.0
         }
         let rotY = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(-faceAngle)))
-        let speed = -(Self.effectDistanceXZ(from: origin, to: destination) / 20.0)
+        let speed = -(EffectSpace.distanceXZ(from: origin, to: destination) / 20.0)
 
         let coreTex = flag == 0 ? "effect\\thunder_center.bmp" : "effect\\twirl_soft.bmp"
         _ = context.assets?.texture(atPath: coreTex)

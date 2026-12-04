@@ -125,7 +125,7 @@ final class PowderingEffect: ParticleEffect {
 
             particle.alpha = UInt8(max(0, min(255, alpha)))
             particle.scale += smokeItems[index].growthRate
-            let scaleMatrix = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+            let scaleMatrix = EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
             particle.transform = rotX * scaleMatrix
             particle.position = SIMD3<Float>(position.x, position.y - 10.0, position.z) + particle.offset
             particle.elapsedFrames += 1

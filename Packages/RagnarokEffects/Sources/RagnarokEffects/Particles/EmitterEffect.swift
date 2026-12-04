@@ -155,7 +155,7 @@ class EmitterEffect: ParticleEffect {
         particle.position += particle.velocity * (particleSpeed * timeScale)
         particle.velocity += particle.acceleration * timeScale
 
-        let scaleMatrix = ParticleMath.makeScaleMatrix(
+        let scaleMatrix = EffectSpace.makeScaleMatrix(
             particle.scale * particle.width,
             particle.scale * particle.height,
             1.0
@@ -165,7 +165,7 @@ class EmitterEffect: ParticleEffect {
             let rotX = EffectSpace.rotationX(radians: rotation.x * EffectSpace.clientPi / 180.0)
             let rotY = EffectSpace.rotationY(radians: rotation.y * EffectSpace.clientPi / 180.0)
             let rotZ = EffectSpace.rotationZ(radians: rotation.z * EffectSpace.clientPi / 180.0)
-            let translate = ParticleMath.makeTranslationMatrix(particle.position)
+            let translate = EffectSpace.makeTranslationMatrix(particle.position)
             particle.transform = translate * rotZ * rotY * rotX * scaleMatrix
         } else {
             let pitchRadians = world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi

@@ -75,9 +75,9 @@ final class RotateBgEffect: ParticleEffect {
                 yOffset,
                 radius * EffectSpace.sine(degrees: angleDeg)
             )
-            let scaleMatrix = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+            let scaleMatrix = EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
             let rotY = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: angleDeg))
-            let translation = ParticleMath.makeTranslationMatrix(offset)
+            let translation = EffectSpace.makeTranslationMatrix(offset)
             particle.transform = translation * rotY * scaleMatrix
         }
 

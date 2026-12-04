@@ -38,7 +38,7 @@ final class MappillarEffect: ParticleEffect {
         for ring in rings {
             ring.height = (ring.height + 0.4).truncatingRemainder(dividingBy: 40.0)
             ring.position = [position.x, position.y - ring.height, position.z]
-            ring.transform = rotX * ParticleMath.makeScaleMatrix(ring.scale, ring.scale, 1.0)
+            ring.transform = rotX * EffectSpace.makeScaleMatrix(ring.scale, ring.scale, 1.0)
             ring.elapsedFrames += 1
         }
     }

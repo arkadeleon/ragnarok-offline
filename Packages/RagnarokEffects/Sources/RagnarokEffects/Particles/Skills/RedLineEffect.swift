@@ -40,7 +40,7 @@ final class RedLineEffect: ParticleEffect {
             particle.position = position
             particle.scale += 0.3
             particle.alpha = UInt8(max(Int(particle.alpha) - 3, 0))
-            particle.transform = rotX * ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+            particle.transform = rotX * EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
             particle.elapsedFrames += 1
         }
     }

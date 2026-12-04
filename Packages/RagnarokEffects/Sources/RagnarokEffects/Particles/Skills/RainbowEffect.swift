@@ -52,7 +52,7 @@ final class RainbowEffect: ParticleEffect {
             if fadeOut {
                 band.alpha = UInt8(max(Int(band.alpha) - 5, 0))
             }
-            band.transform = ParticleMath.makeScaleMatrix(band.scale, 1.5, 1.0)
+            band.transform = EffectSpace.makeScaleMatrix(band.scale, 1.5, 1.0)
             band.elapsedFrames += 1
         }
     }

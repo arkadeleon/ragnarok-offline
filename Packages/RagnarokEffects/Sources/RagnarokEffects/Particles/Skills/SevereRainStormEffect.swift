@@ -49,7 +49,7 @@ final class SevereRainStormEffect: ParticleEffect {
 
         let galaxyViewOffset: SIMD3<Float>
         if effectID == .ef_ske_twinkling_galaxy {
-            galaxyViewOffset = ParticleMath.viewOffsetToEffectOffset(
+            galaxyViewOffset = EffectSpace.viewOffsetToEffectOffset(
                 [0.2, -13.5, 0.0],
                 cameraYawDegrees: context.world.cameraYawDegrees,
                 cameraPitchDegrees: context.world.cameraPitchDegrees

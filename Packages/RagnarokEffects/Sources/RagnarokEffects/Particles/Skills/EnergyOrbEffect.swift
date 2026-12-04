@@ -75,7 +75,7 @@ final class EnergyOrbEffect: ParticleEffect {
                     pulse += baseScale * 0.1
                 }
                 let size = baseScale + pulse
-                let scaleMatrix = ParticleMath.makeScaleMatrix(size, size, size)
+                let scaleMatrix = EffectSpace.makeScaleMatrix(size, size, size)
 
                 let wave = EffectSpace.sine(degrees: nextPhase) * 0.6
                 let angleIndex = Int(angle)
@@ -85,7 +85,7 @@ final class EnergyOrbEffect: ParticleEffect {
                     wave * orbs[index].phaseStep + orbs[index].heightOffset,
                     radius * EffectSpace.sine(degrees: angleIndex)
                 )
-                let translation = ParticleMath.makeTranslationMatrix(offset)
+                let translation = EffectSpace.makeTranslationMatrix(offset)
                 particle.transform = translation * rotX * scaleMatrix
             }
 

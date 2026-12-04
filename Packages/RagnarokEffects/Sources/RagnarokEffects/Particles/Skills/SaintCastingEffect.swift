@@ -45,7 +45,7 @@ final class SaintCastingEffect: ParticleEffect {
             ring.position = [position.x, position.y - Float(index) * 2.0, position.z]
             ring.angleY = (ring.angleY + 4.0).truncatingRemainder(dividingBy: 360.0)
             let rotY = EffectSpace.rotationY(radians: ring.angleY / 180.0 * EffectSpace.clientPi)
-            ring.transform = rotY * rotX * ParticleMath.makeScaleMatrix(ring.scale, ring.scale, 1.0)
+            ring.transform = rotY * rotX * EffectSpace.makeScaleMatrix(ring.scale, ring.scale, 1.0)
             ring.elapsedFrames += 1
         }
     }

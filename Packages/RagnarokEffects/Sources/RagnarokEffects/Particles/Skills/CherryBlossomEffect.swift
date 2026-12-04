@@ -100,8 +100,8 @@ final class CherryBlossomEffect: ParticleEffect {
 
             petals[index].offset.y -= speed
 
-            let translation = ParticleMath.makeTranslationMatrix(petals[index].offset)
-            let scale = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+            let translation = EffectSpace.makeTranslationMatrix(petals[index].offset)
+            let scale = EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
             particle.transform = translation * rotX * scale
             particle.elapsedFrames += 1
         }

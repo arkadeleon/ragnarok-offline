@@ -57,7 +57,7 @@ final class SquareRangeEffect: ParticleEffect {
             }
 
             let rotation = EffectSpace.rotationX(radians: EffectSpace.clientPi * 0.5)
-            let scale = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+            let scale = EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
             particle.transform = rotation * scale
             particle.elapsedFrames += 1
         }

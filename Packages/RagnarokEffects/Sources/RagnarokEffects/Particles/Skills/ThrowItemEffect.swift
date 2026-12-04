@@ -147,10 +147,10 @@ final class ThrowItemEffect: ParticleEffect {
 
                 if projectiles[index].alphaValue > 0 {
                     let rotY = EffectSpace.rotationY(radians: rotation / 180.0 * EffectSpace.clientPi)
-                    let scaling = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+                    let scaling = EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
                     var renderOffset = particle.offset
                     renderOffset.y -= height
-                    let translation = ParticleMath.makeTranslationMatrix(renderOffset)
+                    let translation = EffectSpace.makeTranslationMatrix(renderOffset)
                     particle.transform = translation * rotY * rotX * scaling
                 }
             }
@@ -367,7 +367,7 @@ final class ThrowItemEffect: ParticleEffect {
         let deltaZ = destinationPosition.z - launchPosition.z
         heightDelta = destinationPosition.y - launchPosition.y
 
-        let heading = Int(ParticleMath.directionAngle(dx: deltaX, dz: deltaZ))
+        let heading = Int(EffectSpace.directionAngle(dx: deltaX, dz: deltaZ))
         let offset = effectID == .ef_throw_happokunai
             ? (360 / max(1, projectileCount)) * state.particle.rowIndex
             : 0

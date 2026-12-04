@@ -83,15 +83,15 @@ final class ChargingPierceEffect: ParticleEffect {
                 let local = SIMD3<Float>(offset.x, -10.0 + offset.y, offset.z)
                 let rotated = EffectSpace.transformVector(local, by: billboard)
                 let moved = position + rotated
-                let scaling = ParticleMath.makeScaleMatrix(spark.scale, spark.scale, 1.0)
-                let translation = ParticleMath.makeTranslationMatrix(moved)
+                let scaling = EffectSpace.makeScaleMatrix(spark.scale, spark.scale, 1.0)
+                let translation = EffectSpace.makeTranslationMatrix(moved)
                 spark.transform = translation * billboard * scaling
             }
 
             if let emitter = emitters[index] {
                 if emitter.life >= 0 {
                     let viewOffset = SIMD3<Float>(offset.x, -13.0 + offset.y, offset.z)
-                    emitter.position = position + ParticleMath.viewOffsetToEffectOffset(
+                    emitter.position = position + EffectSpace.viewOffsetToEffectOffset(
                         viewOffset,
                         cameraYawDegrees: yaw,
                         cameraPitchDegrees: pitch

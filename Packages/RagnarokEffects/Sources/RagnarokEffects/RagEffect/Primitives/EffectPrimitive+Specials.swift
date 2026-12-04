@@ -151,7 +151,7 @@ extension EffectPrimitive {
         if process == 1 {
             let rx = state.deltaPos.x - state.slots[0].vecBNow.x
             let rz = state.deltaPos.z - state.slots[0].vecBNow.z
-            state.slots[0].rotStart = Self.angle(dx: rx, dy: rz)
+            state.slots[0].rotStart = EffectSpace.angle(dx: rx, dy: rz)
         }
 
         if state.slots[0].flag1[1] == 0 {
@@ -179,7 +179,7 @@ extension EffectPrimitive {
         } else if state.slots[0].flag1[1] == 1 {
             let rx = position.x - state.slots[0].vecBNow.x
             let rz = position.z - state.slots[0].vecBNow.z
-            let returnAngle = Self.angle(dx: rx, dy: rz)
+            let returnAngle = EffectSpace.angle(dx: rx, dy: rz)
             if state.slots[0].rotStart < returnAngle - 4 || state.slots[0].rotStart > returnAngle + 4 {
                 state.slots[0].rotStart += 5
                 if state.slots[0].rotStart >= 360 {
@@ -332,7 +332,7 @@ extension EffectPrimitive {
             }
 
             if process == 1 {
-                var heading = Self.angle(
+                var heading = EffectSpace.angle(
                     dx: state.deltaPos.x - position.x,
                     dy: state.deltaPos.z - position.z
                 )
@@ -943,7 +943,7 @@ extension EffectPrimitive {
         if process == 1 {
             let rx = state.deltaPos.x - state.slots[0].vecBNow.x
             let rz = state.deltaPos.z - state.slots[0].vecBNow.z
-            state.slots[0].rotStart = Self.angle(dx: rx, dy: rz)
+            state.slots[0].rotStart = EffectSpace.angle(dx: rx, dy: rz)
         }
 
         let heading = Int(state.slots[0].rotStart)
@@ -1405,7 +1405,7 @@ extension EffectPrimitive {
             }
 
             if process == 1 {
-                state.slots[index].rotStart = Self.angle(
+                state.slots[index].rotStart = EffectSpace.angle(
                     dx: state.deltaPos.x - position.x,
                     dy: state.deltaPos.z - position.z
                 )

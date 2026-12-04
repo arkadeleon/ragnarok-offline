@@ -43,7 +43,7 @@ final class FlowerCastingEffect: ParticleEffect {
             ring.position = position
             ring.angleY = (ring.angleY + 3.0).truncatingRemainder(dividingBy: 360.0)
             let rotY = EffectSpace.rotationY(radians: ring.angleY / 180.0 * EffectSpace.clientPi)
-            ring.transform = rotY * rotX * ParticleMath.makeScaleMatrix(ring.scale, ring.scale, 1.0)
+            ring.transform = rotY * rotX * EffectSpace.makeScaleMatrix(ring.scale, ring.scale, 1.0)
             ring.elapsedFrames += 1
         }
     }

@@ -57,7 +57,7 @@ final class ShadowExceedEffect: ParticleEffect {
 
     override func onProcess(context: EffectTickContext) {
         for emitter in emitters {
-            let worldOffset = ParticleMath.viewOffsetToEffectOffset(
+            let worldOffset = EffectSpace.viewOffsetToEffectOffset(
                 emitter.offset,
                 cameraYawDegrees: context.world.cameraYawDegrees,
                 cameraPitchDegrees: context.world.cameraPitchDegrees

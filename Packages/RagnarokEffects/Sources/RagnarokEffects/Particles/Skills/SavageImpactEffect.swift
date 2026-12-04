@@ -16,7 +16,7 @@ final class SavageImpactEffect: ParticleEffect {
 
     override func open(context: EffectTickContext) {
         let (origin, destination) = directionalEndpoints()
-        let angle = ParticleMath.screenAngle(
+        let angle = EffectSpace.screenAngle(
             from: origin,
             to: destination,
             cameraYawDegrees: context.world.cameraYawDegrees,

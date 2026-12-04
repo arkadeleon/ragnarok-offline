@@ -79,7 +79,7 @@ final class ServantWeaponEffect: ParticleEffect {
 
     override func onProcess(context: EffectTickContext) {
         for column in 0..<5 {
-            let worldOffset = ParticleMath.viewOffsetToEffectOffset(
+            let worldOffset = EffectSpace.viewOffsetToEffectOffset(
                 offsets[column],
                 cameraYawDegrees: context.world.cameraYawDegrees,
                 cameraPitchDegrees: context.world.cameraPitchDegrees

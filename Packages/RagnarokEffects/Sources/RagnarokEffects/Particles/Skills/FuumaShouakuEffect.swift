@@ -30,7 +30,7 @@ final class FuumaShouakuEffect: ParticleEffect {
         let flying = STRParticle(position: startPosition)
         flying.load("SHINKIRO_SHIRANUI\\SS_FUUMASHOUAKU\\fuumashouaku\\fuumashouaku.str")
         flying.renderMode = .screen
-        flying.transform.angle = ParticleMath.screenAngle(
+        flying.transform.angle = EffectSpace.screenAngle(
             from: startPosition,
             to: destinationPosition,
             cameraYawDegrees: context.world.cameraYawDegrees,
@@ -52,7 +52,7 @@ final class FuumaShouakuEffect: ParticleEffect {
         if let projectile {
             let progress = min(1.0, Float(frame) / Float(travelFrames))
             projectile.position = simd_mix(startPosition, destinationPosition, SIMD3<Float>(repeating: progress))
-            projectile.transform.angle = ParticleMath.screenAngle(
+            projectile.transform.angle = EffectSpace.screenAngle(
                 from: startPosition,
                 to: destinationPosition,
                 cameraYawDegrees: context.world.cameraYawDegrees,

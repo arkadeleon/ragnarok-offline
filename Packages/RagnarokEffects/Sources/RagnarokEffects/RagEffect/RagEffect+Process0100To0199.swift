@@ -403,14 +403,14 @@ extension RagEffect {
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let (origin, destination) = directionalEndpoints()
-        let faceAngle = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
+        let faceAngle = EffectSpace.heading(from: origin, to: destination)
 
         let primitive = launchPrimitive(.pp_3dparticlespline)
         primitive.state.spritePath = spritePath
         primitive.state.actionPath = actionPath
         primitive.state.duration = 40
         primitive.state.deltaPos2 = (origin - position) + [0, -10.0, 0]
-        primitive.state.radius = Self.effectDistanceXZ(from: origin, to: destination)
+        primitive.state.radius = EffectSpace.distanceXZ(from: origin, to: destination)
         primitive.state.longitude = -faceAngle
         primitive.state.speed = primitive.state.radius / Float(primitive.state.duration)
         primitive.state.gravSpeed = 3.5
@@ -558,7 +558,7 @@ extension RagEffect {
                 atWorldPosition: EffectSpace.toWorldPosition(position),
                 delay: 0
             )
-            let faceAngle = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
+            let faceAngle = EffectSpace.heading(from: origin, to: destination)
             longitude = faceAngle
             let rotY = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(-faceAngle)))
             deltaPos2 = EffectSpace.transformVector([0, 0, 2.0], by: rotY)
@@ -570,7 +570,7 @@ extension RagEffect {
         }
 
         if stateCnt % 3 == 0 {
-            if Self.effectDistanceXZ(from: position + deltaPos3, to: destination) <= 2.5 {
+            if EffectSpace.distanceXZ(from: position + deltaPos3, to: destination) <= 2.5 {
                 flag = 1
             }
 

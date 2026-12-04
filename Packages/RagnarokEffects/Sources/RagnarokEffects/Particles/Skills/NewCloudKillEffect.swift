@@ -102,8 +102,8 @@ final class NewCloudKillEffect: ParticleEffect {
             let yawRadians = -(world.cameraYawDegrees / 180.0 * EffectSpace.clientPi)
             let rotY = EffectSpace.rotationY(radians: yawRadians)
             let rotX = EffectSpace.rotationX(radians: EffectSpace.clientPi * 0.5)
-            let scaleMatrix = ParticleMath.makeScaleMatrix(24.0, 24.0, 1.0)
-            let offsetMatrix = ParticleMath.makeTranslationMatrix([0, -0.5, 0])
+            let scaleMatrix = EffectSpace.makeScaleMatrix(24.0, 24.0, 1.0)
+            let offsetMatrix = EffectSpace.makeTranslationMatrix([0, -0.5, 0])
             circle.transform = offsetMatrix * rotY * rotX * scaleMatrix
             if circleTexture != nil {
                 circle.render(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
@@ -123,7 +123,7 @@ final class NewCloudKillEffect: ParticleEffect {
             bolt.setTexture("effect\\new_cloud_kill\\ef_comm_lightning_cloud.tga")
             bolt.alpha = UInt8(lightningAlpha)
             bolt.destinationBlend = EffectBlendFactor.one.rawValue
-            bolt.transform = ParticleMath.makeScaleMatrix(7.0, 7.0, 1.0)
+            bolt.transform = EffectSpace.makeScaleMatrix(7.0, 7.0, 1.0)
             bolt.render(
                 into: &collector,
                 world: world,
@@ -231,7 +231,7 @@ final class NewCloudKillEffect: ParticleEffect {
             particle.setTexture(texturePath)
             particle.alpha = UInt8(quad.alpha)
             particle.destinationBlend = dstBlend
-            particle.transform = ParticleMath.makeScaleMatrix(quad.scale, quad.scale, 1.0)
+            particle.transform = EffectSpace.makeScaleMatrix(quad.scale, quad.scale, 1.0)
             particle.render(
                 into: &collector,
                 world: world,

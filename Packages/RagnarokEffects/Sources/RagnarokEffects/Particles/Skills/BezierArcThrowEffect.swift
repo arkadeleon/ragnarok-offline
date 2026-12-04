@@ -62,7 +62,7 @@ class BezierArcThrowEffect: ParticleEffect {
         let originPosition = (ownerObjectID != nil && ownerObjectID == targetObjectID) ? launchPosition : position
         let yaw = context.world.cameraYawDegrees
         let pitch = context.world.cameraPitchDegrees
-        let viewDelta = ParticleMath.effectDeltaToViewSpace(
+        let viewDelta = EffectSpace.effectDeltaToViewSpace(
             targetPosition - originPosition,
             cameraYawDegrees: yaw,
             cameraPitchDegrees: pitch
@@ -70,7 +70,7 @@ class BezierArcThrowEffect: ParticleEffect {
         let rotationAngle: Float = viewDelta.x >= 0 ? 4.1887894 : 2.0943947
         let rotation = EffectSpace.rotationY(radians: rotationAngle)
 
-        let liftedOrigin = originPosition + ParticleMath.viewOffsetToEffectOffset(
+        let liftedOrigin = originPosition + EffectSpace.viewOffsetToEffectOffset(
             [0, -10.0, 0],
             cameraYawDegrees: yaw,
             cameraPitchDegrees: pitch

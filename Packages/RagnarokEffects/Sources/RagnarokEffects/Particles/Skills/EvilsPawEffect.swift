@@ -91,7 +91,7 @@ final class EvilsPawEffect: ParticleEffect {
         let pitchRadians = context.world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
         let rotX = EffectSpace.rotationX(radians: -pitchRadians)
         let rotZ = EffectSpace.rotationZ(radians: EffectSpace.clientPi)
-        let scale = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+        let scale = EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
         particle.transform = rotX * rotZ * scale
         particle.elapsedFrames += 1
 

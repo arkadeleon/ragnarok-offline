@@ -54,7 +54,7 @@ final class PokJukEffect: ParticleEffect {
             let particle = sparks[index].particle
             particle.position += sparks[index].velocity
             particle.alpha = UInt8(max(Int(particle.alpha) - 4, 0))
-            particle.transform = rotX * ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+            particle.transform = rotX * EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
             particle.elapsedFrames += 1
         }
     }

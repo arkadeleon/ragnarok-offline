@@ -57,8 +57,8 @@ final class LightSphereEffect: ParticleEffect {
             particle.animationParameter = Float(spin)
             let size = particle.scale * EffectSpace.sine(degrees: spin) * 0.05 + particle.scale
 
-            let scaleMatrix = ParticleMath.makeScaleMatrix(size, size, 1.0)
-            let translation = ParticleMath.makeTranslationMatrix([0, -10.0, 0])
+            let scaleMatrix = EffectSpace.makeScaleMatrix(size, size, 1.0)
+            let translation = EffectSpace.makeTranslationMatrix([0, -10.0, 0])
             particle.transform = translation * rotX * scaleMatrix
             particle.elapsedFrames += 1
         }

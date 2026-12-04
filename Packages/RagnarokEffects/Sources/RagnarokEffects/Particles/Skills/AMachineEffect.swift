@@ -62,7 +62,7 @@ final class AMachineEffect: ParticleEffect {
             return
         }
 
-        let viewOffset = ParticleMath.viewOffsetToEffectOffset(
+        let viewOffset = EffectSpace.viewOffsetToEffectOffset(
             [0.0, -8.0, 0.0],
             cameraYawDegrees: context.world.cameraYawDegrees,
             cameraPitchDegrees: context.world.cameraPitchDegrees

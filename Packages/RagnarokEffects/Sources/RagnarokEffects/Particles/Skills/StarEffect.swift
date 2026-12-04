@@ -44,7 +44,7 @@ final class StarEffect: ParticleEffect {
                 position.y - 12.0,
                 position.z + sinf(radians) * 9.0
             ]
-            star.transform = rotX * ParticleMath.makeScaleMatrix(star.scale, star.scale, 1.0)
+            star.transform = rotX * EffectSpace.makeScaleMatrix(star.scale, star.scale, 1.0)
             star.elapsedFrames += 1
         }
     }

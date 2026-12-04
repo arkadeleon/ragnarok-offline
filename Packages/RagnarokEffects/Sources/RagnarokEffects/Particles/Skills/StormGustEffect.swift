@@ -64,8 +64,8 @@ final class StormGustEffect: ParticleEffect {
             shards[index].offset += forward * shards[index].speed
 
             particle.position = position
-            let scaleMatrix = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
-            let translation = ParticleMath.makeTranslationMatrix(shards[index].offset)
+            let scaleMatrix = EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+            let translation = EffectSpace.makeTranslationMatrix(shards[index].offset)
             particle.transform = translation * rot * scaleMatrix
         }
     }

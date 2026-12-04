@@ -95,7 +95,7 @@ struct ParticleEffectTests {
         let particle = Particle(position: [10, -5, 20])
         particle.setColor(255, 128, 64)
         particle.alpha = 200
-        particle.transform = ParticleMath.makeScaleMatrix(4, 4, 1)
+        particle.transform = EffectSpace.makeScaleMatrix(4, 4, 1)
 
         var collector = EffectPrimitiveBatchCollector(fog: Fog(), modelMatrix: matrix_identity_float4x4)
         particle.render(into: &collector, world: world, assets: nil, usesTransformDirectly: false)
@@ -239,18 +239,18 @@ struct ParticleEffectTests {
     }
 
     @Test func particleMathAnglesAndViewOffsetRoundTrip() {
-        #expect(abs(ParticleMath.directionAngle(dx: 1, dz: 0) - 0) < 0.01)
-        #expect(abs(ParticleMath.directionAngle(dx: 0, dz: 1) - 90) < 0.01)
-        #expect(abs(ParticleMath.directionAngle(dx: -1, dz: 0) - 180) < 0.01)
-        #expect(abs(ParticleMath.directionAngle(dx: 0, dz: -1) - 270) < 0.01)
+        #expect(abs(EffectSpace.directionAngle(dx: 1, dz: 0) - 0) < 0.01)
+        #expect(abs(EffectSpace.directionAngle(dx: 0, dz: 1) - 90) < 0.01)
+        #expect(abs(EffectSpace.directionAngle(dx: -1, dz: 0) - 180) < 0.01)
+        #expect(abs(EffectSpace.directionAngle(dx: 0, dz: -1) - 270) < 0.01)
 
         let viewOffset = SIMD3<Float>(3.0, -10.0, 2.5)
-        let effectOffset = ParticleMath.viewOffsetToEffectOffset(
+        let effectOffset = EffectSpace.viewOffsetToEffectOffset(
             viewOffset,
             cameraYawDegrees: 35,
             cameraPitchDegrees: 45
         )
-        let roundTrip = ParticleMath.effectDeltaToViewSpace(
+        let roundTrip = EffectSpace.effectDeltaToViewSpace(
             effectOffset,
             cameraYawDegrees: 35,
             cameraPitchDegrees: 45
@@ -259,7 +259,7 @@ struct ParticleEffectTests {
         #expect(abs(roundTrip.y - viewOffset.y) < 0.001)
         #expect(abs(roundTrip.z - viewOffset.z) < 0.001)
 
-        let angleRight = ParticleMath.screenAngle(
+        let angleRight = EffectSpace.screenAngle(
             from: .zero,
             to: [10, 0, 0],
             cameraYawDegrees: 0,

@@ -91,7 +91,7 @@ final class FriggSongEffect: ParticleEffect {
 
             let rotY = EffectSpace.rotationY(radians: Float(angleDegrees) / 180.0 * EffectSpace.clientPi)
             let scaleY = height / 100.0 * 1.1
-            let scaleMatrix = ParticleMath.makeScaleMatrix(1.0, scaleY, 1.0)
+            let scaleMatrix = EffectSpace.makeScaleMatrix(1.0, scaleY, 1.0)
             particle.transform = scaleMatrix * rotY
             particle.elapsedFrames += 1
         }

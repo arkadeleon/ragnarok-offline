@@ -112,7 +112,7 @@ final class TalismanMarkEffect: ParticleEffect {
 
             let radians = Float(entry.angleDegrees) / 180.0 * EffectSpace.clientPi
             let viewOffset = SIMD3<Float>(cosf(radians) * 8.5, sinf(radians) * 8.5 - 20.0, 0.0)
-            let worldOffset = ParticleMath.viewOffsetToEffectOffset(
+            let worldOffset = EffectSpace.viewOffsetToEffectOffset(
                 viewOffset,
                 cameraYawDegrees: context.world.cameraYawDegrees,
                 cameraPitchDegrees: context.world.cameraPitchDegrees

@@ -92,7 +92,7 @@ final class FromTheAbyssEffect: ParticleEffect {
                 continue
             }
 
-            let worldOffset = ParticleMath.viewOffsetToEffectOffset(
+            let worldOffset = EffectSpace.viewOffsetToEffectOffset(
                 emitter.offset,
                 cameraYawDegrees: context.world.cameraYawDegrees,
                 cameraPitchDegrees: context.world.cameraPitchDegrees

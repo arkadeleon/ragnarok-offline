@@ -442,7 +442,7 @@ extension EffectPrimitive {
                     riseSin * r2 + jitterZ[i + 1]
                 )
 
-                var facing = Int(Self.angle(dx: startLocal.x - endLocal.x, dy: startLocal.z - endLocal.z)) + 90
+                var facing = Int(EffectSpace.angle(dx: startLocal.x - endLocal.x, dy: startLocal.z - endLocal.z)) + 90
                 if facing >= 360 {
                     facing -= 360
                 }

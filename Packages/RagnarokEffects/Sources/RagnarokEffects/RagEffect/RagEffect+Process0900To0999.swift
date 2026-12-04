@@ -466,7 +466,7 @@ extension RagEffect {
             primitive.state.pattern |= 0x120
             primitive.state.deltaPos2 = (origin - position) + [0, -15.0, 0]
 
-            var face = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
+            var face = EffectSpace.heading(from: origin, to: destination)
             if turn != 0 {
                 face += turn
                 if face < 0 {
@@ -484,7 +484,7 @@ extension RagEffect {
             }
             primitive.angle = renderAngle
 
-            let dist = Self.effectDistanceXZ(from: origin, to: destination)
+            let dist = EffectSpace.distanceXZ(from: origin, to: destination)
             primitive.state.speed = -(dist / Float(primitive.state.duration))
             primitive.state.transform = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(primitive.state.longitude)))
             primitive.state.size = 1.0
@@ -528,14 +528,14 @@ extension RagEffect {
         primitive.state.pattern |= 0x100
         primitive.state.deltaPos2 = (origin - position) + [0, -15.0, 0]
 
-        var face = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
+        var face = EffectSpace.heading(from: origin, to: destination)
         primitive.state.longitude = -face
         if face < 0 {
             face += 360.0
         }
         primitive.angle = face
 
-        let dist = Self.effectDistanceXZ(from: origin, to: destination)
+        let dist = EffectSpace.distanceXZ(from: origin, to: destination)
         primitive.state.speed = -(dist / Float(primitive.state.duration))
         primitive.state.transform = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(primitive.state.longitude)))
         primitive.state.size = 1.0
@@ -551,7 +551,7 @@ extension RagEffect {
         primitive.state.actionPath = actionPath
         primitive.position = origin + [0, -15.0, 0]
 
-        let rawAngle = Int(EffectPrimitive.angle(dx: origin.x - destination.x, dy: origin.z - destination.z))
+        let rawAngle = Int(EffectSpace.angle(dx: origin.x - destination.x, dy: origin.z - destination.z))
         var angle = (Int(context.world.cameraYawDegrees) + rawAngle) % 360
         if angle < 0 {
             angle += 360
@@ -685,7 +685,7 @@ extension RagEffect {
         primitive.state.texturePaths = [texturePath]
         primitive.state.size = 0
 
-        let riseAngle = EffectPrimitive.angle(dx: deltaPos.x - position.x, dy: deltaPos.z - position.z)
+        let riseAngle = EffectSpace.angle(dx: deltaPos.x - position.x, dy: deltaPos.z - position.z)
         for i in 0..<4 {
             primitive.state.slots[i].life = 1
             primitive.state.slots[i].maxHeight = Float(Int.random(in: 0..<21)) * 0.001 + 0.4

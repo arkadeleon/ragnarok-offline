@@ -589,8 +589,8 @@ extension RagEffect {
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let (origin, destination) = directionalEndpoints()
-        let faceAngle = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
-        let travelDistance = Self.effectDistanceXZ(from: origin, to: destination)
+        let faceAngle = EffectSpace.heading(from: origin, to: destination)
+        let travelDistance = EffectSpace.distanceXZ(from: origin, to: destination)
 
         for index in 0..<sprayCount {
             let spline = launchPrimitive(.pp_3dparticlespline)
@@ -636,8 +636,8 @@ extension RagEffect {
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let (origin, destination) = directionalEndpoints()
-        let faceAngle = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
-        let travelDistance = Self.effectDistanceXZ(from: origin, to: destination)
+        let faceAngle = EffectSpace.heading(from: origin, to: destination)
+        let travelDistance = EffectSpace.distanceXZ(from: origin, to: destination)
 
         for angle in stride(from: -90, to: 180, by: 90) {
             let spline = launchPrimitive(.pp_3dparticlespline)
@@ -2013,7 +2013,7 @@ extension RagEffect {
             primitive.state.actionPath = actionPath
         }
 
-        let rawAngle = EffectPrimitive.angle(dx: position.x - deltaPos.x, dy: position.z - deltaPos.z)
+        let rawAngle = EffectSpace.angle(dx: position.x - deltaPos.x, dy: position.z - deltaPos.z)
         var angle = (Int(context.world.cameraYawDegrees) + Int(rawAngle)) % 360
         if angle < 0 {
             angle += 360

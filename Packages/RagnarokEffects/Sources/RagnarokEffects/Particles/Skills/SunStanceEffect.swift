@@ -63,7 +63,7 @@ final class SunStanceEffect: ParticleEffect {
         let rotX = EffectSpace.rotationX(radians: pitchRadians)
 
         for particle in particles {
-            let scaleMatrix = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+            let scaleMatrix = EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
             particle.transform = rotX * scaleMatrix
 
             particle.animationParameter += 0.02

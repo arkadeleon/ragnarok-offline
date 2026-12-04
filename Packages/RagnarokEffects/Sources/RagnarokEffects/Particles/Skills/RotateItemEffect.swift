@@ -69,9 +69,9 @@ final class RotateItemEffect: ParticleEffect {
                 -8.0,
                 radius * EffectSpace.sine(degrees: angleDeg)
             )
-            let scaleMatrix = ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+            let scaleMatrix = EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
             let rotY = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: angleDeg + 45))
-            let translation = ParticleMath.makeTranslationMatrix(offset)
+            let translation = EffectSpace.makeTranslationMatrix(offset)
             particle.transform = translation * rotY * rotX * scaleMatrix
         }
     }

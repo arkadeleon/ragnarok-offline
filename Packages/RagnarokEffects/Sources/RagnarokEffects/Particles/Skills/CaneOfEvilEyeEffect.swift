@@ -120,13 +120,13 @@ final class CaneOfEvilEyeEffect: ParticleEffect {
             }
 
             let from = position + entry.originOffset
-            entry.emitter.transform.angle = ParticleMath.screenAngle(
+            entry.emitter.transform.angle = EffectSpace.screenAngle(
                 from: from,
                 to: position,
                 cameraYawDegrees: context.world.cameraYawDegrees,
                 cameraPitchDegrees: context.world.cameraPitchDegrees
             )
-            let viewDelta = ParticleMath.effectDeltaToViewSpace(
+            let viewDelta = EffectSpace.effectDeltaToViewSpace(
                 position - from,
                 cameraYawDegrees: context.world.cameraYawDegrees,
                 cameraPitchDegrees: context.world.cameraPitchDegrees

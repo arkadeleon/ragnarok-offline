@@ -1276,7 +1276,7 @@ extension RagEffect {
         primitive.state.texturePaths = [texturePath]
         position.y -= 9.0
 
-        let angle = EffectPrimitive.angle(dx: deltaPos.x - position.x, dy: deltaPos.z - position.z)
+        let angle = EffectSpace.angle(dx: deltaPos.x - position.x, dy: deltaPos.z - position.z)
         let normalizedAngle: Int16 = angle >= 360 ? angle - 360 : angle
 
         for index in 0..<4 {
@@ -1810,7 +1810,7 @@ extension RagEffect {
 
             let dx = deltaPos.x - position.x
             let dz = deltaPos.z - position.z
-            let rotStart = EffectPrimitive.angle(dx: dx, dy: dz)
+            let rotStart = EffectSpace.angle(dx: dx, dy: dz)
             let cosVal = EffectSpace.cosine(degrees: Int(rotStart))
             let sinVal = EffectSpace.sine(degrees: Int(rotStart))
 
@@ -2971,8 +2971,8 @@ extension RagEffect {
             let spline = launchPrimitive(.pp_3dparticlespline)
             spline.state.duration = 60
             spline.state.deltaPos2 = (start - position) + [0, -10.0, 0]
-            spline.state.radius = Self.effectDistanceXZ(from: start, to: [midX, 0, midZ])
-            let heading = Self.effectHeading(fromX: start.x, fromZ: start.z, toX: end.x, toZ: end.z)
+            spline.state.radius = EffectSpace.distanceXZ(from: start, to: [midX, 0, midZ])
+            let heading = EffectSpace.heading(from: start, to: end)
             spline.angle = heading
             spline.state.longitude = -heading
             let speed = spline.state.radius / Float(spline.state.duration)
@@ -3020,10 +3020,10 @@ extension RagEffect {
             spline.state.duration = 60
             spline.state.deltaPos2 = (origin - position) + [0, -10.0, 0]
             spline.position = origin + [0, -10.0, 0]
-            spline.state.radius = Self.effectDistanceXZ(from: origin, to: destination)
+            spline.state.radius = EffectSpace.distanceXZ(from: origin, to: destination)
             let faceX = Float(Int.random(in: 0..<7)) + destination.x - 3.0
             let faceZ = Float(Int.random(in: 0..<7)) + destination.z - 3.0
-            let heading = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: faceX, toZ: faceZ)
+            let heading = EffectSpace.heading(fromX: origin.x, fromZ: origin.z, toX: faceX, toZ: faceZ)
             spline.angle = heading
             spline.state.longitude = -heading
             let speed = spline.state.radius / Float(spline.state.duration)
@@ -3086,7 +3086,7 @@ extension RagEffect {
         let deltaX = deltaPos.x - position.x
         let deltaZ = deltaPos.z - position.z
         let distance = sqrt(deltaZ * deltaZ + deltaX * deltaX)
-        let rotStart = EffectPrimitive.angle(dx: deltaX, dy: deltaZ)
+        let rotStart = EffectSpace.angle(dx: deltaX, dy: deltaZ)
         let cosVal = EffectSpace.cosine(degrees: Int(rotStart))
         let sinVal = EffectSpace.sine(degrees: Int(rotStart))
 
@@ -3188,7 +3188,7 @@ extension RagEffect {
         let dx = deltaPos.x - position.x
         let dz = deltaPos.z - position.z
         let range = sqrt(dz * dz + dx * dx)
-        let rotStart = EffectPrimitive.angle(dx: dx, dy: dz)
+        let rotStart = EffectSpace.angle(dx: dx, dy: dz)
         let cosVal = EffectSpace.cosine(degrees: Int(rotStart))
         let sinVal = EffectSpace.sine(degrees: Int(rotStart))
 

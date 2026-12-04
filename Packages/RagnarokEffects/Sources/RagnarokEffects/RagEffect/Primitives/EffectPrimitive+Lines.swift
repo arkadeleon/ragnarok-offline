@@ -140,7 +140,7 @@ extension EffectPrimitive {
 
         let deltaZ = slot.vecTNow.z - slot.vecTPre.z
         let deltaX = slot.vecTNow.x - slot.vecTPre.x
-        let heading = Self.angle(dx: deltaX, dy: deltaZ)
+        let heading = EffectSpace.angle(dx: deltaX, dy: deltaZ)
         let side = Int((heading + 90) % 360)
 
         let end: SIMD3<Float>
@@ -265,7 +265,7 @@ extension EffectPrimitive {
                 let pointA = hitLinePoint(slot: slot, index: segment)
                 let pointB = hitLinePoint(slot: slot, index: segment + 1)
 
-                let angle = (Self.angle(dx: pointA.x - pointB.x, dy: pointA.z - pointB.z) + 90) % 360
+                let angle = (EffectSpace.angle(dx: pointA.x - pointB.x, dy: pointA.z - pointB.z) + 90) % 360
                 let worldA = pointA + slot.vecBNow
                 let worldB = pointB + slot.vecBNow
 
@@ -457,7 +457,7 @@ extension EffectPrimitive {
                 let pointA = hitLine3Point(slot: slot, index: segment)
                 let pointB = hitLine3Point(slot: slot, index: segment + 1)
 
-                let angle = (Self.angle(dx: pointA.x - pointB.x, dy: pointA.z - pointB.z) + 90) % 360
+                let angle = (EffectSpace.angle(dx: pointA.x - pointB.x, dy: pointA.z - pointB.z) + 90) % 360
                 let worldA = pointA + slot.vecBNow
                 let worldB = pointB + slot.vecBNow
 
@@ -602,7 +602,7 @@ extension EffectPrimitive {
                 let y1 = -slot.distance * EffectSpace.sine(degrees: Int(a1)) * slot.vecTNow.x + (jitterY[segment + 1] - 2.0)
                 let s1 = sn * r1 + jitterZ[segment + 1]
 
-                let heading = Self.angle(dx: c0 - c1, dy: s0 - s1)
+                let heading = EffectSpace.angle(dx: c0 - c1, dy: s0 - s1)
                 let side = (Int(heading) + 90) % 360
 
                 let start = SIMD3<Float>(slot.vecBNow.x + c0, y0 + slot.vecBNow.y, s0 + slot.vecBNow.z)
@@ -730,7 +730,7 @@ extension EffectPrimitive {
                 let s1 = sn * t1 + jitterZ[next]
                 let y1 = jitterY[next] - 8.0 - EffectSpace.sine(degrees: Int(slot.height[next])) * 15.0 * slot.vecTNow.x
 
-                let heading = Self.angle(dx: c0 - c1, dy: s0 - s1)
+                let heading = EffectSpace.angle(dx: c0 - c1, dy: s0 - s1)
                 let side = (Int(heading) + 90) % 360
 
                 let start = SIMD3<Float>(slot.vecBNow.x + c0, slot.vecBNow.y + y0, slot.vecBNow.z + s0)

@@ -65,7 +65,7 @@ final class ChargingPierceNewEffect: ParticleEffect {
         let pitch = context.world.cameraPitchDegrees
 
         for emitter in emitters {
-            emitter.position = position + ParticleMath.viewOffsetToEffectOffset(
+            emitter.position = position + EffectSpace.viewOffsetToEffectOffset(
                 emitter.offset,
                 cameraYawDegrees: yaw,
                 cameraPitchDegrees: pitch

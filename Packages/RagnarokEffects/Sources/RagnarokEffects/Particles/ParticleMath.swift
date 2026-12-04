@@ -8,7 +8,7 @@
 import Foundation
 import simd
 
-/// Math and random helpers shared by particle effects.
+/// Random sampling helpers shared by particle effects.
 enum ParticleMath {
     /// Generates a random float in `[minValue, maxValue]` quantized to 0.1 steps.
     static func randomRange(_ minValue: Float, _ maxValue: Float) -> Float {
@@ -31,75 +31,5 @@ enum ParticleMath {
             center.y,
             center.z + sinf(angle) * distance
         ]
-    }
-
-    @inlinable
-    static func makeScaleMatrix(_ sx: Float, _ sy: Float, _ sz: Float) -> simd_float4x4 {
-        simd_float4x4(diagonal: [sx, sy, sz, 1])
-    }
-
-    @inlinable
-    static func makeTranslationMatrix(_ offset: SIMD3<Float>) -> simd_float4x4 {
-        var matrix = matrix_identity_float4x4
-        matrix.columns.3 = [offset.x, offset.y, offset.z, 1]
-        return matrix
-    }
-
-    /// Converts an effect-space XZ displacement into a `0..<360` degree heading matching `DirectionAngle(dx, dz)`.
-    static func directionAngle(dx: Float, dz: Float) -> Float {
-        guard dx != 0 || dz != 0 else {
-            return 0
-        }
-        var degrees = atan2f(dz, dx) / EffectSpace.clientPi * 180.0
-        if degrees < 0 {
-            degrees += 360.0
-        }
-        return degrees
-    }
-
-    /// Transforms a camera-view-space offset into effect space (mathematically equivalent to
-    /// `inverse * (view * origin + offset) - origin` since camera translation cancels out).
-    static func viewOffsetToEffectOffset(
-        _ viewOffset: SIMD3<Float>,
-        cameraYawDegrees: Float,
-        cameraPitchDegrees: Float
-    ) -> SIMD3<Float> {
-        let yawRadians = cameraYawDegrees / 180.0 * EffectSpace.clientPi
-        let pitchRadians = -cameraPitchDegrees / 180.0 * EffectSpace.clientPi
-        let rotation = EffectSpace.rotationY(radians: yawRadians) * EffectSpace.rotationX(radians: pitchRadians)
-        return EffectSpace.transformVector(viewOffset, by: rotation)
-    }
-
-    /// Transforms an effect-space displacement into camera-view space (`+X` right, `+Y` down on screen).
-    static func effectDeltaToViewSpace(
-        _ delta: SIMD3<Float>,
-        cameraYawDegrees: Float,
-        cameraPitchDegrees: Float
-    ) -> SIMD3<Float> {
-        let yawRadians = cameraYawDegrees / 180.0 * EffectSpace.clientPi
-        let pitchRadians = -cameraPitchDegrees / 180.0 * EffectSpace.clientPi
-        let rotation = EffectSpace.rotationX(radians: -pitchRadians) * EffectSpace.rotationY(radians: -yawRadians)
-        return EffectSpace.transformVector(delta, by: rotation)
-    }
-
-    /// Computes the `0...360` degree screen-plane angle from `from` to `to` given the camera orientation.
-    static func screenAngle(
-        from: SIMD3<Float>,
-        to: SIMD3<Float>,
-        cameraYawDegrees: Float,
-        cameraPitchDegrees: Float
-    ) -> Float {
-        let viewDelta = effectDeltaToViewSpace(
-            to - from,
-            cameraYawDegrees: cameraYawDegrees,
-            cameraPitchDegrees: cameraPitchDegrees
-        )
-        let length = hypotf(viewDelta.x, viewDelta.y)
-        guard length > 0 else {
-            return 0
-        }
-        let clamped = min(max(viewDelta.x / length, -1.0), 1.0)
-        let degrees = acosf(clamped) / EffectSpace.clientPi * 180.0
-        return viewDelta.y < 0 ? 360.0 - degrees : degrees
     }
 }

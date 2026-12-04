@@ -832,7 +832,7 @@ extension RagEffect {
             primitive.state.pattern |= 0x120
             primitive.state.deltaPos2 = (origin - position) + [0, -15.0, 0]
 
-            var face = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
+            var face = EffectSpace.heading(from: origin, to: destination)
             if turn != 0 {
                 face += turn
                 if face < 0 {
@@ -850,7 +850,7 @@ extension RagEffect {
             }
             primitive.angle = renderAngle
 
-            let dist = Self.effectDistanceXZ(from: origin, to: destination)
+            let dist = EffectSpace.distanceXZ(from: origin, to: destination)
             primitive.state.speed = -(dist / Float(primitive.state.duration))
             primitive.state.transform = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(primitive.state.longitude)))
             primitive.state.size = 1.0
@@ -1169,7 +1169,7 @@ extension RagEffect {
         primitive.state.slots[0].height[8] = 0
         primitive.state.slots[0].alphaB = 0
 
-        var rise = EffectPrimitive.angle(dx: position.x - deltaPos.x, dy: position.z - deltaPos.z) + 180
+        var rise = EffectSpace.angle(dx: position.x - deltaPos.x, dy: position.z - deltaPos.z) + 180
         if rise >= 360 {
             rise -= 360
         }
@@ -1206,7 +1206,7 @@ extension RagEffect {
         primitive.state.size = 0
         primitive.state.deltaPos = deltaPos
 
-        let baseRise = EffectPrimitive.angle(dx: position.x - deltaPos.x, dy: position.z - deltaPos.z)
+        let baseRise = EffectSpace.angle(dx: position.x - deltaPos.x, dy: position.z - deltaPos.z)
         for index in 0..<4 {
             primitive.state.slots[index].life = 1
             primitive.state.slots[index].process = 0

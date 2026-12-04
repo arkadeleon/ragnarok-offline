@@ -40,7 +40,7 @@ final class GlassWallEffect: ParticleEffect {
         for particle in particles {
             particle.height = (particle.height + 0.3).truncatingRemainder(dividingBy: 25.0)
             particle.position = [position.x, position.y - particle.height, position.z]
-            particle.transform = rotX * ParticleMath.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+            particle.transform = rotX * EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
             particle.elapsedFrames += 1
         }
     }

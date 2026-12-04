@@ -47,7 +47,7 @@ final class MapMagicZoneEffect: ParticleEffect {
     }
 
     override func onProcess(context: EffectTickContext) {
-        let translation = ParticleMath.makeTranslationMatrix(position)
+        let translation = EffectSpace.makeTranslationMatrix(position)
 
         for index in spinners.indices {
             spinners[index].particle.position = position
