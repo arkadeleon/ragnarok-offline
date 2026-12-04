@@ -8,8 +8,20 @@
 import Foundation
 import RagnarokCore
 import RagnarokFileFormats
-import RagnarokShaders
 import simd
+
+public struct RSMModelBoneUniforms: Sendable {
+    public var boneMatrix: simd_float4x4
+    public var boneNormalMatrix: simd_float3x3
+
+    public init(
+        boneMatrix: simd_float4x4,
+        boneNormalMatrix: simd_float3x3
+    ) {
+        self.boneMatrix = boneMatrix
+        self.boneNormalMatrix = boneNormalMatrix
+    }
+}
 
 /// Stateful keyframe animator that evaluates and caches per-node bone matrices for an RSM model.
 public struct RSMModelAnimator: Sendable {
@@ -45,7 +57,7 @@ public struct RSMModelAnimator: Sendable {
     public let animationLength: Int32
 
     public private(set) var currentFrame: Double = 0
-    public private(set) var boneMatrices: [ModelBoneUniforms]
+    public private(set) var boneMatrices: [RSMModelBoneUniforms]
 
     private let nodes: [AnimatedNode]
     private var worldTransforms: [simd_float4x4]
@@ -57,8 +69,8 @@ public struct RSMModelAnimator: Sendable {
 
         let nodeCount = asset.nodes.count
         self.worldTransforms = [simd_float4x4](repeating: matrix_identity_float4x4, count: nodeCount)
-        self.boneMatrices = [ModelBoneUniforms](
-            repeating: ModelBoneUniforms(
+        self.boneMatrices = [RSMModelBoneUniforms](
+            repeating: RSMModelBoneUniforms(
                 boneMatrix: matrix_identity_float4x4,
                 boneNormalMatrix: matrix_identity_float3x3
             ),
@@ -103,7 +115,7 @@ public struct RSMModelAnimator: Sendable {
             worldTransforms[node.index] = parentWorldTransform * localTransform
 
             let boneMatrix = parentWorldTransform * transform
-            boneMatrices[node.index] = ModelBoneUniforms(
+            boneMatrices[node.index] = RSMModelBoneUniforms(
                 boneMatrix: boneMatrix,
                 boneNormalMatrix: simd_float3x3(boneMatrix).inverse.transpose
             )

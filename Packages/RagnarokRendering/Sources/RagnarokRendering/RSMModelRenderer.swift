@@ -97,7 +97,7 @@ public final class RSMModelRenderer {
                     continue
                 }
                 var bone = boneMatrices[node.nodeIndex]
-                renderCommandEncoder.setVertexBytes(&bone, length: MemoryLayout<ModelBoneUniforms>.stride, index: 3)
+                renderCommandEncoder.setVertexBytes(&bone, length: MemoryLayout<RSMModelBoneUniforms>.stride, index: 3)
 
                 for mesh in node.meshes where mesh.vertexCount > 0 {
                     renderCommandEncoder.setVertexBuffer(mesh.vertexBuffer, offset: 0, index: 0)

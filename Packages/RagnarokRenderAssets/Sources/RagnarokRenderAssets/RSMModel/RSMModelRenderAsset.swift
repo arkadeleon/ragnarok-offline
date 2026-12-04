@@ -8,7 +8,6 @@
 import CoreGraphics
 import RagnarokCore
 import RagnarokFileFormats
-import RagnarokShaders
 import simd
 
 public struct RSMModelRenderAsset {

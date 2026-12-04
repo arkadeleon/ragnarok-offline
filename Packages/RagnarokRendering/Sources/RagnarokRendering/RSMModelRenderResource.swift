@@ -32,9 +32,9 @@ public class RSMModelRenderResource {
     var light: WorldLight
 
     private var animator: RSMModelAnimator?
-    private let staticBoneMatrices: [ModelBoneUniforms]
+    private let staticBoneMatrices: [RSMModelBoneUniforms]
 
-    var boneMatrices: [ModelBoneUniforms] {
+    var boneMatrices: [RSMModelBoneUniforms] {
         animator?.boneMatrices ?? staticBoneMatrices
     }
 
@@ -71,7 +71,7 @@ public class RSMModelRenderResource {
                         vertexCount: mesh.vertices.count,
                         vertexBuffer: mesh.vertices.isEmpty ? nil : device.makeBuffer(
                             bytes: mesh.vertices,
-                            length: mesh.vertices.count * MemoryLayout<ModelVertex>.stride,
+                            length: mesh.vertices.count * MemoryLayout<RSMModelVertex>.stride,
                             options: []
                         ),
                         texture: textureCache.texture(

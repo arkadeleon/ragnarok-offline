@@ -8,8 +8,29 @@
 import CoreGraphics
 import RagnarokCore
 import RagnarokFileFormats
-import RagnarokShaders
 import simd
+
+public struct GroundVertex: Sendable {
+    public var position: SIMD3<Float>
+    public var normal: SIMD3<Float>
+    public var textureCoordinate: SIMD2<Float>
+    public var lightmapCoordinate: SIMD2<Float>
+    public var color: SIMD3<Float>
+
+    public init(
+        position: SIMD3<Float>,
+        normal: SIMD3<Float>,
+        textureCoordinate: SIMD2<Float>,
+        lightmapCoordinate: SIMD2<Float>,
+        color: SIMD3<Float>
+    ) {
+        self.position = position
+        self.normal = normal
+        self.textureCoordinate = textureCoordinate
+        self.lightmapCoordinate = lightmapCoordinate
+        self.color = color
+    }
+}
 
 public struct GroundMesh {
     public var vertices: [GroundVertex]

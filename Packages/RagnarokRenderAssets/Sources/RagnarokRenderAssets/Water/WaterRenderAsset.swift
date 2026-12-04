@@ -7,7 +7,20 @@
 
 import CoreGraphics
 import RagnarokFileFormats
-import RagnarokShaders
+import simd
+
+public struct WaterVertex: Sendable {
+    public var position: SIMD3<Float>
+    public var textureCoordinate: SIMD2<Float>
+
+    public init(
+        position: SIMD3<Float>,
+        textureCoordinate: SIMD2<Float>
+    ) {
+        self.position = position
+        self.textureCoordinate = textureCoordinate
+    }
+}
 
 public struct WaterMesh {
     public var vertices: [WaterVertex] = []

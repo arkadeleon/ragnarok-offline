@@ -7,7 +7,6 @@
 
 import RagnarokCore
 import RagnarokFileFormats
-import RagnarokShaders
 import simd
 
 /// Builds an `RSMModelNode` tree, bounding box, and center-correction offset from a parsed `RSM`.
@@ -243,7 +242,7 @@ private func compileNodeMeshes(
 
     var faceNormals = [SIMD3<Float>](repeating: .zero, count: rsmNode.faces.count)
 
-    var verticesByTexture = [Int32 : [ModelVertex]]()
+    var verticesByTexture = [Int32 : [RSMModelVertex]]()
     for textureIndex in 0..<rsmNode.textures.count {
         verticesByTexture[Int32(textureIndex)] = []
     }
@@ -380,7 +379,7 @@ private func generate_mesh_FLAT(
     vert: [SIMD3<Float>],
     norm: [SIMD3<Float>],
     alpha: UInt8,
-    mesh: inout [Int32 : [ModelVertex]]
+    mesh: inout [Int32 : [RSMModelVertex]]
 ) {
     for (faceIndex, face) in rsmNode.faces.enumerated() {
         let textureIndex = face.textureIndex
@@ -388,7 +387,7 @@ private func generate_mesh_FLAT(
             let positionIndex = Int(face.vertexIndices[vertexIndex])
             let textureVertexIndex = Int(face.tvertexIndices[vertexIndex])
 
-            let vertex = ModelVertex(
+            let vertex = RSMModelVertex(
                 position: vert[positionIndex],
                 normal: norm[faceIndex],
                 textureCoordinate: [
@@ -407,7 +406,7 @@ private func generate_mesh_SMOOTH(
     vert: [SIMD3<Float>],
     shadeGroup: [[SIMD3<Float>]],
     alpha: UInt8,
-    mesh: inout [Int32 : [ModelVertex]]
+    mesh: inout [Int32 : [RSMModelVertex]]
 ) {
     for face in rsmNode.faces {
         let normals = shadeGroup[Int(face.smoothGroup[0])]
@@ -416,7 +415,7 @@ private func generate_mesh_SMOOTH(
             let positionIndex = Int(face.vertexIndices[vertexIndex])
             let textureVertexIndex = Int(face.tvertexIndices[vertexIndex])
 
-            let vertex = ModelVertex(
+            let vertex = RSMModelVertex(
                 position: vert[positionIndex],
                 normal: normals[positionIndex],
                 textureCoordinate: [

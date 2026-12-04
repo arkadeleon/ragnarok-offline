@@ -6,7 +6,6 @@
 //
 
 import RagnarokFileFormats
-import RagnarokShaders
 import simd
 
 public final class RSMModelNode: @unchecked Sendable {
@@ -90,7 +89,26 @@ public struct RSMModelPositionKeyframe: Sendable {
     }
 }
 
+public struct RSMModelVertex: Sendable {
+    public var position: SIMD3<Float>
+    public var normal: SIMD3<Float>
+    public var textureCoordinate: SIMD2<Float>
+    public var alpha: Float
+
+    public init(
+        position: SIMD3<Float>,
+        normal: SIMD3<Float>,
+        textureCoordinate: SIMD2<Float>,
+        alpha: Float
+    ) {
+        self.position = position
+        self.normal = normal
+        self.textureCoordinate = textureCoordinate
+        self.alpha = alpha
+    }
+}
+
 public struct RSMModelNodeMesh: Sendable {
     public let textureName: String
-    public let vertices: [ModelVertex]
+    public let vertices: [RSMModelVertex]
 }

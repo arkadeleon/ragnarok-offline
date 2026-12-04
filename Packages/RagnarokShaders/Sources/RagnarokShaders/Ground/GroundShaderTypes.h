@@ -7,6 +7,7 @@
 
 #include <simd/simd.h>
 
+#ifdef __METAL_VERSION__
 typedef struct {
     vector_float3 position;
     vector_float3 normal;
@@ -14,6 +15,7 @@ typedef struct {
     vector_float2 lightmapCoordinate;
     vector_float3 color;
 } GroundVertex;
+#endif
 
 typedef struct {
     matrix_float4x4 modelMatrix;

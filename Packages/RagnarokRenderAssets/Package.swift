@@ -20,7 +20,6 @@ let package = Package(
         .package(path: "../RagnarokCore"),
         .package(path: "../RagnarokFileFormats"),
         .package(path: "../RagnarokResources"),
-        .package(path: "../RagnarokShaders"),
     ],
     targets: [
         .target(
@@ -30,7 +29,6 @@ let package = Package(
                 "RagnarokCore",
                 "RagnarokFileFormats",
                 "RagnarokResources",
-                "RagnarokShaders",
             ]
         ),
         .testTarget(
