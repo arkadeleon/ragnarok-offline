@@ -1080,12 +1080,14 @@ extension RagEffect {
         let actionPath = flag == 0 ? K2L("이팩트\\particle1.act") : K2L("이팩트\\particle5.act")
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
-        let launchOrigin = sourcePosition ?? position
-        let destination = sourcePosition != nil ? position : (deltaPos == .zero ? position + SIMD3<Float>(25, 0, 0) : deltaPos)
-        let dx = destination.x - launchOrigin.x
-        let dz = destination.z - launchOrigin.z
-        let travelDistance = hypotf(dx, dz)
-        let facingDegrees = atan2f(dx, dz) * (180.0 / .pi)
+        let (launchOrigin, destination) = directionalLaunchEndpoints()
+        let travelDistance = Self.effectDistanceXZ(from: launchOrigin, to: destination)
+        let facingDegrees = Self.effectHeading(
+            fromX: launchOrigin.x,
+            fromZ: launchOrigin.z,
+            toX: destination.x,
+            toZ: destination.z
+        )
 
         let primitive = launchPrimitive(.pp_3dparticlespline)
         primitive.state.duration = 40
