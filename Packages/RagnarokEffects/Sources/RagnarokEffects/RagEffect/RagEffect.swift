@@ -12,7 +12,7 @@ import simd
 
 /// Procedural effect host running a 60Hz `stateCnt` state machine and
 /// coordinating owned `EffectPrimitive` child instances and optional STR playback.
-final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
+final class RagEffect: EffectInstance {
     typealias ProcessHandler = (RagEffect, EffectTickContext) -> Bool
 
     let id: UUID
@@ -60,7 +60,6 @@ final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
     }
 
     private var onProcess: ProcessHandler?
-    private weak var lastAssets: EffectAssetStore?
     private var hasSyncedInitialTargetFacing: Bool = false
     private var loadedSTRAsset: STREffectAsset?
     private var currentSTRFrame: STREffectAsset.Frame?
@@ -276,8 +275,6 @@ final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
     }
 
     func tick(context: EffectTickContext) {
-        lastAssets = context.assets
-
         let anchorObjectID = ownerObjectID ?? targetObjectID
         if let anchorObjectID, let anchorState = context.world.targetState(for: anchorObjectID), anchorState.isValid {
             position = anchorState.effectPosition
@@ -336,39 +333,26 @@ final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
         primitives.removeAll()
     }
 
-    func collectPrimitiveBatches(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext
-    ) {
+    func collect(into collector: inout EffectRenderCollector, context: EffectRenderContext) {
         for primitive in primitives where primitive.isAlive {
-            primitive.collectBatches(into: &collector, world: world, assets: lastAssets)
-        }
-    }
-
-    func makeSTRRenderPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext
-    ) -> [STREffectRenderer.RenderPayload] {
-        guard isAlive,
-              let asset = loadedSTRAsset,
-              let frame = currentSTRFrame,
-              !frame.sprites.isEmpty else {
-            return []
+            primitive.collectBatches(into: &collector.primitiveCollector, world: context.world, assets: context.assets)
         }
 
-        let payload = STREffectRenderer.RenderPayload(
-            asset: asset,
-            frame: frame,
-            mode: .billboard,
-            worldPosition: currentSTRWorldPosition ?? EffectSpace.toWorldPosition(position),
-            transform: STREffectTransform(offset: currentSTROffset),
-            fog: fog,
-            modelMatrix: modelMatrix
-        )
-        return [payload]
+        if isAlive,
+           let asset = loadedSTRAsset,
+           let frame = currentSTRFrame,
+           !frame.sprites.isEmpty {
+            let payload = STREffectRenderer.RenderPayload(
+                asset: asset,
+                frame: frame,
+                mode: .billboard,
+                worldPosition: currentSTRWorldPosition ?? EffectSpace.toWorldPosition(position),
+                transform: STREffectTransform(offset: currentSTROffset),
+                fog: context.fog,
+                modelMatrix: context.modelMatrix
+            )
+            collector.append(payload)
+        }
     }
 
     func directionalEndpoints() -> (origin: SIMD3<Float>, destination: SIMD3<Float>) {

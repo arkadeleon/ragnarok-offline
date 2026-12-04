@@ -147,7 +147,7 @@ final class Level150Effect: ParticleEffect {
             }
             let frameNumber = bubble.particle.elapsedFrames % 27 + 1
             bubble.particle.setTexture(String(format: "effect\\W_bubble%02d.tga", frameNumber))
-            bubble.particle.render(
+            bubble.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,
@@ -161,7 +161,7 @@ final class Level150Effect: ParticleEffect {
         }
 
         for shock in shocks {
-            shock.particle.render(
+            shock.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

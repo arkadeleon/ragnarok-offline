@@ -86,7 +86,7 @@ final class SpriteMableEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for marble in marbles {
-            marble.particle.render(into: &collector, assets: assets)
+            marble.particle.collect(into: &collector, assets: assets)
         }
     }
 }

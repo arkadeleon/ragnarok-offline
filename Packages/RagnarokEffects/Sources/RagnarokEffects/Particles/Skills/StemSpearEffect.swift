@@ -106,7 +106,7 @@ final class StemSpearEffect: ParticleEffect {
     ) {
         for spear in spears {
             if spear.particle.elapsedFrames > 0 && spear.particle.elapsedFrames < effectLifetime {
-                spear.particle.render(into: &collector, assets: assets)
+                spear.particle.collect(into: &collector, assets: assets)
             }
         }
     }

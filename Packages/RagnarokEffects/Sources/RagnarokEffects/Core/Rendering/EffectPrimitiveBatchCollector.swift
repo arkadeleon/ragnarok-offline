@@ -10,15 +10,6 @@ import Metal
 import RagnarokRendering
 import simd
 
-protocol EffectPrimitiveRenderable: EffectInstance {
-    func collectPrimitiveBatches(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext
-    )
-}
-
 struct EffectPrimitiveBatchCollector {
     let fog: Fog
     let modelMatrix: simd_float4x4

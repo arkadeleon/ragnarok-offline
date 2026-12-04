@@ -94,7 +94,7 @@ final class RotateBgEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for particle in stormParticles {
-            particle.render(
+            particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

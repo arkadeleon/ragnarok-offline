@@ -56,7 +56,7 @@ final class SmokeEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for puff in puffs where puff.particle.columnIndex < visibleCount {
-            puff.particle.render(into: &collector, assets: assets)
+            puff.particle.collect(into: &collector, assets: assets)
         }
     }
 

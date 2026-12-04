@@ -202,14 +202,13 @@ struct RagEffectTests {
         #expect(ragEffect.defZ == 1)
         #expect(ragEffect.primitives.count == 1)
 
-        let strPayloads = ragEffect.makeSTRRenderPayloads(fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
-        #expect(strPayloads.count == 1)
-        #expect(strPayloads[0].transform.offset == SIMD2<Float>(12, -40))
-        #expect(strPayloads[0].worldPosition == EffectSpace.toWorldPosition([10, -5, -15]))
-
-        var collector = EffectPrimitiveBatchCollector(fog: Fog(), modelMatrix: matrix_identity_float4x4)
-        ragEffect.collectPrimitiveBatches(into: &collector, fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
-        #expect(!collector.batches.isEmpty || !ragEffect.primitives.isEmpty)
+        let renderContext = EffectRenderContext(world: world, assets: assets)
+        var collector = EffectRenderCollector()
+        ragEffect.collect(into: &collector, context: renderContext)
+        #expect(collector.strPayloads.count == 1)
+        #expect(collector.strPayloads[0].transform.offset == SIMD2<Float>(12, -40))
+        #expect(collector.strPayloads[0].worldPosition == EffectSpace.toWorldPosition([10, -5, -15]))
+        #expect(!collector.primitiveCollector.batches.isEmpty || !ragEffect.primitives.isEmpty)
 
         // Tick 2: frame 1, Tick 3: frame 2 (final keyframe), Tick 4: STR finishes and retires master & child primitive.
         stepTick(2)
@@ -218,7 +217,9 @@ struct RagEffectTests {
 
         #expect(ragEffect.isMasterAlive == false)
         #expect(ragEffect.primitives.isEmpty)
-        #expect(ragEffect.makeSTRRenderPayloads(fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world).isEmpty)
+        var finishedCollector = EffectRenderCollector()
+        ragEffect.collect(into: &finishedCollector, context: renderContext)
+        #expect(finishedCollector.strPayloads.isEmpty)
         #expect(!ragEffect.isAlive)
     }
 
@@ -248,10 +249,15 @@ struct RagEffectTests {
         effect.tick(context: context)
         #expect(effect.strPath == "cure_min.str")
         #expect(effect.defZ == 0)
-        #expect(effect.makeSTRRenderPayloads(fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world).count == 1)
+        let renderContext = EffectRenderContext(world: world, assets: assets)
+        var activeCollector = EffectRenderCollector()
+        effect.collect(into: &activeCollector, context: renderContext)
+        #expect(activeCollector.strPayloads.count == 1)
 
         effect.stop()
-        #expect(effect.makeSTRRenderPayloads(fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world).isEmpty)
+        var stoppedCollector = EffectRenderCollector()
+        effect.collect(into: &stoppedCollector, context: renderContext)
+        #expect(stoppedCollector.strPayloads.isEmpty)
     }
 
     @Test("Target modifier helpers emit expected tints, afterimages, cloaking, and coloredFlash primitive")
@@ -417,14 +423,12 @@ struct RagEffectTests {
                 effect.tick(context: context)
 
                 if tick == 1 || tick == 10 || tick == 30 || tick == 64 {
-                    var collector = EffectPrimitiveBatchCollector(fog: Fog())
-                    effect.collectPrimitiveBatches(
+                    var collector = EffectRenderCollector()
+                    effect.collect(
                         into: &collector,
-                        fog: Fog(),
-                        modelMatrix: matrix_identity_float4x4,
-                        world: world
+                        context: EffectRenderContext(world: world)
                     )
-                    for batch in collector.batches {
+                    for batch in collector.primitiveCollector.batches {
                         for vertex in batch.vertices {
                             #expect(vertex.position.x.isFinite && vertex.position.y.isFinite && vertex.position.z.isFinite)
                             #expect(vertex.color.x.isFinite && vertex.color.y.isFinite && vertex.color.z.isFinite && vertex.color.w.isFinite)

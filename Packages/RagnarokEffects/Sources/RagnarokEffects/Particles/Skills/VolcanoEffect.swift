@@ -115,7 +115,7 @@ final class VolcanoEffect: ParticleEffect {
                 continue
             }
             ring.particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
-            ring.particle.render(
+            ring.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

@@ -145,7 +145,7 @@ final class RectUpEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for corner in corners where corner.particle.columnIndex != 0 {
-            corner.particle.render(
+            corner.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

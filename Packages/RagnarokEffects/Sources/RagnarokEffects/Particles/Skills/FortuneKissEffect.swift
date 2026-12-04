@@ -56,7 +56,7 @@ final class FortuneKissEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for particle in particles {
-            particle.render(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
+            particle.collect(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
         }
     }
 }

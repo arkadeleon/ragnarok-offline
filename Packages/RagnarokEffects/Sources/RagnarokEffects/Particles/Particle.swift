@@ -113,7 +113,7 @@ final class Particle {
     /// Submits the particle quad to `collector`.
     /// - Parameter usesTransformDirectly: When `false`, appends camera-yaw rotation and `position` translation
     ///   around `transform` (billboard placement). When `true`, uses `transform` directly in effect space.
-    func render(
+    func collect(
         into collector: inout EffectPrimitiveBatchCollector,
         world: any EffectWorldContext,
         assets: EffectAssetStore?,

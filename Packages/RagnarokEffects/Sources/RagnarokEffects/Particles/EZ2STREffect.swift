@@ -12,7 +12,7 @@ import RagnarokResources
 import simd
 
 /// Data-driven STR effect (`ID >= 10000`).
-final class EZ2STREffect: STREffectRenderable {
+final class EZ2STREffect: EffectInstance {
     let id: UUID
     let entry: EZ2STREffectTable.Entry
     let particle: STRParticle
@@ -149,21 +149,17 @@ final class EZ2STREffect: STREffectRenderable {
         particle.stop()
     }
 
-    func makeSTRRenderPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext
-    ) -> [STREffectRenderer.RenderPayload] {
+    func collect(into collector: inout EffectRenderCollector, context: EffectRenderContext) {
         guard isAlive,
               let payload = particle.makeRenderPayload(
                   worldPosition: worldPosition,
-                  fog: fog,
-                  modelMatrix: modelMatrix,
-                  world: world
+                  fog: context.fog,
+                  modelMatrix: context.modelMatrix,
+                  world: context.world
               ) else {
-            return []
+            return
         }
-        return [payload]
+        collector.append(payload)
     }
 
     private func updateWorldPosition(world: any EffectWorldContext) {

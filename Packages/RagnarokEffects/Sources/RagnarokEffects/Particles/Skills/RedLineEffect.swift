@@ -53,7 +53,7 @@ final class RedLineEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for particle in particles where particle.alpha > 0 {
-            particle.render(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
+            particle.collect(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
         }
     }
 }

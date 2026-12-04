@@ -81,7 +81,7 @@ final class FootprintEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for footprint in footprints {
-            footprint.particle.render(
+            footprint.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

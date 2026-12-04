@@ -65,7 +65,7 @@ final class RainbowEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for band in bands where band.alpha > 0 {
-            band.render(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
+            band.collect(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
         }
     }
 }

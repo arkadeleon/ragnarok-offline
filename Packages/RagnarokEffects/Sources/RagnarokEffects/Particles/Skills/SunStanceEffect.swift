@@ -84,7 +84,7 @@ final class SunStanceEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for particle in particles {
-            particle.render(
+            particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

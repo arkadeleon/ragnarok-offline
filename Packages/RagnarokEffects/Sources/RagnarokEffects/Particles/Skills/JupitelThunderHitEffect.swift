@@ -95,10 +95,10 @@ final class JupitelThunderHitEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         if let sparkParticle, sparkParticle.elapsedFrames >= 0 {
-            sparkParticle.render(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
+            sparkParticle.collect(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
         }
         if let hitParticle, hitParticle.elapsedFrames >= 0 {
-            hitParticle.render(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
+            hitParticle.collect(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
         }
     }
 }

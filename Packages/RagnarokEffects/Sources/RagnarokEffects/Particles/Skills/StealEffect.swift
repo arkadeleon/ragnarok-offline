@@ -65,7 +65,7 @@ final class StealEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for spark in sparks where spark.particle.alpha > 0 {
-            spark.particle.render(into: &collector, assets: assets)
+            spark.particle.collect(into: &collector, assets: assets)
         }
     }
 }

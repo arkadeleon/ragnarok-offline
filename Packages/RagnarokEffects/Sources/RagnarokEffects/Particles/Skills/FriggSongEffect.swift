@@ -106,7 +106,7 @@ final class FriggSongEffect: ParticleEffect {
     ) {
         for segment in segments where segment.particle.columnIndex >= 1 && segment.particle.columnIndex <= 20 {
             let texPart = segment.particle.columnIndex
-            segment.particle.render(
+            segment.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

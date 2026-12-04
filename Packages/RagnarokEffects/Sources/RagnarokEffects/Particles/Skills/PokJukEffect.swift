@@ -67,7 +67,7 @@ final class PokJukEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for spark in sparks where spark.particle.alpha > 0 {
-            spark.particle.render(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
+            spark.particle.collect(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
         }
     }
 }

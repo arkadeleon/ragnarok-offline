@@ -121,7 +121,7 @@ final class ArrowEffect: ParticleEffect {
         guard launched, let spriteParticle else {
             return
         }
-        spriteParticle.render(into: &collector, assets: assets)
+        spriteParticle.collect(into: &collector, assets: assets)
     }
 
     private func bulletSpriteName(forJobID jobID: Int) -> String {

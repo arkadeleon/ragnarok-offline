@@ -71,10 +71,10 @@ final class HealSpEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         if let column, column.alpha > 0 {
-            column.render(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
+            column.collect(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
         }
         for sparkle in sparkles where sparkle.alpha > 0 {
-            sparkle.render(into: &collector, assets: assets)
+            sparkle.collect(into: &collector, assets: assets)
         }
     }
 }

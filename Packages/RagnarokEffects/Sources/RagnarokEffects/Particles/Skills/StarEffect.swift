@@ -57,7 +57,7 @@ final class StarEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for star in stars {
-            star.render(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
+            star.collect(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
         }
     }
 }

@@ -106,7 +106,7 @@ final class NewCloudKillEffect: ParticleEffect {
             let offsetMatrix = EffectSpace.makeTranslationMatrix([0, -0.5, 0])
             circle.transform = offsetMatrix * rotY * rotX * scaleMatrix
             if circleTexture != nil {
-                circle.render(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
+                circle.collect(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
             }
         }
 
@@ -124,7 +124,7 @@ final class NewCloudKillEffect: ParticleEffect {
             bolt.alpha = UInt8(lightningAlpha)
             bolt.destinationBlend = EffectBlendFactor.one.rawValue
             bolt.transform = EffectSpace.makeScaleMatrix(7.0, 7.0, 1.0)
-            bolt.render(
+            bolt.collect(
                 into: &collector,
                 world: world,
                 assets: assets,
@@ -232,7 +232,7 @@ final class NewCloudKillEffect: ParticleEffect {
             particle.alpha = UInt8(quad.alpha)
             particle.destinationBlend = dstBlend
             particle.transform = EffectSpace.makeScaleMatrix(quad.scale, quad.scale, 1.0)
-            particle.render(
+            particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

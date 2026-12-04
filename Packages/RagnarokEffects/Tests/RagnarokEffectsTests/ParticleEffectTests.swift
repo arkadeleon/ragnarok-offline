@@ -98,8 +98,8 @@ struct ParticleEffectTests {
         particle.transform = EffectSpace.makeScaleMatrix(4, 4, 1)
 
         var collector = EffectPrimitiveBatchCollector(fog: Fog(), modelMatrix: matrix_identity_float4x4)
-        particle.render(into: &collector, world: world, assets: nil, usesTransformDirectly: false)
-        particle.render(into: &collector, world: world, assets: nil, usesTransformDirectly: true)
+        particle.collect(into: &collector, world: world, assets: nil, usesTransformDirectly: false)
+        particle.collect(into: &collector, world: world, assets: nil, usesTransformDirectly: true)
 
         #expect(collector.batches.count == 1)
         #expect(collector.batches[0].vertices.count == 12)
@@ -306,10 +306,11 @@ struct ParticleEffectTests {
         for _ in 0..<20 {
             volcano.tick(context: context)
         }
-        var collector = EffectPrimitiveBatchCollector(fog: Fog(), modelMatrix: matrix_identity_float4x4)
-        arrow.collectPrimitiveBatches(into: &collector, fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
-        volcano.collectPrimitiveBatches(into: &collector, fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
-        for batch in collector.batches {
+        let renderContext = EffectRenderContext(world: world)
+        var collector = EffectRenderCollector()
+        arrow.collect(into: &collector, context: renderContext)
+        volcano.collect(into: &collector, context: renderContext)
+        for batch in collector.primitiveCollector.batches {
             for vertex in batch.vertices {
                 #expect(vertex.position.x.isFinite)
                 #expect(vertex.position.y.isFinite)
@@ -342,21 +343,17 @@ struct ParticleEffectTests {
             SphereWind2Effect(request: request),
         ]
 
-        var collector = EffectPrimitiveBatchCollector(fog: Fog(), modelMatrix: matrix_identity_float4x4)
+        let renderContext = EffectRenderContext(world: world)
+        var collector = EffectRenderCollector()
         for effect in effects {
             for _ in 0..<30 {
                 effect.tick(context: context)
             }
-            effect.collectPrimitiveBatches(
-                into: &collector,
-                fog: Fog(),
-                modelMatrix: matrix_identity_float4x4,
-                world: world
-            )
+            effect.collect(into: &collector, context: renderContext)
         }
 
-        #expect(!collector.batches.isEmpty)
-        for batch in collector.batches {
+        #expect(!collector.primitiveCollector.batches.isEmpty)
+        for batch in collector.primitiveCollector.batches {
             for vertex in batch.vertices {
                 #expect(vertex.position.x.isFinite)
                 #expect(vertex.position.y.isFinite)
@@ -450,10 +447,11 @@ struct ParticleEffectTests {
         talisman.playEnd()
         talisman.tick(context: context)
 
-        var collector = EffectPrimitiveBatchCollector(fog: Fog(), modelMatrix: matrix_identity_float4x4)
-        energyOrb.collectPrimitiveBatches(into: &collector, fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
-        coins.collectPrimitiveBatches(into: &collector, fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
-        #expect(!collector.batches.isEmpty)
+        let renderContext = EffectRenderContext(world: world)
+        var collector = EffectRenderCollector()
+        energyOrb.collect(into: &collector, context: renderContext)
+        coins.collect(into: &collector, context: renderContext)
+        #expect(!collector.primitiveCollector.batches.isEmpty)
     }
 
     @Test func unregisteredSkillAndFieldEffectsSmokeTest() {
@@ -487,16 +485,17 @@ struct ParticleEffectTests {
             StarEffect(request: request),
         ]
 
-        var collector = EffectPrimitiveBatchCollector(fog: Fog(), modelMatrix: matrix_identity_float4x4)
+        let renderContext = EffectRenderContext(world: world)
+        var collector = EffectRenderCollector()
         for effect in effects {
             for _ in 0..<20 {
                 effect.tick(context: context)
             }
-            effect.collectPrimitiveBatches(into: &collector, fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
+            effect.collect(into: &collector, context: renderContext)
         }
 
-        #expect(!collector.batches.isEmpty)
-        for batch in collector.batches {
+        #expect(!collector.primitiveCollector.batches.isEmpty)
+        for batch in collector.primitiveCollector.batches {
             for vertex in batch.vertices {
                 #expect(vertex.position.x.isFinite)
                 #expect(vertex.position.y.isFinite)

@@ -132,7 +132,7 @@ final class Level150SubEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for ring in rings where ring.particle.elapsedFrames > 1 {
-            ring.particle.render(
+            ring.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

@@ -203,7 +203,7 @@ final class SpriteEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for particle in particles where particle.elapsedFrames > 0 {
-            particle.render(into: &collector, assets: assets)
+            particle.collect(into: &collector, assets: assets)
         }
     }
 

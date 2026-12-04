@@ -170,7 +170,7 @@ final class PowderingEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for item in smokeItems where item.state != 2 && item.particle.alpha > 0 {
-            item.particle.render(
+            item.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,
@@ -178,7 +178,7 @@ final class PowderingEffect: ParticleEffect {
             )
         }
         for item in spriteItems where item.state != 2 && item.particle.alpha > 0 {
-            item.particle.render(into: &collector, assets: assets)
+            item.particle.collect(into: &collector, assets: assets)
         }
     }
 

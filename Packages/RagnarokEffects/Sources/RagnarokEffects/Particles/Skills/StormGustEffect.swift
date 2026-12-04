@@ -78,7 +78,7 @@ final class StormGustEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for shard in shards {
-            shard.particle.render(
+            shard.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

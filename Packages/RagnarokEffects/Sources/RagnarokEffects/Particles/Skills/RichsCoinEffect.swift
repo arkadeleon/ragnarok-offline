@@ -82,7 +82,7 @@ final class RichsCoinEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for particle in coins {
-            particle.render(
+            particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,
@@ -90,7 +90,7 @@ final class RichsCoinEffect: ParticleEffect {
             )
         }
         for light in lights {
-            light.render(
+            light.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

@@ -81,7 +81,7 @@ final class ScatterEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for petal in petals where petal.particle.alpha > 0 {
-            petal.particle.render(into: &collector, assets: assets)
+            petal.particle.collect(into: &collector, assets: assets)
         }
     }
 }

@@ -17,5 +17,6 @@ protocol EffectInstance: AnyObject {
     var isAlive: Bool { get }
 
     func tick(context: EffectTickContext)
+    func collect(into collector: inout EffectRenderCollector, context: EffectRenderContext)
     func stop()
 }

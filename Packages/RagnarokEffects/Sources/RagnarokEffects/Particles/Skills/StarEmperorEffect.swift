@@ -128,7 +128,7 @@ final class StarEmperorEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for cell in sphereCells where cell.particle.alpha > 0 {
-            cell.particle.render(
+            cell.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,
@@ -140,7 +140,7 @@ final class StarEmperorEffect: ParticleEffect {
             )
         }
         for particle in rings where particle.alpha > 0 {
-            particle.render(
+            particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

@@ -81,7 +81,7 @@ final class CylinderEffect: ParticleEffect {
     ) {
         for particle in segments {
             let col = particle.columnIndex
-            particle.render(
+            particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

@@ -51,7 +51,7 @@ final class MappillarEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for ring in rings {
-            ring.render(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
+            ring.collect(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
         }
     }
 }

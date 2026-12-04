@@ -24,7 +24,7 @@ struct ParticleEffectEvent: Sendable, Equatable {
 }
 
 /// Base class for particle-driven effects supporting quad particles, sprite particles, and STR particles.
-class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
+class ParticleEffect: EffectInstance {
     let id: UUID
     let effectID: EffectID
     let ownerObjectID: EffectTargetID?
@@ -67,7 +67,6 @@ class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
     private var hasOpened: Bool = false
     private var isStopped: Bool = false
     private var lastActorExists: Bool = true
-    private weak var lastAssets: EffectAssetStore?
 
     required init(id: UUID = UUID(), request: EffectSpawnRequest) {
         self.id = id
@@ -140,8 +139,6 @@ class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
             return
         }
 
-        lastAssets = context.assets
-
         if !hasOpened {
             syncOwnerState(world: context.world)
             syncSourcePosition(world: context.world)
@@ -170,38 +167,24 @@ class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
         close()
     }
 
-    func collectPrimitiveBatches(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext
-    ) {
+    func collect(into collector: inout EffectRenderCollector, context: EffectRenderContext) {
         guard isAlive, !outsideRange || forceRender else {
             return
         }
         collectParticles(
-            into: &collector,
-            fog: fog,
-            modelMatrix: modelMatrix,
-            world: world,
-            assets: lastAssets
+            into: &collector.primitiveCollector,
+            fog: context.fog,
+            modelMatrix: context.modelMatrix,
+            world: context.world,
+            assets: context.assets
         )
-    }
-
-    func makeSTRRenderPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext
-    ) -> [STREffectRenderer.RenderPayload] {
-        guard isAlive, !outsideRange || forceRender else {
-            return []
-        }
-        return collectSTRPayloads(
-            fog: fog,
-            modelMatrix: modelMatrix,
-            world: world,
-            assets: lastAssets
+        let strPayloads = collectSTRPayloads(
+            fog: context.fog,
+            modelMatrix: context.modelMatrix,
+            world: context.world,
+            assets: context.assets
         )
+        collector.append(contentsOf: strPayloads)
     }
 
     func syncSourcePosition(world: any EffectWorldContext) {

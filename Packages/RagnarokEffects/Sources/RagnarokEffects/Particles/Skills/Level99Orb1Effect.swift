@@ -116,7 +116,7 @@ final class Level99Orb1Effect: ParticleEffect {
     ) {
         for orb in orbs {
             for _ in 0..<2 {
-                orb.particle.render(
+                orb.particle.collect(
                     into: &collector,
                     world: world,
                     assets: assets,

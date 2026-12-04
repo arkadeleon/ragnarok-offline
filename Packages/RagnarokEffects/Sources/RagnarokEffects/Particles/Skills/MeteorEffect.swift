@@ -93,7 +93,7 @@ final class MeteorEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for particle in particles {
-            particle.render(into: &collector, assets: assets)
+            particle.collect(into: &collector, assets: assets)
         }
     }
 }

@@ -126,7 +126,7 @@ public enum StatusSpriteEffectKind: Sendable, Hashable, CaseIterable {
 }
 
 /// Lightweight ACT/SPR effect for status overlays (freeze, stun, sleep, curse, silence, hiding smoke).
-final class StatusSpriteEffect: EffectPrimitiveRenderable {
+final class StatusSpriteEffect: EffectInstance {
     let id: UUID
     let kind: StatusSpriteEffectKind
     let ownerObjectID: EffectTargetID?
@@ -138,7 +138,6 @@ final class StatusSpriteEffect: EffectPrimitiveRenderable {
 
     private(set) var isAlive: Bool = true
     let particle: SpriteParticle
-    private weak var lastAssets: EffectAssetStore?
 
     init(
         id: UUID = UUID(),
@@ -171,8 +170,6 @@ final class StatusSpriteEffect: EffectPrimitiveRenderable {
         guard isAlive else {
             return
         }
-
-        lastAssets = context.assets
 
         if kind.followsOwner, let ownerObjectID {
             guard let state = context.world.targetState(for: ownerObjectID), state.isValid else {
@@ -209,15 +206,10 @@ final class StatusSpriteEffect: EffectPrimitiveRenderable {
         isAlive = false
     }
 
-    func collectPrimitiveBatches(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext
-    ) {
+    func collect(into collector: inout EffectRenderCollector, context: EffectRenderContext) {
         guard isAlive, particle.elapsedFrames > 0 else {
             return
         }
-        particle.render(into: &collector, assets: lastAssets)
+        particle.collect(into: &collector.primitiveCollector, assets: context.assets)
     }
 }

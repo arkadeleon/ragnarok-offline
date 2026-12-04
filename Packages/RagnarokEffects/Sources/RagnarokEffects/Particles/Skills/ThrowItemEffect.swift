@@ -167,7 +167,7 @@ final class ThrowItemEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for projectile in projectiles where projectile.alphaValue > 0 {
-            projectile.particle.render(
+            projectile.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

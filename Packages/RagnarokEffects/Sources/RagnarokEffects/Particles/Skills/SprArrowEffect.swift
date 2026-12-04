@@ -129,6 +129,6 @@ final class SprArrowEffect: ParticleEffect {
         guard launched, let spriteParticle else {
             return
         }
-        spriteParticle.render(into: &collector, assets: assets)
+        spriteParticle.collect(into: &collector, assets: assets)
     }
 }

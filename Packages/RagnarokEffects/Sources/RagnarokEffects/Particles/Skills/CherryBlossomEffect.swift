@@ -116,7 +116,7 @@ final class CherryBlossomEffect: ParticleEffect {
     ) {
         for petal in petals {
             for _ in 0..<2 {
-                petal.particle.render(
+                petal.particle.collect(
                     into: &collector,
                     world: world,
                     assets: assets,

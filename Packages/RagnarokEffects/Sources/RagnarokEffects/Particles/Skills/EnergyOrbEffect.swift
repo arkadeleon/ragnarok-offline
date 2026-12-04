@@ -101,7 +101,7 @@ final class EnergyOrbEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for orb in orbs where orb.particle.alpha > 0 {
-            orb.particle.render(
+            orb.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

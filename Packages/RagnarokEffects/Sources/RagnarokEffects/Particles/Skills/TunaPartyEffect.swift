@@ -72,6 +72,6 @@ final class TunaPartyEffect: ParticleEffect {
         world: any EffectWorldContext,
         assets: EffectAssetStore?
     ) {
-        particle?.render(into: &collector, assets: assets)
+        particle?.collect(into: &collector, assets: assets)
     }
 }

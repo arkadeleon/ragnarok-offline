@@ -87,7 +87,7 @@ final class RotateItemEffect: ParticleEffect {
             return
         }
         for particle in particles where particle.alpha > 0 {
-            particle.render(
+            particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

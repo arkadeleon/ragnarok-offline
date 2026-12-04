@@ -149,7 +149,7 @@ final class RandomOptEffect: ParticleEffect {
             guard column > 0 else {
                 continue
             }
-            segment.particle.render(
+            segment.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

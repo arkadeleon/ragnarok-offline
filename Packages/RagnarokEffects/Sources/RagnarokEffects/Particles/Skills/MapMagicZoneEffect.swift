@@ -80,7 +80,7 @@ final class MapMagicZoneEffect: ParticleEffect {
     ) {
         for item in spinners {
             item.particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
-            item.particle.render(
+            item.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,
@@ -94,7 +94,7 @@ final class MapMagicZoneEffect: ParticleEffect {
         }
 
         for item in petals {
-            item.particle.render(
+            item.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,
@@ -110,7 +110,7 @@ final class MapMagicZoneEffect: ParticleEffect {
         for item in ribbon where item.particle.columnIndex > 0 {
             let segment = item.particle.columnIndex
             item.particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
-            item.particle.render(
+            item.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

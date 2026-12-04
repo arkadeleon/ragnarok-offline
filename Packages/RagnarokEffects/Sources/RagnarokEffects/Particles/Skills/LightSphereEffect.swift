@@ -111,7 +111,7 @@ final class LightSphereEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for particle in spheres where particle.alpha > 0 {
-            particle.render(
+            particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,
@@ -119,7 +119,7 @@ final class LightSphereEffect: ParticleEffect {
             )
         }
         for ray in rays where ray.particle.alpha > 0 {
-            ray.particle.render(
+            ray.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

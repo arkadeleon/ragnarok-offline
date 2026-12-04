@@ -124,7 +124,7 @@ final class CommonFloorEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for layer in layers {
-            layer.particle.render(
+            layer.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

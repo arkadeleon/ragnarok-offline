@@ -96,7 +96,7 @@ final class WarningPlaneEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for plane in planes {
-            plane.particle.render(
+            plane.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

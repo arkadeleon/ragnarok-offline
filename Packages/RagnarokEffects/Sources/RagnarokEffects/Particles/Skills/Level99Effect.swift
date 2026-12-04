@@ -99,7 +99,7 @@ final class Level99Effect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for sparkle in sparkles {
-            sparkle.particle.render(
+            sparkle.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,
@@ -113,7 +113,7 @@ final class Level99Effect: ParticleEffect {
             guard segment > 0 else {
                 continue
             }
-            ring.particle.render(
+            ring.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

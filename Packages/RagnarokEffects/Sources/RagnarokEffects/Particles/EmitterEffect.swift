@@ -208,7 +208,7 @@ class EmitterEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for particle in particles where particle.active {
-            particle.render(
+            particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

@@ -120,7 +120,7 @@ final class WindEffect: ParticleEffect {
     ) {
         for segment in segments where segment.particle.columnIndex > 0 {
             let col = segment.particle.columnIndex
-            segment.particle.render(
+            segment.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

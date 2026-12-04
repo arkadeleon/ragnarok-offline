@@ -124,7 +124,7 @@ final class ChargingPierceEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for spark in sparks {
-            spark?.render(
+            spark?.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

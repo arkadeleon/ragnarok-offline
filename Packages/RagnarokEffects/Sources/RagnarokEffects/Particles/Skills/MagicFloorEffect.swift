@@ -104,7 +104,7 @@ final class MagicFloorEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for floor in floors {
-            floor.particle.render(
+            floor.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,
@@ -115,7 +115,7 @@ final class MagicFloorEffect: ParticleEffect {
 
         for cloud in clouds where cloud.particle.columnIndex > 0 {
             let col = cloud.particle.columnIndex
-            cloud.particle.render(
+            cloud.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

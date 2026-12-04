@@ -290,12 +290,15 @@ struct EZ2STRScreenEffectTests {
         ground.tick(context: context)
 
         if store != nil {
-            let billboardPayloads = billboard.makeSTRRenderPayloads(fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
-            let groundPayloads = ground.makeSTRRenderPayloads(fog: Fog(), modelMatrix: matrix_identity_float4x4, world: world)
-            #expect(billboardPayloads.first?.mode == .billboard)
-            #expect(billboardPayloads.first?.terrainHeight == nil)
-            #expect(groundPayloads.first?.mode == .ground)
-            #expect(abs((groundPayloads.first?.terrainHeight?(0, 0) ?? 0) - 2.5) < 0.001)
+            let renderContext = EffectRenderContext(world: world, assets: store)
+            var billboardCollector = EffectRenderCollector()
+            billboard.collect(into: &billboardCollector, context: renderContext)
+            var groundCollector = EffectRenderCollector()
+            ground.collect(into: &groundCollector, context: renderContext)
+            #expect(billboardCollector.strPayloads.first?.mode == .billboard)
+            #expect(billboardCollector.strPayloads.first?.terrainHeight == nil)
+            #expect(groundCollector.strPayloads.first?.mode == .ground)
+            #expect(abs((groundCollector.strPayloads.first?.terrainHeight?(0, 0) ?? 0) - 2.5) < 0.001)
         }
 
         // 0x0200_0000 per tick reaches 0xAA00_0000 at tick 85 and clamps thereafter

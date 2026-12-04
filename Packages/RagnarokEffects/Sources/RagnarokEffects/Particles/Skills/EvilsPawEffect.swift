@@ -112,7 +112,7 @@ final class EvilsPawEffect: ParticleEffect {
         guard let particle else {
             return
         }
-        particle.render(
+        particle.collect(
             into: &collector,
             world: world,
             assets: assets,

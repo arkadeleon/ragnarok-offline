@@ -239,7 +239,7 @@ final class HealEffect: ParticleEffect {
         }
 
         for spark in sparks {
-            spark.particle.render(
+            spark.particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,
@@ -259,7 +259,7 @@ final class HealEffect: ParticleEffect {
         guard segment > 0 else {
             return
         }
-        particle.render(
+        particle.collect(
             into: &collector,
             world: world,
             assets: assets,

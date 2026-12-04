@@ -58,7 +58,7 @@ final class SoulUnityEffect: ParticleEffect {
         world: any EffectWorldContext,
         assets: EffectAssetStore?
     ) {
-        particle?.render(
+        particle?.collect(
             into: &collector,
             world: world,
             assets: assets,

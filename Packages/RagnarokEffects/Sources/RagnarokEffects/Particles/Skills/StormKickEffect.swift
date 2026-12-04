@@ -126,7 +126,7 @@ final class StormKickEffect: ParticleEffect {
         assets: EffectAssetStore?
     ) {
         for particle in stormParticles where particle.alpha > 0 {
-            particle.render(
+            particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

@@ -11,7 +11,7 @@ import RagnarokRendering
 import simd
 
 /// Screen/world STR particle effect runtime driven by `STRParticle` and `EZ2STRScreenEffectDefinition`.
-final class EZ2STRScreenEffect: STREffectRenderable {
+final class EZ2STRScreenEffect: EffectInstance {
     let id: UUID
     let effectID: EffectID
 
@@ -170,21 +170,17 @@ final class EZ2STRScreenEffect: STREffectRenderable {
         particle.stop()
     }
 
-    func makeSTRRenderPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext
-    ) -> [STREffectRenderer.RenderPayload] {
+    func collect(into collector: inout EffectRenderCollector, context: EffectRenderContext) {
         guard isAlive, isVisible,
               let payload = particle.makeRenderPayload(
                   worldPosition: worldPosition,
-                  fog: fog,
-                  modelMatrix: modelMatrix,
-                  world: world
+                  fog: context.fog,
+                  modelMatrix: context.modelMatrix,
+                  world: context.world
               ) else {
-            return []
+            return
         }
-        return [payload]
+        collector.append(payload)
     }
 
     private func updateCameraAngle(world: any EffectWorldContext) {

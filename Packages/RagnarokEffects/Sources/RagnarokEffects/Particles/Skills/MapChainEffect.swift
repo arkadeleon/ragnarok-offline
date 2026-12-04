@@ -151,7 +151,7 @@ final class MapChainEffect: ParticleEffect {
                 particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
             }
             let col = particle.columnIndex
-            particle.render(
+            particle.collect(
                 into: &collector,
                 world: world,
                 assets: assets,

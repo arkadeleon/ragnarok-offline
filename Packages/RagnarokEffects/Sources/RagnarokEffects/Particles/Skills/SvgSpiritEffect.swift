@@ -100,6 +100,6 @@ final class SvgSpiritEffect: ParticleEffect {
               emitter.elapsedFrames < effectLifetime else {
             return
         }
-        emitter.render(into: &collector, assets: assets)
+        emitter.collect(into: &collector, assets: assets)
     }
 }
