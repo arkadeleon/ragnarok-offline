@@ -87,18 +87,12 @@ final class JupitelThunderHitEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         if let sparkParticle, sparkParticle.elapsedFrames >= 0 {
-            sparkParticle.collect(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
+            sparkParticle.collect(into: &collector, context: context, usesTransformDirectly: false)
         }
         if let hitParticle, hitParticle.elapsedFrames >= 0 {
-            hitParticle.collect(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
+            hitParticle.collect(into: &collector, context: context, usesTransformDirectly: false)
         }
     }
 }

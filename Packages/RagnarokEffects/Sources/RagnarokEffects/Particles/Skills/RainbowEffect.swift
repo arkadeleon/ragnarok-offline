@@ -57,15 +57,9 @@ final class RainbowEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for band in bands where band.alpha > 0 {
-            band.collect(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
+            band.collect(into: &collector, context: context, usesTransformDirectly: false)
         }
     }
 }

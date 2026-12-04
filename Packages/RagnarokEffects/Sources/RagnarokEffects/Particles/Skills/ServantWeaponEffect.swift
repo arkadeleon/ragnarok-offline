@@ -116,21 +116,16 @@ final class ServantWeaponEffect: ParticleEffect {
         }
     }
 
-    override func collectSTRPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) -> [STREffectRenderer.RenderPayload] {
+    override func collectSTRPayloads(context: EffectRenderContext) -> [STREffectRenderer.RenderPayload] {
         var payloads: [STREffectRenderer.RenderPayload] = []
         for column in 0..<5 {
-            if let payload = idleEmitters[column]?.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world) {
+            if let payload = idleEmitters[column]?.makeRenderPayload(context: context) {
                 payloads.append(payload)
             }
-            if let payload = castEmitters[column]?.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world) {
+            if let payload = castEmitters[column]?.makeRenderPayload(context: context) {
                 payloads.append(payload)
             }
-            if let payload = shotEmitters[column]?.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world) {
+            if let payload = shotEmitters[column]?.makeRenderPayload(context: context) {
                 payloads.append(payload)
             }
         }

@@ -159,21 +159,9 @@ final class ThrowItemEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for projectile in projectiles where projectile.alphaValue > 0 {
-            projectile.particle.collect(
-                into: &collector,
-                world: world,
-                assets: assets,
-                usesTransformDirectly: true,
-                depthTest: true
-            )
+            projectile.particle.collect(into: &collector, context: context, usesTransformDirectly: true, depthTest: true)
         }
     }
 

@@ -32,16 +32,10 @@ final class EvilLandEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
-        let texture = assets?.texture(atPath: baseTexturePath)
-            ?? assets?.texture(atPath: alphaTexturePath)
-        if assets != nil && texture == nil {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
+        let texture = context.assets?.texture(atPath: baseTexturePath)
+            ?? context.assets?.texture(atPath: alphaTexturePath)
+        if context.assets != nil && texture == nil {
             return
         }
         let renderState = EffectPrimitiveRenderState(
@@ -69,10 +63,10 @@ final class EvilLandEffect: ParticleEffect {
                 let u0 = Float(col) * invGrid
                 let u1 = Float(col + 1) * invGrid
 
-                let p0 = SIMD3<Float>(x0, world.terrainHeight(atEffectX: x0, effectZ: z0) + liftY, z0)
-                let p1 = SIMD3<Float>(x1, world.terrainHeight(atEffectX: x1, effectZ: z0) + liftY, z0)
-                let p2 = SIMD3<Float>(x1, world.terrainHeight(atEffectX: x1, effectZ: z1) + liftY, z1)
-                let p3 = SIMD3<Float>(x0, world.terrainHeight(atEffectX: x0, effectZ: z1) + liftY, z1)
+                let p0 = SIMD3<Float>(x0, context.world.terrainHeight(atEffectX: x0, effectZ: z0) + liftY, z0)
+                let p1 = SIMD3<Float>(x1, context.world.terrainHeight(atEffectX: x1, effectZ: z0) + liftY, z0)
+                let p2 = SIMD3<Float>(x1, context.world.terrainHeight(atEffectX: x1, effectZ: z1) + liftY, z1)
+                let p3 = SIMD3<Float>(x0, context.world.terrainHeight(atEffectX: x0, effectZ: z1) + liftY, z1)
 
                 collector.appendEffectQuad(
                     p0: p0,

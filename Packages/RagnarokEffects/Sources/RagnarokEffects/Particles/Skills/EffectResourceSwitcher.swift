@@ -88,14 +88,9 @@ final class EffectResourceSwitcher: ParticleEffect {
         }
     }
 
-    override func collectSTRPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) -> [STREffectRenderer.RenderPayload] {
+    override func collectSTRPayloads(context: EffectRenderContext) -> [STREffectRenderer.RenderPayload] {
         guard let activeEmitter,
-              let payload = activeEmitter.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world) else {
+              let payload = activeEmitter.makeRenderPayload(context: context) else {
             return []
         }
         return [payload]

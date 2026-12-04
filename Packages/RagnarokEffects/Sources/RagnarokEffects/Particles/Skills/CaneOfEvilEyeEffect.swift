@@ -139,20 +139,15 @@ final class CaneOfEvilEyeEffect: ParticleEffect {
         lights = nextLights
     }
 
-    override func collectSTRPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) -> [STREffectRenderer.RenderPayload] {
+    override func collectSTRPayloads(context: EffectRenderContext) -> [STREffectRenderer.RenderPayload] {
         var payloads: [STREffectRenderer.RenderPayload] = []
         for entry in eyes {
-            if let payload = entry.emitter.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world) {
+            if let payload = entry.emitter.makeRenderPayload(context: context) {
                 payloads.append(payload)
             }
         }
         for entry in lights {
-            if let payload = entry.emitter.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world) {
+            if let payload = entry.emitter.makeRenderPayload(context: context) {
                 payloads.append(payload)
             }
         }

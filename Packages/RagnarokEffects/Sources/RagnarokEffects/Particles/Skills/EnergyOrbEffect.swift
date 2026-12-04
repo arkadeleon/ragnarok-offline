@@ -93,20 +93,9 @@ final class EnergyOrbEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for orb in orbs where orb.particle.alpha > 0 {
-            orb.particle.collect(
-                into: &collector,
-                world: world,
-                assets: assets,
-                usesTransformDirectly: false
-            )
+            orb.particle.collect(into: &collector, context: context, usesTransformDirectly: false)
         }
     }
 

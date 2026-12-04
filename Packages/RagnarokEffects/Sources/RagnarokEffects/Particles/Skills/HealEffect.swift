@@ -223,37 +223,24 @@ final class HealEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for column in columns {
-            renderRibbon(column.particle, into: &collector, world: world, assets: assets)
+            collectRibbon(column.particle, into: &collector, context: context)
         }
 
         for cone in cones {
-            renderRibbon(cone.particle, into: &collector, world: world, assets: assets)
+            collectRibbon(cone.particle, into: &collector, context: context)
         }
 
         for spark in sparks {
-            spark.particle.collect(
-                into: &collector,
-                world: world,
-                assets: assets,
-                usesTransformDirectly: false,
-                depthTest: true
-            )
+            spark.particle.collect(into: &collector, context: context, usesTransformDirectly: false, depthTest: true)
         }
     }
 
-    private func renderRibbon(
+    private func collectRibbon(
         _ particle: Particle,
         into collector: inout EffectPrimitiveBatchCollector,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
+        context: EffectRenderContext
     ) {
         let segment = particle.columnIndex
         guard segment > 0 else {
@@ -261,8 +248,7 @@ final class HealEffect: ParticleEffect {
         }
         particle.collect(
             into: &collector,
-            world: world,
-            assets: assets,
+            context: context,
             usesTransformDirectly: false,
             uvTop: 0.0,
             uvBottom: 1.0,

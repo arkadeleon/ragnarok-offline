@@ -98,8 +98,9 @@ struct ParticleEffectTests {
         particle.transform = EffectSpace.makeScaleMatrix(4, 4, 1)
 
         var collector = EffectPrimitiveBatchCollector(fog: Fog(), modelMatrix: matrix_identity_float4x4)
-        particle.collect(into: &collector, world: world, assets: nil, usesTransformDirectly: false)
-        particle.collect(into: &collector, world: world, assets: nil, usesTransformDirectly: true)
+        let renderContext = EffectRenderContext(world: world)
+        particle.collect(into: &collector, context: renderContext, usesTransformDirectly: false)
+        particle.collect(into: &collector, context: renderContext, usesTransformDirectly: true)
 
         #expect(collector.batches.count == 1)
         #expect(collector.batches[0].vertices.count == 12)

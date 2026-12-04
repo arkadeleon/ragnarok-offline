@@ -97,19 +97,12 @@ final class FriggSongEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for segment in segments where segment.particle.columnIndex >= 1 && segment.particle.columnIndex <= 20 {
             let texPart = segment.particle.columnIndex
             segment.particle.collect(
                 into: &collector,
-                world: world,
-                assets: assets,
+                context: context,
                 usesTransformDirectly: false,
                 uvTop: 0.0,
                 uvBottom: 1.0,

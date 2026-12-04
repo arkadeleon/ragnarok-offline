@@ -125,14 +125,9 @@ final class TalismanMarkEffect: ParticleEffect {
         entries = nextEntries
     }
 
-    override func collectSTRPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) -> [STREffectRenderer.RenderPayload] {
+    override func collectSTRPayloads(context: EffectRenderContext) -> [STREffectRenderer.RenderPayload] {
         entries.compactMap { entry in
-            entry.emitter.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world)
+            entry.emitter.makeRenderPayload(context: context)
         }
     }
 }

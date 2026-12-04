@@ -137,13 +137,7 @@ final class RandomOptEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for segment in segments {
             let column = segment.particle.columnIndex
             guard column > 0 else {
@@ -151,8 +145,7 @@ final class RandomOptEffect: ParticleEffect {
             }
             segment.particle.collect(
                 into: &collector,
-                world: world,
-                assets: assets,
+                context: context,
                 usesTransformDirectly: false,
                 uvTop: 0.0,
                 uvBottom: 1.0,

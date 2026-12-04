@@ -116,21 +116,9 @@ final class CommonFloorEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for layer in layers {
-            layer.particle.collect(
-                into: &collector,
-                world: world,
-                assets: assets,
-                usesTransformDirectly: false,
-                depthTest: true
-            )
+            layer.particle.collect(into: &collector, context: context, usesTransformDirectly: false, depthTest: true)
         }
     }
 }

@@ -116,21 +116,10 @@ class ParticleEffect: EffectInstance {
     func onProcess(context: EffectTickContext) {
     }
 
-    func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
     }
 
-    func collectSTRPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) -> [STREffectRenderer.RenderPayload] {
+    func collectSTRPayloads(context: EffectRenderContext) -> [STREffectRenderer.RenderPayload] {
         []
     }
 
@@ -171,20 +160,8 @@ class ParticleEffect: EffectInstance {
         guard isAlive, !outsideRange || forceRender else {
             return
         }
-        collectParticles(
-            into: &collector.primitiveCollector,
-            fog: context.fog,
-            modelMatrix: context.modelMatrix,
-            world: context.world,
-            assets: context.assets
-        )
-        let strPayloads = collectSTRPayloads(
-            fog: context.fog,
-            modelMatrix: context.modelMatrix,
-            world: context.world,
-            assets: context.assets
-        )
-        collector.append(contentsOf: strPayloads)
+        collectParticles(into: &collector.primitiveCollector, context: context)
+        collector.append(contentsOf: collectSTRPayloads(context: context))
     }
 
     func syncSourcePosition(world: any EffectWorldContext) {

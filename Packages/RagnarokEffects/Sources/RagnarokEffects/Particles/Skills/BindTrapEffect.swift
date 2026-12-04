@@ -60,18 +60,7 @@ final class BindTrapEffect: ParticleEffect {
         particle.transform = offsetMatrix * rotY * rotX * scaleMatrix
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
-        particle?.collect(
-            into: &collector,
-            world: world,
-            assets: assets,
-            usesTransformDirectly: false
-        )
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
+        particle?.collect(into: &collector, context: context, usesTransformDirectly: false)
     }
 }

@@ -49,15 +49,9 @@ final class StarEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for star in stars {
-            star.collect(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
+            star.collect(into: &collector, context: context, usesTransformDirectly: false)
         }
     }
 }

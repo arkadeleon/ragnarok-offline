@@ -137,21 +137,9 @@ final class RectUpEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for corner in corners where corner.particle.columnIndex != 0 {
-            corner.particle.collect(
-                into: &collector,
-                world: world,
-                assets: assets,
-                usesTransformDirectly: false,
-                depthTest: true
-            )
+            corner.particle.collect(into: &collector, context: context, usesTransformDirectly: false, depthTest: true)
         }
     }
 }

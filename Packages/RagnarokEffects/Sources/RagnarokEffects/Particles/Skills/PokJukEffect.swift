@@ -59,15 +59,9 @@ final class PokJukEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for spark in sparks where spark.particle.alpha > 0 {
-            spark.particle.collect(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
+            spark.particle.collect(into: &collector, context: context, usesTransformDirectly: false)
         }
     }
 }

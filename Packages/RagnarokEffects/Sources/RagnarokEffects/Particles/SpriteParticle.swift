@@ -109,14 +109,11 @@ final class SpriteParticle {
     }
 
     /// Emits billboard quads for all cells in the current ACT frame.
-    func collect(
-        into collector: inout EffectPrimitiveBatchCollector,
-        assets: EffectAssetStore?
-    ) {
+    func collect(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         guard isActive,
               !spritePath.isEmpty,
               !actionPath.isEmpty,
-              let spriteAsset = assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath),
+              let spriteAsset = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath),
               let actionFrame = spriteAsset.frame(actionIndex: animation, frameIndex: frame) else {
             return
         }

@@ -34,14 +34,8 @@ final class FullScreenEffect: ParticleEffect {
         isLoaded && actorExists
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
-        guard isLoaded, let texture = assets?.texture(atPath: texturePath) else {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
+        guard isLoaded, let texture = context.assets?.texture(atPath: texturePath) else {
             return
         }
 

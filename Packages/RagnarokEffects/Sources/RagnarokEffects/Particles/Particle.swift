@@ -115,8 +115,7 @@ final class Particle {
     ///   around `transform` (billboard placement). When `true`, uses `transform` directly in effect space.
     func collect(
         into collector: inout EffectPrimitiveBatchCollector,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?,
+        context: EffectRenderContext,
         usesTransformDirectly: Bool = false,
         uvTop: Float = 0.0,
         uvBottom: Float = 1.0,
@@ -128,7 +127,7 @@ final class Particle {
         if usesTransformDirectly {
             placedTransform = transform
         } else {
-            let cameraYawRadians = world.cameraYawDegrees / 180.0 * EffectSpace.clientPi
+            let cameraYawRadians = context.world.cameraYawDegrees / 180.0 * EffectSpace.clientPi
             let yawMatrix = EffectSpace.rotationY(radians: cameraYawRadians)
             let translationMatrix = EffectSpace.makeTranslationMatrix(position)
             placedTransform = translationMatrix * yawMatrix * transform
@@ -146,8 +145,8 @@ final class Particle {
             Float(alpha) / 255.0
         )
 
-        let texture = texturePath.isEmpty ? nil : assets?.texture(atPath: texturePath)
-        if !texturePath.isEmpty && assets != nil && texture == nil {
+        let texture = texturePath.isEmpty ? nil : context.assets?.texture(atPath: texturePath)
+        if !texturePath.isEmpty && context.assets != nil && texture == nil {
             return
         }
         let renderState = EffectPrimitiveRenderState(

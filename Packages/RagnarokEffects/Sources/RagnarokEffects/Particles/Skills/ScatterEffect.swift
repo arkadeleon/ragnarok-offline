@@ -73,15 +73,9 @@ final class ScatterEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for petal in petals where petal.particle.alpha > 0 {
-            petal.particle.collect(into: &collector, assets: assets)
+            petal.particle.collect(into: &collector, context: context)
         }
     }
 }

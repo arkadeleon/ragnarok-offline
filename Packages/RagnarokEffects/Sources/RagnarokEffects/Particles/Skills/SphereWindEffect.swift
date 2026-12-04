@@ -59,15 +59,9 @@ final class SphereWindEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
-        let texture = assets?.texture(atPath: texturePath)
-        if assets != nil && texture == nil {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
+        let texture = context.assets?.texture(atPath: texturePath)
+        if context.assets != nil && texture == nil {
             return
         }
         for band in bands {
@@ -76,7 +70,7 @@ final class SphereWindEffect: ParticleEffect {
                 texture: texture,
                 tint: tintColor,
                 into: &collector,
-                world: world
+                world: context.world
             )
         }
     }

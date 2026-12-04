@@ -68,15 +68,9 @@ final class ElectricEffect: ParticleEffect {
         arcs.removeAll { $0.alpha <= 0 && $0.elapsedFrames > 25 }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
-        let texture = assets?.texture(atPath: "effect\\elec1.tga")
-        if assets != nil && texture == nil {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
+        let texture = context.assets?.texture(atPath: "effect\\elec1.tga")
+        if context.assets != nil && texture == nil {
             return
         }
         let renderState = EffectPrimitiveRenderState(
@@ -86,7 +80,7 @@ final class ElectricEffect: ParticleEffect {
             depthWrite: false
         )
 
-        let cameraYawRadians = -(world.cameraYawDegrees / 180.0 * EffectSpace.clientPi)
+        let cameraYawRadians = -(context.world.cameraYawDegrees / 180.0 * EffectSpace.clientPi)
         let yawMatrix = EffectSpace.rotationY(radians: cameraYawRadians)
         let segments = 20
         let tubeRadius: Float = 0.6

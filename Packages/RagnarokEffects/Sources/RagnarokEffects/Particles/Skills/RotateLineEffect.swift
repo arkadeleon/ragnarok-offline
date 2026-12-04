@@ -53,19 +53,13 @@ final class RotateLineEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for ring in rings {
             ring.render(
                 at: position,
                 into: &collector,
-                world: world,
-                assets: assets
+                world: context.world,
+                assets: context.assets
             )
         }
     }

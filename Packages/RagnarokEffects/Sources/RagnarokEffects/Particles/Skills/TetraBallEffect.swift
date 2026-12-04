@@ -81,14 +81,9 @@ final class TetraBallEffect: ParticleEffect {
         }
     }
 
-    override func collectSTRPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) -> [STREffectRenderer.RenderPayload] {
+    override func collectSTRPayloads(context: EffectRenderContext) -> [STREffectRenderer.RenderPayload] {
         balls.compactMap { ball in
-            ball?.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world)
+            ball?.makeRenderPayload(context: context)
         }
     }
 }

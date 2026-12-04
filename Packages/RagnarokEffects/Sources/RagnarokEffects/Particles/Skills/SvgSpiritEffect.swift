@@ -88,18 +88,12 @@ final class SvgSpiritEffect: ParticleEffect {
         emitter.elapsedFrames += 1
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         guard let emitter,
               emitter.elapsedFrames > 0,
               emitter.elapsedFrames < effectLifetime else {
             return
         }
-        emitter.collect(into: &collector, assets: assets)
+        emitter.collect(into: &collector, context: context)
     }
 }

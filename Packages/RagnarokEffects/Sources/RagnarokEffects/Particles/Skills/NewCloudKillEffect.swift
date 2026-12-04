@@ -83,37 +83,31 @@ final class NewCloudKillEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
-        let circleTexture = assets?.texture(atPath: "effect\\new_cloud_kill\\ef_cloud_circle.tga")
-        let cloudTexture = assets?.texture(atPath: "effect\\new_cloud_kill\\ef_cloud_kill.tga")
-        let lightningTexture = assets?.texture(atPath: "effect\\new_cloud_kill\\ef_comm_lightning_cloud.tga")
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
+        let circleTexture = context.assets?.texture(atPath: "effect\\new_cloud_kill\\ef_cloud_circle.tga")
+        let cloudTexture = context.assets?.texture(atPath: "effect\\new_cloud_kill\\ef_cloud_kill.tga")
+        let lightningTexture = context.assets?.texture(atPath: "effect\\new_cloud_kill\\ef_comm_lightning_cloud.tga")
 
         if circleAlpha > 0 {
             let circle = Particle(position: position)
             circle.setTexture("effect\\new_cloud_kill\\ef_cloud_circle.tga")
             circle.alpha = UInt8(circleAlpha)
             circle.destinationBlend = EffectBlendFactor.one.rawValue
-            let yawRadians = -(world.cameraYawDegrees / 180.0 * EffectSpace.clientPi)
+            let yawRadians = -(context.world.cameraYawDegrees / 180.0 * EffectSpace.clientPi)
             let rotY = EffectSpace.rotationY(radians: yawRadians)
             let rotX = EffectSpace.rotationX(radians: EffectSpace.clientPi * 0.5)
             let scaleMatrix = EffectSpace.makeScaleMatrix(24.0, 24.0, 1.0)
             let offsetMatrix = EffectSpace.makeTranslationMatrix([0, -0.5, 0])
             circle.transform = offsetMatrix * rotY * rotX * scaleMatrix
             if circleTexture != nil {
-                circle.collect(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
+                circle.collect(into: &collector, context: context, usesTransformDirectly: false)
             }
         }
 
         if cloudTexture != nil {
-            renderAtlasLayer(clouds, texturePath: "effect\\new_cloud_kill\\ef_cloud_kill.tga", dstBlend: EffectBlendFactor.one.rawValue, into: &collector, world: world, assets: assets)
-            renderAtlasLayer(smokes, texturePath: "effect\\new_cloud_kill\\ef_cloud_kill.tga", dstBlend: EffectBlendFactor.one.rawValue, into: &collector, world: world, assets: assets)
-            renderAtlasLayer(mists, texturePath: "effect\\new_cloud_kill\\ef_cloud_kill.tga", dstBlend: EffectBlendFactor.one.rawValue, into: &collector, world: world, assets: assets)
+            collectAtlasLayer(clouds, texturePath: "effect\\new_cloud_kill\\ef_cloud_kill.tga", dstBlend: EffectBlendFactor.one.rawValue, into: &collector, context: context)
+            collectAtlasLayer(smokes, texturePath: "effect\\new_cloud_kill\\ef_cloud_kill.tga", dstBlend: EffectBlendFactor.one.rawValue, into: &collector, context: context)
+            collectAtlasLayer(mists, texturePath: "effect\\new_cloud_kill\\ef_cloud_kill.tga", dstBlend: EffectBlendFactor.one.rawValue, into: &collector, context: context)
         }
 
         if lightningAlpha > 0 && lightningTexture != nil {
@@ -126,8 +120,7 @@ final class NewCloudKillEffect: ParticleEffect {
             bolt.transform = EffectSpace.makeScaleMatrix(7.0, 7.0, 1.0)
             bolt.collect(
                 into: &collector,
-                world: world,
-                assets: assets,
+                context: context,
                 usesTransformDirectly: false,
                 uvTop: Float(row) * 0.5,
                 uvBottom: Float(row + 1) * 0.5,
@@ -218,13 +211,12 @@ final class NewCloudKillEffect: ParticleEffect {
         }
     }
 
-    private func renderAtlasLayer(
+    private func collectAtlasLayer(
         _ quads: [AtlasQuad],
         texturePath: String,
         dstBlend: Int32,
         into collector: inout EffectPrimitiveBatchCollector,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
+        context: EffectRenderContext
     ) {
         for quad in quads where quad.alpha > 0 {
             let particle = Particle(position: position + quad.offset)
@@ -234,8 +226,7 @@ final class NewCloudKillEffect: ParticleEffect {
             particle.transform = EffectSpace.makeScaleMatrix(quad.scale, quad.scale, 1.0)
             particle.collect(
                 into: &collector,
-                world: world,
-                assets: assets,
+                context: context,
                 usesTransformDirectly: false,
                 uvTop: quad.uvTop,
                 uvBottom: quad.uvBottom,

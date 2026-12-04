@@ -68,23 +68,18 @@ final class FootprintSTREffect: ParticleEffect {
         }
     }
 
-    override func collectSTRPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) -> [STREffectRenderer.RenderPayload] {
+    override func collectSTRPayloads(context: EffectRenderContext) -> [STREffectRenderer.RenderPayload] {
         var payloads: [STREffectRenderer.RenderPayload] = []
         payloads.reserveCapacity(bottomEmitters.count + topEmitters.count)
 
         for emitter in bottomEmitters {
-            if let payload = emitter.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world) {
+            if let payload = emitter.makeRenderPayload(context: context) {
                 payloads.append(payload)
             }
         }
 
         for emitter in topEmitters {
-            if let payload = emitter.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world) {
+            if let payload = emitter.makeRenderPayload(context: context) {
                 payloads.append(payload)
             }
         }

@@ -100,15 +100,10 @@ final class ShadowExceedNewEffect: ParticleEffect {
         }
     }
 
-    override func collectSTRPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) -> [STREffectRenderer.RenderPayload] {
+    override func collectSTRPayloads(context: EffectRenderContext) -> [STREffectRenderer.RenderPayload] {
         let active = drawBackEmitters ? backEmitters : frontEmitters
         return active.compactMap { emitter in
-            emitter.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world)
+            emitter.makeRenderPayload(context: context)
         }
     }
 }

@@ -172,12 +172,7 @@ final class EZ2STRScreenEffect: EffectInstance {
 
     func collect(into collector: inout EffectRenderCollector, context: EffectRenderContext) {
         guard isAlive, isVisible,
-              let payload = particle.makeRenderPayload(
-                  worldPosition: worldPosition,
-                  fog: context.fog,
-                  modelMatrix: context.modelMatrix,
-                  world: context.world
-              ) else {
+              let payload = particle.makeRenderPayload(worldPosition: worldPosition, context: context) else {
             return
         }
         collector.append(payload)

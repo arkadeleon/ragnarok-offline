@@ -119,16 +119,10 @@ final class SprArrowEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         guard launched, let spriteParticle else {
             return
         }
-        spriteParticle.collect(into: &collector, assets: assets)
+        spriteParticle.collect(into: &collector, context: context)
     }
 }

@@ -51,14 +51,9 @@ final class SavageImpactEffect: ParticleEffect {
         emitter.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
     }
 
-    override func collectSTRPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) -> [STREffectRenderer.RenderPayload] {
+    override func collectSTRPayloads(context: EffectRenderContext) -> [STREffectRenderer.RenderPayload] {
         guard let emitter,
-              let payload = emitter.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world) else {
+              let payload = emitter.makeRenderPayload(context: context) else {
             return []
         }
         return [payload]

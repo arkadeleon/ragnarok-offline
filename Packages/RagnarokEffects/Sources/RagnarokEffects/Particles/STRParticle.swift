@@ -108,9 +108,7 @@ final class STRParticle {
 
     func makeRenderPayload(
         worldPosition: SIMD3<Float>? = nil,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext
+        context: EffectRenderContext
     ) -> STREffectRenderer.RenderPayload? {
         guard life >= 0,
               let asset = loadedAsset,
@@ -127,9 +125,9 @@ final class STRParticle {
             mode: renderMode,
             worldPosition: resolvedWorldPosition,
             transform: transform,
-            fog: fog,
-            modelMatrix: modelMatrix,
-            terrainHeight: renderMode == .ground ? { world.worldTerrainHeight(atWorldX: $0, worldZ: $1) } : nil
+            fog: context.fog,
+            modelMatrix: context.modelMatrix,
+            terrainHeight: renderMode == .ground ? { context.world.worldTerrainHeight(atWorldX: $0, worldZ: $1) } : nil
         )
     }
 }

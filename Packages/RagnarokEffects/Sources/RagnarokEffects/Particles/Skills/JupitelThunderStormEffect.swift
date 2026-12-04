@@ -107,19 +107,14 @@ final class JupitelThunderStormEffect: ParticleEffect {
         bolts.removeAll { $0.life < 0 }
     }
 
-    override func collectSTRPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) -> [STREffectRenderer.RenderPayload] {
+    override func collectSTRPayloads(context: EffectRenderContext) -> [STREffectRenderer.RenderPayload] {
         var payloads: [STREffectRenderer.RenderPayload] = []
         if let ball,
-           let payload = ball.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world) {
+           let payload = ball.makeRenderPayload(context: context) {
             payloads.append(payload)
         }
         for bolt in bolts {
-            if let payload = bolt.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world) {
+            if let payload = bolt.makeRenderPayload(context: context) {
                 payloads.append(payload)
             }
         }

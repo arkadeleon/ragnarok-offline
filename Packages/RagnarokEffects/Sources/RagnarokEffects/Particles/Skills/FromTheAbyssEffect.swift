@@ -121,14 +121,9 @@ final class FromTheAbyssEffect: ParticleEffect {
         }
     }
 
-    override func collectSTRPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) -> [STREffectRenderer.RenderPayload] {
+    override func collectSTRPayloads(context: EffectRenderContext) -> [STREffectRenderer.RenderPayload] {
         slots.compactMap { slot in
-            slot.emitter?.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world)
+            slot.emitter?.makeRenderPayload(context: context)
         }
     }
 }

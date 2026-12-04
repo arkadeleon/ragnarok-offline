@@ -103,28 +103,12 @@ final class LightSphereEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for particle in spheres where particle.alpha > 0 {
-            particle.collect(
-                into: &collector,
-                world: world,
-                assets: assets,
-                usesTransformDirectly: false
-            )
+            particle.collect(into: &collector, context: context, usesTransformDirectly: false)
         }
         for ray in rays where ray.particle.alpha > 0 {
-            ray.particle.collect(
-                into: &collector,
-                world: world,
-                assets: assets,
-                usesTransformDirectly: false
-            )
+            ray.particle.collect(into: &collector, context: context, usesTransformDirectly: false)
         }
     }
 

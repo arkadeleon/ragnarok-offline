@@ -43,15 +43,9 @@ final class MappillarEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for ring in rings {
-            ring.collect(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
+            ring.collect(into: &collector, context: context, usesTransformDirectly: false)
         }
     }
 }

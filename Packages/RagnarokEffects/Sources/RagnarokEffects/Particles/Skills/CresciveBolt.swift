@@ -58,14 +58,9 @@ final class CresciveBolt: ParticleEffect {
         particle.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects)
     }
 
-    override func collectSTRPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) -> [STREffectRenderer.RenderPayload] {
+    override func collectSTRPayloads(context: EffectRenderContext) -> [STREffectRenderer.RenderPayload] {
         guard let particle,
-              let payload = particle.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world) else {
+              let payload = particle.makeRenderPayload(context: context) else {
             return []
         }
         return [payload]

@@ -80,18 +80,13 @@ final class FuumaShouakuEffect: ParticleEffect {
         }
     }
 
-    override func collectSTRPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) -> [STREffectRenderer.RenderPayload] {
+    override func collectSTRPayloads(context: EffectRenderContext) -> [STREffectRenderer.RenderPayload] {
         if let projectile,
-           let payload = projectile.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world) {
+           let payload = projectile.makeRenderPayload(context: context) {
             return [payload]
         }
         if let groundLoop,
-           let payload = groundLoop.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world) {
+           let payload = groundLoop.makeRenderPayload(context: context) {
             return [payload]
         }
         return []

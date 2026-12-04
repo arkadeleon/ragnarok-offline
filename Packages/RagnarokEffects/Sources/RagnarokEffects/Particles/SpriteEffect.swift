@@ -195,15 +195,9 @@ final class SpriteEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for particle in particles where particle.elapsedFrames > 0 {
-            particle.collect(into: &collector, assets: assets)
+            particle.collect(into: &collector, context: context)
         }
     }
 

@@ -96,29 +96,16 @@ final class MagicFloorEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for floor in floors {
-            floor.particle.collect(
-                into: &collector,
-                world: world,
-                assets: assets,
-                usesTransformDirectly: false,
-                depthTest: true
-            )
+            floor.particle.collect(into: &collector, context: context, usesTransformDirectly: false, depthTest: true)
         }
 
         for cloud in clouds where cloud.particle.columnIndex > 0 {
             let col = cloud.particle.columnIndex
             cloud.particle.collect(
                 into: &collector,
-                world: world,
-                assets: assets,
+                context: context,
                 usesTransformDirectly: false,
                 uvTop: 0.0,
                 uvBottom: 1.0,

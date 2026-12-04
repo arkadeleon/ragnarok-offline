@@ -106,22 +106,10 @@ final class Level99Orb2Effect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for orb in orbs {
             for _ in 0..<2 {
-                orb.particle.collect(
-                    into: &collector,
-                    world: world,
-                    assets: assets,
-                    usesTransformDirectly: false,
-                    depthTest: true
-                )
+                orb.particle.collect(into: &collector, context: context, usesTransformDirectly: false, depthTest: true)
             }
         }
     }

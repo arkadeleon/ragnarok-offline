@@ -63,18 +63,12 @@ final class HealSpEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         if let column, column.alpha > 0 {
-            column.collect(into: &collector, world: world, assets: assets, usesTransformDirectly: false)
+            column.collect(into: &collector, context: context, usesTransformDirectly: false)
         }
         for sparkle in sparkles where sparkle.alpha > 0 {
-            sparkle.collect(into: &collector, assets: assets)
+            sparkle.collect(into: &collector, context: context)
         }
     }
 }

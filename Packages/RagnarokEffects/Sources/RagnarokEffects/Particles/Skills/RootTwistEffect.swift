@@ -51,13 +51,7 @@ final class RootTwistEffect: ParticleEffect {
         particle.advanceFrame(assets: context.assets)
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
-        particle?.collect(into: &collector, assets: assets)
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
+        particle?.collect(into: &collector, context: context)
     }
 }

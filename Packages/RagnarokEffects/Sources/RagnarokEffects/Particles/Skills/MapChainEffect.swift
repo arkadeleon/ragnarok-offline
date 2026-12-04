@@ -138,13 +138,7 @@ final class MapChainEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for segment in segments where segment.particle.columnIndex > 0 {
             let particle = segment.particle
             if particle.rowIndex < 6 {
@@ -153,8 +147,7 @@ final class MapChainEffect: ParticleEffect {
             let col = particle.columnIndex
             particle.collect(
                 into: &collector,
-                world: world,
-                assets: assets,
+                context: context,
                 usesTransformDirectly: false,
                 uvTop: 0.0,
                 uvBottom: 1.0,

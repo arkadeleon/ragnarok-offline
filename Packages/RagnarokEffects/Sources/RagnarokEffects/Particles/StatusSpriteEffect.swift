@@ -210,6 +210,6 @@ final class StatusSpriteEffect: EffectInstance {
         guard isAlive, particle.elapsedFrames > 0 else {
             return
         }
-        particle.collect(into: &collector.primitiveCollector, assets: context.assets)
+        particle.collect(into: &collector.primitiveCollector, context: context)
     }
 }

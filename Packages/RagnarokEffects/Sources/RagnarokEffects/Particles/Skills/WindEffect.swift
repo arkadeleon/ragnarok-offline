@@ -111,19 +111,12 @@ final class WindEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for segment in segments where segment.particle.columnIndex > 0 {
             let col = segment.particle.columnIndex
             segment.particle.collect(
                 into: &collector,
-                world: world,
-                assets: assets,
+                context: context,
                 usesTransformDirectly: true,
                 uvTop: 0.0,
                 uvBottom: 1.0,

@@ -62,15 +62,9 @@ final class SphereWind2Effect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
-        let texture = assets?.texture(atPath: "effect\\fire_ivy.bmp")
-        if assets != nil && texture == nil {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
+        let texture = context.assets?.texture(atPath: "effect\\fire_ivy.bmp")
+        if context.assets != nil && texture == nil {
             return
         }
         for band in bands where band.elapsedFrames >= 0 && band.alpha > 0 {
@@ -79,7 +73,7 @@ final class SphereWind2Effect: ParticleEffect {
                 texture: texture,
                 tint: (255, 89, 182),
                 into: &collector,
-                world: world
+                world: context.world
             )
         }
     }

@@ -133,13 +133,7 @@ final class Level150Effect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for bubble in bubbles {
             let segment = bubble.particle.columnIndex
             guard segment > 0 else {
@@ -149,8 +143,7 @@ final class Level150Effect: ParticleEffect {
             bubble.particle.setTexture(String(format: "effect\\W_bubble%02d.tga", frameNumber))
             bubble.particle.collect(
                 into: &collector,
-                world: world,
-                assets: assets,
+                context: context,
                 usesTransformDirectly: false,
                 uvTop: 0.0,
                 uvBottom: 1.0,
@@ -161,13 +154,7 @@ final class Level150Effect: ParticleEffect {
         }
 
         for shock in shocks {
-            shock.particle.collect(
-                into: &collector,
-                world: world,
-                assets: assets,
-                usesTransformDirectly: false,
-                depthTest: true
-            )
+            shock.particle.collect(into: &collector, context: context, usesTransformDirectly: false, depthTest: true)
         }
     }
 

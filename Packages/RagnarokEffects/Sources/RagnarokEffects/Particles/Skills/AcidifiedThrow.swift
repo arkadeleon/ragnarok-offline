@@ -144,21 +144,16 @@ final class AcidifiedThrow: ParticleEffect {
         }
     }
 
-    override func collectSTRPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) -> [STREffectRenderer.RenderPayload] {
+    override func collectSTRPayloads(context: EffectRenderContext) -> [STREffectRenderer.RenderPayload] {
         if let projectile = projectileEmitter {
-            if let payload = projectile.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world) {
+            if let payload = projectile.makeRenderPayload(context: context) {
                 return [payload]
             }
             return []
         }
 
         return impactEmitters.compactMap { emitter in
-            emitter?.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world)
+            emitter?.makeRenderPayload(context: context)
         }
     }
 

@@ -118,27 +118,16 @@ final class StormKickEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for particle in stormParticles where particle.alpha > 0 {
-            particle.collect(
-                into: &collector,
-                world: world,
-                assets: assets,
-                usesTransformDirectly: false
-            )
+            particle.collect(into: &collector, context: context, usesTransformDirectly: false)
         }
         for ring in rings {
             ring.render(
                 at: position,
                 into: &collector,
-                world: world,
-                assets: assets
+                world: context.world,
+                assets: context.assets
             )
         }
     }

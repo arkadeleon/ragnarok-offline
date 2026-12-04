@@ -102,22 +102,10 @@ final class EvilsPawEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         guard let particle else {
             return
         }
-        particle.collect(
-            into: &collector,
-            world: world,
-            assets: assets,
-            usesTransformDirectly: false,
-            depthTest: true
-        )
+        particle.collect(into: &collector, context: context, usesTransformDirectly: false, depthTest: true)
     }
 }

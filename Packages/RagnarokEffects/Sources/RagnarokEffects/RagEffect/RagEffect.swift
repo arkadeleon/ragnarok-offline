@@ -335,7 +335,7 @@ final class RagEffect: EffectInstance {
 
     func collect(into collector: inout EffectRenderCollector, context: EffectRenderContext) {
         for primitive in primitives where primitive.isAlive {
-            primitive.collectBatches(into: &collector.primitiveCollector, world: context.world, assets: context.assets)
+            primitive.collectBatches(into: &collector.primitiveCollector, context: context)
         }
 
         if isAlive,

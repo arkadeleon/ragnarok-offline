@@ -48,14 +48,9 @@ class CharacterParticleBundle: ParticleEffect {
         elapsedFrames += 1
     }
 
-    override func collectSTRPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) -> [STREffectRenderer.RenderPayload] {
+    override func collectSTRPayloads(context: EffectRenderContext) -> [STREffectRenderer.RenderPayload] {
         particles.compactMap {
-            $0.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world)
+            $0.makeRenderPayload(context: context)
         }
     }
 }

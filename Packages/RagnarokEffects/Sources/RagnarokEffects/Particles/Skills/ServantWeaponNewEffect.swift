@@ -110,20 +110,15 @@ final class ServantWeaponNewEffect: ParticleEffect {
         trails.removeAll { $0.emitter.life < 0 }
     }
 
-    override func collectSTRPayloads(
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) -> [STREffectRenderer.RenderPayload] {
+    override func collectSTRPayloads(context: EffectRenderContext) -> [STREffectRenderer.RenderPayload] {
         var payloads: [STREffectRenderer.RenderPayload] = []
         for slot in weapons {
-            if let payload = slot.emitter.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world) {
+            if let payload = slot.emitter.makeRenderPayload(context: context) {
                 payloads.append(payload)
             }
         }
         for slot in trails {
-            if let payload = slot.emitter.makeRenderPayload(fog: fog, modelMatrix: modelMatrix, world: world) {
+            if let payload = slot.emitter.makeRenderPayload(context: context) {
                 payloads.append(payload)
             }
         }

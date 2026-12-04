@@ -162,23 +162,12 @@ final class PowderingEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for item in smokeItems where item.state != 2 && item.particle.alpha > 0 {
-            item.particle.collect(
-                into: &collector,
-                world: world,
-                assets: assets,
-                usesTransformDirectly: false
-            )
+            item.particle.collect(into: &collector, context: context, usesTransformDirectly: false)
         }
         for item in spriteItems where item.state != 2 && item.particle.alpha > 0 {
-            item.particle.collect(into: &collector, assets: assets)
+            item.particle.collect(into: &collector, context: context)
         }
     }
 

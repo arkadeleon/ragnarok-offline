@@ -489,14 +489,13 @@ final class EffectPrimitive {
         }
     }
 
-    func collectBatches(
-        into collector: inout EffectPrimitiveBatchCollector,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    func collectBatches(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         guard isAlive else {
             return
         }
+
+        let world = context.world
+        let assets = context.assets
 
         if let customRender {
             customRender(self, &collector, world, assets)

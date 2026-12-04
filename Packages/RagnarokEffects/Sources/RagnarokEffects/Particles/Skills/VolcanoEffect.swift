@@ -102,13 +102,7 @@ final class VolcanoEffect: ParticleEffect {
         }
     }
 
-    override func collectParticles(
-        into collector: inout EffectPrimitiveBatchCollector,
-        fog: Fog,
-        modelMatrix: simd_float4x4,
-        world: any EffectWorldContext,
-        assets: EffectAssetStore?
-    ) {
+    override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
         for ring in rings {
             let segment = ring.particle.columnIndex
             guard segment > 0 else {
@@ -117,8 +111,7 @@ final class VolcanoEffect: ParticleEffect {
             ring.particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
             ring.particle.collect(
                 into: &collector,
-                world: world,
-                assets: assets,
+                context: context,
                 usesTransformDirectly: false,
                 uvTop: 0.0,
                 uvBottom: 1.0,
