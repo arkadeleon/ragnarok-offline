@@ -11,6 +11,7 @@ import RagnarokCore
 import RagnarokEffects
 import RagnarokRendering
 import RagnarokShaders
+import RagnarokWorld
 import simd
 
 /// Draws the map.

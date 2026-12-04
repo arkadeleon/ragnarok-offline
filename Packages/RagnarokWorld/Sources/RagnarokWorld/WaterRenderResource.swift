@@ -1,12 +1,13 @@
 //
 //  WaterRenderResource.swift
-//  RagnarokRendering
+//  RagnarokWorld
 //
 //  Created by Leon Li on 2026/3/23.
 //
 
 import Metal
 import RagnarokRenderAssets
+import RagnarokRendering
 import RagnarokShaders
 import simd
 

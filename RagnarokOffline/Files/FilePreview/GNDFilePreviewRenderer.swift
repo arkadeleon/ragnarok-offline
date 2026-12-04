@@ -10,6 +10,7 @@ import Metal
 import RagnarokCore
 import RagnarokRenderAssets
 import RagnarokRendering
+import RagnarokWorld
 import simd
 
 class GNDFilePreviewRenderer: Renderer {

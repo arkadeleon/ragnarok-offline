@@ -1,12 +1,13 @@
 //
 //  WorldRenderResource.swift
-//  RagnarokRendering
+//  RagnarokWorld
 //
 //  Created by Leon Li on 2026/7/14.
 //
 
 import Metal
 import RagnarokRenderAssets
+import RagnarokRendering
 
 public class WorldRenderResource {
     let groundResource: GroundRenderResource

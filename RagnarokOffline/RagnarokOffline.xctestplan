@@ -112,6 +112,13 @@
     },
     {
       "target" : {
+        "containerPath" : "container:Packages\/RagnarokWorld",
+        "identifier" : "RagnarokWorldTests",
+        "name" : "RagnarokWorldTests"
+      }
+    },
+    {
+      "target" : {
         "containerPath" : "container:Packages\/RagnarokResources",
         "identifier" : "RagnarokResourcesTests",
         "name" : "RagnarokResourcesTests"

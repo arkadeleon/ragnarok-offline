@@ -1,12 +1,13 @@
 //
 //  WorldRenderer.swift
-//  RagnarokRendering
+//  RagnarokWorld
 //
 //  Created by Leon Li on 2026/7/14.
 //
 
 import Foundation
 import Metal
+import RagnarokRendering
 import simd
 
 public final class WorldRenderer {

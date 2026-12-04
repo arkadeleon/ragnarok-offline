@@ -12,6 +12,7 @@ import RagnarokCore
 import RagnarokRenderAssets
 import RagnarokRendering
 import RagnarokResources
+import RagnarokWorld
 import simd
 
 @MainActor

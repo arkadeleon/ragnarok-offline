@@ -1,6 +1,6 @@
 //
 //  RSMModelRenderer.swift
-//  RagnarokRendering
+//  RagnarokWorld
 //
 //  Created by Leon Li on 2020/6/29.
 //
@@ -8,6 +8,7 @@
 import Foundation
 import Metal
 import RagnarokRenderAssets
+import RagnarokRendering
 import RagnarokShaders
 import simd
 
