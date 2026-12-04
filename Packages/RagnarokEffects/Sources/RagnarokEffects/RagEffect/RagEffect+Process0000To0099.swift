@@ -1080,18 +1080,18 @@ extension RagEffect {
         let actionPath = flag == 0 ? K2L("이팩트\\particle1.act") : K2L("이팩트\\particle5.act")
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
-        let (launchOrigin, destination) = directionalLaunchEndpoints()
-        let travelDistance = Self.effectDistanceXZ(from: launchOrigin, to: destination)
+        let (origin, destination) = directionalEndpoints()
+        let travelDistance = Self.effectDistanceXZ(from: origin, to: destination)
         let facingDegrees = Self.effectHeading(
-            fromX: launchOrigin.x,
-            fromZ: launchOrigin.z,
+            fromX: origin.x,
+            fromZ: origin.z,
             toX: destination.x,
             toZ: destination.z
         )
 
         let primitive = launchPrimitive(.pp_3dparticlespline)
         primitive.state.duration = 40
-        primitive.state.deltaPos2 = (launchOrigin - position) + SIMD3<Float>(0, -10.0, 0)
+        primitive.state.deltaPos2 = (origin - position) + [0, -10.0, 0]
         primitive.state.radius = travelDistance
         primitive.angle = facingDegrees
         primitive.state.longitude = -facingDegrees
@@ -1111,7 +1111,7 @@ extension RagEffect {
         primitive.state.spritePath = spritePath
         primitive.state.actionPath = actionPath
         primitive.state.numSegment = 12
-        primitive.position = launchOrigin + SIMD3<Float>(0, -10.0, 0)
+        primitive.position = origin + [0, -10.0, 0]
         primitive.initSegment()
     }
 
@@ -1425,14 +1425,19 @@ extension RagEffect {
         let actionPath = K2L("이팩트\\fireball.act")
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
-        let (origin, destination) = directionalLaunchEndpoints()
+        let (origin, destination) = directionalEndpoints()
         let faceAngle = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
 
         let primitive = launchPrimitive(.pp_3dparticle)
         primitive.state.duration = 20
         primitive.state.pattern |= 0x120
-        primitive.state.deltaPos2 = [0, -15.0, 0]
+        primitive.state.deltaPos2 = (origin - position) + [0, -15.0, 0]
         primitive.state.longitude = -faceAngle
+        var primAngle = 180.0 - faceAngle
+        if primAngle < 0 {
+            primAngle += 360.0
+        }
+        primitive.angle = primAngle
         primitive.state.speed = -(Self.effectDistanceXZ(from: origin, to: destination) / Float(primitive.state.duration))
         primitive.state.transform = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(primitive.state.longitude)))
         primitive.state.size = 1.3
@@ -1453,6 +1458,7 @@ extension RagEffect {
 
         primitive.state.spritePath = spritePath
         primitive.state.actionPath = actionPath
+        primitive.position = origin + [0, -15.0, 0]
         primitive.initSegment()
     }
 
@@ -1545,7 +1551,7 @@ extension RagEffect {
             return
         }
 
-        let (origin, destination) = directionalLaunchEndpoints()
+        let (origin, destination) = directionalEndpoints()
 
         if stateCnt == 0 {
             let faceAngle = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
@@ -2786,13 +2792,13 @@ extension RagEffect {
         let actionPath = K2L("이팩트\\창.act")
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
-        let (origin, destination) = directionalLaunchEndpoints()
+        let (origin, destination) = directionalEndpoints()
         let faceAngle = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
 
         let spear = launchPrimitive(.pp_3dparticle)
         spear.state.duration = 15
         spear.state.pattern |= 0x120
-        spear.state.deltaPos2 = [0, -15.0, 0]
+        spear.state.deltaPos2 = (origin - position) + [0, -15.0, 0]
         spear.state.longitude = -faceAngle
         var primAngle = 180.0 - faceAngle
         if primAngle < 0 {
@@ -2816,6 +2822,7 @@ extension RagEffect {
 
         spear.state.spritePath = spritePath
         spear.state.actionPath = actionPath
+        spear.position = origin + [0, -15.0, 0]
         spear.initSegment()
     }
 
@@ -3094,7 +3101,7 @@ extension RagEffect {
             delay: 0
         )
 
-        let (origin, destination) = directionalLaunchEndpoints()
+        let (origin, destination) = directionalEndpoints()
         let faceAngle = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
         var primAngle = 180.0 - faceAngle
         if primAngle < 0 {
@@ -3106,6 +3113,9 @@ extension RagEffect {
         let coreTex = flag == 0 ? "effect\\thunder_center.bmp" : "effect\\twirl_soft.bmp"
         _ = context.assets?.texture(atPath: coreTex)
 
+        let launchOffset = (origin - position) + [0, -5.0, 0]
+        let launchPosition = origin + [0, -5.0, 0]
+
         let core = launchPrimitive(.pp_3dtexture)
         core.state.duration = 20
         core.state.pattern |= 0x40 | 0x400
@@ -3116,7 +3126,8 @@ extension RagEffect {
         core.angle = primAngle
         core.state.speed = speed
         core.state.transform = rotY
-        core.state.deltaPos2.y = -5.0
+        core.state.deltaPos2 = launchOffset
+        core.position = launchPosition
         core.state.alpha = 170.0
         core.state.texturePaths = [coreTex]
 
@@ -3152,7 +3163,8 @@ extension RagEffect {
         bolt.angle = primAngle
         bolt.state.speed = speed
         bolt.state.transform = rotY
-        bolt.state.deltaPos2.y = -5.0
+        bolt.state.deltaPos2 = launchOffset
+        bolt.position = launchPosition
         bolt.state.animSpeed = 1
         bolt.state.totalTexture = 6
         bolt.state.texturePaths = boltTextures

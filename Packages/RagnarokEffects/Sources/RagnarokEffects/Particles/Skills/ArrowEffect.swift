@@ -13,7 +13,6 @@ import simd
 /// ACT/SPR arrow and monster bullet projectile flying from origin to target.
 final class ArrowEffect: ParticleEffect {
     var startFrame: Float = 0.0
-    var targetPosition: SIMD3<Float> = .zero
     var sourceJobID: Int = 0
 
     private var spriteParticle: SpriteParticle?
@@ -27,8 +26,9 @@ final class ArrowEffect: ParticleEffect {
     private var frameCount: Int = 0
 
     override func open(context: EffectTickContext) {
-        startPosition = [position.x, position.y - 10.0, position.z]
-        targetPosition = sourcePosition
+        let (origin, destination) = directionalEndpoints()
+        startPosition = [origin.x, origin.y - 10.0, origin.z]
+        targetPosition = destination
         launched = false
         isActiveState = true
         speedScale = 1.0

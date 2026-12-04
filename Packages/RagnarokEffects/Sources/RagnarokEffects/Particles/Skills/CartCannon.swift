@@ -21,7 +21,8 @@ final class CartCannon: ParticleEffect {
     private var currentStep: Int = 0
 
     override func open(context: EffectTickContext) {
-        currentPosition = position
+        let (origin, destination) = directionalEndpoints()
+        currentPosition = origin
         let strPath = context.usesMinimalEffects
             ? "mineffect\\new_cart_cannon\\new_cart_cannon\\new_cart_cannon.str"
             : "new_cart_cannon\\new_cart_cannon\\new_cart_cannon.str"
@@ -36,7 +37,7 @@ final class CartCannon: ParticleEffect {
         currentStep = 0
         currentPosition.y -= 10.0
 
-        var target = sourcePosition
+        var target = destination
         target.y -= 10.0
 
         let delta = target - currentPosition

@@ -19,8 +19,9 @@ final class FuumaShouakuEffect: ParticleEffect {
 
     override func open(context: EffectTickContext) {
         retained = true
-        startPosition = position
-        destinationPosition = sourcePosition
+        let (origin, destination) = directionalEndpoints()
+        startPosition = origin
+        destinationPosition = destination
         groundLoop = nil
 
         let distance = simd_distance(startPosition, destinationPosition)

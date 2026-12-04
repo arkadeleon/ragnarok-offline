@@ -70,7 +70,8 @@ final class EZ2STRScreenEffect: STREffectRenderable {
         let initialScale = definition.levelScales[request.level] ?? definition.defaultScale
         var initialAngle: Float = 0
         if definition.aimMode != .none, let sourceWorldPosition = request.sourceWorldPosition {
-            initialAngle = definition.aimMode.angle(from: sourceWorldPosition, to: request.worldPosition)
+            let targetWorldPosition = request.targetWorldPosition ?? request.worldPosition
+            initialAngle = definition.aimMode.angle(from: sourceWorldPosition, to: targetWorldPosition)
         }
 
         let particle = STRParticle()

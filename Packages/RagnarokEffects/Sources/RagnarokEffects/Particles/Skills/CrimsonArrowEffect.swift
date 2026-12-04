@@ -16,9 +16,10 @@ final class CrimsonArrowEffect: ParticleEffect {
     private var emitter: STRParticle?
 
     override func open(context: EffectTickContext) {
+        let (origin, destination) = directionalEndpoints()
         let angle = ParticleMath.screenAngle(
-            from: position,
-            to: sourcePosition,
+            from: origin,
+            to: destination,
             cameraYawDegrees: context.world.cameraYawDegrees,
             cameraPitchDegrees: context.world.cameraPitchDegrees
         )

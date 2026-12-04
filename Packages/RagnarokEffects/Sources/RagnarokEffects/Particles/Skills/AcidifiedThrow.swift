@@ -14,32 +14,35 @@ import simd
 final class AcidifiedThrow: ParticleEffect {
     private var projectileEmitter: STRParticle?
     private var impactEmitters: [STRParticle?] = [nil, nil, nil]
+    private var launchPosition: SIMD3<Float> = .zero
     private var impactPosition: SIMD3<Float> = .zero
     private var trajectoryTime: Float = 1.0
     private var isActiveState: Bool = true
 
     override func open(context: EffectTickContext) {
+        let (origin, destination) = directionalEndpoints()
         let paths = strPaths(for: effectID)
-        let projectile = STRParticle(position: position)
+        let projectile = STRParticle(position: origin)
         projectile.load(paths.projectile)
         projectile.isLooping = true
         projectile.renderMode = .screen
         projectileEmitter = projectile
 
-        let impact0 = STRParticle(position: position)
+        let impact0 = STRParticle(position: destination)
         impact0.load(paths.impactMain)
         impact0.renderMode = .screen
 
-        let impact1 = STRParticle(position: position)
+        let impact1 = STRParticle(position: destination)
         impact1.load(paths.impactBottom)
         impact1.renderMode = .screen
 
-        let impact2 = STRParticle(position: position)
+        let impact2 = STRParticle(position: destination)
         impact2.load(paths.impactWater)
         impact2.renderMode = .screen
 
         impactEmitters = [impact0, impact1, impact2]
-        impactPosition = sourcePosition
+        launchPosition = origin
+        impactPosition = destination
         trajectoryTime = 1.0
         isActiveState = true
     }
@@ -59,22 +62,23 @@ final class AcidifiedThrow: ParticleEffect {
             return
         }
 
-        if let sourceObjectID, let sourceState = context.world.targetState(for: sourceObjectID) {
-            impactPosition = sourceState.effectPosition
+        if let targetObjectID, let targetState = context.world.targetState(for: targetObjectID) {
+            impactPosition = targetState.effectPosition
         }
 
         if let projectile = projectileEmitter {
+            let originPosition = (ownerObjectID != nil && ownerObjectID == targetObjectID) ? launchPosition : position
             let yaw = context.world.cameraYawDegrees
             let pitch = context.world.cameraPitchDegrees
             let viewDelta = ParticleMath.effectDeltaToViewSpace(
-                impactPosition - position,
+                impactPosition - originPosition,
                 cameraYawDegrees: yaw,
                 cameraPitchDegrees: pitch
             )
             let rotationAngle: Float = viewDelta.x >= 0 ? 4.1887894 : 2.0943947
             let rotation = EffectSpace.rotationY(radians: rotationAngle)
 
-            let liftedOrigin = position + ParticleMath.viewOffsetToEffectOffset(
+            let liftedOrigin = originPosition + ParticleMath.viewOffsetToEffectOffset(
                 [0, -10.0, 0],
                 cameraYawDegrees: yaw,
                 cameraPitchDegrees: pitch

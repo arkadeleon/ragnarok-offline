@@ -402,14 +402,14 @@ extension RagEffect {
         let actionPath = K2L("이팩트\\Waterball.act")
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
-        let (origin, destination) = directionalLaunchEndpoints()
+        let (origin, destination) = directionalEndpoints()
         let faceAngle = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
 
         let primitive = launchPrimitive(.pp_3dparticlespline)
         primitive.state.spritePath = spritePath
         primitive.state.actionPath = actionPath
         primitive.state.duration = 40
-        primitive.state.deltaPos2 = [0, -10.0, 0]
+        primitive.state.deltaPos2 = (origin - position) + [0, -10.0, 0]
         primitive.state.radius = Self.effectDistanceXZ(from: origin, to: destination)
         primitive.state.longitude = -faceAngle
         primitive.state.speed = primitive.state.radius / Float(primitive.state.duration)
@@ -426,6 +426,7 @@ extension RagEffect {
         primitive.state.rotAxis = forward
         primitive.state.size = 0.75
         primitive.state.numSegment = 12
+        primitive.position = origin + [0, -10.0, 0]
         primitive.initSegment()
     }
 
@@ -549,7 +550,7 @@ extension RagEffect {
 
     /// Spawns ground rock spikes (`PP_3DQUADHORN` (9)) advancing toward the target for `EF_GRIMTOOTH` (123).
     func grimTooth(context: EffectTickContext) {
-        let (origin, destination) = directionalLaunchEndpoints()
+        let (origin, destination) = directionalEndpoints()
 
         if stateCnt == 0 {
             context.world.playSound(

@@ -18,8 +18,9 @@ final class JupitelThunderStormEffect: ParticleEffect {
     private let travelDuration: Int = 10
 
     override func open(context: EffectTickContext) {
-        startPosition = position
-        destinationPosition = sourcePosition
+        let (origin, destination) = directionalEndpoints()
+        startPosition = origin
+        destinationPosition = destination
         bolts.removeAll()
 
         let ballParticle = STRParticle(position: startPosition)

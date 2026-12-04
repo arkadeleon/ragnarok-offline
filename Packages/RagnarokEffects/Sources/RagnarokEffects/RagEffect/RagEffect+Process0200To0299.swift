@@ -588,14 +588,14 @@ extension RagEffect {
         let actionPath = K2L("이팩트\\particle1.act")
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
-        let (origin, destination) = directionalLaunchEndpoints()
+        let (origin, destination) = directionalEndpoints()
         let faceAngle = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
         let travelDistance = Self.effectDistanceXZ(from: origin, to: destination)
 
         for index in 0..<sprayCount {
             let spline = launchPrimitive(.pp_3dparticlespline)
             spline.state.duration = 60
-            spline.state.deltaPos2 = [0, -10.0, 0]
+            spline.state.deltaPos2 = (origin - position) + [0, -10.0, 0]
             spline.state.radius = travelDistance
             spline.state.longitude = -faceAngle
             let speed = spline.state.radius / Float(spline.state.duration)
@@ -618,6 +618,7 @@ extension RagEffect {
             spline.state.spritePath = spritePath
             spline.state.actionPath = actionPath
             spline.state.numSegment = 7
+            spline.position = origin + [0, -10.0, 0]
             spline.initSegment()
         }
     }
@@ -634,14 +635,14 @@ extension RagEffect {
         let actionPath = K2L("이팩트\\particle1.act")
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
-        let (origin, destination) = directionalLaunchEndpoints()
+        let (origin, destination) = directionalEndpoints()
         let faceAngle = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
         let travelDistance = Self.effectDistanceXZ(from: origin, to: destination)
 
         for angle in stride(from: -90, to: 180, by: 90) {
             let spline = launchPrimitive(.pp_3dparticlespline)
             spline.state.duration = 60
-            spline.state.deltaPos2 = [0, -10.0, 0]
+            spline.state.deltaPos2 = (origin - position) + [0, -10.0, 0]
             spline.state.radius = travelDistance
             spline.state.longitude = -faceAngle
             let speed = spline.state.radius / Float(spline.state.duration)
@@ -664,6 +665,7 @@ extension RagEffect {
             spline.state.spritePath = spritePath
             spline.state.actionPath = actionPath
             spline.state.numSegment = 7
+            spline.position = origin + [0, -10.0, 0]
             spline.initSegment()
         }
     }
@@ -1388,7 +1390,7 @@ extension RagEffect {
 
         _ = context.assets?.texture(atPath: texturePath)
 
-        let (origin, destination) = directionalLaunchEndpoints()
+        let (origin, destination) = directionalEndpoints()
         let deltaX = destination.x - origin.x
         let deltaZ = destination.z - origin.z
         let travelDistance = max(0.001, sqrtf(deltaZ * deltaZ + deltaX * deltaX))
@@ -1908,7 +1910,7 @@ extension RagEffect {
         let texturePath = "effect\\blue_ivy.bmp"
         _ = context.assets?.texture(atPath: texturePath)
 
-        let (origin, destination) = directionalLaunchEndpoints()
+        let (origin, destination) = directionalEndpoints()
         let dx = destination.x - origin.x
         let dz = destination.z - origin.z
         let travelDistance = max(0.001, sqrtf(dx * dx + dz * dz))
@@ -2180,7 +2182,7 @@ extension RagEffect {
 
         _ = context.assets?.texture(atPath: texturePath)
 
-        let (origin, destination) = directionalLaunchEndpoints()
+        let (origin, destination) = directionalEndpoints()
         let dx = destination.x - origin.x
         let dz = destination.z - origin.z
         let travelDistance = max(0.001, sqrtf(dx * dx + dz * dz))

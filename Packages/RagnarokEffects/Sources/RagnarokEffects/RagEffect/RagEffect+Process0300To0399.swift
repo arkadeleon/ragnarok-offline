@@ -2961,17 +2961,18 @@ extension RagEffect {
         let actionPath = K2L("이팩트\\particle1.act")
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
-        let midX = deltaPos.x - (deltaPos.x - position.x) * 0.5
-        let midZ = deltaPos.z - (deltaPos.z - position.z) * 0.5
-        let faceX = position.x + position.x - deltaPos.x
-        let faceZ = position.z + position.z - deltaPos.z
+        let (origin, destination) = directionalEndpoints()
+        let start = destination
+        let end = origin
+        let midX = start.x - (start.x - end.x) * 0.5
+        let midZ = start.z - (start.z - end.z) * 0.5
 
         for angle in stride(from: -90, to: 180, by: 90) {
             let spline = launchPrimitive(.pp_3dparticlespline)
             spline.state.duration = 60
-            spline.state.deltaPos2 = [deltaPos.x - position.x, -10.0, deltaPos.z - position.z]
-            spline.state.radius = Self.effectDistanceXZ(from: spline.position, to: [midX, 0, midZ])
-            let heading = Self.effectHeading(fromX: spline.position.x, fromZ: spline.position.z, toX: faceX, toZ: faceZ)
+            spline.state.deltaPos2 = (start - position) + [0, -10.0, 0]
+            spline.state.radius = Self.effectDistanceXZ(from: start, to: [midX, 0, midZ])
+            let heading = Self.effectHeading(fromX: start.x, fromZ: start.z, toX: end.x, toZ: end.z)
             spline.angle = heading
             spline.state.longitude = -heading
             let speed = spline.state.radius / Float(spline.state.duration)
@@ -2995,6 +2996,7 @@ extension RagEffect {
             spline.state.spritePath = spritePath
             spline.state.actionPath = actionPath
             spline.state.numSegment = 7
+            spline.position = start + [0, -10.0, 0]
             spline.initSegment()
         }
     }
@@ -3011,14 +3013,17 @@ extension RagEffect {
         let actionPath = K2L("이팩트\\particle1.act")
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
+        let (origin, destination) = directionalEndpoints()
+
         for angle in stride(from: -90, to: 180, by: 90) {
             let spline = launchPrimitive(.pp_3dparticlespline)
             spline.state.duration = 60
-            spline.state.deltaPos2 = [0, -10.0, 0]
-            spline.state.radius = Self.effectDistanceXZ(from: spline.position, to: position)
-            let faceX = Float(Int.random(in: 0..<7)) + position.x - 3.0
-            let faceZ = Float(Int.random(in: 0..<7)) + position.z - 3.0
-            let heading = Self.effectHeading(fromX: spline.position.x, fromZ: spline.position.z, toX: faceX, toZ: faceZ)
+            spline.state.deltaPos2 = (origin - position) + [0, -10.0, 0]
+            spline.position = origin + [0, -10.0, 0]
+            spline.state.radius = Self.effectDistanceXZ(from: origin, to: destination)
+            let faceX = Float(Int.random(in: 0..<7)) + destination.x - 3.0
+            let faceZ = Float(Int.random(in: 0..<7)) + destination.z - 3.0
+            let heading = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: faceX, toZ: faceZ)
             spline.angle = heading
             spline.state.longitude = -heading
             let speed = spline.state.radius / Float(spline.state.duration)

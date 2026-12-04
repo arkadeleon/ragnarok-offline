@@ -16,7 +16,7 @@ class BezierArcThrowEffect: ParticleEffect {
     }
 
     private var particle: STRParticle?
-    var targetPosition: SIMD3<Float> = .zero
+    private var launchPosition: SIMD3<Float> = .zero
     private var progress: Float = 1.0
     private var isActiveState: Bool = true
 
@@ -25,13 +25,15 @@ class BezierArcThrowEffect: ParticleEffect {
     }
 
     override func open(context: EffectTickContext) {
-        let emitter = STRParticle(position: position)
+        let (origin, destination) = directionalEndpoints()
+        let emitter = STRParticle(position: origin)
         emitter.load(strPath)
         emitter.isLooping = true
         emitter.renderMode = .screen
         particle = emitter
 
-        targetPosition = sourcePosition
+        launchPosition = origin
+        targetPosition = destination
         progress = 1.0
         isActiveState = true
     }
@@ -53,21 +55,22 @@ class BezierArcThrowEffect: ParticleEffect {
             return
         }
 
-        if let sourceObjectID, let sourceState = context.world.targetState(for: sourceObjectID) {
-            targetPosition = sourceState.effectPosition
+        if let targetObjectID, let targetState = context.world.targetState(for: targetObjectID) {
+            targetPosition = targetState.effectPosition
         }
 
+        let originPosition = (ownerObjectID != nil && ownerObjectID == targetObjectID) ? launchPosition : position
         let yaw = context.world.cameraYawDegrees
         let pitch = context.world.cameraPitchDegrees
         let viewDelta = ParticleMath.effectDeltaToViewSpace(
-            targetPosition - position,
+            targetPosition - originPosition,
             cameraYawDegrees: yaw,
             cameraPitchDegrees: pitch
         )
         let rotationAngle: Float = viewDelta.x >= 0 ? 4.1887894 : 2.0943947
         let rotation = EffectSpace.rotationY(radians: rotationAngle)
 
-        let liftedOrigin = position + ParticleMath.viewOffsetToEffectOffset(
+        let liftedOrigin = originPosition + ParticleMath.viewOffsetToEffectOffset(
             [0, -10.0, 0],
             cameraYawDegrees: yaw,
             cameraPitchDegrees: pitch

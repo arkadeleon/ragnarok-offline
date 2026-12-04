@@ -888,7 +888,7 @@ extension RagEffect {
         let texturePath = "effect\\blue_ivy.bmp"
         _ = context.assets?.texture(atPath: texturePath)
 
-        let (origin, destination) = directionalLaunchEndpoints()
+        let (origin, destination) = directionalEndpoints()
         let dx = destination.x - origin.x
         let dz = destination.z - origin.z
         let travelDistance = max(0.001, sqrtf(dx * dx + dz * dz))

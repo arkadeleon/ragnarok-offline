@@ -14,6 +14,7 @@ public struct EffectSpawnRequest: Sendable {
     public var effectID: EffectID
     public var worldPosition: SIMD3<Float>
     public var sourceWorldPosition: SIMD3<Float>?
+    public var targetWorldPosition: SIMD3<Float>?
     public var ownerObjectID: EffectTargetID?
     public var targetObjectID: EffectTargetID?
     public var sourceObjectID: EffectTargetID?
@@ -39,10 +40,15 @@ public struct EffectSpawnRequest: Sendable {
         sourceWorldPosition.map(EffectSpace.toEffectPosition)
     }
 
+    public var targetEffectPosition: SIMD3<Float>? {
+        targetWorldPosition.map(EffectSpace.toEffectPosition)
+    }
+
     public init(
         effectID: EffectID,
         worldPosition: SIMD3<Float>,
         sourceWorldPosition: SIMD3<Float>? = nil,
+        targetWorldPosition: SIMD3<Float>? = nil,
         ownerObjectID: EffectTargetID? = nil,
         targetObjectID: EffectTargetID? = nil,
         sourceObjectID: EffectTargetID? = nil,
@@ -63,6 +69,7 @@ public struct EffectSpawnRequest: Sendable {
         self.effectID = effectID
         self.worldPosition = worldPosition
         self.sourceWorldPosition = sourceWorldPosition
+        self.targetWorldPosition = targetWorldPosition
         self.ownerObjectID = ownerObjectID
         self.targetObjectID = targetObjectID
         self.sourceObjectID = sourceObjectID

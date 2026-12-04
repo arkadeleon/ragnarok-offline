@@ -416,6 +416,7 @@ final class EffectViewerEffectRenderer: Renderer {
             effectID: effectID,
             worldPosition: .zero,
             sourceWorldPosition: [-5, 0, -5],
+            targetWorldPosition: .zero,
             ownerObjectID: EffectViewerEffectWorldContext.targetObjectID,
             targetObjectID: EffectViewerEffectWorldContext.targetObjectID,
             sourceObjectID: EffectViewerEffectWorldContext.sourceObjectID

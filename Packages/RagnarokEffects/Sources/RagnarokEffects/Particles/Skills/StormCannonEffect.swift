@@ -19,22 +19,25 @@ final class StormCannonEffect: ParticleEffect {
     private let speed: Float = 1.7
 
     override func open(context: EffectTickContext) {
-        let bottom = STRParticle(position: position)
+        let (origin, destination) = directionalEndpoints()
+        position = origin
+
+        let bottom = STRParticle(position: origin)
         bottom.load("stormcannon\\stormcannon_bottom\\stormcannon_bottom.str")
         bottom.isLooping = true
         bottom.renderMode = .screen
 
-        let cannon = STRParticle(position: position)
+        let cannon = STRParticle(position: origin)
         cannon.load("stormcannon\\stormcannon\\stormcannon.str")
         cannon.isLooping = true
         cannon.renderMode = .screen
 
         emitters = [bottom, cannon]
 
-        let delta = sourcePosition - position
+        let delta = destination - origin
         travelDistance = simd_length(delta)
         moveDirection = travelDistance > 0 ? (delta / travelDistance) : .zero
-        originPosition = position
+        originPosition = origin
         alphaValue = 255
 
         events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\AG_STORM_CANNON.wav"))

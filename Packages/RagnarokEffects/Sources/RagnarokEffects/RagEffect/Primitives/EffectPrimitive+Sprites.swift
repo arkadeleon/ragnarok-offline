@@ -1644,8 +1644,9 @@ extension EffectPrimitive {
         position = origin + state.deltaPos
 
         if checksMasterReach && (state.pattern & 0x100) != 0, let master {
-            let dx = master.deltaPos.x - position.x
-            let dz = master.deltaPos.z - position.z
+            let destination = master.directionalEndpoints().destination
+            let dx = destination.x - position.x
+            let dz = destination.z - position.z
             if hypotf(dx, dz) <= 3.0 {
                 return false
             }
@@ -1718,8 +1719,9 @@ extension EffectPrimitive {
         }
 
         if (state.pattern & 0x400) != 0, let master {
-            let dx = master.deltaPos.x - position.x
-            let dz = master.deltaPos.z - position.z
+            let destination = master.directionalEndpoints().destination
+            let dx = destination.x - position.x
+            let dz = destination.z - position.z
             if hypotf(dx, dz) <= 3.0 {
                 state.masterReached = true
                 return false

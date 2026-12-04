@@ -39,6 +39,9 @@ class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
     /// Effect-space source position synced from `sourceObjectID` or `spawnRequest.sourceWorldPosition`.
     var sourcePosition: SIMD3<Float>
 
+    /// Effect-space target position synced from `targetObjectID` or `spawnRequest.targetWorldPosition`.
+    var targetPosition: SIMD3<Float>
+
     /// Effect-space direction vector.
     var direction: SIMD3<Float>
 
@@ -76,6 +79,7 @@ class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
         self.spawnRequest = request
         self.position = request.effectPosition
         self.sourcePosition = request.sourceEffectPosition ?? request.effectPosition
+        self.targetPosition = request.targetEffectPosition ?? request.effectPosition
         self.direction = request.direction.map(EffectSpace.toEffectVector) ?? .zero
         if request.level != 0 {
             self.effectLevel = request.level
@@ -141,6 +145,7 @@ class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
         if !hasOpened {
             syncOwnerState(world: context.world)
             syncSourcePosition(world: context.world)
+            syncTargetPosition(world: context.world)
             hasOpened = true
             open(context: context)
         } else {
@@ -206,6 +211,25 @@ class ParticleEffect: EffectPrimitiveRenderable, STREffectRenderable {
         if let state = world.targetState(for: sourceObjectID) {
             sourcePosition = state.effectPosition
         }
+    }
+
+    func syncTargetPosition(world: any EffectWorldContext) {
+        guard let targetObjectID else {
+            return
+        }
+        if let state = world.targetState(for: targetObjectID) {
+            targetPosition = state.effectPosition
+        }
+    }
+
+    func directionalEndpoints() -> (origin: SIMD3<Float>, destination: SIMD3<Float>) {
+        if targetPosition != position {
+            return (position, targetPosition)
+        }
+        if sourcePosition != position {
+            return (sourcePosition, position)
+        }
+        return (position, targetPosition)
     }
 
     private func syncOwnerState(world: any EffectWorldContext) {

@@ -26,6 +26,8 @@ final class ThrowItemEffect: ParticleEffect {
     var charmType: Int = 0
 
     private var projectiles: [ProjectileParticleState] = []
+    private var launchPosition: SIMD3<Float> = .zero
+    private var destinationPosition: SIMD3<Float> = .zero
     private var travelFrames: Int = 1
     private var launchDelay: Int = 0
     private var projectileCount: Int = 1
@@ -37,6 +39,9 @@ final class ThrowItemEffect: ParticleEffect {
     private var trailAlpha: Int = 255
 
     override func open(context: EffectTickContext) {
+        let (origin, destination) = directionalEndpoints()
+        launchPosition = origin
+        destinationPosition = destination
         switch effectID {
         case .ef_throw_happokunai:
             projectileCount = 8
@@ -63,7 +68,7 @@ final class ThrowItemEffect: ParticleEffect {
 
         for row in 0..<projectileCount {
             for column in 0..<trailCount {
-                let particle = Particle(position: position)
+                let particle = Particle(position: launchPosition)
                 particle.effectID = effectID
                 particle.columnIndex = column
                 particle.rowIndex = row
@@ -188,7 +193,7 @@ final class ThrowItemEffect: ParticleEffect {
             state.speedParameter = max(0.1, state.distance / 25.0)
             particle.alpha = 255
             state.alphaValue = 255
-            particle.offset = [position.x, position.y - 8.0, position.z]
+            particle.offset = [launchPosition.x, launchPosition.y - 8.0, launchPosition.z]
             particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
 
         case .ef_throwitem2:
@@ -205,7 +210,7 @@ final class ThrowItemEffect: ParticleEffect {
             state.speedParameter = 2.0
             particle.alpha = 255
             state.alphaValue = 255
-            particle.offset = [position.x, position.y - 8.0, position.z]
+            particle.offset = [launchPosition.x, launchPosition.y - 8.0, launchPosition.z]
             particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
 
         case .ef_throwitem4:
@@ -256,10 +261,10 @@ final class ThrowItemEffect: ParticleEffect {
             state.speedParameter = 1.5
             particle.alpha = 255
             state.alphaValue = 255
-            particle.offset = [position.x, position.y - 8.0, position.z]
+            particle.offset = [launchPosition.x, launchPosition.y - 8.0, launchPosition.z]
             particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
-            if sourceObjectID == nil && spawnRequest.sourceWorldPosition == nil {
-                sourcePosition = [position.x - 8.0, position.y, position.z]
+            if targetObjectID == nil && spawnRequest.targetWorldPosition == nil && destinationPosition == launchPosition {
+                destinationPosition = [launchPosition.x - 8.0, launchPosition.y, launchPosition.z]
             }
 
         case .ef_throw_multiple_coin:
@@ -272,7 +277,7 @@ final class ThrowItemEffect: ParticleEffect {
             state.speedParameter = 2.0
             particle.alpha = 255
             state.alphaValue = 255
-            particle.offset = [position.x, position.y - 8.0, position.z]
+            particle.offset = [launchPosition.x, launchPosition.y - 8.0, launchPosition.z]
             particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
 
         case .ef_kaihou:
@@ -294,7 +299,7 @@ final class ThrowItemEffect: ParticleEffect {
             state.speedParameter = 1.5
             particle.alpha = 255
             state.alphaValue = 255
-            particle.offset = [position.x, position.y - 15.0, position.z]
+            particle.offset = [launchPosition.x, launchPosition.y - 15.0, launchPosition.z]
 
         default:
             initSpinParticle(&state)
@@ -312,7 +317,7 @@ final class ThrowItemEffect: ParticleEffect {
         particle.alpha = 255
         state.alphaValue = 255
         state.speedParameter = max(0.1, state.distance / 25.0)
-        particle.offset = [position.x, position.y - 8.0, position.z]
+        particle.offset = [launchPosition.x, launchPosition.y - 8.0, launchPosition.z]
         particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
     }
 
@@ -326,7 +331,7 @@ final class ThrowItemEffect: ParticleEffect {
         particle.alpha = 255
         state.alphaValue = 255
         state.speedParameter = max(0.1, state.distance / 25.0)
-        particle.offset = [position.x, position.y - 8.0, position.z]
+        particle.offset = [launchPosition.x, launchPosition.y - 8.0, launchPosition.z]
 
         if kind != 6 {
             particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
@@ -353,14 +358,14 @@ final class ThrowItemEffect: ParticleEffect {
         state.speedParameter = 3.0
         particle.alpha = 255
         state.alphaValue = 255
-        particle.offset = [position.x, position.y - 8.0, position.z]
+        particle.offset = [launchPosition.x, launchPosition.y - 8.0, launchPosition.z]
         particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
     }
 
     private func initTrajectory(_ state: inout ProjectileParticleState) {
-        let deltaX = sourcePosition.x - position.x
-        let deltaZ = sourcePosition.z - position.z
-        heightDelta = sourcePosition.y - position.y
+        let deltaX = destinationPosition.x - launchPosition.x
+        let deltaZ = destinationPosition.z - launchPosition.z
+        heightDelta = destinationPosition.y - launchPosition.y
 
         let heading = Int(ParticleMath.directionAngle(dx: deltaX, dz: deltaZ))
         let offset = effectID == .ef_throw_happokunai

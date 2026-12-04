@@ -37,7 +37,8 @@ final class SprArrowEffect: ParticleEffect {
     }
 
     override func open(context: EffectTickContext) {
-        let particle = SpriteParticle(position: position, renderOptions: 0x101)
+        let (origin, _) = directionalEndpoints()
+        let particle = SpriteParticle(position: origin, renderOptions: 0x101)
         particle.effectID = effectID
         particle.columnIndex = 0
         particle.rowIndex = 0
@@ -47,7 +48,7 @@ final class SprArrowEffect: ParticleEffect {
         particle.setAction(K2L("몬스터\\skel_archer_arrow.act"))
         spriteParticle = particle
 
-        startPosition = position
+        startPosition = origin
         launched = false
         isActiveState = true
         travelSpeedScale = 1.0
@@ -75,9 +76,9 @@ final class SprArrowEffect: ParticleEffect {
 
         if !launched {
             launched = true
-            syncSourcePosition(world: context.world)
+            syncTargetPosition(world: context.world)
 
-            let delta = sourcePosition - spriteParticle.position
+            let delta = targetPosition - spriteParticle.position
             velocity = delta * 0.125
             let length = simd_length(delta)
             if length > 0 && length < 40.0 {

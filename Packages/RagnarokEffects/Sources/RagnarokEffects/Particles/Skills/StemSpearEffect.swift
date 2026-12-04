@@ -20,11 +20,14 @@ final class StemSpearEffect: ParticleEffect {
     }
 
     private var spears: [SpearState] = []
+    private var launchPosition: SIMD3<Float> = .zero
 
     override func open(context: EffectTickContext) {
         effectLifetime = 16
-        let dx = sourcePosition.x - position.x
-        let dz = sourcePosition.z - position.z
+        let (origin, destination) = directionalEndpoints()
+        launchPosition = origin
+        let dx = destination.x - origin.x
+        let dz = destination.z - origin.z
         var angle = atan2f(dx, -dz) / EffectSpace.clientPi * 180.0
         if angle < 0 {
             angle += 360.0
@@ -37,7 +40,7 @@ final class StemSpearEffect: ParticleEffect {
         let stepSpeed = distance / Float(effectLifetime)
 
         for index in 0..<4 {
-            let particle = SpriteParticle(position: position, renderOptions: 0x101)
+            let particle = SpriteParticle(position: origin, renderOptions: 0x101)
             particle.effectID = effectID
             particle.columnIndex = index
             particle.rowIndex = 0
@@ -69,19 +72,20 @@ final class StemSpearEffect: ParticleEffect {
         for index in spears.indices {
             let particle = spears[index].particle
             if particle.elapsedFrames >= 0 {
-                syncSourcePosition(world: context.world)
+                syncTargetPosition(world: context.world)
                 particle.angle = spears[index].directionDegrees - yaw
 
-                let delta = sourcePosition - position
+                let originPosition = (ownerObjectID != nil && ownerObjectID == targetObjectID) ? launchPosition : position
+                let delta = targetPosition - originPosition
                 let length = simd_length(delta)
                 if length > 0 {
                     spears[index].travelled += (delta / length) * spears[index].stepSpeed
                 }
 
                 particle.position = [
-                    position.x + spears[index].travelled.x,
-                    position.y - 10.0,
-                    position.z + spears[index].travelled.z
+                    originPosition.x + spears[index].travelled.x,
+                    originPosition.y - 10.0,
+                    originPosition.z + spears[index].travelled.z
                 ]
 
                 if frame >= 10 {

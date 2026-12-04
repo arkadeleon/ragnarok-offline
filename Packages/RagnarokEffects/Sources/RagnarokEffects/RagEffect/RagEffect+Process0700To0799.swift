@@ -825,12 +825,14 @@ extension RagEffect {
             let actionPath = K2L("이팩트\\fireball.act")
             _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
+            let (origin, destination) = directionalEndpoints()
+
             let primitive = launchPrimitive(.pp_3dparticle)
             primitive.state.duration = 20
             primitive.state.pattern |= 0x120
-            primitive.state.deltaPos2 = [0, -15.0, 0]
+            primitive.state.deltaPos2 = (origin - position) + [0, -15.0, 0]
 
-            var face = Self.effectHeading(fromX: position.x, fromZ: position.z, toX: deltaPos.x, toZ: deltaPos.z)
+            var face = Self.effectHeading(fromX: origin.x, fromZ: origin.z, toX: destination.x, toZ: destination.z)
             if turn != 0 {
                 face += turn
                 if face < 0 {
@@ -848,7 +850,7 @@ extension RagEffect {
             }
             primitive.angle = renderAngle
 
-            let dist = Self.effectDistanceXZ(from: position, to: deltaPos)
+            let dist = Self.effectDistanceXZ(from: origin, to: destination)
             primitive.state.speed = -(dist / Float(primitive.state.duration))
             primitive.state.transform = EffectSpace.rotationY(radians: EffectSpace.radian(degrees: Int(primitive.state.longitude)))
             primitive.state.size = 1.0
@@ -859,6 +861,7 @@ extension RagEffect {
             primitive.state.alpha = Float((fade - stateCnt) * 40)
             primitive.state.spritePath = spritePath
             primitive.state.actionPath = actionPath
+            primitive.position = origin + [0, -15.0, 0]
             primitive.initSegment()
         }
 

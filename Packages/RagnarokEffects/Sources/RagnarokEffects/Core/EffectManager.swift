@@ -109,7 +109,8 @@ public final class EffectManager {
         let request = EffectSpawnRequest(
             effectID: .ef_none,
             worldPosition: sourceWorldPosition,
-            sourceWorldPosition: targetWorldPosition,
+            sourceWorldPosition: sourceWorldPosition,
+            targetWorldPosition: targetWorldPosition,
             targetObjectID: targetObjectID,
             sourceObjectID: sourceObjectID,
             delay: delay

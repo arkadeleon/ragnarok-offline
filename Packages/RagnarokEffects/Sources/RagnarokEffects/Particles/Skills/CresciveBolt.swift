@@ -14,8 +14,9 @@ final class CresciveBolt: ParticleEffect {
     private var particle: STRParticle?
 
     override func open(context: EffectTickContext) {
+        let (origin, destination) = directionalEndpoints()
         let viewDelta = ParticleMath.effectDeltaToViewSpace(
-            sourcePosition - position,
+            destination - origin,
             cameraYawDegrees: context.world.cameraYawDegrees,
             cameraPitchDegrees: context.world.cameraPitchDegrees
         )

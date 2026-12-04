@@ -24,6 +24,7 @@ final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
 
     var position: SIMD3<Float>
     var sourcePosition: SIMD3<Float>?
+    var targetPosition: SIMD3<Float>?
     var deltaPos: SIMD3<Float> = .zero
     var deltaPos2: SIMD3<Float> = .zero
     var deltaPos3: SIMD3<Float> = .zero
@@ -80,6 +81,7 @@ final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
         self.attachmentKey = request.attachmentKey
         self.position = request.effectPosition
         self.sourcePosition = request.sourceEffectPosition
+        self.targetPosition = request.targetEffectPosition
         if let deltaPos = request.deltaPos {
             self.deltaPos = deltaPos
         }
@@ -276,11 +278,15 @@ final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
     func tick(context: EffectTickContext) {
         lastAssets = context.assets
 
-        if let targetObjectID, let targetState = context.world.targetState(for: targetObjectID), targetState.isValid {
-            position = targetState.effectPosition
+        let anchorObjectID = ownerObjectID ?? targetObjectID
+        if let anchorObjectID, let anchorState = context.world.targetState(for: anchorObjectID), anchorState.isValid {
+            position = anchorState.effectPosition
         }
         if let sourceObjectID, let sourceState = context.world.targetState(for: sourceObjectID), sourceState.isValid {
             sourcePosition = sourceState.effectPosition
+        }
+        if let targetObjectID, let targetState = context.world.targetState(for: targetObjectID), targetState.isValid {
+            targetPosition = targetState.effectPosition
         }
         if !hasSyncedInitialTargetFacing {
             hasSyncedInitialTargetFacing = true
@@ -384,11 +390,18 @@ final class RagEffect: EffectPrimitiveRenderable, STREffectRenderable {
         return sqrtf(dz * dz + dx * dx)
     }
 
-    func directionalLaunchEndpoints() -> (origin: SIMD3<Float>, destination: SIMD3<Float>) {
+    func directionalEndpoints() -> (origin: SIMD3<Float>, destination: SIMD3<Float>) {
         let origin = sourcePosition ?? position
-        let destination = sourcePosition != nil
-            ? position
-            : (deltaPos == .zero ? position + SIMD3<Float>(25, 0, 0) : deltaPos)
+        let destination: SIMD3<Float>
+        if let targetPosition, targetPosition != origin {
+            destination = targetPosition
+        } else if deltaPos != .zero {
+            destination = deltaPos
+        } else if let sourcePosition, sourcePosition != position {
+            destination = position
+        } else {
+            destination = origin + [25, 0, 0]
+        }
         return (origin, destination)
     }
 
