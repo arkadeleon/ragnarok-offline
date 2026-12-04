@@ -61,15 +61,6 @@ public class RSWFilePreviewRenderer: Renderer {
     }
 
     public func render(frame: RenderFrame) {
-        let renderPassDescriptor = frame.renderPassDescriptor
-        renderPassDescriptor.colorAttachments[0].loadAction = .clear
-        renderPassDescriptor.colorAttachments[0].storeAction = .store
-        renderPassDescriptor.depthAttachment.clearDepth = configuration.clearDepth
-
-        guard let renderCommandEncoder = frame.commandBuffer.makeRenderCommandEncoder(descriptor: renderPassDescriptor) else {
-            return
-        }
-
         let modelMatrix = matrix_translate(
             matrix_identity_float4x4,
             [-Float(groundWidth / 2), 0, Float(groundHeight / 2)]
@@ -82,6 +73,15 @@ public class RSWFilePreviewRenderer: Renderer {
 
         renderQueue.removeAll()
         renderQueue.submit(world: worldResource, fog: fog, modelMatrix: modelMatrix, includeWater: true)
+
+        let renderPassDescriptor = frame.renderPassDescriptor
+        renderPassDescriptor.colorAttachments[0].loadAction = .clear
+        renderPassDescriptor.colorAttachments[0].storeAction = .store
+        renderPassDescriptor.depthAttachment.clearDepth = configuration.clearDepth
+
+        guard let renderCommandEncoder = frame.commandBuffer.makeRenderCommandEncoder(descriptor: renderPassDescriptor) else {
+            return
+        }
 
         for view in frame.views {
             renderCommandEncoder.setViewport(view.viewport)

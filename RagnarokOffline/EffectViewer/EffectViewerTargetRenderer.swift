@@ -86,8 +86,8 @@ struct EffectViewerTargetSprite: @unchecked Sendable {
 struct EffectViewerTargetModifiers: Sendable {
     struct Timed<Value: Sendable>: Sendable {
         var value: Value
-        var remainingTime: TimeInterval
-        var totalTime: TimeInterval
+        var remainingTicks: Int
+        var totalTicks: Int
     }
 
     struct Outline: Sendable, Equatable {
@@ -104,15 +104,15 @@ struct EffectViewerTargetModifiers: Sendable {
     struct AfterimageRequest: Sendable, Equatable {
         let style: EffectAfterimageStyle
         let tint: SIMD4<Float>?
-        let duration: TimeInterval
+        let durationTicks: Int
     }
 
     struct ActiveAfterimage: Sendable {
         let snapshot: EffectViewerTargetRenderer.RenderPayload
         let tint: SIMD3<Float>
         let initialAlpha: Float
-        var remainingTime: TimeInterval
-        let totalTime: TimeInterval
+        var remainingTicks: Int
+        let totalTicks: Int
     }
 
     var tint: Timed<SIMD4<Float>>?
@@ -127,7 +127,7 @@ struct EffectViewerTargetModifiers: Sendable {
     var fourWaySplit: Timed<FourWaySplit>?
     var shake: Timed<Float>?
 
-    private var shakeElapsedTime: TimeInterval = 0
+    private var shakeElapsedTicks = 0
     private var pendingAfterimages: [AfterimageRequest] = []
     private var activeAfterimages: [ActiveAfterimage] = []
 
@@ -137,7 +137,7 @@ struct EffectViewerTargetModifiers: Sendable {
             color *= [tint.value.x, tint.value.y, tint.value.z]
         }
         if let flash {
-            let ratio = Float(flash.remainingTime / max(flash.totalTime, 1e-6))
+            let ratio = Float(flash.remainingTicks) / Float(max(flash.totalTicks, 1))
             let weight = min(max(flash.value.w, 0), 1) * min(max(ratio, 0), 1)
             let flashRGB = SIMD3<Float>(flash.value.x, flash.value.y, flash.value.z)
             color = simd_mix(color, flashRGB, SIMD3<Float>(repeating: weight))
@@ -188,86 +188,80 @@ struct EffectViewerTargetModifiers: Sendable {
         guard let shake else {
             return .zero
         }
-        let decay = Float(shake.remainingTime / max(shake.totalTime, 1e-6))
+        let decay = Float(shake.remainingTicks) / Float(max(shake.totalTicks, 1))
         let magnitude = shake.value * max(decay, 0) * 0.05
-        let elapsed = Float(shakeElapsedTime)
+        let elapsed = Float(shakeElapsedTicks) / Float(FrameTimer.defaultTickRate)
         return [sin(elapsed * 60) * magnitude, 0, cos(elapsed * 47) * magnitude]
     }
 
     mutating func apply(_ modifier: EffectTargetModifier) {
         switch modifier {
         case .tint(let color, let durationTicks):
-            let duration = Self.duration(fromTicks: durationTicks)
-            tint = Timed(value: color, remainingTime: duration, totalTime: duration)
+            let ticks = max(1, durationTicks)
+            tint = Timed(value: color, remainingTicks: ticks, totalTicks: ticks)
         case .flash(let color, let durationTicks):
-            let duration = Self.duration(fromTicks: durationTicks)
-            flash = Timed(value: color, remainingTime: duration, totalTime: duration)
+            let ticks = max(1, durationTicks)
+            flash = Timed(value: color, remainingTicks: ticks, totalTicks: ticks)
         case .alpha(let value, let durationTicks):
-            let duration = Self.duration(fromTicks: durationTicks)
+            let ticks = max(1, durationTicks)
             let clamped = min(max(value, 0), 1)
-            alpha = Timed(value: clamped, remainingTime: duration, totalTime: duration)
+            alpha = Timed(value: clamped, remainingTicks: ticks, totalTicks: ticks)
         case .cloaking(let value):
-            let duration = Self.duration(fromTicks: 2)
             let clamped = min(max(value, 0), 1)
-            cloakingAlpha = Timed(value: clamped, remainingTime: duration, totalTime: duration)
+            cloakingAlpha = Timed(value: clamped, remainingTicks: 2, totalTicks: 2)
         case .scale(let value, let durationTicks):
-            let duration = Self.duration(fromTicks: durationTicks)
+            let ticks = max(1, durationTicks)
             let clamped = simd_max(value, SIMD3<Float>(repeating: 0.01))
-            scale = Timed(value: clamped, remainingTime: duration, totalTime: duration)
+            scale = Timed(value: clamped, remainingTicks: ticks, totalTicks: ticks)
         case .facingYaw(let degrees, let durationTicks):
-            let duration = Self.duration(fromTicks: durationTicks)
-            facingYawDegrees = Timed(value: degrees, remainingTime: duration, totalTime: duration)
+            let ticks = max(1, durationTicks)
+            facingYawDegrees = Timed(value: degrees, remainingTicks: ticks, totalTicks: ticks)
         case .spriteRoll(let degrees, let durationTicks):
-            let duration = Self.duration(fromTicks: durationTicks)
-            spriteRollDegrees = Timed(value: degrees, remainingTime: duration, totalTime: duration)
+            let ticks = max(1, durationTicks)
+            spriteRollDegrees = Timed(value: degrees, remainingTicks: ticks, totalTicks: ticks)
         case .spriteOffset(let offset, let durationTicks):
-            let duration = Self.duration(fromTicks: durationTicks)
-            spriteOffset = Timed(value: offset, remainingTime: duration, totalTime: duration)
+            let ticks = max(1, durationTicks)
+            spriteOffset = Timed(value: offset, remainingTicks: ticks, totalTicks: ticks)
         case .outline(let color, let spread, let layers, let durationTicks):
-            let duration = Self.duration(fromTicks: durationTicks)
+            let ticks = max(1, durationTicks)
             let value = Outline(color: color, spread: max(spread, 0), layers: max(layers, 1))
-            outline = Timed(value: value, remainingTime: duration, totalTime: duration)
+            outline = Timed(value: value, remainingTicks: ticks, totalTicks: ticks)
         case .fourWaySplit(let spread, let alpha, let durationTicks):
-            let duration = Self.duration(fromTicks: durationTicks)
+            let ticks = max(1, durationTicks)
             let value = FourWaySplit(spread: max(spread, 0), alpha: min(max(alpha, 0), 1))
-            fourWaySplit = Timed(value: value, remainingTime: duration, totalTime: duration)
+            fourWaySplit = Timed(value: value, remainingTicks: ticks, totalTicks: ticks)
         case .shake(let amplitude, let durationTicks):
-            let duration = Self.duration(fromTicks: durationTicks)
-            shake = Timed(value: amplitude, remainingTime: duration, totalTime: duration)
+            let ticks = max(1, durationTicks)
+            shake = Timed(value: amplitude, remainingTicks: ticks, totalTicks: ticks)
         case .afterimage(let style, let tint, let durationTicks):
-            let duration = Self.duration(fromTicks: durationTicks)
-            pendingAfterimages.append(AfterimageRequest(style: style, tint: tint, duration: duration))
+            pendingAfterimages.append(AfterimageRequest(style: style, tint: tint, durationTicks: max(1, durationTicks)))
         }
     }
 
-    mutating func update(deltaTime: TimeInterval) {
-        guard deltaTime > 0 else {
-            return
-        }
-
-        Self.decay(&tint, by: deltaTime)
-        Self.decay(&flash, by: deltaTime)
-        Self.decay(&alpha, by: deltaTime)
-        Self.decay(&cloakingAlpha, by: deltaTime)
-        Self.decay(&scale, by: deltaTime)
-        Self.decay(&facingYawDegrees, by: deltaTime)
-        Self.decay(&spriteRollDegrees, by: deltaTime)
-        Self.decay(&spriteOffset, by: deltaTime)
-        Self.decay(&outline, by: deltaTime)
-        Self.decay(&fourWaySplit, by: deltaTime)
-        Self.decay(&shake, by: deltaTime)
+    mutating func tick() {
+        Self.decay(&tint)
+        Self.decay(&flash)
+        Self.decay(&alpha)
+        Self.decay(&cloakingAlpha)
+        Self.decay(&scale)
+        Self.decay(&facingYawDegrees)
+        Self.decay(&spriteRollDegrees)
+        Self.decay(&spriteOffset)
+        Self.decay(&outline)
+        Self.decay(&fourWaySplit)
+        Self.decay(&shake)
 
         if shake != nil {
-            shakeElapsedTime += deltaTime
+            shakeElapsedTicks += 1
         } else {
-            shakeElapsedTime = 0
+            shakeElapsedTicks = 0
         }
 
         if !activeAfterimages.isEmpty {
             activeAfterimages = activeAfterimages.compactMap { afterimage in
                 var afterimage = afterimage
-                afterimage.remainingTime -= deltaTime
-                return afterimage.remainingTime > 0 ? afterimage : nil
+                afterimage.remainingTicks -= 1
+                return afterimage.remainingTicks > 0 ? afterimage : nil
             }
         }
     }
@@ -294,8 +288,8 @@ struct EffectViewerTargetModifiers: Sendable {
                         snapshot: mainPayload,
                         tint: tint,
                         initialAlpha: initialAlpha,
-                        remainingTime: request.duration,
-                        totalTime: request.duration
+                        remainingTicks: request.durationTicks,
+                        totalTicks: request.durationTicks
                     )
                 )
             }
@@ -306,7 +300,7 @@ struct EffectViewerTargetModifiers: Sendable {
         payloads.reserveCapacity(1 + activeAfterimages.count)
 
         for afterimage in activeAfterimages {
-            let ratio = Float(afterimage.remainingTime / max(afterimage.totalTime, 1e-6))
+            let ratio = Float(afterimage.remainingTicks) / Float(max(afterimage.totalTicks, 1))
             let alphaMultiplier = afterimage.initialAlpha * min(max(ratio, 0), 1)
             guard alphaMultiplier > 0.001 else {
                 continue
@@ -331,16 +325,12 @@ struct EffectViewerTargetModifiers: Sendable {
         return payloads
     }
 
-    private static func duration(fromTicks ticks: Int) -> TimeInterval {
-        TimeInterval(max(1, ticks)) / FrameTimer.defaultTickRate
-    }
-
-    private static func decay<Value>(_ channel: inout Timed<Value>?, by deltaTime: TimeInterval) {
+    private static func decay<Value>(_ channel: inout Timed<Value>?) {
         guard var current = channel else {
             return
         }
-        current.remainingTime -= deltaTime
-        channel = current.remainingTime > 0 ? current : nil
+        current.remainingTicks -= 1
+        channel = current.remainingTicks > 0 ? current : nil
     }
 
     private static func afterimageDefaults(for style: EffectAfterimageStyle) -> (tint: SIMD3<Float>, alpha: Float) {
@@ -413,6 +403,7 @@ final class EffectViewerTargetRenderer {
 
     func render(
         payload: RenderPayload,
+        modelMatrix: simd_float4x4 = matrix_identity_float4x4,
         targetSprite: EffectViewerTargetSprite,
         viewport: MTLViewport,
         camera: RenderCamera,
@@ -464,7 +455,7 @@ final class EffectViewerTargetRenderer {
         }
 
         var uniforms = Uniforms(
-            modelMatrix: matrix_identity_float4x4,
+            modelMatrix: modelMatrix,
             viewMatrix: camera.viewMatrix,
             projectionMatrix: camera.projectionMatrix,
             spriteWorldPosition: SIMD4<Float>(payload.worldPosition, 0),

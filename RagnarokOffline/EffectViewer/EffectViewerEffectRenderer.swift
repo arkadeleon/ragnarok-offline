@@ -294,17 +294,7 @@ final class EffectViewerEffectRenderer: Renderer {
     func render(frame: RenderFrame) {
         advancePlayback(atTime: frame.time)
 
-        let renderPassDescriptor = frame.renderPassDescriptor
-        renderPassDescriptor.colorAttachments[0].loadAction = .dontCare
-        renderPassDescriptor.colorAttachments[0].storeAction = .store
-        renderPassDescriptor.depthAttachment.clearDepth = configuration.clearDepth
-
-        guard let renderCommandEncoder = frame.commandBuffer.makeRenderCommandEncoder(descriptor: renderPassDescriptor) else {
-            return
-        }
-
         renderQueue.removeAll()
-
         let historyIndex = currentTick - historyBaseTick
         if tickHistory.indices.contains(historyIndex) {
             let cachedTick = tickHistory[historyIndex]
@@ -314,6 +304,15 @@ final class EffectViewerEffectRenderer: Renderer {
                 }
             }
             renderQueue.submit(effects: cachedTick.effectPayloads, transform: RenderPayload.effect)
+        }
+
+        let renderPassDescriptor = frame.renderPassDescriptor
+        renderPassDescriptor.colorAttachments[0].loadAction = .dontCare
+        renderPassDescriptor.colorAttachments[0].storeAction = .store
+        renderPassDescriptor.depthAttachment.clearDepth = configuration.clearDepth
+
+        guard let renderCommandEncoder = frame.commandBuffer.makeRenderCommandEncoder(descriptor: renderPassDescriptor) else {
+            return
         }
 
         for view in frame.views {
@@ -330,6 +329,7 @@ final class EffectViewerEffectRenderer: Renderer {
                         if let targetSprite {
                             targetRenderer.render(
                                 payload: payload,
+                                modelMatrix: item.modelMatrix,
                                 targetSprite: targetSprite,
                                 viewport: view.viewport,
                                 camera: view.camera,
@@ -400,7 +400,7 @@ final class EffectViewerEffectRenderer: Renderer {
     }
 
     private func simulateNextTick() {
-        world.targetModifiers.update(deltaTime: frameTimer.tickDuration)
+        world.targetModifiers.tick()
         manager.tick(world: world)
         let targetPayloads = world.collectTargetPayloads()
         let effectPayloads = manager.collectPayloads(fog: fog, world: world)

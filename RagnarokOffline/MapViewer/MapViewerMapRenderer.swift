@@ -142,17 +142,6 @@ final class MapViewerMapRenderer: Renderer {
     }
 
     func render(frame: RenderFrame) {
-        let renderPassDescriptor = frame.renderPassDescriptor
-        renderPassDescriptor.colorAttachments[0].loadAction = .clear
-        renderPassDescriptor.colorAttachments[0].storeAction = .store
-        renderPassDescriptor.depthAttachment.clearDepth = configuration.clearDepth
-
-        guard let renderCommandEncoder = frame.commandBuffer.makeRenderCommandEncoder(descriptor: renderPassDescriptor) else {
-            return
-        }
-
-        lastBounds = frame.bounds
-
         let modelMatrix = matrix_translate(
             matrix_identity_float4x4,
             [-Float(groundWidth / 2), 0, Float(groundHeight / 2)]
@@ -169,6 +158,17 @@ final class MapViewerMapRenderer: Renderer {
 
         let effectPayloads = effectManager.collectPayloads(fog: fog, world: effectWorldContext)
         renderQueue.submit(effects: effectPayloads, modelMatrix: modelMatrix, transform: RenderPayload.effect)
+
+        let renderPassDescriptor = frame.renderPassDescriptor
+        renderPassDescriptor.colorAttachments[0].loadAction = .clear
+        renderPassDescriptor.colorAttachments[0].storeAction = .store
+        renderPassDescriptor.depthAttachment.clearDepth = configuration.clearDepth
+
+        guard let renderCommandEncoder = frame.commandBuffer.makeRenderCommandEncoder(descriptor: renderPassDescriptor) else {
+            return
+        }
+
+        lastBounds = frame.bounds
 
         for view in frame.views {
             renderCommandEncoder.setViewport(view.viewport)
