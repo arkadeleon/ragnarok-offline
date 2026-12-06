@@ -94,17 +94,20 @@ public struct RSMModelVertex: Sendable {
     public var normal: SIMD3<Float>
     public var textureCoordinate: SIMD2<Float>
     public var alpha: Float
+    public var shadeFactor: Float
 
     public init(
         position: SIMD3<Float>,
         normal: SIMD3<Float>,
         textureCoordinate: SIMD2<Float>,
-        alpha: Float
+        alpha: Float,
+        shadeFactor: Float = 1
     ) {
         self.position = position
         self.normal = normal
         self.textureCoordinate = textureCoordinate
         self.alpha = alpha
+        self.shadeFactor = shadeFactor
     }
 }
 

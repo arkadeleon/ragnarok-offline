@@ -19,6 +19,7 @@ struct RSMModelVertexUniforms {
     var lightDirection: SIMD3<Float>
     var lightAmbient: SIMD3<Float>
     var lightDiffuse: SIMD3<Float>
+    var weatherLightColor: SIMD3<Float>
 
     var shadeType: Int32
 }
@@ -63,6 +64,7 @@ public final class RSMModelRenderer {
     public func render(
         resources: [RSMModelRenderResource],
         fog: Fog,
+        weatherLightColor: SIMD3<Float> = .one,
         modelMatrix: simd_float4x4,
         camera: RenderCamera,
         renderCommandEncoder: any MTLRenderCommandEncoder
@@ -87,6 +89,7 @@ public final class RSMModelRenderer {
                 lightDirection: resource.light.direction,
                 lightAmbient: resource.light.ambient,
                 lightDiffuse: resource.light.diffuse,
+                weatherLightColor: weatherLightColor,
                 shadeType: resource.shadeType
             )
 

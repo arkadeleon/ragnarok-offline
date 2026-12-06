@@ -14,6 +14,7 @@ import simd
 struct RSMModelInstanceUniforms {
     var modelMatrix: simd_float4x4
     var normalMatrix: simd_float3x3
+    var tintColor: SIMD4<Float>
 }
 
 public class RSMModelRenderResource {
@@ -128,7 +129,8 @@ extension RSMModelRenderResource {
             let modelMatrix = instance.matrix * asset.assetTransformMatrix
             return RSMModelInstanceUniforms(
                 modelMatrix: modelMatrix,
-                normalMatrix: simd_float3x3(modelMatrix).inverse.transpose
+                normalMatrix: simd_float3x3(modelMatrix).inverse.transpose,
+                tintColor: .one
             )
         }
 

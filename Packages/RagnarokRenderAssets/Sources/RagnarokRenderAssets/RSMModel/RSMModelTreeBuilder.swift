@@ -386,15 +386,17 @@ private func generate_mesh_FLAT(
         for vertexIndex in 0..<3 {
             let positionIndex = Int(face.vertexIndices[vertexIndex])
             let textureVertexIndex = Int(face.tvertexIndices[vertexIndex])
+            let tvertex = rsmNode.tvertices[textureVertexIndex]
 
             let vertex = RSMModelVertex(
                 position: vert[positionIndex],
                 normal: norm[faceIndex],
                 textureCoordinate: [
-                    rsmNode.tvertices[textureVertexIndex].u * 0.98 + 0.01,
-                    rsmNode.tvertices[textureVertexIndex].v * 0.98 + 0.01,
+                    tvertex.u * 0.98 + 0.01,
+                    tvertex.v * 0.98 + 0.01,
                 ],
-                alpha: Float(alpha) / 255
+                alpha: Float(alpha) / 255,
+                shadeFactor: tvertex.color != 0 ? 0.5 : 1
             )
             mesh[Int32(textureIndex), default: []].append(vertex)
         }
@@ -414,15 +416,17 @@ private func generate_mesh_SMOOTH(
         for vertexIndex in 0..<3 {
             let positionIndex = Int(face.vertexIndices[vertexIndex])
             let textureVertexIndex = Int(face.tvertexIndices[vertexIndex])
+            let tvertex = rsmNode.tvertices[textureVertexIndex]
 
             let vertex = RSMModelVertex(
                 position: vert[positionIndex],
                 normal: normals[positionIndex],
                 textureCoordinate: [
-                    rsmNode.tvertices[textureVertexIndex].u * 0.98 + 0.01,
-                    rsmNode.tvertices[textureVertexIndex].v * 0.98 + 0.01,
+                    tvertex.u * 0.98 + 0.01,
+                    tvertex.v * 0.98 + 0.01,
                 ],
-                alpha: Float(alpha) / 255
+                alpha: Float(alpha) / 255,
+                shadeFactor: tvertex.color != 0 ? 0.5 : 1
             )
             mesh[Int32(textureIndex), default: []].append(vertex)
         }
