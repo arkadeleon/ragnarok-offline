@@ -18,6 +18,7 @@ struct GroundVertexUniforms {
     var lightDirection: SIMD3<Float>
     var lightAmbient: SIMD3<Float>
     var lightDiffuse: SIMD3<Float>
+    var weatherLightColor: SIMD3<Float>
 }
 
 struct GroundFragmentUniforms {
@@ -62,6 +63,7 @@ public final class GroundRenderer {
     public func render(
         resource: GroundRenderResource,
         fog: Fog,
+        weatherLightColor: SIMD3<Float> = .one,
         modelMatrix: simd_float4x4,
         camera: RenderCamera,
         renderCommandEncoder: any MTLRenderCommandEncoder
@@ -76,7 +78,8 @@ public final class GroundRenderer {
             projectionMatrix: camera.projectionMatrix,
             lightDirection: resource.light.direction,
             lightAmbient: resource.light.ambient,
-            lightDiffuse: resource.light.diffuse
+            lightDiffuse: resource.light.diffuse,
+            weatherLightColor: weatherLightColor
         )
 
         var fragmentUniforms = GroundFragmentUniforms(
