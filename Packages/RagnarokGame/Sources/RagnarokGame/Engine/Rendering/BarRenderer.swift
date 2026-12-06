@@ -85,7 +85,7 @@ final class BarRenderer {
             spriteWorldPosition: SIMD4<Float>(payload.worldPosition, 0),
             cameraPosition: SIMD4<Float>(camera.position, 0),
             viewport: .zero,
-            shadow: 1,
+            groundLight: .one,
             fogUse: 0,
             fogNear: 0,
             fogFar: 0,

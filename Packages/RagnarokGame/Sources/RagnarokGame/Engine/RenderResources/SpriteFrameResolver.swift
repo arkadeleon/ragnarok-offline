@@ -23,7 +23,7 @@ struct SpriteFrameResolver {
         composedSprite: ComposedSprite,
         partTextures: SpritePartTextures,
         worldPosition: SIMD3<Float>,
-        shadow: Float
+        groundLight: SIMD3<Float>
     ) -> SpriteDrawable? {
         guard let resolvedAction = object.resolvedAction else {
             return nil
@@ -196,7 +196,7 @@ struct SpriteFrameResolver {
         return SpriteDrawable(
             objectID: object.objectID,
             worldPosition: worldPosition + modifiers.effectiveWorldOffset + [0, 0.2, 0], // Lifted slightly so uneven ground doesn't clip the sprite.
-            shadow: shadow,
+            groundLight: groundLight,
             isVisible: !object.effectState.contains(.hide)
                 && !object.effectState.contains(.invisible)
                 && (!object.effectState.contains(.cloak) || modifiers.cloakingAlpha != nil),
@@ -209,7 +209,7 @@ struct SpriteFrameResolver {
         sprite: SpriteResource,
         partTextures: SpritePartTextures,
         worldPosition: SIMD3<Float>,
-        shadow: Float
+        groundLight: SIMD3<Float>
     ) -> SpriteDrawable? {
         guard let action = sprite.act.action(at: 0),
               let frame = action.frames.first else {
@@ -252,7 +252,7 @@ struct SpriteFrameResolver {
         return SpriteDrawable(
             objectID: objectID,
             worldPosition: worldPosition + [0, 0.2, 0], // Lifted slightly so uneven ground doesn't clip the sprite.
-            shadow: shadow,
+            groundLight: groundLight,
             isVisible: true,
             layers: layers
         )

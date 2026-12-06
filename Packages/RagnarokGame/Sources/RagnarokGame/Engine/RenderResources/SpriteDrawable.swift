@@ -17,7 +17,7 @@ struct SpriteDrawable {
 
     let objectID: GameObjectID
     var worldPosition: SIMD3<Float>
-    var shadow: Float
+    var groundLight: SIMD3<Float>
     var isVisible: Bool
     var isAfterimage: Bool = false
     var layers: [SpriteDrawable.Layer]

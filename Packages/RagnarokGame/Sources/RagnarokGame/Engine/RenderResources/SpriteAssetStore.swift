@@ -28,15 +28,15 @@ final class SpriteAssetStore {
     }
 
     private let device: any MTLDevice
-    private let shadowmap: GroundShadowmap
+    private let groundLighting: GroundLighting
 
     private var objectTextures: [GameObjectID : Textures] = [:]
     private var itemTextures: [GameObjectID : Textures] = [:]
     private var afterimages: [ActiveAfterimage] = []
 
-    init(device: any MTLDevice, shadowmap: GroundShadowmap) {
+    init(device: any MTLDevice, groundLighting: GroundLighting) {
         self.device = device
-        self.shadowmap = shadowmap
+        self.groundLighting = groundLighting
     }
 
     func tick() {
@@ -73,7 +73,7 @@ final class SpriteAssetStore {
                 composedSprite: composedSprite,
                 partTextures: partTextures(for: composedSprite, in: &objectTextures, objectID: objectID),
                 worldPosition: worldPosition,
-                shadow: shadowmap.shadowFactor(x: worldPosition.x, y: -worldPosition.z)
+                groundLight: groundLighting.lightColor(x: worldPosition.x, y: -worldPosition.z)
             )
             guard let drawable else {
                 continue
@@ -105,7 +105,7 @@ final class SpriteAssetStore {
                 sprite: sprite,
                 partTextures: partTextures(for: sprite, in: &itemTextures, objectID: objectID),
                 worldPosition: worldPosition,
-                shadow: shadowmap.shadowFactor(x: worldPosition.x, y: -worldPosition.z)
+                groundLight: groundLighting.lightColor(x: worldPosition.x, y: -worldPosition.z)
             )
             guard let drawable else {
                 continue
@@ -150,7 +150,7 @@ final class SpriteAssetStore {
         return SpriteDrawable(
             objectID: base.objectID,
             worldPosition: base.worldPosition,
-            shadow: base.shadow,
+            groundLight: base.groundLight,
             isVisible: base.isVisible,
             isAfterimage: true,
             layers: modulatedLayers

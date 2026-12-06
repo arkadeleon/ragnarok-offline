@@ -46,8 +46,8 @@ final class MapSceneRenderResources {
         world = WorldRenderResource(device: device, asset: asset, textureCache: textureCache)
     }
 
-    func prepareSprites(shadowmap: GroundShadowmap) {
-        spriteAssetStore = SpriteAssetStore(device: device, shadowmap: shadowmap)
+    func prepareSprites(groundLighting: GroundLighting) {
+        spriteAssetStore = SpriteAssetStore(device: device, groundLighting: groundLighting)
         spriteDrawables.removeAll()
     }
 

@@ -21,7 +21,7 @@ struct SpriteVertexUniforms {
     float4 spriteWorldPosition;         // xyz = world-space anchor, w = unused
     float4 cameraPosition;              // xyz = render-space camera position, w = 1 outputs vertical-plane depth
     float4 viewport;                    // origin and size of the viewport, in pixels
-    float shadow;                       // the ground's light reaching the sprite, 0...1
+    float3 groundLight;                 // the ground's RGB light reaching the sprite, 0...1
 
     int fogUse;
     float fogNear;
@@ -85,7 +85,7 @@ shadeSprite(RasterizerData in,
 
     SpriteFragmentOut out;
     // The texture is already premultiplied, so only the tint's alpha is applied here.
-    out.color = float4(color.rgb * in.color.rgb * in.color.a * uniforms.shadow, color.a * in.color.a);
+    out.color = float4(color.rgb * in.color.rgb * in.color.a * uniforms.groundLight, color.a * in.color.a);
     out.depth = in.position.z;
     waterTestDepth = in.position.z;
 

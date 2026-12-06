@@ -22,7 +22,7 @@ struct SpriteVertexUniforms {
     var spriteWorldPosition: SIMD4<Float>
     var cameraPosition: SIMD4<Float>
     var viewport: SIMD4<Float>
-    var shadow: Float
+    var groundLight: SIMD3<Float>
 
     var fogUse: Int32
     var fogNear: Float
@@ -105,7 +105,7 @@ final class SpriteRenderer {
                 Float(viewport.width),
                 Float(viewport.height)
             ],
-            shadow: drawable.shadow,
+            groundLight: drawable.groundLight,
             fogUse: fog.isEnabled ? 1 : 0,
             fogNear: fog.near,
             fogFar: fog.far,

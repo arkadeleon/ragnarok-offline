@@ -50,7 +50,7 @@ final class MapSceneRuntime {
 
         renderResources.loadWorld(worldAsset)
 
-        renderResources.prepareSprites(shadowmap: GroundShadowmap(gnd: world.gnd))
+        renderResources.prepareSprites(groundLighting: GroundLighting(gat: world.gat, gnd: world.gnd))
         renderResources.prepareSkillUnitModels(resourceManager: scene.resourceManager, light: worldAsset.light)
         await renderResources.prepareCombatTexts(resourceManager: scene.resourceManager)
         await renderResources.prepareEffects(resourceManager: scene.resourceManager)
