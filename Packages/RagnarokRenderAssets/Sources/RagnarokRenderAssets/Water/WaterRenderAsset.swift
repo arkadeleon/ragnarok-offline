@@ -12,13 +12,16 @@ import simd
 public struct WaterVertex: Sendable {
     public var position: SIMD3<Float>
     public var textureCoordinate: SIMD2<Float>
+    public var waveIndex: Float
 
     public init(
         position: SIMD3<Float>,
-        textureCoordinate: SIMD2<Float>
+        textureCoordinate: SIMD2<Float>,
+        waveIndex: Float
     ) {
         self.position = position
         self.textureCoordinate = textureCoordinate
+        self.waveIndex = waveIndex
     }
 }
 
@@ -34,6 +37,11 @@ public struct WaterParameters {
     public var wavePitch: Float
     public var animationSpeed: Int32
     public var opacity: Float
+
+    /// Matches `GROUND_WATER_AMBIENT_LIT` (type 4) in the official client.
+    public var isAmbientLit: Bool {
+        type == 4
+    }
 
     public init(gnd: GND, rsw: RSW) {
         // GND v1.8+ water overrides RSW water
@@ -52,7 +60,7 @@ public struct WaterParameters {
             wavePitch = rsw.water.wavePitch
             animationSpeed = rsw.water.animationSpeed
         }
-        opacity = (type == 4 || type == 6) ? 1.0 : 144 / 255
+        opacity = (type == 4 || type == 6) ? 1.0 : 144.0 / 255.0
     }
 }
 
@@ -78,40 +86,45 @@ public struct WaterRenderAsset {
                     let surface = gnd.surfaces[Int(cube.topSurfaceIndex)]
 
                     if surface.textureIndex > -1, cube.lowestAltitude > parameters.level - parameters.waveHeight {
-                        let x0 = Float((x + 0) % 2) / 2
-                        let y0 = Float((y + 0) % 2) / 2
-                        var x1 = Float((x + 1) % 2) / 2
-                        var y1 = Float((y + 1) % 2) / 2
-                        if x1 == 0 {
-                            x1 = 1
-                        }
-                        if y1 == 0 {
-                            y1 = 1
-                        }
+                        let u0 = Float(x & 3) * 0.25
+                        let v0Coord = Float(y & 3) * 0.25
+                        let u1 = Float((x & 3) + 1) * 0.25
+                        let v1Coord = Float((y & 3) + 1) * 0.25
+
+                        let diagonal = x + y
+                        let firstWaveIndex = Float(diagonal - 1)
+                        let middleWaveIndex = Float(diagonal)
+                        let lastWaveIndex = Float(diagonal + 1)
 
                         let v0 = WaterVertex(
                             position: [(Float(x) + 0) * 2, -parameters.level / 5, -(Float(y) + 0) * 2],
-                            textureCoordinate: [x0, y0]
+                            textureCoordinate: [u0, v0Coord],
+                            waveIndex: firstWaveIndex
                         )
                         let v1 = WaterVertex(
                             position: [(Float(x) + 1) * 2, -parameters.level / 5, -(Float(y) + 0) * 2],
-                            textureCoordinate: [x1, y0]
+                            textureCoordinate: [u1, v0Coord],
+                            waveIndex: middleWaveIndex
                         )
                         let v2 = WaterVertex(
                             position: [(Float(x) + 1) * 2, -parameters.level / 5, -(Float(y) + 1) * 2],
-                            textureCoordinate: [x1, y1]
+                            textureCoordinate: [u1, v1Coord],
+                            waveIndex: lastWaveIndex
                         )
                         let v3 = WaterVertex(
                             position: [(Float(x) + 1) * 2, -parameters.level / 5, -(Float(y) + 1) * 2],
-                            textureCoordinate: [x1, y1]
+                            textureCoordinate: [u1, v1Coord],
+                            waveIndex: lastWaveIndex
                         )
                         let v4 = WaterVertex(
                             position: [(Float(x) + 0) * 2, -parameters.level / 5, -(Float(y) + 1) * 2],
-                            textureCoordinate: [x0, y1]
+                            textureCoordinate: [u0, v1Coord],
+                            waveIndex: middleWaveIndex
                         )
                         let v5 = WaterVertex(
                             position: [(Float(x) + 0) * 2, -parameters.level / 5, -(Float(y) + 0) * 2],
-                            textureCoordinate: [x0, y0]
+                            textureCoordinate: [u0, v0Coord],
+                            waveIndex: firstWaveIndex
                         )
 
                         vertices += [v0, v1, v2, v3, v4, v5]

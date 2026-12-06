@@ -23,13 +23,13 @@ public class WaterRenderResource {
     var waterLevel: Float
     var waterAnimationSpeed: Float
     var waterOpacity: Float
+    var isAmbientLit: Bool
 
     var light: WorldLight
 
     private var currentTick: Int = 0
-    private var wavePhase: Float = 0
 
-    public private(set) var waterOffset: Float = -180
+    public private(set) var wavePhase: Float = 0
     public private(set) var currentTextureIndex: Int = 0
 
     var currentTexture: (any MTLTexture)? {
@@ -82,6 +82,7 @@ public class WaterRenderResource {
         waterLevel = -asset.parameters.level / 5
         waterAnimationSpeed = max(Float(asset.parameters.animationSpeed), 1)
         waterOpacity = asset.parameters.opacity
+        isAmbientLit = asset.parameters.isAmbientLit
 
         self.light = light
     }
@@ -92,8 +93,10 @@ public class WaterRenderResource {
         }
 
         currentTick += 1
-        wavePhase = (wavePhase + waveSpeed).truncatingRemainder(dividingBy: 360)
-        waterOffset = wavePhase - 180
+        wavePhase += waveSpeed
+        if wavePhase > 180 {
+            wavePhase -= 360
+        }
 
         if !textures.isEmpty {
             currentTextureIndex = Int(Double(currentTick) / Double(waterAnimationSpeed)) % textures.count

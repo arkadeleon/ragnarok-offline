@@ -17,14 +17,11 @@ struct WaterVertexUniforms {
 
     var waveHeight: Float
     var wavePitch: Float
-    var waterOffset: Float
+    var wavePhase: Float
 }
 
 struct WaterFragmentUniforms {
-    var lightAmbient: SIMD3<Float>
-    var lightDiffuse: SIMD3<Float>
-    var lightOpacity: Float
-
+    var tintColor: SIMD3<Float>
     var opacity: Float
 
     var fogUse: Int32
@@ -123,9 +120,7 @@ public final class WaterRenderer {
         )
 
         var fragmentUniforms = WaterFragmentUniforms(
-            lightAmbient: resource.light.ambient,
-            lightDiffuse: resource.light.diffuse,
-            lightOpacity: resource.light.opacity,
+            tintColor: resource.isAmbientLit ? resource.light.ambient : .one,
             opacity: resource.waterOpacity,
             fogUse: fog.isEnabled ? 1 : 0,
             fogNear: fog.near,
@@ -162,7 +157,7 @@ public final class WaterRenderer {
             projectionMatrix: camera.projectionMatrix,
             waveHeight: resource.waveHeight,
             wavePitch: resource.wavePitch,
-            waterOffset: resource.waterOffset
+            wavePhase: resource.wavePhase
         )
     }
 }
