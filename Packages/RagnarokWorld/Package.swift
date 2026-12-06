@@ -28,9 +28,6 @@ let package = Package(
                 "RagnarokRenderAssets",
                 "RagnarokRendering",
             ],
-            exclude: [
-                "WorldShading.h",
-            ],
             resources: [
                 .process("GroundShaders.metal"),
                 .process("RSMModelShaders.metal"),

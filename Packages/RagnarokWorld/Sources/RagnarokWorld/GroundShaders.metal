@@ -5,7 +5,8 @@
 //  Created by Leon Li on 2020/6/23.
 //
 
-#include "WorldShading.h"
+#include <metal_stdlib>
+using namespace metal;
 
 struct GroundVertex {
     float3 position;
@@ -49,9 +50,12 @@ groundVertexShader(const device GroundVertex *vertices [[buffer(0)]],
                    constant GroundVertexUniforms &uniforms [[buffer(1)]])
 {
     GroundVertex in = vertices[vertexIndex];
-    float3x3 modelRotation = float3x3(uniforms.modelMatrix[0].xyz, uniforms.modelMatrix[1].xyz, uniforms.modelMatrix[2].xyz);
-    float3 worldNormal = modelRotation * in.normal;
-    float3 light = lambertLight(worldNormal, uniforms.lightDirection, uniforms.lightAmbient, uniforms.lightDiffuse);
+    float3x3 modelRotation = float3x3(uniforms.modelMatrix[0].xyz,
+                                      uniforms.modelMatrix[1].xyz,
+                                      uniforms.modelMatrix[2].xyz);
+    float3 worldNormal = normalize(modelRotation * in.normal);
+    float ndotl = max(dot(worldNormal, normalize(uniforms.lightDirection)), 0.0);
+    float3 light = min(ndotl * uniforms.lightDiffuse + uniforms.lightAmbient, float3(1.0));
 
     float4 viewPosition = uniforms.viewMatrix * uniforms.modelMatrix * float4(in.position, 1.0);
 
@@ -89,7 +93,9 @@ groundFragmentShader(GroundRasterizerData in [[stage_in]],
     rgb = clamp(rgb, 0.0, 1.0);
 
     if (uniforms.fogUse) {
-        rgb = applyLinearFog(rgb, in.viewPosition, uniforms.fogNear, uniforms.fogFar, uniforms.fogColor);
+        float fogDistance = length(in.viewPosition);
+        float fogAmount = saturate((fogDistance - uniforms.fogNear) / max(uniforms.fogFar - uniforms.fogNear, 0.0001));
+        rgb = mix(rgb, uniforms.fogColor, fogAmount);
     }
 
     return float4(rgb, texture.a);

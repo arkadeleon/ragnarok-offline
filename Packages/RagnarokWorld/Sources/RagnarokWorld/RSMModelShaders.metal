@@ -5,7 +5,8 @@
 //  Created by Leon Li on 2020/6/9.
 //
 
-#include "WorldShading.h"
+#include <metal_stdlib>
+using namespace metal;
 
 struct RSMModelVertex {
     float3 position;
@@ -69,9 +70,12 @@ rsmModelVertexShader(const device RSMModelVertex *vertices [[buffer(0)]],
     if (uniforms.shadeType == 0) {
         light = float3(1.0);
     } else {
-        float3x3 modelRotation = float3x3(uniforms.modelMatrix[0].xyz, uniforms.modelMatrix[1].xyz, uniforms.modelMatrix[2].xyz);
-        float3 worldNormal = modelRotation * instance.normalMatrix * bone.boneNormalMatrix * in.normal;
-        light = lambertLight(worldNormal, uniforms.lightDirection, uniforms.lightAmbient, uniforms.lightDiffuse) * in.shadeFactor;
+        float3x3 modelRotation = float3x3(uniforms.modelMatrix[0].xyz,
+                                          uniforms.modelMatrix[1].xyz,
+                                          uniforms.modelMatrix[2].xyz);
+        float3 worldNormal = normalize(modelRotation * instance.normalMatrix * bone.boneNormalMatrix * in.normal);
+        float ndotl = max(dot(worldNormal, normalize(uniforms.lightDirection)), 0.0);
+        light = min(ndotl * uniforms.lightDiffuse + uniforms.lightAmbient, float3(1.0)) * in.shadeFactor;
     }
 
     float4 viewPosition = uniforms.viewMatrix * uniforms.modelMatrix * instance.modelMatrix * bone.boneMatrix * float4(in.position, 1.0);
@@ -102,7 +106,9 @@ rsmModelFragmentShader(RSMModelRasterizerData in [[stage_in]],
     color.a *= in.alpha;
 
     if (uniforms.fogUse) {
-        color.rgb = applyLinearFog(color.rgb, in.viewPosition, uniforms.fogNear, uniforms.fogFar, uniforms.fogColor);
+        float fogDistance = length(in.viewPosition);
+        float fogAmount = saturate((fogDistance - uniforms.fogNear) / max(uniforms.fogFar - uniforms.fogNear, 0.0001));
+        color.rgb = mix(color.rgb, uniforms.fogColor, fogAmount);
     }
 
     return color;

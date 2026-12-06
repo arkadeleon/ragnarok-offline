@@ -5,7 +5,8 @@
 //  Created by Leon Li on 2020/6/28.
 //
 
-#include "WorldShading.h"
+#include <metal_stdlib>
+using namespace metal;
 
 struct WaterVertex {
     float3 position;
@@ -66,7 +67,9 @@ waterFragmentShader(WaterRasterizerData in [[stage_in]],
     float3 rgb = colorTexture.sample(textureSampler, in.textureCoordinate).rgb * uniforms.tintColor;
 
     if (uniforms.fogUse) {
-        rgb = applyLinearFog(rgb, in.viewPosition, uniforms.fogNear, uniforms.fogFar, uniforms.fogColor);
+        float fogDistance = length(in.viewPosition);
+        float fogAmount = saturate((fogDistance - uniforms.fogNear) / max(uniforms.fogFar - uniforms.fogNear, 0.0001));
+        rgb = mix(rgb, uniforms.fogColor, fogAmount);
     }
 
     return float4(rgb, uniforms.opacity);

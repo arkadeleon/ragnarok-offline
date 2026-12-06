@@ -38,7 +38,7 @@ struct STREffectFragmentUniforms {
 struct STREffectRasterizerData {
     float4 position [[position]];
     float2 textureCoordinate;
-    float fogDepth;
+    float3 viewPosition;
 };
 
 static float4x4 strEffectProject(float4x4 matrix, float3 position) {
@@ -73,7 +73,7 @@ strEffectVertexShader(const device STREffectVertex *vertices [[buffer(0)]],
         viewPosition.z += uniforms.depthBias;
         float4 position = uniforms.projectionMatrix * viewPosition;
         out.position = position;
-        out.fogDepth = -viewPosition.z;
+        out.viewPosition = viewPosition.xyz;
         return out;
     }
 
@@ -82,7 +82,7 @@ strEffectVertexShader(const device STREffectVertex *vertices [[buffer(0)]],
         float4 clipAnchor = uniforms.projectionMatrix * uniforms.viewMatrix * uniforms.modelMatrix * float4(uniforms.spritePosition, 1.0);
         if (clipAnchor.w <= 0.0001) {
             out.position = float4(2.0, 2.0, 2.0, 1.0);
-            out.fogDepth = 0.0;
+            out.viewPosition = float3(0.0);
             return out;
         }
         float2 ndcAnchor = clipAnchor.xy / clipAnchor.w;
@@ -92,7 +92,7 @@ strEffectVertexShader(const device STREffectVertex *vertices [[buffer(0)]],
         float2 ndcPosition = ndcAnchor + offsetPixels * uniforms.screenScale;
 
         out.position = float4(ndcPosition, 0.0, 1.0);
-        out.fogDepth = 0.0;
+        out.viewPosition = float3(0.0);
         return out;
     }
 
@@ -106,7 +106,7 @@ strEffectVertexShader(const device STREffectVertex *vertices [[buffer(0)]],
     position = uniforms.projectionMatrix * viewPosition;
 
     out.position = position;
-    out.fogDepth = -viewPosition.z;
+    out.viewPosition = viewPosition.xyz;
     return out;
 }
 
@@ -124,7 +124,8 @@ strEffectFragmentShader(STREffectRasterizerData in [[stage_in]],
     color = color * uniforms.spriteColor;
 
     if (uniforms.fogUse) {
-        float fogAmount = smoothstep(uniforms.fogNear, uniforms.fogFar, in.fogDepth);
+        float fogDistance = length(in.viewPosition);
+        float fogAmount = saturate((fogDistance - uniforms.fogNear) / max(uniforms.fogFar - uniforms.fogNear, 0.0001));
         color.rgb = mix(color.rgb, uniforms.fogColor, fogAmount);
     }
 

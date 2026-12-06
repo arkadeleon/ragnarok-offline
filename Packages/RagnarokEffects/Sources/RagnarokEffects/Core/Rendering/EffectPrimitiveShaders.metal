@@ -36,7 +36,7 @@ struct EffectPrimitiveRasterizerData {
     float4 position [[position]];
     float2 textureCoordinate;
     float4 color;
-    float fogDepth;
+    float3 viewPosition;
 };
 
 vertex EffectPrimitiveRasterizerData
@@ -54,7 +54,7 @@ effectPrimitiveVertexShader(const device EffectPrimitiveVertex *vertices [[buffe
         out.position = float4(ndc, 0.5, 1.0);
         out.textureCoordinate = in.textureCoordinate;
         out.color = in.color;
-        out.fogDepth = 0.0;
+        out.viewPosition = float3(0.0);
         return out;
     }
 
@@ -90,7 +90,7 @@ effectPrimitiveVertexShader(const device EffectPrimitiveVertex *vertices [[buffe
     out.position = clipPosition;
     out.textureCoordinate = in.textureCoordinate;
     out.color = in.color;
-    out.fogDepth = uniforms.renderMode == 2 ? 0.0 : -viewPosition.z;
+    out.viewPosition = uniforms.renderMode == 2 ? float3(0.0) : viewPosition.xyz;
     return out;
 }
 
@@ -106,7 +106,8 @@ effectPrimitiveFragmentShader(EffectPrimitiveRasterizerData in [[stage_in]],
     }
 
     if (uniforms.fogUse != 0) {
-        float fogAmount = smoothstep(uniforms.fogNear, uniforms.fogFar, in.fogDepth);
+        float fogDistance = length(in.viewPosition);
+        float fogAmount = saturate((fogDistance - uniforms.fogNear) / max(uniforms.fogFar - uniforms.fogNear, 0.0001));
         color.rgb = mix(color.rgb, uniforms.fogColor, fogAmount);
     }
 

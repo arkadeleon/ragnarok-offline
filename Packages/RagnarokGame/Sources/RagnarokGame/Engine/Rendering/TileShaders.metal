@@ -28,7 +28,7 @@ struct TileFragmentUniforms {
 
 typedef struct {
     float4 position [[position]];
-    float fogDepth;
+    float3 viewPosition;
 } RasterizerData;
 
 vertex RasterizerData
@@ -42,7 +42,7 @@ tileVertexShader(const device TileVertex *vertices [[buffer(0)]],
 
     RasterizerData out;
     out.position = uniforms.projectionMatrix * viewPosition;
-    out.fogDepth = -viewPosition.z;
+    out.viewPosition = viewPosition.xyz;
     return out;
 }
 
@@ -53,7 +53,8 @@ tileFragmentShader(RasterizerData in [[stage_in]],
     float4 color = uniforms.color;
 
     if (uniforms.fogUse) {
-        float fogAmount = smoothstep(uniforms.fogNear, uniforms.fogFar, in.fogDepth);
+        float fogDistance = length(in.viewPosition);
+        float fogAmount = saturate((fogDistance - uniforms.fogNear) / max(uniforms.fogFar - uniforms.fogNear, 0.0001));
         color.rgb = mix(color.rgb, uniforms.fogColor, fogAmount);
     }
 

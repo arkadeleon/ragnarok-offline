@@ -36,7 +36,7 @@ typedef struct {
     float4 position [[position]];
     float2 textureCoordinate;
     float4 color;
-    float fogDepth;
+    float3 viewPosition;
 } RasterizerData;
 
 vertex RasterizerData
@@ -62,7 +62,7 @@ spriteVertexShader(const device SpriteVertex *vertices [[buffer(0)]],
     out.position = uniforms.projectionMatrix * viewPos;
     out.textureCoordinate = in.textureCoordinate;
     out.color = in.color;
-    out.fogDepth = -viewPos.z;
+    out.viewPosition = viewPos.xyz;
     return out;
 }
 
@@ -90,7 +90,8 @@ shadeSprite(RasterizerData in,
     waterTestDepth = in.position.z;
 
     if (uniforms.fogUse) {
-        float fogAmount = smoothstep(uniforms.fogNear, uniforms.fogFar, in.fogDepth);
+        float fogDistance = length(in.viewPosition);
+        float fogAmount = saturate((fogDistance - uniforms.fogNear) / max(uniforms.fogFar - uniforms.fogNear, 0.0001));
         out.color.rgb = mix(out.color.rgb, uniforms.fogColor * out.color.a, fogAmount);
     }
 
