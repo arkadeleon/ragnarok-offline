@@ -23,8 +23,8 @@ final class MeteorEffect: ParticleEffect {
         switch effectID {
         case .ef_su_cn_meteor_fall, .ef_su_cn_meteor_fall2:
             let particle = SpriteParticle(position: position)
-            particle.setSprite(K2L("이팩트\\su_cn_meteor\\su_cn_meteor.spr"))
-            particle.setAction(K2L("이팩트\\su_cn_meteor\\su_cn_meteor.act"))
+            particle.setSprite("이팩트\\su_cn_meteor\\su_cn_meteor.spr")
+            particle.setAction("이팩트\\su_cn_meteor\\su_cn_meteor.act")
             particle.frameDelay = 4.0
             particle.loopMode = .oneTime
             if effectID == .ef_su_cn_meteor_fall {
@@ -48,8 +48,8 @@ final class MeteorEffect: ParticleEffect {
                     position.z + offsetZ
                 )
                 let particle = SpriteParticle(position: particlePosition)
-                particle.setSprite(K2L("이팩트\\su_lunaticcarrotbeat\\su_lunaticcarrotbeat.spr"))
-                particle.setAction(K2L("이팩트\\su_lunaticcarrotbeat\\su_lunaticcarrotbeat.act"))
+                particle.setSprite("이팩트\\su_lunaticcarrotbeat\\su_lunaticcarrotbeat.spr")
+                particle.setAction("이팩트\\su_lunaticcarrotbeat\\su_lunaticcarrotbeat.act")
                 particle.frameDelay = 4.0
                 particle.loopMode = .oneTime
                 if effectID == .ef_su_lunatic_carrot_beat_meteor_shower {

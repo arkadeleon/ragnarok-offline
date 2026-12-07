@@ -63,7 +63,7 @@ extension File {
     }
 
     static func previewRSM() async throws -> File {
-        let locator = try await LocalClientResourceProvider.previewing.locatorOfResource(at: ["data", "model", K2L("내부소품"), K2L("철다리.rsm")])
+        let locator = try await LocalClientResourceProvider.previewing.locatorOfResource(at: ["data", "model", "내부소품", "철다리.rsm"])
         let file = File(locator)
         return file
     }

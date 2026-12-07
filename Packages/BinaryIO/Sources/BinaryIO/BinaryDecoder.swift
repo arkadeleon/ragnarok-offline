@@ -132,16 +132,19 @@ public class BinaryDecoder {
         return bytes
     }
 
-    public func decode(_ type: String.Type, lengthOfBytes: Int, encoding: String.Encoding) throws -> String {
+    public func decode(_ type: String.Type, lengthOfBytes: Int, encoding: String.Encoding, fallbackEncoding: String.Encoding? = nil) throws -> String {
         var bytes = [UInt8](repeating: 0, count: lengthOfBytes)
         try bytes.withUnsafeMutableBytes { pointer in
             _ = try stream.read(pointer.baseAddress!, count: lengthOfBytes)
         }
         bytes = bytes.prefix { $0 != 0 }
-        guard let string = String(bytes: bytes, encoding: encoding) else {
-            throw BinaryDecodingError.invalidEncoding(encoding)
+        if let string = String(bytes: bytes, encoding: encoding) {
+            return string
         }
-        return string
+        if let fallbackEncoding, let string = String(bytes: bytes, encoding: fallbackEncoding) {
+            return string
+        }
+        throw BinaryDecodingError.invalidEncoding(encoding)
     }
 
     public func decode<T>(_ type: T.Type) throws -> T where T: BinaryDecodable {

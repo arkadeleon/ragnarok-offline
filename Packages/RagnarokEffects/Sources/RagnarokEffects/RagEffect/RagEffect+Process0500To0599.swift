@@ -146,14 +146,14 @@ extension RagEffect {
         case .ef_soullink:
             if stateCnt == 0 {
                 context.world.playSound(
-                    named: K2L("effect\\T_캐스팅.wav"),
+                    named: "effect\\T_캐스팅.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
             }
             if stateCnt == 145 {
                 context.world.playSound(
-                    named: K2L("effect\\T_영혼.wav"),
+                    named: "effect\\T_영혼.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -190,7 +190,7 @@ extension RagEffect {
             if stateCnt == 44 {
                 context.world.shakeCamera(amplitude: 1.0, duration: 0.35, frequency: 20.0)
                 context.world.playSound(
-                    named: K2L("effect\\연주붕격.wav"),
+                    named: "effect\\연주붕격.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -280,15 +280,15 @@ extension RagEffect {
                 context.world.applyTargetModifier(.tint(color: color, durationTicks: 2), to: targetID)
             }
         case .ef_throwitem4:
-            throwItem(texturePath: K2L("유저인터페이스\\item\\화염병.bmp"), kind: 10, context: context)
-            throwItem(texturePath: K2L("유저인터페이스\\item\\염산병.bmp"), kind: 11, context: context)
+            throwItem(texturePath: "유저인터페이스\\item\\화염병.bmp", kind: 10, context: context)
+            throwItem(texturePath: "유저인터페이스\\item\\염산병.bmp", kind: 11, context: context)
         case .ef_babybody_back:
             if stateCnt <= 15, let targetID = targetObjectID ?? ownerObjectID {
                 let scale = Self.shrinkPulseScale(phase: 45 - stateCnt * 3)
                 context.world.applyTargetModifier(.scale([scale, scale, scale], durationTicks: 2), to: targetID)
             }
         case .ef_throwitem5:
-            throwItem(texturePath: K2L("유저인터페이스\\item\\버서크포션.bmp"), kind: 1, context: context)
+            throwItem(texturePath: "유저인터페이스\\item\\버서크포션.bmp", kind: 1, context: context)
         case .ef_bluebody:
             if stateCnt <= 150, let targetID = targetObjectID ?? ownerObjectID,
                let alpha = Self.tintedOverlayAlpha(phase: stateCnt / 3) {
@@ -333,12 +333,12 @@ extension RagEffect {
         case .ef_stin:
             if stateCnt == 10 {
                 context.world.playSound(
-                    named: K2L("effect\\T_바람마법.wav"),
+                    named: "effect\\T_바람마법.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
             }
-            texturedSlashFan(texturePath: K2L("effect\\270바람.tga"), context: context)
+            texturedSlashFan(texturePath: "effect\\270바람.tga", context: context)
         case .ef_red_hit:
             if stateCnt <= 16, let targetID = targetObjectID ?? ownerObjectID,
                let alpha = Self.tintedOverlayAlpha(phase: stateCnt * 3) {
@@ -366,19 +366,19 @@ extension RagEffect {
         case .ef_stin2:
             if stateCnt == 5 || stateCnt == 20 || stateCnt == 35 || stateCnt == 50 || stateCnt == 65 {
                 context.world.playSound(
-                    named: K2L("effect\\T_날라차기.wav"),
+                    named: "effect\\T_날라차기.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
             }
-            texturedSlashLevel(texturePath: K2L("effect\\270바람.tga"), kind: 0, context: context)
-            texturedSlashLevel(texturePath: K2L("effect\\270바람.tga"), kind: 1, context: context)
+            texturedSlashLevel(texturePath: "effect\\270바람.tga", kind: 0, context: context)
+            texturedSlashLevel(texturePath: "effect\\270바람.tga", kind: 1, context: context)
         case .ef_hittexture:
             texturedAura(texturePath: "effect\\freeze_a.bmp", kind: 2, context: context)
         case .ef_stin3:
             if stateCnt == 0 {
                 context.world.playSound(
-                    named: K2L("effect\\T_에너지방출.wav"),
+                    named: "effect\\T_에너지방출.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -411,7 +411,7 @@ extension RagEffect {
         case .ef_hated2:
             if stateCnt == 10 {
                 context.world.playSound(
-                    named: K2L("effect\\T_따듯한마법.wav"),
+                    named: "effect\\T_따듯한마법.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -449,7 +449,7 @@ extension RagEffect {
         case .ef_m02:
             if stateCnt == 5 {
                 context.world.playSound(
-                    named: K2L("effect\\풀버스터.wav"),
+                    named: "effect\\풀버스터.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -1317,8 +1317,8 @@ extension RagEffect {
         primitive.state.alphaSpeed = 0
 
         func assignSprite(_ spriteBase: String, folder: String = "이팩트") {
-            let spritePath = K2L("\(folder)\\\(spriteBase).spr")
-            let actionPath = K2L("\(folder)\\\(spriteBase).act")
+            let spritePath = "\(folder)\\\(spriteBase).spr"
+            let actionPath = "\(folder)\\\(spriteBase).act"
             _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
             primitive.state.spritePath = spritePath
             primitive.state.actionPath = actionPath
@@ -1520,12 +1520,12 @@ extension RagEffect {
             primitive.state.animSpeed = 4
             assignSprite("mashofa")
             setAction(0)
-            context.world.playSound(named: K2L("effect\\t_에너지방출.wav"), atWorldPosition: EffectSpace.toWorldPosition(position), delay: 0)
+            context.world.playSound(named: "effect\\t_에너지방출.wav", atWorldPosition: EffectSpace.toWorldPosition(position), delay: 0)
         case 39:
             primitive.state.animSpeed = 4
             assignSprite("soule")
             setAction(0)
-            context.world.playSound(named: K2L("effect\\매직 크래쉬.wav"), atWorldPosition: EffectSpace.toWorldPosition(position), delay: 0)
+            context.world.playSound(named: "effect\\매직 크래쉬.wav", atWorldPosition: EffectSpace.toWorldPosition(position), delay: 0)
         case 50:
             primitive.state.deltaPos2.y = -1.0
             primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha
@@ -1781,17 +1781,17 @@ extension RagEffect {
 
         let texturePath: String? = switch kind {
         case 0:
-            K2L("유저인터페이스\\item\\하얀허브.bmp")
+            "유저인터페이스\\item\\하얀허브.bmp"
         case 1:
-            K2L("유저인터페이스\\item\\화이트슬림포션.bmp")
+            "유저인터페이스\\item\\화이트슬림포션.bmp"
         case 2:
             switch Int.random(in: 0..<3) {
             case 0:
-                K2L("유저인터페이스\\item\\화염병.bmp")
+                "유저인터페이스\\item\\화염병.bmp"
             case 1:
-                K2L("유저인터페이스\\item\\염산병.bmp")
+                "유저인터페이스\\item\\염산병.bmp"
             default:
-                K2L("유저인터페이스\\item\\알코올.bmp")
+                "유저인터페이스\\item\\알코올.bmp"
             }
         default:
             nil

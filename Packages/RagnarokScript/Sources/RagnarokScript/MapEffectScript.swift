@@ -446,7 +446,7 @@ private struct MapEffectScriptLoader {
                 break
             }
         case MessageID.setTexture:
-            if args.count >= 4, let texture = args[3].stringValue {
+            if args.count >= 4, let texture = args[3].koreanStringValue {
                 info.texturePath = texture
             }
         case MessageID.setSpeed:
@@ -616,7 +616,7 @@ private struct MapEffectScriptLoader {
     ) {
         switch key {
         case MessageID.setSTRFilename:
-            if args.count >= 4, let name = args[3].stringValue {
+            if args.count >= 4, let name = args[3].koreanStringValue {
                 info.strPath = name
             }
         case MessageID.setRenderFlag:
@@ -706,7 +706,7 @@ private struct MapEffectScriptLoader {
                 info.destinationBlend = Int32(value)
             }
         case MessageID.setTexture:
-            if args.count >= 4, let texture = args[3].stringValue {
+            if args.count >= 4, let texture = args[3].koreanStringValue {
                 info.texturePath = texture
             }
         default:

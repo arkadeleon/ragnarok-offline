@@ -96,7 +96,7 @@ private struct WeaponNameTableLoader {
         namesByWeaponID.reserveCapacity(weaponIDs.count)
 
         for weaponID in weaponIDs.compactMap(\.intValue) {
-            let result = call("ReqWeaponName", with: [.number(Double(weaponID))], in: context).stringValue
+            let result = call("ReqWeaponName", with: [.number(Double(weaponID))], in: context).koreanStringValue
             if let result, !result.isEmpty {
                 namesByWeaponID[weaponID] = result
             }

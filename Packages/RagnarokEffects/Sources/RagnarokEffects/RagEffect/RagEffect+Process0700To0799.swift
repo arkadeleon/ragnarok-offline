@@ -100,10 +100,10 @@ extension RagEffect {
     func process0700To0799(context: EffectTickContext) -> Bool {
         switch effectID {
         case .ef_mapsphere2:
-            texturedAura(texturePath: K2L("effect\\구체12.bmp"), kind: 12, context: context)
-            texturedAura(texturePath: K2L("effect\\구체3.bmp"), kind: 13, context: context)
-            texturedAura(texturePath: K2L("effect\\구체14.bmp"), kind: 11, context: context)
-            texturedAura(texturePath: K2L("effect\\구체15.bmp"), kind: 10, context: context)
+            texturedAura(texturePath: "effect\\구체12.bmp", kind: 12, context: context)
+            texturedAura(texturePath: "effect\\구체3.bmp", kind: 13, context: context)
+            texturedAura(texturePath: "effect\\구체14.bmp", kind: 11, context: context)
+            texturedAura(texturePath: "effect\\구체15.bmp", kind: 10, context: context)
         case .ef_glow11:
             texturedAura(texturePath: "effect\\glow11.bmp", kind: 15, context: context)
         case .ef_glow12:
@@ -145,7 +145,7 @@ extension RagEffect {
         case .ef_soulbreaker3:
             if stateCnt == 20 {
                 context.world.playSound(
-                    named: K2L("effect\\기공포.wav"),
+                    named: "effect\\기공포.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -159,7 +159,7 @@ extension RagEffect {
             sonicWave(sonic: 1, context: context)
         case .ef_ign_str:
             if stateCnt == 0 {
-                configureSTR(path: K2L("이그니션브레이크.str"))
+                configureSTR(path: "이그니션브레이크.str")
             }
             texturedSkillAura(type: Int(7), context: context)
             _ = processEZ2STR(offset: [0, -80.0, 0], context: context)
@@ -186,7 +186,7 @@ extension RagEffect {
         case .ef_frostmysty:
             if stateCnt == 10 {
                 context.world.playSound(
-                    named: K2L("effect\\t_에너지방출.wav"),
+                    named: "effect\\t_에너지방출.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -202,7 +202,7 @@ extension RagEffect {
         case .ef_soulbreaker4:
             if stateCnt == 20 {
                 context.world.playSound(
-                    named: K2L("effect\\기공포.wav"),
+                    named: "effect\\기공포.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -249,7 +249,7 @@ extension RagEffect {
         case .ef_cleartime:
             if stateCnt == 1 {
                 context.world.playSound(
-                    named: K2L("effect\\샤프슈팅.wav"),
+                    named: "effect\\샤프슈팅.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -260,31 +260,31 @@ extension RagEffect {
             whiteRingWave(context: context)
             return texturedRisingRingStages(texturePath: "effect\\alpha_down.tga", level: 0, context: context)
         case .ef_oratio:
-            texturedAura(texturePath: K2L("effect\\마법진1-3.bmp"), kind: 19, context: context)
+            texturedAura(texturePath: "effect\\마법진1-3.bmp", kind: 19, context: context)
         case .ef_potion_berserk2:
             return potionAwakening(context: context)
         case .ef_circlepower:
             empShockBurst(texturePath: "effect\\emp shock.tga", flag: 0, context: context)
         case .ef_rolling1:
-            texturedSlam(texturePath: K2L("effect\\회전카운터1.tga"), kind: 0, context: context)
+            texturedSlam(texturePath: "effect\\회전카운터1.tga", kind: 0, context: context)
         case .ef_rolling2:
-            texturedSlam(texturePath: K2L("effect\\회전카운터2.tga"), kind: 0, context: context)
+            texturedSlam(texturePath: "effect\\회전카운터2.tga", kind: 0, context: context)
         case .ef_rolling3:
-            texturedSlam(texturePath: K2L("effect\\회전카운터3.tga"), kind: 0, context: context)
+            texturedSlam(texturePath: "effect\\회전카운터3.tga", kind: 0, context: context)
         case .ef_rolling4:
-            texturedSlam(texturePath: K2L("effect\\회전카운터4.tga"), kind: 0, context: context)
+            texturedSlam(texturePath: "effect\\회전카운터4.tga", kind: 0, context: context)
         case .ef_rolling5:
-            texturedSlam(texturePath: K2L("effect\\회전카운터5.tga"), kind: 0, context: context)
+            texturedSlam(texturePath: "effect\\회전카운터5.tga", kind: 0, context: context)
         case .ef_rolling6:
-            texturedSlam(texturePath: K2L("effect\\회전카운터6.tga"), kind: 0, context: context)
+            texturedSlam(texturePath: "effect\\회전카운터6.tga", kind: 0, context: context)
         case .ef_rolling7:
-            texturedSlam(texturePath: K2L("effect\\회전카운터7.tga"), kind: 0, context: context)
+            texturedSlam(texturePath: "effect\\회전카운터7.tga", kind: 0, context: context)
         case .ef_rolling8:
-            texturedSlam(texturePath: K2L("effect\\회전카운터8.tga"), kind: 0, context: context)
+            texturedSlam(texturePath: "effect\\회전카운터8.tga", kind: 0, context: context)
         case .ef_rolling9:
-            texturedSlam(texturePath: K2L("effect\\회전카운터9.tga"), kind: 0, context: context)
+            texturedSlam(texturePath: "effect\\회전카운터9.tga", kind: 0, context: context)
         case .ef_rolling10:
-            texturedSlam(texturePath: K2L("effect\\회전카운터10.tga"), kind: 0, context: context)
+            texturedSlam(texturePath: "effect\\회전카운터10.tga", kind: 0, context: context)
         case .ef_purplebody:
             if stateCnt < 31, let targetID = targetObjectID ?? ownerObjectID {
                 let color = stateCnt % 2 == 0
@@ -295,7 +295,7 @@ extension RagEffect {
         case .ef_stin6:
             if stateCnt == 5 || stateCnt == 20 || stateCnt == 35 || stateCnt == 50 || stateCnt == 65 {
                 context.world.playSound(
-                    named: K2L("effect\\T_날라차기.wav"),
+                    named: "effect\\T_날라차기.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -303,19 +303,19 @@ extension RagEffect {
         case .ef_rg_coin4:
             if stateCnt == 1 || stateCnt == 11 || stateCnt == 21 || stateCnt == 31 {
                 context.world.playSound(
-                    named: K2L("effect\\복호격.wav"),
+                    named: "effect\\복호격.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
             }
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\루드라의활.bmp"), spin: 5.0, kind: 0, context: context)
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\아트로스의흉기.bmp"), spin: 5.0, kind: 0, context: context)
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\모닝스타.bmp"), spin: 5.0, kind: 0, context: context)
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\바스타드소드.bmp"), spin: 5.0, kind: 0, context: context)
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\글레이브.bmp"), spin: 5.0, kind: 0, context: context)
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\블레이드휩.bmp"), spin: 5.0, kind: 0, context: context)
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\드래곤슬레이어.bmp"), spin: 5.0, kind: 0, context: context)
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\배틀액스.bmp"), spin: 5.0, kind: 0, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\루드라의활.bmp", spin: 5.0, kind: 0, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\아트로스의흉기.bmp", spin: 5.0, kind: 0, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\모닝스타.bmp", spin: 5.0, kind: 0, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\바스타드소드.bmp", spin: 5.0, kind: 0, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\글레이브.bmp", spin: 5.0, kind: 0, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\블레이드휩.bmp", spin: 5.0, kind: 0, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\드래곤슬레이어.bmp", spin: 5.0, kind: 0, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\배틀액스.bmp", spin: 5.0, kind: 0, context: context)
         case .ef_poisonwav:
             if stateCnt == 1 {
                 context.world.playSound(
@@ -334,7 +334,7 @@ extension RagEffect {
         case .ef_gumgang4:
             texturedCrossKind(texturePath: "effect\\ring_purple.tga", level: 1, context: context)
         case .ef_shieldboomerang4:
-            texturedShieldThrow(texturePath: K2L("유저인터페이스\\item\\배틀액스.bmp"), context: context)
+            texturedShieldThrow(texturePath: "유저인터페이스\\item\\배틀액스.bmp", context: context)
         case .ef_castspin2:
             if stateCnt == 0 {
                 context.world.playSound(
@@ -359,7 +359,7 @@ extension RagEffect {
         case .ef_vulcanwav:
             if stateCnt == 45 {
                 context.world.playSound(
-                    named: K2L("effect\\데스페라도.wav"),
+                    named: "effect\\데스페라도.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -395,7 +395,7 @@ extension RagEffect {
             electricRingEarly(kind: 0, angle: 0, context: context)
             electricRingEarly(kind: 0, angle: 180, context: context)
         case .ef_guard4:
-            blackMaximize(texturePath: K2L("effect\\성체강복.tga"), context: context)
+            blackMaximize(texturePath: "effect\\성체강복.tga", context: context)
             if stateCnt >= 10 && stateCnt <= 30, let targetID = targetObjectID ?? ownerObjectID {
                 let color = stateCnt % 2 == 0
                     ? SIMD4<Float>(250.0 / 255.0, 250.0 / 255.0, 0.0, 1.0)
@@ -405,9 +405,9 @@ extension RagEffect {
         case .ef_bottom_barrier:
             texturedGlow(texturePath: "effect\\slash01.tga", size: 8, context: context)
         case .ef_bottom_stealth:
-            texturedGlow(texturePath: K2L("effect\\썬더스톰파티클.tga"), size: 8, context: context)
+            texturedGlow(texturePath: "effect\\썬더스톰파티클.tga", size: 8, context: context)
         case .ef_repairtime:
-            texturedRisingOrbs(texturePath: K2L("유저인터페이스\\item\\스패너.bmp"), kind: 2, context: context)
+            texturedRisingOrbs(texturePath: "유저인터페이스\\item\\스패너.bmp", kind: 2, context: context)
         case .ef_nc_anal:
             if stateCnt >= 10 && stateCnt <= 90, let targetID = targetObjectID ?? ownerObjectID {
                 let color = stateCnt % 2 == 0
@@ -420,11 +420,11 @@ extension RagEffect {
         case .ef_firethrow:
             torchRedRing(kind: 0, context: context)
         case .ef_venomimpress:
-            texturedAura(texturePath: K2L("effect\\베놈_상태.bmp"), kind: 22, context: context)
+            texturedAura(texturePath: "effect\\베놈_상태.bmp", kind: 22, context: context)
         case .ef_frostmisty:
-            texturedAura(texturePath: K2L("effect\\빙결_상태.bmp"), kind: 22, context: context)
+            texturedAura(texturePath: "effect\\빙결_상태.bmp", kind: 22, context: context)
         case .ef_burning:
-            texturedAura(texturePath: K2L("effect\\발화_상태.bmp"), kind: 22, context: context)
+            texturedAura(texturePath: "effect\\발화_상태.bmp", kind: 22, context: context)
         case .ef_coldthrow:
             if stateCnt == 0 {
                 context.world.playSound(
@@ -821,8 +821,8 @@ extension RagEffect {
         }
 
         func launchVolley(turn: Float, red: Int, green: Int, blue: Int, fade: Int) {
-            let spritePath = K2L("이팩트\\fireball.spr")
-            let actionPath = K2L("이팩트\\fireball.act")
+            let spritePath = "이팩트\\fireball.spr"
+            let actionPath = "이팩트\\fireball.act"
             _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
             let (origin, destination) = directionalEndpoints()
@@ -980,7 +980,7 @@ extension RagEffect {
     /// Spawns potion pillar, golden streaks (`PP_3DCROSSTEXTURE` (16)), and `버서크.str` for `EF_POTION_BERSERK2` (756).
     func potionAwakening(context: EffectTickContext) -> Bool {
         if stateCnt == 0 {
-            configureSTR(path: K2L("버서크.str"))
+            configureSTR(path: "버서크.str")
             potionPillar(heightSpeed: 1.0, pillarDuration: 50, context: context)
         }
 

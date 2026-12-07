@@ -25,9 +25,9 @@ final class SpriteMableEffect: ParticleEffect {
         marbles.removeAll()
 
         let paths: [(String, String)] = [
-            (K2L("이팩트\\su_spritemable\\su_spritemable_green.spr"), K2L("이팩트\\su_spritemable\\su_spritemable_green.act")),
-            (K2L("이팩트\\su_spritemable\\su_spritemable_red.spr"), K2L("이팩트\\su_spritemable\\su_spritemable_red.act")),
-            (K2L("이팩트\\su_spritemable\\su_spritemable_blue.spr"), K2L("이팩트\\su_spritemable\\su_spritemable_blue.act")),
+            ("이팩트\\su_spritemable\\su_spritemable_green.spr", "이팩트\\su_spritemable\\su_spritemable_green.act"),
+            ("이팩트\\su_spritemable\\su_spritemable_red.spr", "이팩트\\su_spritemable\\su_spritemable_red.act"),
+            ("이팩트\\su_spritemable\\su_spritemable_blue.spr", "이팩트\\su_spritemable\\su_spritemable_blue.act"),
         ]
 
         for (index, pair) in paths.enumerated() {

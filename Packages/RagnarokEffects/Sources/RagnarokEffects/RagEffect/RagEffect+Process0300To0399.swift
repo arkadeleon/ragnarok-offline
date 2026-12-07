@@ -126,7 +126,7 @@ extension RagEffect {
             if stateCnt == 44 {
                 context.world.shakeCamera(amplitude: 1.0, duration: 0.35, frequency: 20.0)
                 context.world.playSound(
-                    named: K2L("effect\\연주붕격.wav"),
+                    named: "effect\\연주붕격.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -142,7 +142,7 @@ extension RagEffect {
         case .ef_forestlight:
             forestLight(texturePath: "effect\\cloud11.tga", flag: 0, context: context)
         case .ef_throwitem3:
-            throwItem(texturePath: K2L("유저인터페이스\\item\\돌.bmp"), kind: 2, context: context)
+            throwItem(texturePath: "유저인터페이스\\item\\돌.bmp", kind: 2, context: context)
         case .ef_firstaid:
             firstAid(context: context)
         case .ef_sprinklesand:
@@ -284,7 +284,7 @@ extension RagEffect {
         case .ef_soulbreaker:
             if stateCnt == 20 {
                 context.world.playSound(
-                    named: K2L("effect\\기공포.wav"),
+                    named: "effect\\기공포.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -305,7 +305,7 @@ extension RagEffect {
         case .ef_pressure:
             if stateCnt == 3 {
                 context.world.playSound(
-                    named: K2L("effect\\프레셔.wav"),
+                    named: "effect\\프레셔.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -315,7 +315,7 @@ extension RagEffect {
         case .ef_bash3d:
             if stateCnt == 22 {
                 context.world.playSound(
-                    named: K2L("effect\\세크리파이스.wav"),
+                    named: "effect\\세크리파이스.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -363,7 +363,7 @@ extension RagEffect {
         case .ef_bash3d2:
             if stateCnt == 5 {
                 context.world.playSound(
-                    named: K2L("effect\\mon_맹룡과강.wav"),
+                    named: "effect\\mon_맹룡과강.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -396,7 +396,7 @@ extension RagEffect {
         case .ef_magiccrasher:
             if stateCnt == 25 {
                 context.world.playSound(
-                    named: K2L("effect\\매직 크래쉬.wav"),
+                    named: "effect\\매직 크래쉬.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -442,7 +442,7 @@ extension RagEffect {
         case .ef_linelink2:
             if stateCnt == 0 {
                 context.world.playSound(
-                    named: K2L("effect\\소울 체인지.wav"),
+                    named: "effect\\소울 체인지.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -482,7 +482,7 @@ extension RagEffect {
         case .ef_tripleattack2:
             if stateCnt == 30 {
                 context.world.playSound(
-                    named: K2L("effect\\샤프슈팅.wav"),
+                    named: "effect\\샤프슈팅.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -492,7 +492,7 @@ extension RagEffect {
             cloud11Burst(kind: 0, context: context)
             if stateCnt == 0 {
                 context.world.playSound(
-                    named: K2L("effect\\윈드워크.wav"),
+                    named: "effect\\윈드워크.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -506,7 +506,7 @@ extension RagEffect {
         case .ef_tripleattack3:
             if stateCnt == 30 {
                 context.world.playSound(
-                    named: K2L("effect\\애로우 발칸.wav"),
+                    named: "effect\\애로우 발칸.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -519,7 +519,7 @@ extension RagEffect {
         case .ef_linelink3:
             if stateCnt == 0 {
                 context.world.playSound(
-                    named: K2L("effect\\소울 체인지.wav"),
+                    named: "effect\\소울 체인지.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -539,7 +539,7 @@ extension RagEffect {
         case .ef_bash3d3:
             if stateCnt == 0 {
                 context.world.playSound(
-                    named: K2L("effect\\헤드 크러쉬.wav"),
+                    named: "effect\\헤드 크러쉬.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -1217,7 +1217,7 @@ extension RagEffect {
     func fireworks(context: EffectTickContext) {
         if stateCnt == 300 {
             context.world.playSound(
-                named: K2L("effect\\폭죽.wav"),
+                named: "effect\\폭죽.wav",
                 atWorldPosition: EffectSpace.toWorldPosition(position),
                 delay: 0
             )
@@ -1236,8 +1236,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\데몬스트레이션.spr")
-        let actionPath = K2L("이팩트\\데몬스트레이션.act")
+        let spritePath = "이팩트\\데몬스트레이션.spr"
+        let actionPath = "이팩트\\데몬스트레이션.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let primitive = launchPrimitive(51)
@@ -1637,8 +1637,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\particle1.spr")
-        let actionPath = K2L("이팩트\\particle1.act")
+        let spritePath = "이팩트\\particle1.spr"
+        let actionPath = "이팩트\\particle1.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let orbit = launchPrimitive(.pp_3dparticleorbit)
@@ -1860,7 +1860,7 @@ extension RagEffect {
                 )
             } else if kind == 1 {
                 context.world.playSound(
-                    named: K2L("effect\\흡기.wav"),
+                    named: "effect\\흡기.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -1931,8 +1931,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\단풍.spr")
-        let actionPath = K2L("이팩트\\단풍.act")
+        let spritePath = "이팩트\\단풍.spr"
+        let actionPath = "이팩트\\단풍.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let leaf = launchPrimitive(.pp_sakura)
@@ -2048,33 +2048,33 @@ extension RagEffect {
             let actionPath: String
             switch type {
             case 0:
-                spritePath = K2L("이팩트\\천사.spr")
-                actionPath = K2L("이팩트\\천사.act")
+                spritePath = "이팩트\\천사.spr"
+                actionPath = "이팩트\\천사.act"
                 primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
             case 1:
-                spritePath = K2L("이팩트\\천사날개.spr")
-                actionPath = K2L("이팩트\\천사날개.act")
+                spritePath = "이팩트\\천사날개.spr"
+                actionPath = "이팩트\\천사날개.act"
                 primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
             case 2:
-                spritePath = K2L("이팩트\\깃털1.spr")
-                actionPath = K2L("이팩트\\깃털1.act")
+                spritePath = "이팩트\\깃털1.spr"
+                actionPath = "이팩트\\깃털1.act"
                 primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
             case 3:
-                spritePath = K2L("이팩트\\깃털2.spr")
-                actionPath = K2L("이팩트\\깃털2.act")
+                spritePath = "이팩트\\깃털2.spr"
+                actionPath = "이팩트\\깃털2.act"
                 primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
             case 4:
-                spritePath = K2L("이팩트\\깃털3.spr")
-                actionPath = K2L("이팩트\\깃털3.act")
+                spritePath = "이팩트\\깃털3.spr"
+                actionPath = "이팩트\\깃털3.act"
                 primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
             case 10:
-                spritePath = K2L("이팩트\\한복천사.spr")
-                actionPath = K2L("이팩트\\한복천사.act")
+                spritePath = "이팩트\\한복천사.spr"
+                actionPath = "이팩트\\한복천사.act"
                 primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.noDepth
                 primitive.state.slots[0].vecBNow.y = position.y - 30.0
             case 11:
-                spritePath = K2L("이팩트\\한복천사(날개).spr")
-                actionPath = K2L("이팩트\\한복천사(날개).act")
+                spritePath = "이팩트\\한복천사(날개).spr"
+                actionPath = "이팩트\\한복천사(날개).act"
                 primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
                 primitive.state.slots[0].vecBNow.y = position.y - 30.0
             default:
@@ -2654,8 +2654,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = type == 0 ? K2L("이팩트\\유령.spr") : K2L("이팩트\\박쥐.spr")
-        let actionPath = type == 0 ? K2L("이팩트\\유령.act") : K2L("이팩트\\박쥐.act")
+        let spritePath = type == 0 ? "이팩트\\유령.spr" : "이팩트\\박쥐.spr"
+        let actionPath = type == 0 ? "이팩트\\유령.act" : "이팩트\\박쥐.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let primitive = launchPrimitive(.pp_ghost)
@@ -2763,23 +2763,23 @@ extension RagEffect {
         let actionPath: String
         switch kind {
         case 2:
-            spritePath = K2L("이팩트\\05vallentine.spr")
-            actionPath = K2L("이팩트\\05vallentine.act")
+            spritePath = "이팩트\\05vallentine.spr"
+            actionPath = "이팩트\\05vallentine.act"
             primitive.currentMotion = 0
         case 3:
-            spritePath = K2L("이팩트\\fast.spr")
-            actionPath = K2L("이팩트\\fast.act")
+            spritePath = "이팩트\\fast.spr"
+            actionPath = "이팩트\\fast.act"
             primitive.state.animSpeed = 4
             primitive.currentMotion = 0
         case 4:
             primitive.state.renderFlag |= 0x200
-            spritePath = K2L("이팩트\\ro2effect.spr")
-            actionPath = K2L("이팩트\\ro2effect.act")
+            spritePath = "이팩트\\ro2effect.spr"
+            actionPath = "이팩트\\ro2effect.act"
             primitive.state.animSpeed = 4
             primitive.currentMotion = 0
         default:
-            spritePath = K2L("이팩트\\vallentine.spr")
-            actionPath = K2L("이팩트\\vallentine.act")
+            spritePath = "이팩트\\vallentine.spr"
+            actionPath = "이팩트\\vallentine.act"
             primitive.currentMotion = Int(kind)
         }
 
@@ -2930,8 +2930,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\굴뚝연기.spr")
-        let actionPath = K2L("이팩트\\굴뚝연기.act")
+        let spritePath = "이팩트\\굴뚝연기.spr"
+        let actionPath = "이팩트\\굴뚝연기.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let smoke = launchPrimitive(.pp_3dparticle, deltaPos: deltaPos)
@@ -2957,8 +2957,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\particle1.spr")
-        let actionPath = K2L("이팩트\\particle1.act")
+        let spritePath = "이팩트\\particle1.spr"
+        let actionPath = "이팩트\\particle1.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let (origin, destination) = directionalEndpoints()
@@ -3009,8 +3009,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\particle1.spr")
-        let actionPath = K2L("이팩트\\particle1.act")
+        let spritePath = "이팩트\\particle1.spr"
+        let actionPath = "이팩트\\particle1.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let (origin, destination) = directionalEndpoints()

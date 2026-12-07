@@ -230,7 +230,7 @@ extension RagEffect {
         case .ef_jumpbody1:
             if stateCnt == 0 {
                 context.world.playSound(
-                    named: K2L("effect\\T_회피2.wav"),
+                    named: "effect\\T_회피2.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -261,7 +261,7 @@ extension RagEffect {
         case .ef_xeno_slasher:
             if stateCnt == 20 {
                 context.world.playSound(
-                    named: K2L("effect\\기공포.wav"),
+                    named: "effect\\기공포.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -302,7 +302,7 @@ extension RagEffect {
         case .ef_su_stoop:
             if stateCnt == 0 {
                 context.world.playSound(
-                    named: K2L("effect\\mon_금강불괴.wav"),
+                    named: "effect\\mon_금강불괴.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -363,13 +363,13 @@ extension RagEffect {
         case .ef_stin_black:
             if stateCnt == 5 || stateCnt == 20 || stateCnt == 35 || stateCnt == 50 || stateCnt == 65 {
                 context.world.playSound(
-                    named: K2L("effect\\T_날라차기.wav"),
+                    named: "effect\\T_날라차기.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
             }
-            texturedSlashLevel(texturePath: K2L("effect\\270바람.tga"), kind: 4, context: context)
-            texturedSlashLevel(texturePath: K2L("effect\\270바람.tga"), kind: 5, context: context)
+            texturedSlashLevel(texturePath: "effect\\270바람.tga", kind: 4, context: context)
+            texturedSlashLevel(texturePath: "effect\\270바람.tga", kind: 5, context: context)
         case .ef_peong_black:
             sonicSlashFan(kind: 1, context: context)
             if stateCnt >= 50 && stateCnt <= 80, let targetID = targetObjectID ?? ownerObjectID {
@@ -400,7 +400,7 @@ extension RagEffect {
         case .ef_solar_explosion:
             if stateCnt == 5 {
                 context.world.playSound(
-                    named: K2L("effect\\mon_침투경.wav"),
+                    named: "effect\\mon_침투경.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -431,7 +431,7 @@ extension RagEffect {
         case .ef_new_cart_tornado:
             if stateCnt == 5 {
                 context.world.playSound(
-                    named: K2L("effect\\T_회오리차기.wav"),
+                    named: "effect\\T_회오리차기.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -616,7 +616,7 @@ extension RagEffect {
         case .ef_guard5:
             kyrieGuard(texturePath: "effect\\guardK.tga", kind: 5, context: context)
         case .ef_magic_circle_1:
-            texturedAura(texturePath: K2L("effect\\마법진1-3.bmp"), kind: 32, context: context)
+            texturedAura(texturePath: "effect\\마법진1-3.bmp", kind: 32, context: context)
         case .ef_bio5_plant_green, .ef_bio5_plant_blue, .ef_bio5_plant_yellow, .ef_bio5_plant_white, .ef_bio5_plant_red:
             if stateCnt == 0 {
                 let spriteBase: String = switch effectID {
@@ -626,8 +626,8 @@ extension RagEffect {
                 case .ef_bio5_plant_white: "white_plant"
                 default: "red_plant"
                 }
-                let spritePath = K2L("몬스터\\\(spriteBase).spr")
-                let actionPath = K2L("몬스터\\\(spriteBase).act")
+                let spritePath = "몬스터\\\(spriteBase).spr"
+                let actionPath = "몬스터\\\(spriteBase).act"
                 _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
                 let primitive = launchPrimitive(.pp_3dparticle)
                 primitive.state.duration = duration
@@ -980,7 +980,7 @@ extension RagEffect {
         case .ef_rg_coin_blue:
             if stateCnt == 1 || stateCnt == 11 || stateCnt == 21 || stateCnt == 31 {
                 context.world.playSound(
-                    named: K2L("effect\\복호격.wav"),
+                    named: "effect\\복호격.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -992,7 +992,7 @@ extension RagEffect {
         case .ef_rg_coin_blue_2:
             if stateCnt == 1 || stateCnt == 11 || stateCnt == 21 || stateCnt == 31 {
                 context.world.playSound(
-                    named: K2L("effect\\복호격.wav"),
+                    named: "effect\\복호격.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -1126,8 +1126,8 @@ extension RagEffect {
     /// Spawns looping ground sprite (`168`) for `EF_SOUL_REAPER_COLLECT` (1240).
     func digitalSpace(context: EffectTickContext) {
         if stateCnt == 0 {
-            let spritePath = K2L("이팩트\\digital_space\\digital_space.spr")
-            let actionPath = K2L("이팩트\\digital_space\\digital_space.act")
+            let spritePath = "이팩트\\digital_space\\digital_space.spr"
+            let actionPath = "이팩트\\digital_space\\digital_space.act"
             _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
             let primitive = launchPrimitive(168)

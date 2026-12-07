@@ -43,7 +43,7 @@ extension ResourceManager {
         ) { taskGroup in
             for i in 0..<32 {
                 let textureName = String(format: "water%d%02d.jpg", waterType, i)
-                let texturePath = ResourcePath.textureDirectory.appending([K2L("워터"), textureName])
+                let texturePath = ResourcePath.textureDirectory.appending(["워터", textureName])
                 taskGroup.addTask {
                     let image = try? await self.image(at: texturePath)
                     return (i, image)

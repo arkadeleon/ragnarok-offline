@@ -17,7 +17,7 @@ final class WeaponNameTableTests: XCTestCase {
         let weaponNameTable = await resourceManager.weaponNameTable()
 
         let shortsword = weaponNameTable.weaponName(forWeaponID: 1)
-        XCTAssertEqual(shortsword, K2L("_단검"))
+        XCTAssertEqual(shortsword, "_단검")
 
         let mainGauche = weaponNameTable.realWeaponID(forWeaponID: 31)
         XCTAssertEqual(mainGauche, 1)

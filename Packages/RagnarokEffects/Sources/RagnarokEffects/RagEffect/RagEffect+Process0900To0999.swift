@@ -98,7 +98,7 @@ extension RagEffect {
         case .ef_pressure2:
             if stateCnt == 3 {
                 context.world.playSound(
-                    named: K2L("effect\\프레셔.wav"),
+                    named: "effect\\프레셔.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -160,7 +160,7 @@ extension RagEffect {
         case .ef_fireball5:
             paleFireballVolley(context: context)
         case .ef_throwitem11:
-            throwItem(texturePath: K2L("유저인터페이스\\item\\폭탄버섯포자.bmp"), kind: 1, context: context)
+            throwItem(texturePath: "유저인터페이스\\item\\폭탄버섯포자.bmp", kind: 1, context: context)
         case .ef_spr_plant9:
             monsterSpriteBurst(kind: 9, context: context)
         case .ef_demonicfire:
@@ -199,21 +199,21 @@ extension RagEffect {
         case .ef_pressure3:
             if stateCnt == 3 {
                 context.world.playSound(
-                    named: K2L("effect\\프레셔.wav"),
+                    named: "effect\\프레셔.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
             }
             if stateCnt == 22 {
                 context.world.playSound(
-                    named: K2L("effect\\S바레티르스피어.wav"),
+                    named: "effect\\S바레티르스피어.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
             }
-            texturedRain(texturePath: K2L("유저인터페이스\\item\\스피어.bmp"), kind: 4, context: context)
-            texturedRain(texturePath: K2L("유저인터페이스\\item\\파이크.bmp"), kind: 4, context: context)
-            texturedRain(texturePath: K2L("유저인터페이스\\item\\궁그닐.bmp"), kind: 4, context: context)
+            texturedRain(texturePath: "유저인터페이스\\item\\스피어.bmp", kind: 4, context: context)
+            texturedRain(texturePath: "유저인터페이스\\item\\파이크.bmp", kind: 4, context: context)
+            texturedRain(texturePath: "유저인터페이스\\item\\궁그닐.bmp", kind: 4, context: context)
             texturedLevelRing(texturePath: "effect\\explosive_1_128.bmp", process: -28, level: 0, context: context)
         case .ef_linkparticle2:
             texturedTumbleOrb(texturePath: "effect\\whitelight.tga", flag: 2, context: context)
@@ -257,7 +257,7 @@ extension RagEffect {
         case .ef_bottom_de2:
             texturedGroundRing(texturePath: "effect\\ring_blue.tga", flag: 0, context: context)
         case .ef_coldstatus:
-            texturedAura(texturePath: K2L("effect\\얼음결정체1.tga"), kind: 22, context: context)
+            texturedAura(texturePath: "effect\\얼음결정체1.tga", kind: 22, context: context)
         case .ef_spr_lightprint3:
             spriteRing(kind: 20, context: context)
         case .ef_waterball3:
@@ -273,7 +273,7 @@ extension RagEffect {
         case .ef_rain_particle2:
             if stateCnt == 1 {
                 context.world.playSound(
-                    named: K2L("effect\\매직 크래쉬.wav"),
+                    named: "effect\\매직 크래쉬.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -387,8 +387,8 @@ extension RagEffect {
         }
 
         let spriteBase = kind == 20 ? "m_ef05" : "m_ef03"
-        let spritePath = K2L("이팩트\\\(spriteBase).spr")
-        let actionPath = K2L("이팩트\\\(spriteBase).act")
+        let spritePath = "이팩트\\\(spriteBase).spr"
+        let actionPath = "이팩트\\\(spriteBase).act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let primitive = launchPrimitive(167)
@@ -454,8 +454,8 @@ extension RagEffect {
         }
 
         func launchVolley(turn: Float, shade: Int, fade: Int) {
-            let spritePath = K2L("이팩트\\fireball.spr")
-            let actionPath = K2L("이팩트\\fireball.act")
+            let spritePath = "이팩트\\fireball.spr"
+            let actionPath = "이팩트\\fireball.act"
             _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
             let (origin, destination) = directionalEndpoints()
@@ -516,8 +516,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\남_로켓트펀치.spr")
-        let actionPath = K2L("이팩트\\남_로켓트펀치.act")
+        let spritePath = "이팩트\\남_로켓트펀치.spr"
+        let actionPath = "이팩트\\남_로켓트펀치.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let (origin, destination) = directionalEndpoints()

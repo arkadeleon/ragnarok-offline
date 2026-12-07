@@ -9,6 +9,7 @@ import BinaryIO
 import CoreFoundation
 import DataCompression
 import Foundation
+import RagnarokCore
 
 public enum GRFError: Error {
     case invalidURL(URL)
@@ -116,7 +117,7 @@ extension GRF {
                     let encodedName = [UInt8](data[(position + 2)..<(position + 2 + Int(nameLength))])
                     var decodedName = DES.decodeFileName(fileName: encodedName)
                     decodedName = decodedName.prefix(while: { $0 != 0 })
-                    let name = String(data: Data(decodedName), encoding: .isoLatin1) ?? ""
+                    let name = String(koreanBytes: decodedName)
                     let path = GRFPathReference(string: name)
 
                     position += Int(position2)
@@ -188,7 +189,7 @@ extension GRF {
                     }
 
                     let nameBytes = data[position..<index]
-                    let name = String(bytes: nameBytes, encoding: .isoLatin1) ?? ""
+                    let name = String(koreanBytes: nameBytes)
                     let path = GRFPathReference(string: name)
 
                     position = index + 1

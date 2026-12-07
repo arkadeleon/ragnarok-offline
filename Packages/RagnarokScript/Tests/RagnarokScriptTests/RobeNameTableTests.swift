@@ -16,7 +16,7 @@ final class RobeNameTableTests: XCTestCase {
     func testRobeName() async throws {
         let robeNameTable = await resourceManager.robeNameTable()
         let wings = robeNameTable.robeName(forRobeID: 1, checkEnglish: false)
-        XCTAssertEqual(wings, K2L("천사날개"))
+        XCTAssertEqual(wings, "천사날개")
         XCTAssertNil(robeNameTable.robeName(forRobeID: 0, checkEnglish: false))
     }
 }

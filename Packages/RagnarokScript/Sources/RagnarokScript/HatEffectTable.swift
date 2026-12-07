@@ -344,8 +344,8 @@ private struct HatEffectTableLoader {
             if effectType == .footprintPNG,
                let columns = call("GetFootprintPNGInfo", with: [id], in: context).arrayValue,
                columns.count >= 6 {
-                let leftFile = columns[0].stringValue ?? ""
-                let rightFile = columns[1].stringValue ?? ""
+                let leftFile = columns[0].koreanStringValue ?? ""
+                let rightFile = columns[1].koreanStringValue ?? ""
                 if !leftFile.isEmpty || !rightFile.isEmpty {
                     footprintPNGInfosByHatEffectID[hatEffectID] = HatEffectTable.FootprintPNGInfo(
                         hatEffectID: hatEffectID,
@@ -362,10 +362,10 @@ private struct HatEffectTableLoader {
             if effectType == .footprintSTR,
                let columns = call("GetFootprintSTRInfo", with: [id], in: context).arrayValue,
                columns.count >= 10 {
-                let bottomLeftFile = columns[0].stringValue ?? ""
-                let bottomRightFile = columns[1].stringValue ?? ""
-                let topLeftFile = columns[2].stringValue ?? ""
-                let topRightFile = columns[3].stringValue ?? ""
+                let bottomLeftFile = columns[0].koreanStringValue ?? ""
+                let bottomRightFile = columns[1].koreanStringValue ?? ""
+                let topLeftFile = columns[2].koreanStringValue ?? ""
+                let topRightFile = columns[3].koreanStringValue ?? ""
                 if !bottomLeftFile.isEmpty || !bottomRightFile.isEmpty || !topLeftFile.isEmpty || !topRightFile.isEmpty {
                     footprintSTRInfosByHatEffectID[hatEffectID] = HatEffectTable.FootprintSTRInfo(
                         hatEffectID: hatEffectID,
@@ -383,12 +383,12 @@ private struct HatEffectTableLoader {
                 }
             }
 
-            guard let resourceName = call("GetHatEfResName", with: [id], in: context).stringValue,
+            guard let resourceName = call("GetHatEfResName", with: [id], in: context).koreanStringValue,
                   !resourceName.isEmpty else {
                 continue
             }
 
-            let rawName = call("GetHatEffectName", with: [id], in: context).stringValue
+            let rawName = call("GetHatEffectName", with: [id], in: context).koreanStringValue
             let name = rawName?.isEmpty == false ? rawName : nil
 
             let offsetX = call("GetHatEfPosX", with: [id], in: context).numberValue ?? 0

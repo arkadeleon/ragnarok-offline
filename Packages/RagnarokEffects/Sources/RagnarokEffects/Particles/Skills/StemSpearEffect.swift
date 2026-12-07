@@ -45,8 +45,8 @@ final class StemSpearEffect: ParticleEffect {
             particle.columnIndex = index
             particle.rowIndex = 0
             particle.groupIndex = 1
-            particle.setSprite(K2L("이팩트\\sv_stemspear\\sv_stemspear.spr"))
-            particle.setAction(K2L("이팩트\\sv_stemspear\\sv_stemspear.act"))
+            particle.setSprite("이팩트\\sv_stemspear\\sv_stemspear.spr")
+            particle.setAction("이팩트\\sv_stemspear\\sv_stemspear.act")
             particle.elapsedFrames = -(effectLifetime / 4) * index
 
             spears.append(SpearState(

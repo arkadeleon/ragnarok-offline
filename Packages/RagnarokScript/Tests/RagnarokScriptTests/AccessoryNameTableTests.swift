@@ -16,7 +16,7 @@ final class AccessoryNameTableTests: XCTestCase {
     func testAccessoryName() async throws {
         let accessoryNameTable = await resourceManager.accessoryNameTable()
         let goggles = accessoryNameTable.accessoryName(forAccessoryID: 1)
-        XCTAssertEqual(goggles, K2L("_고글"))
+        XCTAssertEqual(goggles, "_고글")
         XCTAssertNil(accessoryNameTable.accessoryName(forAccessoryID: 0))
     }
 }

@@ -61,7 +61,7 @@ final class HealEffect: ParticleEffect {
         case .ef_heal, .ef_heal2, .ef_heal3, .ef_heal4:
             events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "_heal_effect.wav"))
         case .ef_absorbspirits:
-            events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: K2L("effect\\흡기.wav")))
+            events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\흡기.wav"))
         default:
             break
         }

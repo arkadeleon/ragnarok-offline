@@ -36,8 +36,8 @@ final class CloudKillEffect: ParticleEffect {
             effectLifetime = frame + 50
         }
 
-        let spritePath = K2L("이팩트\\particle3.spr")
-        let actionPath = K2L("이팩트\\particle3.act")
+        let spritePath = "이팩트\\particle3.spr"
+        let actionPath = "이팩트\\particle3.act"
 
         if !emissionStopped {
             if frame % 5 == 0 {

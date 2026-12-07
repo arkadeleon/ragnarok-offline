@@ -116,7 +116,7 @@ final class File: Sendable {
         case .grfArchive(let grfArchive):
             grfArchive.url.lastPathComponent
         case .grfArchiveNode(_, let node):
-            L2K(node.path.lastComponent)
+            node.path.lastComponent
         }
 
         self.extension = switch node {

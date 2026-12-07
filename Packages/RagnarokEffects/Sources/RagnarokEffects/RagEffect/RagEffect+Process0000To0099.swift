@@ -267,8 +267,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\particle1.spr")
-        let actionPath = K2L("이팩트\\particle1.act")
+        let spritePath = "이팩트\\particle1.spr"
+        let actionPath = "이팩트\\particle1.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         for _ in 0..<2 {
@@ -420,8 +420,8 @@ extension RagEffect {
         wideRing.state.fadeOutCnt = wideRing.state.duration - wideRing.state.duration / 3
         wideRing.state.texturePaths = [texturePath]
 
-        let spritePath = K2L("이팩트\\particle1.spr")
-        let actionPath = K2L("이팩트\\particle1.act")
+        let spritePath = "이팩트\\particle1.spr"
+        let actionPath = "이팩트\\particle1.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         for _ in 0..<8 {
@@ -485,8 +485,8 @@ extension RagEffect {
         ring.state.fadeOutCnt = ring.state.duration - ring.state.duration / 3
         ring.state.texturePaths = [texturePath]
 
-        let spritePath = K2L("이팩트\\particle1.spr")
-        let actionPath = K2L("이팩트\\particle1.act")
+        let spritePath = "이팩트\\particle1.spr"
+        let actionPath = "이팩트\\particle1.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         for _ in 0..<5 {
@@ -657,8 +657,8 @@ extension RagEffect {
         }
 
         if stateCnt % 9 == 0 {
-            let spritePath = K2L("이팩트\\particle1.spr")
-            let actionPath = K2L("이팩트\\particle1.act")
+            let spritePath = "이팩트\\particle1.spr"
+            let actionPath = "이팩트\\particle1.act"
             _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
             let particle = launchPrimitive(.pp_3dparticleorbit)
@@ -703,8 +703,8 @@ extension RagEffect {
         }
 
         if (stateCnt & 1) == 0 {
-            let spritePath = K2L("이팩트\\particle1.spr")
-            let actionPath = K2L("이팩트\\particle1.act")
+            let spritePath = "이팩트\\particle1.spr"
+            let actionPath = "이팩트\\particle1.act"
             _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
             let particle = launchPrimitive(.pp_3dparticleorbit)
@@ -789,8 +789,8 @@ extension RagEffect {
         }
 
         if !context.usesMinimalEffects && stateCnt == 20 {
-            let spritePath = K2L("이팩트\\동전.spr")
-            let actionPath = K2L("이팩트\\동전.act")
+            let spritePath = "이팩트\\동전.spr"
+            let actionPath = "이팩트\\동전.act"
             _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
             for _ in 0..<5 {
@@ -1026,8 +1026,8 @@ extension RagEffect {
         }
 
         if (stateCnt & 1) == 0 {
-            let spritePath = K2L("이팩트\\particle2.spr")
-            let actionPath = K2L("이팩트\\particle2.act")
+            let spritePath = "이팩트\\particle2.spr"
+            let actionPath = "이팩트\\particle2.act"
             _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
             let particle = launchPrimitive(.pp_3dparticleorbit)
@@ -1076,8 +1076,8 @@ extension RagEffect {
             delay: 0
         )
 
-        let spritePath = flag == 0 ? K2L("이팩트\\particle1.spr") : K2L("이팩트\\particle5.spr")
-        let actionPath = flag == 0 ? K2L("이팩트\\particle1.act") : K2L("이팩트\\particle5.act")
+        let spritePath = flag == 0 ? "이팩트\\particle1.spr" : "이팩트\\particle5.spr"
+        let actionPath = flag == 0 ? "이팩트\\particle1.act" : "이팩트\\particle5.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let (origin, destination) = directionalEndpoints()
@@ -1178,7 +1178,7 @@ extension RagEffect {
         )
 
         let ringTex = "effect\\ring_yellow.tga"
-        let blastTex = K2L("effect\\대폭발.tga")
+        let blastTex = "effect\\대폭발.tga"
         _ = context.assets?.texture(atPath: ringTex)
         _ = context.assets?.texture(atPath: blastTex)
 
@@ -1222,8 +1222,8 @@ extension RagEffect {
             delay: 0
         )
 
-        let spritePath = K2L("이팩트\\particle7.spr")
-        let actionPath = K2L("이팩트\\particle7.act")
+        let spritePath = "이팩트\\particle7.spr"
+        let actionPath = "이팩트\\particle7.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         for _ in 0..<10 {
@@ -1271,8 +1271,8 @@ extension RagEffect {
                 return
             }
 
-            let spritePath = K2L("이팩트\\particle3.spr")
-            let actionPath = K2L("이팩트\\particle3.act")
+            let spritePath = "이팩트\\particle3.spr"
+            let actionPath = "이팩트\\particle3.act"
             _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
             let particle = launchPrimitive(.pp_3dparticle)
@@ -1297,8 +1297,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\particle3.spr")
-        let actionPath = K2L("이팩트\\particle3.act")
+        let spritePath = "이팩트\\particle3.spr"
+        let actionPath = "이팩트\\particle3.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let particle = launchPrimitive(.pp_3dparticle)
@@ -1335,8 +1335,8 @@ extension RagEffect {
             )
         }
 
-        let spritePath = K2L("이팩트\\particle2.spr")
-        let actionPath = K2L("이팩트\\particle2.act")
+        let spritePath = "이팩트\\particle2.spr"
+        let actionPath = "이팩트\\particle2.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let particle = launchPrimitive(.pp_3dparticle)
@@ -1364,8 +1364,8 @@ extension RagEffect {
             return
         }
 
-        let sightSprite = K2L("이팩트\\Sight.spr")
-        let sightAction = K2L("이팩트\\Sight.act")
+        let sightSprite = "이팩트\\Sight.spr"
+        let sightAction = "이팩트\\Sight.act"
         let shadowSprite = "Shadow.spr"
         let shadowAction = "Shadow.act"
         _ = context.assets?.spriteAsset(spritePath: sightSprite, actionPath: sightAction)
@@ -1416,8 +1416,8 @@ extension RagEffect {
             delay: 0
         )
 
-        let spritePath = K2L("이팩트\\fireball.spr")
-        let actionPath = K2L("이팩트\\fireball.act")
+        let spritePath = "이팩트\\fireball.spr"
+        let actionPath = "이팩트\\fireball.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let (origin, destination) = directionalEndpoints()
@@ -1660,7 +1660,7 @@ extension RagEffect {
         if stateCnt >= 12 {
             let frameOffset = stateCnt - 12
             if frameOffset % 10 == 0 && frameOffset < count {
-                let arrowTextures = (1...6).map { K2L("effect\\불화살\($0).tga") }
+                let arrowTextures = (1...6).map { "effect\\불화살\($0).tga" }
                 for path in arrowTextures {
                     _ = context.assets?.texture(atPath: path)
                 }
@@ -1705,8 +1705,8 @@ extension RagEffect {
         }
 
         if stateCnt > 0 && stateCnt % 4 == 0 {
-            let spritePath = K2L("이팩트\\particle4.spr")
-            let actionPath = K2L("이팩트\\particle4.act")
+            let spritePath = "이팩트\\particle4.spr"
+            let actionPath = "이팩트\\particle4.act"
             _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
             let ember = launchPrimitive(.pp_3dparticle)
@@ -1763,7 +1763,7 @@ extension RagEffect {
             )
         }
 
-        let texturePaths = (1...8).map { K2L("effect\\폭발\($0).TGA") }
+        let texturePaths = (1...8).map { "effect\\폭발\($0).TGA" }
         for path in texturePaths {
             _ = context.assets?.texture(atPath: path)
         }
@@ -2036,8 +2036,8 @@ extension RagEffect {
         }
 
         if stateCnt % 3 == 0 && stateCnt < 10 {
-            let blessSprite = K2L("이팩트\\축복.spr")
-            let blessAction = K2L("이팩트\\축복.act")
+            let blessSprite = "이팩트\\축복.spr"
+            let blessAction = "이팩트\\축복.act"
             _ = context.assets?.spriteAsset(spritePath: blessSprite, actionPath: blessAction)
 
             let crest = launchPrimitive(.pp_3dparticle)
@@ -2051,8 +2051,8 @@ extension RagEffect {
         }
 
         if stateCnt % 4 == 0 {
-            let p6Sprite = K2L("이팩트\\particle6.spr")
-            let p6Action = K2L("이팩트\\particle6.act")
+            let p6Sprite = "이팩트\\particle6.spr"
+            let p6Action = "이팩트\\particle6.act"
             _ = context.assets?.spriteAsset(spritePath: p6Sprite, actionPath: p6Action)
 
             let spark = launchPrimitive(.pp_3dparticle)
@@ -2124,8 +2124,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\particle1.spr")
-        let actionPath = K2L("이팩트\\particle1.act")
+        let spritePath = "이팩트\\particle1.spr"
+        let actionPath = "이팩트\\particle1.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let primitive = launchPrimitive(.pp_3dparticle)
@@ -2452,8 +2452,8 @@ extension RagEffect {
         }
 
         if stateCnt % 10 == 0 {
-            let spritePath = K2L("이팩트\\particle1.spr")
-            let actionPath = K2L("이팩트\\particle1.act")
+            let spritePath = "이팩트\\particle1.spr"
+            let actionPath = "이팩트\\particle1.act"
             _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
             let particle = launchPrimitive(.pp_3dparticleorbit)
@@ -2488,8 +2488,8 @@ extension RagEffect {
         }
 
         if stateCnt % 5 == 0 && stateCnt < 20 {
-            let sightSprite = K2L("이팩트\\Sight.spr")
-            let sightAction = K2L("이팩트\\Sight.act")
+            let sightSprite = "이팩트\\Sight.spr"
+            let sightAction = "이팩트\\Sight.act"
             let shadowSprite = "Shadow.spr"
             let shadowAction = "Shadow.act"
             _ = context.assets?.spriteAsset(spritePath: sightSprite, actionPath: sightAction)
@@ -2568,8 +2568,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\particle1.spr")
-        let actionPath = K2L("이팩트\\particle1.act")
+        let spritePath = "이팩트\\particle1.spr"
+        let actionPath = "이팩트\\particle1.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         duration = 500 - stateCnt
@@ -2783,8 +2783,8 @@ extension RagEffect {
             delay: 0
         )
 
-        let spritePath = K2L("이팩트\\창.spr")
-        let actionPath = K2L("이팩트\\창.act")
+        let spritePath = "이팩트\\창.spr"
+        let actionPath = "이팩트\\창.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let (origin, destination) = directionalEndpoints()
@@ -2857,8 +2857,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\particle1.spr")
-        let actionPath = K2L("이팩트\\particle1.act")
+        let spritePath = "이팩트\\particle1.spr"
+        let actionPath = "이팩트\\particle1.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         for _ in 0..<4 {
@@ -3003,8 +3003,8 @@ extension RagEffect {
         }
 
         if stateCnt % 5 == 0 && stateCnt > 60 && stateCnt < 140 {
-            let spritePath = K2L("이팩트\\particle1.spr")
-            let actionPath = K2L("이팩트\\particle1.act")
+            let spritePath = "이팩트\\particle1.spr"
+            let actionPath = "이팩트\\particle1.act"
             _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
             duration = 400
@@ -3271,8 +3271,8 @@ extension RagEffect {
             flash.state.texturePaths = [flashTex]
         }
 
-        let spritePath = K2L("이팩트\\particle1.spr")
-        let actionPath = K2L("이팩트\\particle1.act")
+        let spritePath = "이팩트\\particle1.spr"
+        let actionPath = "이팩트\\particle1.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         for index in 0..<4 {
@@ -3381,8 +3381,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\particle2.spr")
-        let actionPath = K2L("이팩트\\particle2.act")
+        let spritePath = "이팩트\\particle2.spr"
+        let actionPath = "이팩트\\particle2.act"
         let shadowSprite = "Shadow.spr"
         let shadowAction = "Shadow.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
@@ -3482,8 +3482,8 @@ extension RagEffect {
             delay: 0
         )
 
-        let spritePath = K2L("이팩트\\성수뜨기.spr")
-        let actionPath = K2L("이팩트\\성수뜨기.act")
+        let spritePath = "이팩트\\성수뜨기.spr"
+        let actionPath = "이팩트\\성수뜨기.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let particle = launchPrimitive(.pp_3dparticle)
@@ -3501,8 +3501,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\굴뚝연기.spr")
-        let actionPath = K2L("이팩트\\굴뚝연기.act")
+        let spritePath = "이팩트\\굴뚝연기.spr"
+        let actionPath = "이팩트\\굴뚝연기.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let puffCount = Int.random(in: 0..<4) + 1
@@ -3528,8 +3528,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\torch_01.spr")
-        let actionPath = K2L("이팩트\\torch_01.act")
+        let spritePath = "이팩트\\torch_01.spr"
+        let actionPath = "이팩트\\torch_01.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         if param[0] <= 0 {
@@ -3578,8 +3578,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\PoisonHit.spr")
-        let actionPath = K2L("이팩트\\PoisonHit.act")
+        let spritePath = "이팩트\\PoisonHit.spr"
+        let actionPath = "이팩트\\PoisonHit.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let hit = launchPrimitive(.pp_3dparticle)
@@ -3598,7 +3598,7 @@ extension RagEffect {
             return
         }
 
-        let texturePath = K2L("effect\\대폭발.tga")
+        let texturePath = "effect\\대폭발.tga"
         _ = context.assets?.texture(atPath: texturePath)
 
         let sphere = launchPrimitive(.pp_3dsphere)
@@ -3615,8 +3615,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\particle1.spr")
-        let actionPath = K2L("이팩트\\particle1.act")
+        let spritePath = "이팩트\\particle1.spr"
+        let actionPath = "이팩트\\particle1.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         duration = 200

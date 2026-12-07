@@ -80,7 +80,7 @@ extension SkillDamageEffectInfo {
             effects.append(EffectSpawn(effectID: .ef_heal3, anchor: .target))
         case .mo_extremityfist:
             shakesCamera = true
-            sounds.append(SoundCue(name: K2L("effect\\mon_아수라 패황권.wav")))
+            sounds.append(SoundCue(name: "effect\\mon_아수라 패황권.wav"))
             effects.append(EffectSpawn(effectID: .ef_teihit1x, anchor: .target))
         case .npc_darkthunder:
             effects.append(EffectSpawn(effectID: .ef_yufitel, anchor: .sourceToTarget))
@@ -226,7 +226,7 @@ extension SkillDamageEffectInfo {
             effects.append(EffectSpawn(effectID: .ef_chimto2, anchor: .sourceToTarget))
             effects.append(EffectSpawn(effectID: .ef_chemical2dash2, anchor: .sourceToTarget))
         case .gc_phantommenace:
-            sounds.append(SoundCue(name: K2L("effect\\mon_맹룡과강.wav")))
+            sounds.append(SoundCue(name: "effect\\mon_맹룡과강.wav"))
             effects.append(EffectSpawn(effectID: .ef_purplebody, anchor: .source))
             effects.append(EffectSpawn(effectID: .ef_gumgang4, anchor: .source))
         case .gc_venompressure:
@@ -283,7 +283,7 @@ extension SkillDamageEffectInfo {
         case .wl_chainlightning, .wl_chainlightning_atk:
             effects.append(EffectSpawn(effectID: .ef_new_chainlightning_target, anchor: .target))
         case .rk_sonicwave:
-            sounds.append(SoundCue(name: K2L("effect\\기공포.wav")))
+            sounds.append(SoundCue(name: "effect\\기공포.wav"))
             effects.append(EffectSpawn(effectID: .ef_heal_n, anchor: .sourceToTarget))
             effects.append(EffectSpawn(effectID: .ef_new_sonicwave, anchor: .sourceToTarget))
         case .ab_duplelight_melee, .ab_duplelight_magic:
@@ -322,13 +322,13 @@ extension SkillDamageEffectInfo {
             effects.append(EffectSpawn(effectID: .ef_new_hellinferno_sub, anchor: .source))
             effects.append(EffectSpawn(effectID: .ef_new_hellinferno_sub_bottom, anchor: .source))
         case .nc_boostknuckle:
-            sounds.append(SoundCue(name: K2L("effect\\맹호경파산.wav")))
+            sounds.append(SoundCue(name: "effect\\맹호경파산.wav"))
             effects.append(EffectSpawn(effectID: .ef_fireball3, anchor: .sourceToTarget))
         case .wm_metalicsound:
             sounds.append(SoundCue(name: "effect\\metalic.wav"))
             effects.append(EffectSpawn(effectID: .ef_new_metallicsound_line, anchor: .sourceToTarget))
         case .npc_poison_buster, .so_poison_buster:
-            sounds.append(SoundCue(name: K2L("effect\\S포이즌버스터.wav")))
+            sounds.append(SoundCue(name: "effect\\S포이즌버스터.wav"))
             effects.append(EffectSpawn(effectID: .ef_spr_lightprint2, anchor: .target))
         case .lg_hesperuslit:
             sounds.append(SoundCue(name: "effect\\LG_HESPERUSLIT.wav"))
@@ -390,7 +390,7 @@ extension SkillDamageEffectInfo {
             effects.append(EffectSpawn(effectID: .ef_new_gateofhell_target, anchor: .target))
             effects.append(EffectSpawn(effectID: .ef_new_gateofhell, anchor: .sourceToTarget))
         case .sr_assimilatepower:
-            sounds.append(SoundCue(name: K2L("effect\\흡기.wav")))
+            sounds.append(SoundCue(name: "effect\\흡기.wav"))
             effects.append(EffectSpawn(effectID: .ef_gumgang5, anchor: .source))
         case .sr_knucklearrow:
             sounds.append(SoundCue(name: "effect\\SR_KNUCKLEARROW.wav"))
@@ -442,7 +442,7 @@ extension SkillDamageEffectInfo {
             effects.append(EffectSpawn(effectID: .ef_vulcanwav, anchor: .source))
         case .nc_pilebunker:
             shakesCamera = true
-            sounds.append(SoundCue(name: K2L("effect\\맹호경파산.wav")))
+            sounds.append(SoundCue(name: "effect\\맹호경파산.wav"))
         case .nc_axetornado:
             if usesMinimalEffects {
                 effects.append(EffectSpawn(effectID: .ef_mineffect_axetornado, anchor: .source))
@@ -457,7 +457,7 @@ extension SkillDamageEffectInfo {
             effects.append(EffectSpawn(effectID: .ef_new_axeboomerang, anchor: .source))
             effects.append(EffectSpawn(effectID: .ef_new_axeboomerang_hit, anchor: .target))
         case .sr_gentletouch_quiet:
-            sounds.append(SoundCue(name: K2L("effect\\mon_탄지신통.wav")))
+            sounds.append(SoundCue(name: "effect\\mon_탄지신통.wav"))
             effects.append(EffectSpawn(effectID: .ef_bash3d6, anchor: .source))
             effects.append(EffectSpawn(effectID: .ef_gumgang5, anchor: .source))
         case .sr_dragoncombo:
@@ -534,7 +534,7 @@ extension SkillDamageEffectInfo {
             effects.append(EffectSpawn(effectID: .ef_spinedbody2, anchor: .target))
             effects.append(EffectSpawn(effectID: .ef_stormkick2, anchor: .target))
         case .el_wind_slash:
-            sounds.append(SoundCue(name: K2L("effect\\기공포.wav")))
+            sounds.append(SoundCue(name: "effect\\기공포.wav"))
             effects.append(EffectSpawn(effectID: .ef_heal_n2, anchor: .sourceToTarget))
         case .el_tidal_weapon:
             effects.append(EffectSpawn(effectID: .ef_waterball3, anchor: .target))
@@ -546,11 +546,11 @@ extension SkillDamageEffectInfo {
         case .el_fire_arrow:
             effects.append(EffectSpawn(effectID: .ef_firearrow, anchor: .target, count: hitCount))
         case .el_fire_bomb:
-            sounds.append(SoundCue(name: K2L("effect\\화염진.wav")))
+            sounds.append(SoundCue(name: "effect\\화염진.wav"))
             effects.append(EffectSpawn(effectID: .ef_fireball, anchor: .source))
             effects.append(EffectSpawn(effectID: .ef_magnumbreak, anchor: .target))
         case .el_fire_wave:
-            sounds.append(SoundCue(name: K2L("effect\\폭염룡.wav")))
+            sounds.append(SoundCue(name: "effect\\폭염룡.wav"))
             effects.append(EffectSpawn(effectID: .ef_spr_lightprint, anchor: .target))
             effects.append(EffectSpawn(effectID: .ef_magnumbreak, anchor: .target))
         case .el_solid_skin:
@@ -562,7 +562,7 @@ extension SkillDamageEffectInfo {
             effects.append(EffectSpawn(effectID: .ef_bluecasting, anchor: .source))
             effects.append(EffectSpawn(effectID: .ef_bluecasting, anchor: .target))
         case .el_typoon_mis:
-            sounds.append(SoundCue(name: K2L("effect\\맹호경파산.wav")))
+            sounds.append(SoundCue(name: "effect\\맹호경파산.wav"))
             effects.append(EffectSpawn(effectID: .ef_fireball6, anchor: .sourceToTarget))
         case .el_aquaplay:
             sounds.append(SoundCue(name: "effect\\EF_FrostDiver2.wav"))
@@ -666,19 +666,19 @@ extension SkillDamageEffectInfo {
             effects.append(EffectSpawn(effectID: .ef_splasher, anchor: .target))
         case .npc_dragonbreath, .rk_dragonbreath:
             if usesMinimalEffects {
-                sounds.append(SoundCue(name: K2L("effect\\폭염룡.wav")))
+                sounds.append(SoundCue(name: "effect\\폭염룡.wav"))
                 effects.append(EffectSpawn(effectID: .ef_mineffect_dragonbreath_bomb, anchor: .target, delay: 0.35))
             } else {
-                sounds.append(SoundCue(name: K2L("effect\\폭염룡.wav")))
+                sounds.append(SoundCue(name: "effect\\폭염룡.wav"))
                 effects.append(EffectSpawn(effectID: .ef_new_dragonbreath_bomb, anchor: .target, delay: 0.35))
                 effects.append(EffectSpawn(effectID: .ef_new_dragonbreath_bomb_bottom, anchor: .target, delay: 0.35))
             }
         case .rk_dragonbreath_water:
             if usesMinimalEffects {
-                sounds.append(SoundCue(name: K2L("effect\\폭염룡.wav")))
+                sounds.append(SoundCue(name: "effect\\폭염룡.wav"))
                 effects.append(EffectSpawn(effectID: .ef_mineffect_dragonbreath_water_bomb, anchor: .target, delay: 0.35))
             } else {
-                sounds.append(SoundCue(name: K2L("effect\\폭염룡.wav")))
+                sounds.append(SoundCue(name: "effect\\폭염룡.wav"))
                 effects.append(EffectSpawn(effectID: .ef_new_dragonbreath_water_bomb, anchor: .target, delay: 0.35))
                 effects.append(EffectSpawn(effectID: .ef_new_dragonbreath_water_bomb_bottom, anchor: .target, delay: 0.35))
             }
@@ -688,12 +688,12 @@ extension SkillDamageEffectInfo {
             sounds.append(SoundCue(name: "effect\\hunter_shockwavetrap.wav"))
             effects.append(EffectSpawn(effectID: .ef_shockwavehit, anchor: .target))
         case .nc_flamelauncher:
-            sounds.append(SoundCue(name: K2L("effect\\폭염룡.wav")))
+            sounds.append(SoundCue(name: "effect\\폭염룡.wav"))
             effects.append(EffectSpawn(effectID: .ef_m01, anchor: .target))
             effects.append(EffectSpawn(effectID: .ef_firehit, anchor: .target))
         case .nc_armscannon:
             if usesMinimalEffects {
-                sounds.append(SoundCue(name: K2L("effect\\폭염룡.wav")))
+                sounds.append(SoundCue(name: "effect\\폭염룡.wav"))
                 effects.append(EffectSpawn(effectID: .ef_mineffect_armscannon_explosion, anchor: .source))
                 effects.append(EffectSpawn(effectID: .ef_mineffect_armscannon_explosion_bottom, anchor: .source))
                 effects.append(EffectSpawn(effectID: .ef_mineffect_armscannon_explosion, anchor: .target))
@@ -701,7 +701,7 @@ extension SkillDamageEffectInfo {
                 effects.append(EffectSpawn(effectID: .ef_new_armscannon_explosion, anchor: .target))
                 effects.append(EffectSpawn(effectID: .ef_new_armscannon_explosion_bottom, anchor: .target))
             } else {
-                sounds.append(SoundCue(name: K2L("effect\\폭염룡.wav")))
+                sounds.append(SoundCue(name: "effect\\폭염룡.wav"))
                 effects.append(EffectSpawn(effectID: .ef_new_armscannon_explosion, anchor: .source))
                 effects.append(EffectSpawn(effectID: .ef_new_armscannon_explosion_bottom, anchor: .source))
                 effects.append(EffectSpawn(effectID: .ef_mineffect_armscannon_explosion, anchor: .target))
@@ -713,7 +713,7 @@ extension SkillDamageEffectInfo {
             sounds.append(SoundCue(name: "effect\\hunter_landmine.wav"))
             effects.append(EffectSpawn(effectID: .ef_m03, anchor: .target))
         case .ra_firingtrap:
-            sounds.append(SoundCue(name: K2L("effect\\폭염룡.wav")))
+            sounds.append(SoundCue(name: "effect\\폭염룡.wav"))
             effects.append(EffectSpawn(effectID: .ef_m01, anchor: .target))
         case .ra_iceboundtrap:
             sounds.append(SoundCue(name: "effect\\ef_frostdiver.wav"))
@@ -727,7 +727,7 @@ extension SkillDamageEffectInfo {
                 effects.append(EffectSpawn(effectID: .ef_new_feintbomb_bottom, anchor: .target))
             }
         case .gn_spore_explosion:
-            sounds.append(SoundCue(name: K2L("effect\\폭염룡.wav")))
+            sounds.append(SoundCue(name: "effect\\폭염룡.wav"))
             effects.append(EffectSpawn(effectID: .ef_spr_lightprint, anchor: .target))
         case .sr_fallenempire:
             effects.append(EffectSpawn(effectID: .ef_new_fallenempire_hit, anchor: .target, delay: 0.1))

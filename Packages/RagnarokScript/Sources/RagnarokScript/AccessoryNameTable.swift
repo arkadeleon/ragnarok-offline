@@ -76,7 +76,7 @@ private struct AccessoryNameTableLoader {
         namesByAccessoryID.reserveCapacity(accessoryIDs.count)
 
         for accessoryID in accessoryIDs.compactMap(\.intValue) {
-            let result = call("ReqAccName", with: [.number(Double(accessoryID))], in: context).stringValue
+            let result = call("ReqAccName", with: [.number(Double(accessoryID))], in: context).koreanStringValue
             if let result, !result.isEmpty {
                 namesByAccessoryID[accessoryID] = result
             }

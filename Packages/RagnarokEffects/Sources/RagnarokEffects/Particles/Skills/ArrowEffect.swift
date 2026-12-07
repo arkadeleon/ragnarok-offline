@@ -39,8 +39,8 @@ final class ArrowEffect: ParticleEffect {
         let particle = SpriteParticle(position: startPosition, renderOptions: 0x101)
         particle.effectID = effectID
         particle.loopMode = .manual
-        particle.setSprite(K2L("몬스터\\\(bulletName).spr"))
-        particle.setAction(K2L("몬스터\\\(bulletName).act"))
+        particle.setSprite("몬스터\\\(bulletName).spr")
+        particle.setAction("몬스터\\\(bulletName).act")
         spriteParticle = particle
     }
 

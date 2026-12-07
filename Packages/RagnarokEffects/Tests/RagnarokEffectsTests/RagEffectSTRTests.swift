@@ -247,7 +247,7 @@ struct RagEffectSTRTests {
         #expect(RagEffect.STRDefinition.definition(for: .ef_shockwave)?.restartsOnEnd == true)
         #expect(RagEffect.STRDefinition.definition(for: .ef_shockwave)?.endsWhenSTRCompletes == false)
         #expect(RagEffect.STRDefinition.definition(for: .ef_suicide)?.usesTargetPosition == true)
-        #expect(RagEffect.STRDefinition.definition(for: .ef_potion1)?.strPath == K2L("빨간포션.str"))
+        #expect(RagEffect.STRDefinition.definition(for: .ef_potion1)?.strPath == "빨간포션.str")
 
         let lord = RagEffect.STRDefinition.definition(for: .ef_lord)
         #expect(lord?.endsWhenSTRCompletes == true)

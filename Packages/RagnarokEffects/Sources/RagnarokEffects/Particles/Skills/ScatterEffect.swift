@@ -24,8 +24,8 @@ final class ScatterEffect: ParticleEffect {
         effectLifetime = 300
         petals.removeAll()
 
-        let spritePath = K2L("이팩트\\sakura01.spr")
-        let actionPath = K2L("이팩트\\sakura01.act")
+        let spritePath = "이팩트\\sakura01.spr"
+        let actionPath = "이팩트\\sakura01.act"
 
         for _ in 0..<50 {
             let particle = SpriteParticle(position: position)

@@ -177,7 +177,7 @@ extension RagEffect {
             texturedHalo(texturePath: "effect\\aaa copy.bmp", kind: 1, context: context)
         case .ef_magicrod:
             if stateCnt == 0 {
-                configureSTR(path: K2L("매직로드.str"))
+                configureSTR(path: "매직로드.str")
             }
             _ = processEZ2STRRaised(context: context)
             sageMagicRod(context: context)
@@ -198,7 +198,7 @@ extension RagEffect {
         case .ef_absorbspirits:
             if stateCnt == 0 {
                 context.world.playSound(
-                    named: K2L("effect\\흡기.wav"),
+                    named: "effect\\흡기.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -297,9 +297,9 @@ extension RagEffect {
         case .ef_pokjuk:
             pokBurst(context: context)
         case .ef_throwitem:
-            throwItem(texturePath: K2L("유저인터페이스\\item\\빈병.bmp"), kind: 0, context: context)
+            throwItem(texturePath: "유저인터페이스\\item\\빈병.bmp", kind: 0, context: context)
         case .ef_throwitem2:
-            throwItem(texturePath: K2L("유저인터페이스\\item\\빈포션병.bmp"), kind: 1, context: context)
+            throwItem(texturePath: "유저인터페이스\\item\\빈포션병.bmp", kind: 1, context: context)
         default:
             return false
         }
@@ -584,8 +584,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\particle1.spr")
-        let actionPath = K2L("이팩트\\particle1.act")
+        let spritePath = "이팩트\\particle1.spr"
+        let actionPath = "이팩트\\particle1.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let (origin, destination) = directionalEndpoints()
@@ -631,8 +631,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\particle1.spr")
-        let actionPath = K2L("이팩트\\particle1.act")
+        let spritePath = "이팩트\\particle1.spr"
+        let actionPath = "이팩트\\particle1.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let (origin, destination) = directionalEndpoints()
@@ -696,7 +696,7 @@ extension RagEffect {
     /// Applies red berserk target tint, spawns rising streaks + camera quake, and advances `버서크.str` for `EF_POTION_BERSERK` (220).
     func potionBerserk(context: EffectTickContext) -> Bool {
         if stateCnt == 0 {
-            configureSTR(path: K2L("버서크.str"))
+            configureSTR(path: "버서크.str")
             potionPillar(heightSpeed: 1.0, pillarDuration: 50, context: context)
         }
 
@@ -1591,8 +1591,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\DarkBreath.spr")
-        let actionPath = K2L("이팩트\\DarkBreath.act")
+        let spritePath = "이팩트\\DarkBreath.spr"
+        let actionPath = "이팩트\\DarkBreath.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let breath = launchPrimitive(.pp_3dparticle)
@@ -1611,7 +1611,7 @@ extension RagEffect {
 
     private func processPotionCon(context: EffectTickContext) -> Bool {
         if stateCnt == 0 {
-            configureSTR(path: K2L("집중.str"))
+            configureSTR(path: "집중.str")
             context.world.playSound(
                 named: "effect\\ac_concentration.wav",
                 atWorldPosition: EffectSpace.toWorldPosition(position),
@@ -1625,7 +1625,7 @@ extension RagEffect {
 
     private func processPotionAwakening(context: EffectTickContext) -> Bool {
         if stateCnt == 0 {
-            configureSTR(path: K2L("각성.str"))
+            configureSTR(path: "각성.str")
         }
 
         if stateCnt == 30 {
@@ -1902,7 +1902,7 @@ extension RagEffect {
         }
 
         context.world.playSound(
-            named: K2L("effect\\mon_탄지신통.wav"),
+            named: "effect\\mon_탄지신통.wav",
             atWorldPosition: EffectSpace.toWorldPosition(position),
             delay: 0
         )
@@ -1953,7 +1953,7 @@ extension RagEffect {
 
         if flag == 0 {
             context.world.playSound(
-                named: K2L("effect\\mon_침투경.wav"),
+                named: "effect\\mon_침투경.wav",
                 atWorldPosition: EffectSpace.toWorldPosition(position),
                 delay: 0
             )
@@ -1970,34 +1970,34 @@ extension RagEffect {
         switch flag {
         case 0:
             primitive.state.alpha = 200.0
-            spritePath = K2L("이팩트\\침투경_.spr")
-            actionPath = K2L("이팩트\\침투경_.act")
+            spritePath = "이팩트\\침투경_.spr"
+            actionPath = "이팩트\\침투경_.act"
             primitive.state.animSpeed = 2
             primitive.state.size = 2.5
         case 1:
-            spritePath = K2L("이팩트\\wink.spr")
-            actionPath = K2L("이팩트\\wink.act")
+            spritePath = "이팩트\\wink.spr"
+            actionPath = "이팩트\\wink.act"
             primitive.state.animSpeed = 6
             primitive.state.size = 1.0
             primitive.state.repeatAnim = false
             primitive.state.pattern |= 0x200
         case 2:
-            spritePath = K2L("이팩트\\fvoice.spr")
-            actionPath = K2L("이팩트\\fvoice.act")
+            spritePath = "이팩트\\fvoice.spr"
+            actionPath = "이팩트\\fvoice.act"
             primitive.state.animSpeed = 6
             primitive.state.size = 1.0
             primitive.state.repeatAnim = false
             primitive.state.pattern |= 0x200
         case 12:
-            spritePath = K2L("이팩트\\헌드레드스피어.spr")
-            actionPath = K2L("이팩트\\헌드레드스피어.act")
+            spritePath = "이팩트\\헌드레드스피어.spr"
+            actionPath = "이팩트\\헌드레드스피어.act"
             primitive.state.animSpeed = 6
             primitive.state.size = 1.0
             primitive.state.repeatAnim = false
             primitive.state.pattern |= 0x200
         case 13:
-            spritePath = K2L("이팩트\\윈드커터.spr")
-            actionPath = K2L("이팩트\\윈드커터.act")
+            spritePath = "이팩트\\윈드커터.spr"
+            actionPath = "이팩트\\윈드커터.act"
             primitive.state.animSpeed = 6
             primitive.state.size = 1.0
             primitive.state.repeatAnim = false

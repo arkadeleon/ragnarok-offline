@@ -5,8 +5,8 @@
 //  Created by Leon Li on 2025/2/1.
 //
 
-import BinaryIO
 import Foundation
+import RagnarokCore
 
 final public class MP3NameTable: Resource {
     let mp3NamesByMapName: [String : String]
@@ -32,15 +32,12 @@ extension ResourceManager {
                 return MP3NameTable()
             }
 
-            let stream = MemoryStream(data: data)
-            let reader = StreamReader(stream: stream, delimiter: "\r\n")
-            defer {
-                reader.close()
-            }
+            let contents = String(koreanBytes: data)
+            let lines = contents.components(separatedBy: "\r\n")
 
             var mp3NamesByMapName: [String : String] = [:]
 
-            while let line = reader.readLine() {
+            for line in lines {
                 if line.trimmingCharacters(in: .whitespaces).starts(with: "//") {
                     continue
                 }

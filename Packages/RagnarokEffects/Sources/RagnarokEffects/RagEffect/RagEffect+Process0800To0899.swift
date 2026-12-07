@@ -257,19 +257,19 @@ extension RagEffect {
         case .ef_rg_coin5:
             if stateCnt == 1 || stateCnt == 11 || stateCnt == 21 || stateCnt == 31 {
                 context.world.playSound(
-                    named: K2L("effect\\복호격.wav"),
+                    named: "effect\\복호격.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
             }
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\갈색반지.bmp"), spin: 5.0, kind: 1, context: context)
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\금반지.bmp"), spin: 5.0, kind: 1, context: context)
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\금방울.bmp"), spin: 5.0, kind: 1, context: context)
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\꽃반지.bmp"), spin: 5.0, kind: 1, context: context)
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\낡은펜던트.bmp"), spin: 5.0, kind: 1, context: context)
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\눈구슬반지.bmp"), spin: 5.0, kind: 1, context: context)
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\상자.bmp"), spin: 4.0, kind: 1, context: context)
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\수제초콜렛.bmp"), spin: 5.0, kind: 1, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\갈색반지.bmp", spin: 5.0, kind: 1, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\금반지.bmp", spin: 5.0, kind: 1, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\금방울.bmp", spin: 5.0, kind: 1, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\꽃반지.bmp", spin: 5.0, kind: 1, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\낡은펜던트.bmp", spin: 5.0, kind: 1, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\눈구슬반지.bmp", spin: 5.0, kind: 1, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\상자.bmp", spin: 4.0, kind: 1, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\수제초콜렛.bmp", spin: 5.0, kind: 1, context: context)
         case .ef_waterfall_ani:
             waterBubble(context: context)
         case .ef_bottom_manhole:
@@ -291,7 +291,7 @@ extension RagEffect {
                 )
             }
             forestLight(texturePath: "effect\\cloud11.tga", flag: 13, context: context)
-            texturedHalo(texturePath: K2L("effect\\구체15.bmp"), kind: 4, context: context)
+            texturedHalo(texturePath: "effect\\구체15.bmp", kind: 4, context: context)
             whiteRingRipple(size: 0, context: context)
         case .ef_darkcasting2:
             blackSpellRings(silent: 2, context: context)
@@ -421,7 +421,7 @@ extension RagEffect {
         case .ef_bot_reverb:
             texturedDrop(texturePath: "effect\\melody_a.bmp", flag: 0, context: context)
         case .ef_rain_particle:
-            texturedFloatingDust(texturePath: K2L("effect\\번개1.bmp"), context: context)
+            texturedFloatingDust(texturePath: "effect\\번개1.bmp", context: context)
         case .ef_chemical_v2:
             texturedBeam(flag: 1, texturePath: "effect\\line3.tga", context: context)
             texturedForkBolt(texturePath: "effect\\melody_a.bmp", flag: 1, context: context)
@@ -456,7 +456,7 @@ extension RagEffect {
         case .ef_rg_coin6:
             if stateCnt == 1 || stateCnt == 11 || stateCnt == 21 || stateCnt == 31 {
                 context.world.playSound(
-                    named: K2L("effect\\복호격.wav"),
+                    named: "effect\\복호격.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -511,7 +511,7 @@ extension RagEffect {
         case .ef_bash3d6:
             if stateCnt == 5 {
                 context.world.playSound(
-                    named: K2L("effect\\mon_맹룡과강.wav"),
+                    named: "effect\\mon_맹룡과강.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -535,7 +535,7 @@ extension RagEffect {
         case .ef_teihit1t:
             if stateCnt == 5 {
                 context.world.playSound(
-                    named: K2L("effect\\mon_맹룡과강.wav"),
+                    named: "effect\\mon_맹룡과강.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -799,8 +799,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\남_로켓트펀치.spr")
-        let actionPath = K2L("이팩트\\남_로켓트펀치.act")
+        let spritePath = "이팩트\\남_로켓트펀치.spr"
+        let actionPath = "이팩트\\남_로켓트펀치.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let (origin, destination) = directionalEndpoints()
@@ -1534,8 +1534,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("몬스터\\mavka.spr")
-        let actionPath = K2L("몬스터\\mavka.act")
+        let spritePath = "몬스터\\mavka.spr"
+        let actionPath = "몬스터\\mavka.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let primitive = launchPrimitive(152)
@@ -1737,8 +1737,8 @@ extension RagEffect {
             }
         }
 
-        let spritePath = K2L("몬스터\\\(spriteBase).spr")
-        let actionPath = K2L("몬스터\\\(spriteBase).act")
+        let spritePath = "몬스터\\\(spriteBase).spr"
+        let actionPath = "몬스터\\\(spriteBase).act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
         primitive.state.spritePath = spritePath
         primitive.state.actionPath = actionPath
@@ -2146,8 +2146,8 @@ extension RagEffect {
         }
 
         func launchVolley(turn: Float, shade: Int, fade: Int) {
-            let spritePath = K2L("이팩트\\fireball.spr")
-            let actionPath = K2L("이팩트\\fireball.act")
+            let spritePath = "이팩트\\fireball.spr"
+            let actionPath = "이팩트\\fireball.act"
             _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
             let (origin, destination) = directionalEndpoints()

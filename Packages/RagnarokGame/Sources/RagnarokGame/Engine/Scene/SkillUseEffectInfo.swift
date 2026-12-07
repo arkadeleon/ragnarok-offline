@@ -137,7 +137,7 @@ extension SkillUseEffectInfo {
                 EffectSpawn(effectID: .ef_revive, anchor: .target, requiresPlayerTarget: true),
             ]
         case .tk_sevenwind:
-            info.sounds = [SoundCue(name: K2L("effect\\T_바람방출.wav"))]
+            info.sounds = [SoundCue(name: "effect\\T_바람방출.wav")]
             info.effects = [
                 EffectSpawn(effectID: .ef_stormkick3, anchor: .source),
                 EffectSpawn(effectID: EffectID(rawValue: effectLevel + 0x1D2), anchor: .source),
@@ -153,7 +153,7 @@ extension SkillUseEffectInfo {
             info.effects = [EffectSpawn(effectID: .ef_throwitem11, anchor: .sourceToTarget)]
         case .gc_counterslash:
             info.shakesCamera = true
-            info.sounds = [SoundCue(name: K2L("effect\\mon_맹룡과강.wav"))]
+            info.sounds = [SoundCue(name: "effect\\mon_맹룡과강.wav")]
             info.effects = [EffectSpawn(effectID: .ef_new_counter_slash, anchor: .source)]
             if !usesMinimalEffects {
                 info.effects.append(EffectSpawn(effectID: .ef_new_counter_slash_bottom, anchor: .source))
@@ -436,14 +436,14 @@ extension SkillUseEffectInfo {
             break
         case .mo_explosionspirits:
             info.shakesCamera = true
-            info.sounds = [SoundCue(name: K2L("effect\\\\mon_폭기.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\mon_폭기.wav")]
             info.effects = [
                 EffectSpawn(effectID: .ef_gumgang, anchor: .source),
                 EffectSpawn(effectID: .ef_gumgang2, anchor: .source),
             ]
         case .mo_steelbody:
             info.shakesCamera = true
-            info.sounds = [SoundCue(name: K2L("effect\\\\mon_맹룡과강.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\mon_맹룡과강.wav")]
             info.effects = [EffectSpawn(effectID: .ef_gumgang2, anchor: .source)]
         case .bs_adrenaline, .bs_adrenaline2:
             info.effects = [EffectSpawn(effectID: .ef_hasteup, anchor: .source)]
@@ -454,7 +454,7 @@ extension SkillUseEffectInfo {
         case .we_baby:
             info.effects = [EffectSpawn(effectID: .ef_baby)]
         case .lk_aurablade:
-            info.sounds = [SoundCue(name: K2L("effect\\\\오라 블레이드.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\오라 블레이드.wav")]
             info.effects = [
                 EffectSpawn(effectID: .ef_aurablade, anchor: .source),
                 EffectSpawn(effectID: .ef_aurablade2, anchor: .source),
@@ -466,7 +466,7 @@ extension SkillUseEffectInfo {
         case .st_preserve:
             info.effects = [EffectSpawn(effectID: .ef_guard2, anchor: .source)]
         case .npc_powerup:
-            info.sounds = [SoundCue(name: K2L("effect\\\\mon_폭기.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\mon_폭기.wav")]
             info.effects = [EffectSpawn(effectID: .ef_gumgangnpc, anchor: .source)]
         case .rg_stripweapon, .npc_weaponbraker:
             info.effects = [EffectSpawn(effectID: .ef_stripweapon)]
@@ -475,61 +475,61 @@ extension SkillUseEffectInfo {
         case .ba_frostjoker:
             info.effects = [EffectSpawn(effectID: .ef_talk_frostjoke, anchor: .source)]
         case .ba_assassincross:
-            info.sounds = [SoundCue(name: K2L("effect\\\\석양의 어쌔신.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\석양의 어쌔신.wav")]
             info.effects = [EffectSpawn(effectID: .ef_beginspell_n3, anchor: .source)]
         case .ba_poembragi:
-            info.sounds = [SoundCue(name: K2L("effect\\\\브라기의 시.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\브라기의 시.wav")]
             info.effects = [EffectSpawn(effectID: .ef_beginspell_n6, anchor: .source)]
         case .ba_appleidun:
-            info.sounds = [SoundCue(name: K2L("effect\\\\이둔의 사과.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\이둔의 사과.wav")]
             info.effects = [EffectSpawn(effectID: .ef_beginspell_n4, anchor: .source)]
         case .dc_humming:
-            info.sounds = [SoundCue(name: K2L("effect\\\\흥얼거림.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\흥얼거림.wav")]
             info.effects = [EffectSpawn(effectID: .ef_beginspell_n7, anchor: .source)]
         case .dc_dontforgetme:
-            info.sounds = [SoundCue(name: K2L("effect\\\\나를잊지말아요.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\나를잊지말아요.wav")]
             info.effects = [EffectSpawn(effectID: .ef_beginspell_n7, anchor: .source)]
         case .dc_serviceforyou:
-            info.sounds = [SoundCue(name: K2L("effect\\\\당신을 위한 서비스.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\당신을 위한 서비스.wav")]
             info.effects = [EffectSpawn(effectID: .ef_beginspell_n3, anchor: .source)]
         case .bd_lullaby:
-            info.sounds = [SoundCue(name: K2L("effect\\\\자장가.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\자장가.wav")]
             info.effects = [EffectSpawn(effectID: .ef_beginspell_n8, anchor: .source)]
         case .cg_hermode:
-            info.sounds = [SoundCue(name: K2L("effect\\\\헤르모드의 지팡이.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\헤르모드의 지팡이.wav")]
         case .cg_tarotcard:
             info.sounds = [SoundCue(name: "effect\\\\priest_slowpoison.wav")]
             info.effects = [EffectSpawn(effectID: .ef_chemicalbody)]
         case .bd_richmankim:
-            info.sounds = [SoundCue(name: K2L("effect\\\\김서방돈.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\김서방돈.wav")]
             info.effects = [EffectSpawn(effectID: .ef_beginspell_n5, anchor: .source)]
         case .bd_eternalchaos:
-            info.sounds = [SoundCue(name: K2L("effect\\\\영원의 혼돈.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\영원의 혼돈.wav")]
             info.effects = [EffectSpawn(effectID: .ef_beginspell_n7, anchor: .source)]
         case .bd_drumbattlefield:
-            info.sounds = [SoundCue(name: K2L("effect\\\\전장의.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\전장의.wav")]
             info.effects = [EffectSpawn(effectID: .ef_beginspell_n5, anchor: .source)]
         case .bd_ringnibelungen:
-            info.sounds = [SoundCue(name: K2L("effect\\\\니벨룽겐의 반지.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\니벨룽겐의 반지.wav")]
             info.effects = [EffectSpawn(effectID: .ef_beginspell_n5, anchor: .source)]
         case .bd_rokisweil:
-            info.sounds = [SoundCue(name: K2L("effect\\\\로키.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\로키.wav")]
             info.effects = [EffectSpawn(effectID: .ef_beginspell_n8, anchor: .source)]
         case .bd_intoabyss:
-            info.sounds = [SoundCue(name: K2L("effect\\\\심연속으로.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\심연속으로.wav")]
             info.effects = [EffectSpawn(effectID: .ef_beginspell_n5, anchor: .source)]
         case .bd_siegfried:
-            info.sounds = [SoundCue(name: K2L("effect\\\\불사신.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\불사신.wav")]
             info.effects = [EffectSpawn(effectID: .ef_beginspell_n5, anchor: .source)]
         case .ba_whistle:
             info.effects = [EffectSpawn(effectID: .ef_beginspell_n7, anchor: .source)]
         case .dc_fortunekiss:
-            info.sounds = [SoundCue(name: K2L("effect\\\\행운의.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\행운의.wav")]
             info.effects = [EffectSpawn(effectID: .ef_beginspell_n3, anchor: .source)]
         case .npc_agiup, .gs_increasing:
             info.effects = [EffectSpawn(effectID: .ef_agiup, anchor: .source)]
         case .hw_magicpower:
-            info.sounds = [SoundCue(name: K2L("effect\\\\마법력 증폭.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\마법력 증폭.wav")]
             info.effects = [EffectSpawn(effectID: .ef_lightblade)]
         case .pf_hpconversion:
             info.effects = [EffectSpawn(effectID: .ef_energydrain3, anchor: .source)]
@@ -554,7 +554,7 @@ extension SkillUseEffectInfo {
         case .st_rejectsword:
             info.effects = [EffectSpawn(effectID: .ef_rejectsword, anchor: .source)]
         case .cg_moonlit:
-            info.sounds = [SoundCue(name: K2L("effect\\\\달빛.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\달빛.wav")]
             info.effects = [EffectSpawn(effectID: .ef_spherewind2, anchor: .source)]
         case .pf_mindbreaker:
             info.effects = [EffectSpawn(effectID: .ef_magiccrasher2)]
@@ -570,7 +570,7 @@ extension SkillUseEffectInfo {
         case .tk_stormkick:
             info.effects = [EffectSpawn(effectID: .ef_stormkick, anchor: .source)]
         case .tk_dodge:
-            info.sounds = [SoundCue(name: K2L("effect\\\\T_낙법.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\T_낙법.wav")]
         case .tk_highjump:
             info.effects = [EffectSpawn(effectID: .ef_landbody, anchor: .source)]
         case .sg_sun_warm, .sg_moon_warm, .sg_star_warm:
@@ -585,11 +585,11 @@ extension SkillUseEffectInfo {
                 EffectSpawn(effectID: .ef_hated, anchor: .source),
             ]
         case .sg_hate:
-            info.sounds = [SoundCue(name: K2L("effect\\\\T_등록.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\T_등록.wav")]
             info.effects = [EffectSpawn(effectID: .ef_hated)]
         case .sg_fusion:
             info.shakesCamera = true
-            info.sounds = [SoundCue(name: K2L("effect\\\\T_변신.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\T_변신.wav")]
         case .sl_kaizel:
             info.sounds = [SoundCue(name: "effect\\\\priest_resurrection.wav")]
             info.effects = [
@@ -597,29 +597,29 @@ extension SkillUseEffectInfo {
                 EffectSpawn(effectID: .ef_kaizel),
             ]
         case .sl_kaahi:
-            info.sounds = [SoundCue(name: K2L("effect\\\\T_보조마법.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\T_보조마법.wav")]
             info.effects = [EffectSpawn(effectID: .ef_hated)]
         case .sl_kaupe:
-            info.sounds = [SoundCue(name: K2L("effect\\\\T_치잉.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\T_치잉.wav")]
             info.effects = [EffectSpawn(effectID: .ef_bluebody)]
         case .sl_kaite:
-            info.sounds = [SoundCue(name: K2L("effect\\\\T_마법반사.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\T_마법반사.wav")]
             info.effects = [
                 EffectSpawn(effectID: .ef_reflectbody),
                 EffectSpawn(effectID: .ef_bluebody),
             ]
         case .sl_swoo:
-            info.sounds = [SoundCue(name: K2L("effect\\\\T_슈웃.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\T_슈웃.wav")]
             info.effects = [
                 EffectSpawn(effectID: .ef_babybody),
                 EffectSpawn(effectID: .ef_m07),
             ]
         case .sl_ske:
-            info.sounds = [SoundCue(name: K2L("effect\\\\T_공격력.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\T_공격력.wav")]
             info.effects = [EffectSpawn(effectID: .ef_asurabody_monster)]
         case .sl_ska:
             info.shakesCamera = true
-            info.sounds = [SoundCue(name: K2L("effect\\\\T_방어형.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\T_방어형.wav")]
             info.effects = [
                 EffectSpawn(effectID: .ef_steelbody),
                 EffectSpawn(effectID: .ef_su_stoop),
@@ -631,27 +631,27 @@ extension SkillUseEffectInfo {
                 EffectSpawn(effectID: .ef_chemicalbody),
             ]
         case .pf_doublecasting:
-            info.sounds = [SoundCue(name: K2L("effect\\\\마법력 증폭.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\마법력 증폭.wav")]
             info.effects = [EffectSpawn(effectID: .ef_doublecastbody)]
         case .cg_longingfreedom:
             info.sounds = [SoundCue(name: "effect\\\\ac_concentration.wav")]
             info.effects = [EffectSpawn(effectID: .ef_beginspell_n6, anchor: .source)]
         case .tk_mission:
-            info.sounds = [SoundCue(name: K2L("effect\\\\T_피링.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\T_피링.wav")]
         case .gs_glittering:
-            info.sounds = [SoundCue(name: K2L("effect\\\\플립.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\플립.wav")]
         case .gs_madnesscancel:
             info.effects = [EffectSpawn(effectID: .ef_madness_blue, anchor: .source)]
         case .gs_adjustment, .gs_gatlingfever:
             info.effects = [EffectSpawn(effectID: .ef_madness_red, anchor: .source)]
         case .gs_cracker:
-            info.sounds = [SoundCue(name: K2L("effect\\\\크래커.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\크래커.wav")]
         case .gs_disarm:
             info.effects = [EffectSpawn(effectID: .ef_rg_coin3)]
         case .gs_desperado:
             info.effects = [EffectSpawn(effectID: .ef_desperado, anchor: .source)]
         case .nj_tatamigaeshi:
-            info.sounds = [SoundCue(name: K2L("effect\\\\다다미뒤집기.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\다다미뒤집기.wav")]
         case .nj_bakuenryu:
             info.effects = [EffectSpawn(effectID: .ef_baku)]
         case .nj_hyousyouraku:
@@ -708,10 +708,10 @@ extension SkillUseEffectInfo {
             info.effects = [EffectSpawn(effectID: .ef_gumgang5, anchor: .source)]
         case .npc_mandragora:
             info.shakesCamera = true
-            info.sounds = [SoundCue(name: K2L("effect\\\\G하울링오브만드라고라.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\G하울링오브만드라고라.wav")]
             info.effects = [EffectSpawn(effectID: .ef_gumgang5, anchor: .source)]
         case .npc_venomimpress, .gc_venomimpress:
-            info.sounds = [SoundCue(name: K2L("effect\\\\수둔.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\수둔.wav")]
             info.effects = [EffectSpawn(effectID: .ef_purplebody)]
         case .npc_ignitionbreak:
             info.sounds = [SoundCue(name: "effect\\\\wl_jackfrost.wav")]
@@ -735,7 +735,7 @@ extension SkillUseEffectInfo {
         case .bs_greed:
             info.sounds = [SoundCue(name: "effect\\\\ef_entry.wav")]
         case .rk_enchantblade:
-            info.sounds = [SoundCue(name: K2L("effect\\\\닌자_던지기.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\닌자_던지기.wav")]
             info.effects = [EffectSpawn(effectID: .ef_potion_berserk2, anchor: .source)]
         case .gc_antidote:
             info.effects = [
@@ -745,7 +745,7 @@ extension SkillUseEffectInfo {
         case .gc_poisoningweapon:
             info.effects = [EffectSpawn(effectID: .ef_poisonwav, anchor: .source)]
         case .gc_weaponblocking:
-            info.sounds = [SoundCue(name: K2L("effect\\\\t_낙법.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\t_낙법.wav")]
             info.effects = [EffectSpawn(effectID: .ef_purplebody, anchor: .source)]
         case .wl_release:
             info.effects = [EffectSpawn(effectID: .ef_fireball2, anchor: .source)]
@@ -787,7 +787,7 @@ extension SkillUseEffectInfo {
             info.sounds = [SoundCue(name: "_heal_effect.wav")]
             info.effects = [EffectSpawn(effectID: .ef_greenbody, anchor: .source)]
         case .rk_giantgrowth:
-            info.sounds = [SoundCue(name: K2L("effect\\\\닌자_던지기.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\닌자_던지기.wav")]
             info.effects = [EffectSpawn(effectID: .ef_potion_berserk2, anchor: .source)]
         case .rk_stonehardskin, .rk_fightingspirit:
             info.effects = [
@@ -796,14 +796,14 @@ extension SkillUseEffectInfo {
             ]
         case .rk_stormblast:
             info.shakesCamera = true
-            info.sounds = [SoundCue(name: K2L("effect\\\\mon_맹룡과강.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\mon_맹룡과강.wav")]
             info.effects = [
                 EffectSpawn(effectID: .ef_magnumbreak, anchor: .source),
                 EffectSpawn(effectID: .ef_gumgang3),
                 EffectSpawn(effectID: .ef_hitline),
             ]
         case .rk_abundance:
-            info.sounds = [SoundCue(name: K2L("effect\\\\흡기.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\흡기.wav")]
             info.effects = [EffectSpawn(effectID: .ef_greenbody, anchor: .source)]
         case .ab_ancilla:
             info.sounds = [SoundCue(name: "effect\\\\AB_ancilla.wav")]
@@ -824,7 +824,7 @@ extension SkillUseEffectInfo {
                 EffectSpawn(effectID: .ef_new_clearance_bottom),
             ]
         case .ab_expiatio:
-            info.sounds = [SoundCue(name: K2L("effect\\\\바실리카.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\바실리카.wav")]
         case .ab_duplelight:
             info.sounds = [SoundCue(name: "effect\\\\AB_duplelight.wav")]
             info.effects = [EffectSpawn(effectID: .ef_chookgi_n)]
@@ -863,18 +863,18 @@ extension SkillUseEffectInfo {
             ]
         case .so_spellfist:
             info.sounds = [
-                SoundCue(name: K2L("effect\\\\S스펠피스트.wav")),
-                SoundCue(name: K2L("effect\\\\S파이어워크.wav")),
-                SoundCue(name: K2L("effect\\\\S일렉트릭워크.wav")),
+                SoundCue(name: "effect\\\\S스펠피스트.wav"),
+                SoundCue(name: "effect\\\\S파이어워크.wav"),
+                SoundCue(name: "effect\\\\S일렉트릭워크.wav"),
             ]
         case .so_striking:
-            info.sounds = [SoundCue(name: K2L("effect\\\\S스트라이킹.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\S스트라이킹.wav")]
             info.effects = [
                 EffectSpawn(effectID: .ef_gumgang5, anchor: .source),
                 EffectSpawn(effectID: .ef_bluecasting, anchor: .source),
             ]
         case .so_arrullo:
-            info.sounds = [SoundCue(name: K2L("effect\\\\S포이즌버스터.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\S포이즌버스터.wav")]
             info.effects = [
                 EffectSpawn(effectID: .ef_gumgang5),
                 EffectSpawn(effectID: .ef_bluecasting),
@@ -883,22 +883,22 @@ extension SkillUseEffectInfo {
         case .so_el_action:
             info.effects = [EffectSpawn(effectID: .ef_gumgang6, anchor: .source)]
         case .gn_cartcannon:
-            info.sounds = [SoundCue(name: K2L("effect\\\\mon_침투경.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\mon_침투경.wav")]
             info.effects = [EffectSpawn(effectID: .ef_new_cart_cannon, anchor: .source, delay: 0.2)]
         case .gn_blood_sucker:
-            info.sounds = [SoundCue(name: K2L("effect\\\\S바큠익스트림.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\S바큠익스트림.wav")]
             info.effects = [EffectSpawn(effectID: .ef_blooddrain)]
         case .gn_wallofthorn:
-            info.sounds = [SoundCue(name: K2L("effect\\\\G가시나무덫.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\G가시나무덫.wav")]
         case .gn_mandragora:
             info.shakesCamera = true
-            info.sounds = [SoundCue(name: K2L("effect\\\\G하울링오브만드라고라.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\G하울링오브만드라고라.wav")]
             info.effects = [
                 EffectSpawn(effectID: .ef_new_mandragora, anchor: .source),
                 EffectSpawn(effectID: .ef_new_mandragora_bottom, anchor: .source),
             ]
         case .gn_slingitem:
-            info.sounds = [SoundCue(name: K2L("effect\\\\G스포어익스플로젼.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\G스포어익스플로젼.wav")]
             info.effects = [
                 EffectSpawn(effectID: .ef_gumgang5, anchor: .source),
                 EffectSpawn(effectID: .ef_chemical3, anchor: .source),
@@ -915,16 +915,16 @@ extension SkillUseEffectInfo {
                 EffectSpawn(effectID: .ef_gumgang5),
             ]
         case .sr_gentletouch_energygain:
-            info.sounds = [SoundCue(name: K2L("effect\\\\세크리파이스.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\세크리파이스.wav")]
             info.effects = [
                 EffectSpawn(effectID: .ef_gumgang5, anchor: .source),
                 EffectSpawn(effectID: .ef_gumgang5),
             ]
         case .sr_gentletouch_change:
-            info.sounds = [SoundCue(name: K2L("effect\\\\샤프슈팅.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\샤프슈팅.wav")]
             info.effects = [EffectSpawn(effectID: .ef_gumgang5, anchor: .source)]
         case .sr_gentletouch_revitalize:
-            info.sounds = [SoundCue(name: K2L("effect\\\\mon_탄지신통.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\mon_탄지신통.wav")]
             info.effects = [EffectSpawn(effectID: .ef_gumgang5, anchor: .source)]
         case .sr_raisingdragon:
             info.sounds = [SoundCue(name: "effect\\\\SR_RAISINGDRAGON.wav")]
@@ -954,24 +954,24 @@ extension SkillUseEffectInfo {
             info.sounds = [SoundCue(name: "effect\\\\AB_ancilla.wav")]
             info.effects = [EffectSpawn(effectID: .ef_secra2)]
         case .wa_swing_dance:
-            info.sounds = [SoundCue(name: K2L("effect\\\\스윙댄스.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\스윙댄스.wav")]
             info.effects = [EffectSpawn(effectID: .ef_dance1)]
         case .wa_symphony_of_lover:
-            info.sounds = [SoundCue(name: K2L("effect\\\\연인들을위한심포니.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\연인들을위한심포니.wav")]
             info.effects = [EffectSpawn(effectID: .ef_dance1)]
         case .wa_moonlit_serenade:
             info.sounds = [SoundCue(name: "effect\\\\AB_judex.wav")]
             info.effects = [EffectSpawn(effectID: .ef_dance1)]
         case .mi_rush_windmill:
-            info.sounds = [SoundCue(name: K2L("effect\\\\풍차를향해돌격.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\풍차를향해돌격.wav")]
             info.effects = [EffectSpawn(effectID: .ef_dance2)]
         case .mi_echosong:
-            info.sounds = [SoundCue(name: K2L("effect\\\\메아리의노래.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\메아리의노래.wav")]
             info.effects = [EffectSpawn(effectID: .ef_dance2)]
         case .wm_voiceofsiren:
-            info.sounds = [SoundCue(name: K2L("effect\\\\세이렌의목소리.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\세이렌의목소리.wav")]
         case .mi_harmonize:
-            info.sounds = [SoundCue(name: K2L("effect\\\\하모나이즈.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\하모나이즈.wav")]
             info.effects = [
                 EffectSpawn(effectID: .ef_linkparticle),
                 EffectSpawn(effectID: .ef_linkparticle, anchor: .source),
@@ -1028,10 +1028,10 @@ extension SkillUseEffectInfo {
             info.sounds = [SoundCue(name: "effect\\\\ef_decagility.wav")]
             info.effects = [EffectSpawn(effectID: .ef_hated, anchor: .source)]
         case .nc_stealthfield:
-            info.sounds = [SoundCue(name: K2L("effect\\\\t_등록.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\t_등록.wav")]
             info.effects = [EffectSpawn(effectID: .ef_chemicalbody, anchor: .source)]
         case .nc_neutralbarrier:
-            info.sounds = [SoundCue(name: K2L("effect\\\\mon_금강불괴.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\mon_금강불괴.wav")]
             info.effects = [EffectSpawn(effectID: .ef_guard4, anchor: .source)]
         case .nc_shapeshift:
             info.effects = [EffectSpawn(effectID: .ef_agiup3, anchor: .source)]
@@ -1048,43 +1048,43 @@ extension SkillUseEffectInfo {
             info.sounds = [SoundCue(name: "effect\\\\F_SIDESLIDE.wav")]
             info.effects = [EffectSpawn(effectID: .ef_detect3, anchor: .source)]
         case .wm_sircleofnature:
-            info.sounds = [SoundCue(name: K2L("effect\\\\순환하는자연의소리.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\순환하는자연의소리.wav")]
             info.effects = [EffectSpawn(effectID: .ef_circlepower2)]
         case .wm_gloomyday:
             info.sounds = [SoundCue(name: "effect\\\\AB_renovatio.wav")]
             info.effects = [EffectSpawn(effectID: .ef_enervation7)]
         case .wm_deadhillhere:
-            info.sounds = [SoundCue(name: K2L("effect\\\\사망의골짜기에서.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\사망의골짜기에서.wav")]
             info.effects = [
                 EffectSpawn(effectID: .ef_circlepower2),
                 EffectSpawn(effectID: .ef_spr_plant),
             ]
         case .wm_song_of_mana:
-            info.sounds = [SoundCue(name: K2L("effect\\\\마나의노래.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\마나의노래.wav")]
             info.effects = [EffectSpawn(effectID: .ef_spr_plant3)]
         case .wm_dance_with_wug:
-            info.sounds = [SoundCue(name: K2L("effect\\\\워그와함께춤을.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\워그와함께춤을.wav")]
             info.effects = [EffectSpawn(effectID: .ef_spr_plant2)]
         case .wm_saturday_night_fever:
-            info.sounds = [SoundCue(name: K2L("effect\\\\새터데이나이트피버.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\새터데이나이트피버.wav")]
             info.effects = [EffectSpawn(effectID: .ef_spr_plant4)]
         case .wm_lerads_dew:
             info.sounds = [SoundCue(name: "effect\\\\SR_LIGHTNINGWALK.wav")]
             info.effects = [EffectSpawn(effectID: .ef_spr_plant5)]
         case .wm_melodyofsink:
-            info.sounds = [SoundCue(name: K2L("effect\\\\멜로디오브싱크.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\멜로디오브싱크.wav")]
             info.effects = [EffectSpawn(effectID: .ef_spr_plant6)]
         case .wm_beyond_of_warcry:
-            info.sounds = [SoundCue(name: K2L("effect\\\\비욘드오브워크라이.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\비욘드오브워크라이.wav")]
             info.effects = [EffectSpawn(effectID: .ef_spr_plant7)]
         case .wm_unlimited_humming_voice:
-            info.sounds = [SoundCue(name: K2L("effect\\\\언리미티드허밍보이스.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\언리미티드허밍보이스.wav")]
             info.effects = [EffectSpawn(effectID: .ef_spr_plant8)]
         case .wm_lullaby_deepsleep:
-            info.sounds = [SoundCue(name: K2L("effect\\\\안식의자장가.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\안식의자장가.wav")]
             info.effects = [EffectSpawn(effectID: .ef_chemical_allrange)]
         case .gn_cartboost:
-            info.sounds = [SoundCue(name: K2L("effect\\\\G카트부스트.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\G카트부스트.wav")]
             info.effects = [
                 EffectSpawn(effectID: .ef_new_cartboost, anchor: .source),
                 EffectSpawn(effectID: .ef_new_cartboost_bottom, anchor: .source),
@@ -1118,7 +1118,7 @@ extension SkillUseEffectInfo {
                 EffectSpawn(effectID: .ef_star_emperor, anchor: .source),
             ]
         case .sp_kaute:
-            info.sounds = [SoundCue(name: K2L("effect\\\\흡기.wav"), anchor: .target)]
+            info.sounds = [SoundCue(name: "effect\\\\흡기.wav", anchor: .target)]
             info.effects = [
                 EffectSpawn(effectID: .ef_energydrain_black, anchor: .source),
                 EffectSpawn(effectID: .ef_peong_black),
@@ -1133,7 +1133,7 @@ extension SkillUseEffectInfo {
         case .sp_soulcurse:
             info.effects = [EffectSpawn(effectID: .ef_soul_curse)]
         case .sp_soulrevolve:
-            info.sounds = [SoundCue(name: K2L("effect\\\\t_방어형.wav"), anchor: .target)]
+            info.sounds = [SoundCue(name: "effect\\\\t_방어형.wav", anchor: .target)]
             info.effects = [EffectSpawn(effectID: .ef_soul_revolve)]
         case .ko_huumaranka:
             info.effects = [
@@ -1460,7 +1460,7 @@ extension SkillUseEffectInfo {
             info.effects = [EffectSpawn(effectID: .ef_defender, anchor: .source)]
         case .lk_berserk, .lk_fury, .ms_berserk:
             info.shakesCamera = true
-            info.sounds = [SoundCue(name: K2L("effect\\\\버서크.wav"))]
+            info.sounds = [SoundCue(name: "effect\\\\버서크.wav")]
             info.effects = [EffectSpawn(effectID: .ef_redbody, anchor: .source)]
         case .hlif_avoid:
             info.effects = [

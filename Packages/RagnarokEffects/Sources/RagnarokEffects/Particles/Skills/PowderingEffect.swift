@@ -65,8 +65,8 @@ final class PowderingEffect: ParticleEffect {
             smokeItems.append(item)
         }
 
-        let sprPath = K2L("이팩트\\particle2.spr")
-        let actPath = K2L("이팩트\\particle2.act")
+        let sprPath = "이팩트\\particle2.spr"
+        let actPath = "이팩트\\particle2.act"
         for index in 0..<total {
             let sprite = SpriteParticle(position: position)
             sprite.effectID = effectID

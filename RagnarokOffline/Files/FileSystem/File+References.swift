@@ -42,7 +42,7 @@ extension File {
         case .regularFile(let url):
             var referenceFiles: [File] = []
             for textureName in gnd.textures {
-                let texturePath = ResourcePath.textureDirectory.appending(subpath: L2K(textureName))
+                let texturePath = ResourcePath.textureDirectory.appending(subpath: textureName)
                 let textureURL = url.deletingLastPathComponent().deletingLastPathComponent().appending(path: texturePath)
                 guard FileManager.default.fileExists(atPath: textureURL.path(percentEncoded: false)) else {
                     continue
@@ -77,7 +77,7 @@ extension File {
         case .regularFile(let url):
             var referenceFiles: [File] = []
             for model in rsw.models {
-                let modelPath = ResourcePath.modelDirectory.appending(subpath: L2K(model.modelName))
+                let modelPath = ResourcePath.modelDirectory.appending(subpath: model.modelName)
                 let modelURL = url.deletingLastPathComponent().deletingLastPathComponent().appending(path: modelPath)
                 guard FileManager.default.fileExists(atPath: modelURL.path(percentEncoded: false)) else {
                     continue

@@ -26,34 +26,34 @@ public enum StatusSpriteEffectKind: Sendable, Hashable, CaseIterable {
     var spritePath: String {
         switch self {
         case .ice, .iceBreak:
-            K2L("이팩트\\얼음땡.spr")
+            "이팩트\\얼음땡.spr"
         case .smoke:
-            K2L("이팩트\\smoke.spr")
+            "이팩트\\smoke.spr"
         case .stun:
-            K2L("이팩트\\Status-stun.spr")
+            "이팩트\\Status-stun.spr"
         case .sleep:
-            K2L("이팩트\\Status-sleep.spr")
+            "이팩트\\Status-sleep.spr"
         case .curse:
-            K2L("이팩트\\Status-curse.spr")
+            "이팩트\\Status-curse.spr"
         case .silence, .lassitude, .misfortune:
-            K2L("이팩트\\emotion.spr")
+            "이팩트\\emotion.spr"
         }
     }
 
     var actionPath: String {
         switch self {
         case .ice, .iceBreak:
-            K2L("이팩트\\얼음땡.act")
+            "이팩트\\얼음땡.act"
         case .smoke:
-            K2L("이팩트\\smoke.act")
+            "이팩트\\smoke.act"
         case .stun:
-            K2L("이팩트\\Status-stun.act")
+            "이팩트\\Status-stun.act"
         case .sleep:
-            K2L("이팩트\\Status-sleep.act")
+            "이팩트\\Status-sleep.act"
         case .curse:
-            K2L("이팩트\\Status-curse.act")
+            "이팩트\\Status-curse.act"
         case .silence, .lassitude, .misfortune:
-            K2L("이팩트\\emotion.act")
+            "이팩트\\emotion.act"
         }
     }
 

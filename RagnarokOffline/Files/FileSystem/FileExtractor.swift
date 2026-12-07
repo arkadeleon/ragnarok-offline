@@ -55,7 +55,7 @@ actor FileExtractor {
     }
 
     private func destinationURL(for node: GRFNode, in grfArchive: GRFArchive) -> URL {
-        let path = node.path.components.map(L2K).joined(separator: "/")
+        let path = node.path.components.joined(separator: "/")
         return grfArchive.url.deletingLastPathComponent().appending(path: path)
     }
 }

@@ -57,7 +57,7 @@ final class LocalClientResourceProvider: ResourceProvider {
     }
 
     func contentsOfResource(at path: ResourcePath) async throws -> Data {
-        let fileURL = url.absoluteURL.appending(path: L2K(path))
+        let fileURL = url.absoluteURL.appending(path: path)
         if FileManager.default.fileExists(atPath: fileURL.path(percentEncoded: false)) {
             return try Data(contentsOf: fileURL)
         }
@@ -73,7 +73,7 @@ final class LocalClientResourceProvider: ResourceProvider {
     }
 
     func locatorOfResource(at path: ResourcePath) async throws -> FileLocator {
-        let fileURL = url.absoluteURL.appending(path: L2K(path))
+        let fileURL = url.absoluteURL.appending(path: path)
         if FileManager.default.fileExists(atPath: fileURL.path(percentEncoded: false)) {
             return .url(fileURL)
         }
@@ -106,7 +106,7 @@ actor RemoteClientResourceProvider: ResourceProvider {
         }
 
         if let cacheURL {
-            let cachedFileURL = cacheURL.absoluteURL.appending(path: L2K(path))
+            let cachedFileURL = cacheURL.absoluteURL.appending(path: path)
             if FileManager.default.fileExists(atPath: cachedFileURL.path(percentEncoded: false)) {
                 return try Data(contentsOf: cachedFileURL)
             }
@@ -123,7 +123,7 @@ actor RemoteClientResourceProvider: ResourceProvider {
         }
 
         if let cacheURL {
-            let cachedFileURL = cacheURL.appending(path: L2K(path))
+            let cachedFileURL = cacheURL.appending(path: path)
             try? FileManager.default.createDirectory(at: cachedFileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
             try? data.write(to: cachedFileURL)
         }

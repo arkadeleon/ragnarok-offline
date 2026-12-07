@@ -209,13 +209,13 @@ private struct SkillEffectInfoTableLoader {
             let rawBeginEffectID = columns[0].intValue ?? -1
             let beginEffectID = rawBeginEffectID > 0 ? rawBeginEffectID : nil
 
-            let rawWaveFileName = columns[1].stringValue
+            let rawWaveFileName = columns[1].koreanStringValue
             let waveFileName = rawWaveFileName?.isEmpty == false ? rawWaveFileName : nil
 
             let effectIDs = (columns[2].arrayValue ?? []).compactMap(\.intValue).filter { $0 >= 0 }
             let isOnTarget = columns[3].booleanValue ?? false
 
-            let rawTargetWaveFileName = columns[4].stringValue
+            let rawTargetWaveFileName = columns[4].koreanStringValue
             let targetWaveFileName = rawTargetWaveFileName?.isEmpty == false ? rawTargetWaveFileName : nil
 
             let targetEffectIDs = (columns[5].arrayValue ?? []).compactMap(\.intValue).filter { $0 >= 0 }

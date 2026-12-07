@@ -162,33 +162,33 @@ extension EZ2STRScreenEffectDefinition {
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_potion1,
-            strPath: K2L("빨간포션.str"),
+            strPath: "빨간포션.str",
             sounds: [EffectTimedSound(tick: 0, names: ["_heal_effect.wav"])]
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_potion2,
-            strPath: K2L("주홍포션.str"),
+            strPath: "주홍포션.str",
             sounds: [EffectTimedSound(tick: 0, names: ["_heal_effect.wav"])]
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_potion3,
-            strPath: K2L("노란포션.str"),
+            strPath: "노란포션.str",
             sounds: [EffectTimedSound(tick: 0, names: ["_heal_effect.wav"])]
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_potion4,
-            strPath: K2L("하얀포션.str"),
+            strPath: "하얀포션.str",
             sounds: [EffectTimedSound(tick: 0, names: ["_heal_effect.wav"])]
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_potion5,
-            strPath: K2L("파란포션.str"),
-            sounds: [EffectTimedSound(tick: 0, names: [K2L("effect\\흡기.wav")])]
+            strPath: "파란포션.str",
+            sounds: [EffectTimedSound(tick: 0, names: ["effect\\흡기.wav"])]
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_potion6,
-            strPath: K2L("초록포션.str"),
-            sounds: [EffectTimedSound(tick: 0, names: [K2L("effect\\흡기.wav")])]
+            strPath: "초록포션.str",
+            sounds: [EffectTimedSound(tick: 0, names: ["effect\\흡기.wav"])]
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_potion7,
@@ -198,23 +198,23 @@ extension EZ2STRScreenEffectDefinition {
         EZ2STRScreenEffectDefinition(
             effectID: .ef_potion8,
             strPath: "fruit_.str",
-            sounds: [EffectTimedSound(tick: 0, names: [K2L("effect\\흡기.wav")])]
+            sounds: [EffectTimedSound(tick: 0, names: ["effect\\흡기.wav"])]
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_ko_zenkai_water,
-            strPath: K2L("술식전개3.str")
+            strPath: "술식전개3.str"
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_ko_zenkai_land,
-            strPath: K2L("술식전개4.str")
+            strPath: "술식전개4.str"
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_ko_zenkai_fire,
-            strPath: K2L("술식전개2.str")
+            strPath: "술식전개2.str"
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_ko_zenkai_wind,
-            strPath: K2L("술식전개5.str")
+            strPath: "술식전개5.str"
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_ko_jyumonjikiri,
@@ -236,23 +236,23 @@ extension EZ2STRScreenEffectDefinition {
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_kg_kyomu,
-            strPath: K2L("허무의그림자.str")
+            strPath: "허무의그림자.str"
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_kaihou1,
-            strPath: K2L("술식해방.str")
+            strPath: "술식해방.str"
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_akaitsuki,
-            strPath: K2L("불길한붉은달빛.str")
+            strPath: "불길한붉은달빛.str"
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_zangetsu,
-            strPath: K2L("초승달2.str")
+            strPath: "초승달2.str"
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_gensou,
-            strPath: K2L("흐린달빛환상2.str")
+            strPath: "흐린달빛환상2.str"
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_hat_effect,
@@ -1270,14 +1270,14 @@ extension EZ2STRScreenEffectDefinition {
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_new_rangedattack,
-            strPath: K2L("빨간포션.str"),
+            strPath: "빨간포션.str",
             isLooping: true,
             isRetained: true
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_new_comet,
             strPath: "new_comet\\new_comet\\new_comet.str",
-            sounds: [EffectTimedSound(tick: 0, names: [K2L("effect\\g크레이지위드.wav")])]
+            sounds: [EffectTimedSound(tick: 0, names: ["effect\\g크레이지위드.wav"])]
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_new_comet_bottom,
@@ -1316,7 +1316,7 @@ extension EZ2STRScreenEffectDefinition {
             effectID: .ef_new_rayofgenesis,
             strPath: "new_rayofgenesis\\new_rayofgenesis\\new_rayofgenesis.str",
             isAttachedToHead: true,
-            sounds: [EffectTimedSound(tick: 5, names: [K2L("effect\\mon_맹룡과강.wav")]), EffectTimedSound(tick: 5, names: [K2L("effect\\mon_맹룡과강.wav")]), EffectTimedSound(tick: 5, names: [K2L("effect\\mon_맹룡과강.wav")])]
+            sounds: [EffectTimedSound(tick: 5, names: ["effect\\mon_맹룡과강.wav"]), EffectTimedSound(tick: 5, names: ["effect\\mon_맹룡과강.wav"]), EffectTimedSound(tick: 5, names: ["effect\\mon_맹룡과강.wav"])]
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_new_rayofgenesis_cast,
@@ -1802,7 +1802,7 @@ extension EZ2STRScreenEffectDefinition {
         EZ2STRScreenEffectDefinition(
             effectID: .ef_mineffect_comet,
             strPath: "mineffect\\new_comet\\new_comet\\new_comet.str",
-            sounds: [EffectTimedSound(tick: 0, names: [K2L("effect\\g크레이지위드.wav")])]
+            sounds: [EffectTimedSound(tick: 0, names: ["effect\\g크레이지위드.wav"])]
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_mineffect_comet_bottom,
@@ -1895,7 +1895,7 @@ extension EZ2STRScreenEffectDefinition {
         EZ2STRScreenEffectDefinition(
             effectID: .ef_new_clearance,
             strPath: "new_clearence\\new_clearence\\new_clearence.str",
-            sounds: [EffectTimedSound(tick: 0, names: [K2L("effect\\샤프슈팅.wav")]), EffectTimedSound(tick: 0, names: [K2L("effect\\흡기.wav")])]
+            sounds: [EffectTimedSound(tick: 0, names: ["effect\\샤프슈팅.wav"]), EffectTimedSound(tick: 0, names: ["effect\\흡기.wav"])]
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_new_clearance_bottom,
@@ -1909,7 +1909,7 @@ extension EZ2STRScreenEffectDefinition {
         EZ2STRScreenEffectDefinition(
             effectID: .ef_new_varetyrspear,
             strPath: "new_varetyrspear\\new_varetyrspear\\new_varetyrspear.str",
-            sounds: [EffectTimedSound(tick: 3, names: [K2L("effect\\프레셔.wav")]), EffectTimedSound(tick: 22, names: [K2L("effect\\S바레티르스피어.wav")])],
+            sounds: [EffectTimedSound(tick: 3, names: ["effect\\프레셔.wav"]), EffectTimedSound(tick: 22, names: ["effect\\S바레티르스피어.wav"])],
             cameraShakeTicks: [22]
         ),
         EZ2STRScreenEffectDefinition(
@@ -2041,7 +2041,7 @@ extension EZ2STRScreenEffectDefinition {
             strPath: "new_soulexpansion\\new_soulexpansion_hit_bottom\\new_soulexpansion_hit_bottom.str",
             renderMode: .ground,
             isAttachedToHead: true,
-            sounds: [EffectTimedSound(tick: 0, names: [K2L("effect\\매직 크래쉬.wav")])]
+            sounds: [EffectTimedSound(tick: 0, names: ["effect\\매직 크래쉬.wav"])]
         ),
         EZ2STRScreenEffectDefinition(
             effectID: .ef_new_reverberation_hit,

@@ -18,6 +18,6 @@ enum ShieldNameTable {
     ]
 
     static func name(for shieldID: Int) -> String? {
-        table[shieldID].flatMap(K2L)
+        table[shieldID]
     }
 }

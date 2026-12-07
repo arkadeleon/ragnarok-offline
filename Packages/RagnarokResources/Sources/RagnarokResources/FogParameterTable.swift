@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import RagnarokCore
 
 public struct FogColor: Sendable {
     public var alpha: Float
@@ -49,9 +50,7 @@ extension ResourceManager {
                 return FogParameterTable()
             }
 
-            guard let contents = String(data: data, encoding: .isoLatin1) else {
-                return FogParameterTable()
-            }
+            let contents = String(koreanBytes: data)
 
             let fields = contents
                 .components(separatedBy: "\r\n")

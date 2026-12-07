@@ -23,8 +23,8 @@ final class RootTwistEffect: ParticleEffect {
         sprite.columnIndex = 0
         sprite.rowIndex = 0
         sprite.groupIndex = 1
-        sprite.setSprite(K2L("이팩트\\su_sv_roottwist\\su_sv_roottwist.spr"))
-        sprite.setAction(K2L("이팩트\\su_sv_roottwist\\su_sv_roottwist.act"))
+        sprite.setSprite("이팩트\\su_sv_roottwist\\su_sv_roottwist.spr")
+        sprite.setAction("이팩트\\su_sv_roottwist\\su_sv_roottwist.act")
         sprite.frameDelay = 8.0
         sprite.depthOffset = 0.00015
         particle = sprite

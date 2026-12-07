@@ -450,9 +450,9 @@ extension SkillActionInfo {
             motion = 16
             effectID = .ef_beginspell_n3
             if skillID == .wm_poemofnetherworld {
-                soundName = K2L("effect\\나락의노래.wav")
+                soundName = "effect\\나락의노래.wav"
             } else if skillID == .wa_moonlit_serenade {
-                soundName = K2L("effect\\달빛세레나데.wav")
+                soundName = "effect\\달빛세레나데.wav"
             }
         case .wm_reverberation:
             motion = 16
@@ -479,7 +479,7 @@ extension SkillActionInfo {
             motion = 16
             effectID = .ef_beginspell_n6
             if skillID == .wm_lerads_dew {
-                soundName = K2L("effect\\레라드의이슬.wav")
+                soundName = "effect\\레라드의이슬.wav"
             }
         case .wm_sound_of_destruction:
             effectID = .ef_none

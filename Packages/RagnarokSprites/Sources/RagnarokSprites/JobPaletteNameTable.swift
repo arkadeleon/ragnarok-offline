@@ -381,6 +381,6 @@ enum JobPaletteNameTable {
     ]
 
     static func name(for jobID: Int) -> String? {
-        table[jobID].flatMap(K2L)
+        table[jobID]
     }
 }

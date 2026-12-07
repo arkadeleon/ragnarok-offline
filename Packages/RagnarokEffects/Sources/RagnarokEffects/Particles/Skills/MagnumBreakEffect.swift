@@ -25,7 +25,7 @@ final class MagnumBreakEffect: ParticleEffect {
         particles.append(ring)
 
         let blast = Particle(position: position)
-        blast.setTexture(K2L("effect\\대폭발.tga"))
+        blast.setTexture("effect\\대폭발.tga")
         blast.scale = 5.0
         blast.alpha = 255
         particles.append(blast)

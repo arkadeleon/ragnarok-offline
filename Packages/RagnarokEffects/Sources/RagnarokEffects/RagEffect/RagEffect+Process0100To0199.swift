@@ -184,8 +184,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\particle1.spr")
-        let actionPath = K2L("이팩트\\particle1.act")
+        let spritePath = "이팩트\\particle1.spr"
+        let actionPath = "이팩트\\particle1.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         for _ in 0..<12 {
@@ -398,8 +398,8 @@ extension RagEffect {
             delay: 0
         )
 
-        let spritePath = K2L("이팩트\\Waterball.spr")
-        let actionPath = K2L("이팩트\\Waterball.act")
+        let spritePath = "이팩트\\Waterball.spr"
+        let actionPath = "이팩트\\Waterball.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let (origin, destination) = directionalEndpoints()
@@ -823,8 +823,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\ef_snow.spr")
-        let actionPath = K2L("이팩트\\ef_snow.act")
+        let spritePath = "이팩트\\ef_snow.spr"
+        let actionPath = "이팩트\\ef_snow.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let terrainY = context.world.terrainHeight(atEffectX: position.x, effectZ: position.z) - 100.0
@@ -860,8 +860,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\sakura01.spr")
-        let actionPath = K2L("이팩트\\sakura01.act")
+        let spritePath = "이팩트\\sakura01.spr"
+        let actionPath = "이팩트\\sakura01.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let petal = launchPrimitive(.pp_sakura)
@@ -921,7 +921,7 @@ extension RagEffect {
             )
 
             let ringTex = "effect\\ring_yellow.tga"
-            let blastTex = K2L("effect\\대폭발.tga")
+            let blastTex = "effect\\대폭발.tga"
             _ = context.assets?.texture(atPath: ringTex)
             _ = context.assets?.texture(atPath: blastTex)
 
@@ -991,8 +991,8 @@ extension RagEffect {
         cylinder.state.fadeOutCnt = cylinder.state.duration - cylinder.state.duration / 2
         cylinder.state.texturePaths = [ringTex]
 
-        let spritePath = K2L("이팩트\\particle1.spr")
-        let actionPath = K2L("이팩트\\particle1.act")
+        let spritePath = "이팩트\\particle1.spr"
+        let actionPath = "이팩트\\particle1.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         for _ in 0..<2 {
@@ -1196,8 +1196,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\크리스마스.spr")
-        let actionPath = K2L("이팩트\\크리스마스.act")
+        let spritePath = "이팩트\\크리스마스.spr"
+        let actionPath = "이팩트\\크리스마스.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         if param[0] <= 0 {
@@ -1225,8 +1225,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\particle3.spr")
-        let actionPath = K2L("이팩트\\particle3.act")
+        let spritePath = "이팩트\\particle3.spr"
+        let actionPath = "이팩트\\particle3.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let cloud = launchPrimitive(.pp_3dparticle)

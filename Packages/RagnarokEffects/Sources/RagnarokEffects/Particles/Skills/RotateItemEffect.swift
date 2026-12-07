@@ -16,7 +16,7 @@ final class RotateItemEffect: ParticleEffect {
 
     override func open(context: EffectTickContext) {
         particles.removeAll()
-        let texturePath = K2L("유저인터페이스\\item\\쿠나이_독.bmp")
+        let texturePath = "유저인터페이스\\item\\쿠나이_독.bmp"
 
         for col in 0..<4 {
             let particle = Particle(position: position)

@@ -125,7 +125,7 @@ struct EZ2STRScreenEffectTests {
         return store
     }
 
-    @Test("Full definitions cover all 1047 entries, K2L encoding, and minimal path resolution")
+    @Test("Full definitions cover all 1047 entries, Korean paths, and minimal path resolution")
     func definitionsCoverageAndPathResolution() {
         #expect(EZ2STRScreenEffectDefinition.definitions.count == 1047)
         #expect(EZ2STRScreenEffectDefinition.definitionsByEffectID.count == 1047)
@@ -135,15 +135,15 @@ struct EZ2STRScreenEffectTests {
         #expect(Set(rawIDs).count == 1047)
 
         let potion = EZ2STRScreenEffectDefinition.definition(for: .ef_potion1)
-        #expect(potion?.strPath == K2L("빨간포션.str"))
+        #expect(potion?.strPath == "빨간포션.str")
         #expect(potion?.sounds == [EffectTimedSound(tick: 0, names: ["_heal_effect.wav"])])
 
         let potion5 = EZ2STRScreenEffectDefinition.definition(for: .ef_potion5)
-        #expect(potion5?.strPath == K2L("파란포션.str"))
-        #expect(potion5?.sounds == [EffectTimedSound(tick: 0, names: [K2L("effect\\흡기.wav")])])
+        #expect(potion5?.strPath == "파란포션.str")
+        #expect(potion5?.sounds == [EffectTimedSound(tick: 0, names: ["effect\\흡기.wav"])])
 
         let kaihou = EZ2STRScreenEffectDefinition.definition(for: .ef_kaihou1)
-        #expect(kaihou?.strPath == K2L("술식해방.str"))
+        #expect(kaihou?.strPath == "술식해방.str")
 
         let counterSlash = EZ2STRScreenEffectDefinition.definition(for: .ef_new_counter_slash)
         #expect(

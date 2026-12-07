@@ -18,6 +18,7 @@ let package = Package(
     dependencies: [
         .package(path: "../BinaryIO"),
         .package(path: "../DataCompression"),
+        .package(path: "../RagnarokCore"),
     ],
     targets: [
         .target(
@@ -30,6 +31,7 @@ let package = Package(
                 "BinaryIO",
                 "CRagnarokGRF",
                 "DataCompression",
+                "RagnarokCore",
             ]
         ),
         .testTarget(

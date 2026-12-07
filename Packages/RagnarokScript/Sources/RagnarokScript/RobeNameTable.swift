@@ -112,12 +112,12 @@ private struct RobeNameTableLoader {
         for robeID in robeIDs.compactMap(\.intValue) {
             let id = LuaValue.number(Double(robeID))
 
-            if let name = call("ReqRobSprName_V2", with: [id, .boolean(false)], in: context).stringValue,
+            if let name = call("ReqRobSprName_V2", with: [id, .boolean(false)], in: context).koreanStringValue,
                !name.isEmpty {
                 namesByRobeID[robeID] = name
             }
 
-            if let englishName = call("ReqRobSprName_V2", with: [id, .boolean(true)], in: context).stringValue,
+            if let englishName = call("ReqRobSprName_V2", with: [id, .boolean(true)], in: context).koreanStringValue,
                !englishName.isEmpty {
                 englishNamesByRobeID[robeID] = englishName
             }

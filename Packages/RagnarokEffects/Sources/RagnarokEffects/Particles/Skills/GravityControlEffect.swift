@@ -41,7 +41,7 @@ final class GravityControlEffect: ParticleEffect {
         emitter = nil
         if effectID == .ef_gravity_control, let world = lastWorld {
             world.playSound(
-                named: K2L("effect\\t_공격력.wav"),
+                named: "effect\\t_공격력.wav",
                 atWorldPosition: EffectSpace.toWorldPosition(position),
                 delay: 0
             )

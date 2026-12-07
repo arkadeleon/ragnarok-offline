@@ -488,33 +488,33 @@ extension RagEffect.STRDefinition {
         ),
         RagEffect.STRDefinition(
             effectID: .ef_potion1,
-            strPath: K2L("빨간포션.str"),
+            strPath: "빨간포션.str",
             sounds: [EffectTimedSound(tick: 0, names: ["_heal_effect.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_potion2,
-            strPath: K2L("주홍포션.str"),
+            strPath: "주홍포션.str",
             sounds: [EffectTimedSound(tick: 0, names: ["_heal_effect.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_potion3,
-            strPath: K2L("노란포션.str"),
+            strPath: "노란포션.str",
             sounds: [EffectTimedSound(tick: 0, names: ["_heal_effect.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_potion4,
-            strPath: K2L("하얀포션.str"),
+            strPath: "하얀포션.str",
             sounds: [EffectTimedSound(tick: 0, names: ["_heal_effect.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_potion5,
-            strPath: K2L("파란포션.str"),
-            sounds: [EffectTimedSound(tick: 0, names: [K2L("effect\\흡기.wav")])]
+            strPath: "파란포션.str",
+            sounds: [EffectTimedSound(tick: 0, names: ["effect\\흡기.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_potion6,
-            strPath: K2L("초록포션.str"),
-            sounds: [EffectTimedSound(tick: 0, names: [K2L("effect\\흡기.wav")])]
+            strPath: "초록포션.str",
+            sounds: [EffectTimedSound(tick: 0, names: ["effect\\흡기.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_potion7,
@@ -524,7 +524,7 @@ extension RagEffect.STRDefinition {
         RagEffect.STRDefinition(
             effectID: .ef_potion8,
             strPath: "fruit_.str",
-            sounds: [EffectTimedSound(tick: 0, names: [K2L("effect\\흡기.wav")])]
+            sounds: [EffectTimedSound(tick: 0, names: ["effect\\흡기.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_deffender,
@@ -541,7 +541,7 @@ extension RagEffect.STRDefinition {
         ),
         RagEffect.STRDefinition(
             effectID: .ef_dispell,
-            strPath: K2L("디스펠.str")
+            strPath: "디스펠.str"
         ),
         RagEffect.STRDefinition(
             effectID: .ef_holycross,
@@ -584,27 +584,27 @@ extension RagEffect.STRDefinition {
         RagEffect.STRDefinition(
             effectID: .ef_stripweapon,
             strPath: "strip_weapon.str",
-            sounds: [EffectTimedSound(tick: 6, names: [K2L("effect\\복호격.wav")])]
+            sounds: [EffectTimedSound(tick: 6, names: ["effect\\복호격.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_stripshield,
             strPath: "strip_shield.str",
-            sounds: [EffectTimedSound(tick: 6, names: [K2L("effect\\복호격.wav")])]
+            sounds: [EffectTimedSound(tick: 6, names: ["effect\\복호격.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_striparmor,
             strPath: "strip_armor.str",
-            sounds: [EffectTimedSound(tick: 6, names: [K2L("effect\\복호격.wav")])]
+            sounds: [EffectTimedSound(tick: 6, names: ["effect\\복호격.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_striphelm,
             strPath: "strip_helm.str",
-            sounds: [EffectTimedSound(tick: 6, names: [K2L("effect\\복호격.wav")])]
+            sounds: [EffectTimedSound(tick: 6, names: ["effect\\복호격.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_chaincombo,
-            strPath: K2L("연환.str"),
-            sounds: [EffectTimedSound(tick: 0, names: [K2L("effect\\mon_연환.wav")])]
+            strPath: "연환.str",
+            sounds: [EffectTimedSound(tick: 0, names: ["effect\\mon_연환.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_pharmacy_ok,
@@ -653,23 +653,23 @@ extension RagEffect.STRDefinition {
         ),
         RagEffect.STRDefinition(
             effectID: .ef_soulburn,
-            strPath: K2L("소울번.str"),
+            strPath: "소울번.str",
             endsWhenSTRCompletes: false
         ),
         RagEffect.STRDefinition(
             effectID: .ef_soulchange,
-            strPath: K2L("사람효과.str"),
+            strPath: "사람효과.str",
             endsWhenSTRCompletes: false
         ),
         RagEffect.STRDefinition(
             effectID: .ef_assumptio2,
             strPath: "asum.str",
             endsWhenSTRCompletes: false,
-            sounds: [EffectTimedSound(tick: 0, names: [K2L("effect\\아숨프티오.wav")])]
+            sounds: [EffectTimedSound(tick: 0, names: ["effect\\아숨프티오.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_mochi,
-            strPath: K2L("찹쌀떡.str"),
+            strPath: "찹쌀떡.str",
             endsWhenSTRCompletes: false
         ),
         RagEffect.STRDefinition(
@@ -760,22 +760,22 @@ extension RagEffect.STRDefinition {
             effectID: .ef_baku,
             strPath: "fire dragon.str",
             endsWhenSTRCompletes: false,
-            sounds: [EffectTimedSound(tick: 0, names: [K2L("effect\\폭염룡.wav")])]
+            sounds: [EffectTimedSound(tick: 0, names: ["effect\\폭염룡.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_hyousyouraku,
             strPath: "icy.str",
             endsWhenSTRCompletes: false,
-            sounds: [EffectTimedSound(tick: 0, names: [K2L("effect\\빙정락.wav")])]
+            sounds: [EffectTimedSound(tick: 0, names: ["effect\\빙정락.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_trackcasting,
-            strPath: K2L("트랙킹.str"),
+            strPath: "트랙킹.str",
             endsWhenSTRCompletes: false
         ),
         RagEffect.STRDefinition(
             effectID: .ef_bullseye,
-            strPath: K2L("불스아이.str"),
+            strPath: "불스아이.str",
             endsWhenSTRCompletes: false
         ),
         RagEffect.STRDefinition(

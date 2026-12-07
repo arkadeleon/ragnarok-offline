@@ -64,7 +64,7 @@ final public class EZ2STREffectTable: Resource {
                 continue
             }
 
-            let normalizedKey = K2L(rawKey).lowercased()
+            let normalizedKey = rawKey.lowercased()
             guard seenKeys.insert(normalizedKey).inserted else {
                 continue
             }
@@ -73,13 +73,13 @@ final public class EZ2STREffectTable: Resource {
                 id: entries.count,
                 key: normalizedKey,
                 displayName: rawKey,
-                filePath: K2L(rawFilePath),
+                filePath: rawFilePath,
                 offsetX: Float(node["PosX"]?.doubleValue ?? 0),
                 offsetY: Float(node["PosY"]?.doubleValue ?? 0),
                 isInfinite: node["IsInfinite"]?.boolValue ?? false,
                 isFloor: node["IsFloor"]?.boolValue ?? false,
                 isAboveUI: node["IsAboveUI"]?.boolValue ?? false,
-                soundPath: K2L(node["SoundPath"]?.stringValue ?? ""),
+                soundPath: node["SoundPath"]?.stringValue ?? "",
                 isSoundLoop: node["IsSoundLoop"]?.boolValue ?? false,
                 quakeDelay: node["QuakeDelay"]?.intValue ?? -1,
                 startDelayTime: node["StartDelayTime"]?.intValue ?? 0,
@@ -96,7 +96,7 @@ final public class EZ2STREffectTable: Resource {
     }
 
     public func entry(named name: String) -> EZ2STREffectTable.Entry? {
-        entriesByKey[K2L(name).lowercased()]
+        entriesByKey[name.lowercased()]
     }
 }
 

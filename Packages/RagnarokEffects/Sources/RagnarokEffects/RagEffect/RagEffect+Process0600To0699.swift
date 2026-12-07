@@ -98,14 +98,14 @@ extension RagEffect {
     func process0600To0699(context: EffectTickContext) -> Bool {
         switch effectID {
         case .ef_throwitem6:
-            throwItem(texturePath: K2L("유저인터페이스\\item\\베넘나이프.bmp"), kind: 3, context: context)
+            throwItem(texturePath: "유저인터페이스\\item\\베넘나이프.bmp", kind: 3, context: context)
         case .ef_sight2:
             if stateCnt % 2 == 0 {
                 let angle = Int(Float(stateCnt) * -5.0)
                 let sine = EffectSpace.sine(degrees: angle)
                 let cosine = EffectSpace.cosine(degrees: angle)
-                let spritePath = K2L("이팩트\\Sight.spr")
-                let actionPath = K2L("이팩트\\Sight.act")
+                let spritePath = "이팩트\\Sight.spr"
+                let actionPath = "이팩트\\Sight.act"
                 _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
                 let primitive = launchPrimitive(.pp_3dparticle)
@@ -169,11 +169,11 @@ extension RagEffect {
             texturedClassChange(kind: 14, context: context)
             _ = processEZ2STR(offset: [0, -80.0, 0], context: context)
         case .ef_throwitem7:
-            throwItem(texturePath: K2L("유저인터페이스\\item\\수리검.bmp"), kind: 3, context: context)
+            throwItem(texturePath: "유저인터페이스\\item\\수리검.bmp", kind: 3, context: context)
         case .ef_throwitem8:
-            throwItem(texturePath: K2L("유저인터페이스\\item\\쿠나이_독.bmp"), kind: 3, context: context)
+            throwItem(texturePath: "유저인터페이스\\item\\쿠나이_독.bmp", kind: 3, context: context)
         case .ef_throwitem9:
-            throwItem(texturePath: K2L("유저인터페이스\\item\\풍마_열화.bmp"), kind: 3, context: context)
+            throwItem(texturePath: "유저인터페이스\\item\\풍마_열화.bmp", kind: 3, context: context)
         case .ef_throwitem10:
             throwItem(texturePath: "effect\\coin_a.bmp", kind: 3, context: context)
         case .ef_bunsinjyutsu:
@@ -190,13 +190,13 @@ extension RagEffect {
         case .ef_stin4:
             if stateCnt == 0 {
                 context.world.playSound(
-                    named: K2L("effect\\풍인.wav"),
+                    named: "effect\\풍인.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
             }
             for index in 0..<max(0, count) {
-                texturedSlashWave(texturePath: K2L("effect\\270바람.tga"), kind: Int8(index % 2), context: context)
+                texturedSlashWave(texturePath: "effect\\270바람.tga", kind: Int8(index % 2), context: context)
             }
         case .ef_thunderstorm2:
             if stateCnt == 0 {
@@ -205,8 +205,8 @@ extension RagEffect {
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
-                let spritePath = K2L("이팩트\\썬더스톰.spr")
-                let actionPath = K2L("이팩트\\썬더스톰.act")
+                let spritePath = "이팩트\\썬더스톰.spr"
+                let actionPath = "이팩트\\썬더스톰.act"
                 _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
                 let primitive = launchPrimitive(.pp_3dparticle)
@@ -223,7 +223,7 @@ extension RagEffect {
         case .ef_chemical4:
             if stateCnt == 28 {
                 context.world.playSound(
-                    named: K2L("effect\\피어싱샷.wav"),
+                    named: "effect\\피어싱샷.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -235,12 +235,12 @@ extension RagEffect {
         case .ef_stin5:
             if stateCnt == 1 {
                 context.world.playSound(
-                    named: K2L("effect\\t_바람방출.wav"),
+                    named: "effect\\t_바람방출.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
             }
-            texturedSlashCross(texturePath: K2L("effect\\270바람.tga"), context: context)
+            texturedSlashCross(texturePath: "effect\\270바람.tga", context: context)
         case .ef_madness_blue:
             if stateCnt % 4 == 0, let targetID = targetObjectID ?? ownerObjectID,
                let alpha = Self.tintedOverlayAlpha(phase: 20) {
@@ -260,19 +260,19 @@ extension RagEffect {
         case .ef_rg_coin3:
             if stateCnt == 21 {
                 context.world.playSound(
-                    named: K2L("effect\\디스암.wav"),
+                    named: "effect\\디스암.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
             }
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\골드룩스.bmp"), spin: 5.0, kind: 0, context: context)
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\더개리슨.bmp"), spin: 5.0, kind: 0, context: context)
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\더블샷건.bmp"), spin: 5.0, kind: 0, context: context)
-            texturedSprayKind(texturePath: K2L("유저인터페이스\\item\\더스크.bmp"), spin: 5.0, kind: 0, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\골드룩스.bmp", spin: 5.0, kind: 0, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\더개리슨.bmp", spin: 5.0, kind: 0, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\더블샷건.bmp", spin: 5.0, kind: 0, context: context)
+            texturedSprayKind(texturePath: "유저인터페이스\\item\\더스크.bmp", spin: 5.0, kind: 0, context: context)
         case .ef_bash3d5:
             if stateCnt == 0 {
                 context.world.playSound(
-                    named: K2L("effect\\더스트샷.wav"),
+                    named: "effect\\더스트샷.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -285,7 +285,7 @@ extension RagEffect {
         case .ef_kirikage:
             if stateCnt == 0 {
                 context.world.playSound(
-                    named: K2L("effect\\그림자베기.wav"),
+                    named: "effect\\그림자베기.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -296,7 +296,7 @@ extension RagEffect {
         case .ef_kasumikiri:
             if stateCnt == 0 {
                 context.world.playSound(
-                    named: K2L("effect\\안개베기.wav"),
+                    named: "effect\\안개베기.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -305,7 +305,7 @@ extension RagEffect {
         case .ef_issen:
             if stateCnt == 0 {
                 context.world.playSound(
-                    named: K2L("effect\\일섬.wav"),
+                    named: "effect\\일섬.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -316,7 +316,7 @@ extension RagEffect {
         case .ef_desperado:
             if stateCnt == 10 {
                 context.world.playSound(
-                    named: K2L("effect\\데스페라도.wav"),
+                    named: "effect\\데스페라도.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -335,7 +335,7 @@ extension RagEffect {
         case .ef_rapidshower:
             if stateCnt == 20 {
                 context.world.playSound(
-                    named: K2L("effect\\래피드샤워.wav"),
+                    named: "effect\\래피드샤워.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -344,7 +344,7 @@ extension RagEffect {
         case .ef_magicalbullet:
             if stateCnt == 0 {
                 context.world.playSound(
-                    named: K2L("effect\\매지컬불릿.wav"),
+                    named: "effect\\매지컬불릿.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -357,7 +357,7 @@ extension RagEffect {
         case .ef_tripleaction:
             if stateCnt == 25 {
                 context.world.playSound(
-                    named: K2L("effect\\트리플액션.wav"),
+                    named: "effect\\트리플액션.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
@@ -470,10 +470,10 @@ extension RagEffect {
         case .ef_green99_6:
             texturedDoubleRing(texturePath: "effect\\pikapika2.bmp", level: 1, context: context)
         case .ef_mapsphere:
-            texturedAura(texturePath: K2L("effect\\구체2.bmp"), kind: 12, context: context)
-            texturedAura(texturePath: K2L("effect\\구체3.bmp"), kind: 13, context: context)
-            texturedAura(texturePath: K2L("effect\\구체4.bmp"), kind: 11, context: context)
-            texturedAura(texturePath: K2L("effect\\구체5.bmp"), kind: 10, context: context)
+            texturedAura(texturePath: "effect\\구체2.bmp", kind: 12, context: context)
+            texturedAura(texturePath: "effect\\구체3.bmp", kind: 13, context: context)
+            texturedAura(texturePath: "effect\\구체4.bmp", kind: 11, context: context)
+            texturedAura(texturePath: "effect\\구체5.bmp", kind: 10, context: context)
         case .ef_pok_love:
             texturedClassChange(kind: 32, context: context)
         case .ef_pok_white:
@@ -485,13 +485,13 @@ extension RagEffect {
         case .ef_pok_christmas:
             texturedClassChange(kind: 36, context: context)
         case .ef_map_magiczone3:
-            mapMagicZone(texturePath: K2L("effect\\마법진1-1.bmp"), type: 4, context: context)
-            mapMagicZone(texturePath: K2L("effect\\마법진1-2.bmp"), type: 14, context: context)
-            mapMagicZone(texturePath: K2L("effect\\마법진1-3.bmp"), type: 4, context: context)
+            mapMagicZone(texturePath: "effect\\마법진1-1.bmp", type: 4, context: context)
+            mapMagicZone(texturePath: "effect\\마법진1-2.bmp", type: 14, context: context)
+            mapMagicZone(texturePath: "effect\\마법진1-3.bmp", type: 4, context: context)
         case .ef_map_magiczone4:
-            mapMagicZone(texturePath: K2L("effect\\마법진2-1.bmp"), type: 4, context: context)
-            mapMagicZone(texturePath: K2L("effect\\마법진2-2.bmp"), type: 14, context: context)
-            mapMagicZone(texturePath: K2L("effect\\마법진2-3.bmp"), type: 4, context: context)
+            mapMagicZone(texturePath: "effect\\마법진2-1.bmp", type: 4, context: context)
+            mapMagicZone(texturePath: "effect\\마법진2-2.bmp", type: 14, context: context)
+            mapMagicZone(texturePath: "effect\\마법진2-3.bmp", type: 4, context: context)
         case .ef_dust:
             torchDust(kind: 0, context: context)
         case .ef_torch_red:
@@ -542,8 +542,8 @@ extension RagEffect {
             return
         }
 
-        let spritePath = K2L("이팩트\\sakura01.spr")
-        let actionPath = K2L("이팩트\\sakura01.act")
+        let spritePath = "이팩트\\sakura01.spr"
+        let actionPath = "이팩트\\sakura01.act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
         let primitive = launchPrimitive(.pp_kouenka)
@@ -819,7 +819,7 @@ extension RagEffect {
         }
 
         let dropHeight = param[0] <= 1.0 ? 50.0 : param[0]
-        let texturePath = K2L("effect\\썬더스톰파티클.tga")
+        let texturePath = "effect\\썬더스톰파티클.tga"
         _ = context.assets?.texture(atPath: texturePath)
 
         let primitive = launchPrimitive(.pp_bubble_drop)

@@ -7,6 +7,7 @@
 
 import BinaryIO
 import Foundation
+import RagnarokCore
 
 public struct RSW: FileFormat {
     public var header: String
@@ -247,7 +248,7 @@ extension RSW {
                 let version = configuration.version
 
                 if version >= "1.3" {
-                    name = try decoder.decode(String.self, lengthOfBytes: 40, encoding: .isoLatin1)
+                    name = try decoder.decode(String.self, lengthOfBytes: 40, encoding: .dosKorean, fallbackEncoding: .isoLatin1)
                     animationType = try decoder.decode(Int32.self)
                     animationSpeed = try decoder.decode(Float.self)
                     blockType = try decoder.decode(Int32.self)
@@ -268,8 +269,8 @@ extension RSW {
                     _ = try decoder.decode(Int32.self)
                 }
 
-                modelName = try decoder.decode(String.self, lengthOfBytes: 80, encoding: .isoLatin1)
-                nodeName = try  decoder.decode(String.self, lengthOfBytes: 80, encoding: .isoLatin1)
+                modelName = try decoder.decode(String.self, lengthOfBytes: 80, encoding: .dosKorean, fallbackEncoding: .isoLatin1)
+                nodeName = try decoder.decode(String.self, lengthOfBytes: 80, encoding: .dosKorean, fallbackEncoding: .isoLatin1)
                 position = try [
                     decoder.decode(Float.self) / 5,
                     decoder.decode(Float.self) / 5,
@@ -297,7 +298,7 @@ extension RSW {
             public var range: Float
 
             public init(from decoder: BinaryDecoder, configuration version: FileFormatVersion) throws {
-                name = try decoder.decode(String.self, lengthOfBytes: 80, encoding: .isoLatin1)
+                name = try decoder.decode(String.self, lengthOfBytes: 80, encoding: .dosKorean, fallbackEncoding: .isoLatin1)
                 position = try [
                     decoder.decode(Float.self) / 5,
                     decoder.decode(Float.self) / 5,
@@ -321,8 +322,8 @@ extension RSW {
             public var cycle: Float
 
             public init(from decoder: BinaryDecoder, configuration version: FileFormatVersion) throws {
-                name = try decoder.decode(String.self, lengthOfBytes: 80, encoding: .isoLatin1)
-                waveName = try decoder.decode(String.self, lengthOfBytes: 80, encoding: .ascii)
+                name = try decoder.decode(String.self, lengthOfBytes: 80, encoding: .dosKorean, fallbackEncoding: .isoLatin1)
+                waveName = try decoder.decode(String.self, lengthOfBytes: 80, encoding: .dosKorean, fallbackEncoding: .isoLatin1)
                 position = try [
                     decoder.decode(Float.self) / 5,
                     decoder.decode(Float.self) / 5,
@@ -349,7 +350,7 @@ extension RSW {
             public var parameters: SIMD4<Float>
 
             public init(from decoder: BinaryDecoder, configuration version: FileFormatVersion) throws {
-                name = try decoder.decode(String.self, lengthOfBytes: 80, encoding: .isoLatin1)
+                name = try decoder.decode(String.self, lengthOfBytes: 80, encoding: .dosKorean, fallbackEncoding: .isoLatin1)
                 position = try [
                     decoder.decode(Float.self) / 5,
                     decoder.decode(Float.self) / 5,

@@ -93,7 +93,7 @@ final class GameAudioPlayer {
     // MARK: - Sound Effect
 
     func playButtonSoundEffect() {
-        playSoundEffect(named: K2L("버튼소리.wav"))
+        playSoundEffect(named: "버튼소리.wav")
     }
 
     func playSoundEffect(named soundName: String, from source: GameAudio.Source? = nil, afterDelay delay: TimeInterval = 0) {

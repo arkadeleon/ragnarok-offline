@@ -17,7 +17,7 @@ final class FlowerCastingEffect: ParticleEffect {
     override func open(context: EffectTickContext) {
         effectLifetime = 400
         rings.removeAll()
-        events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: K2L("effect\\T_안락한마법.wav")))
+        events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\T_안락한마법.wav"))
 
         for index in 0..<4 {
             let ring = Particle(position: position)

@@ -70,8 +70,8 @@ final class SmokeEffect: ParticleEffect {
                 particle.alpha = UInt8(clamping: Int(particle.alpha) - 15)
             }
         } else {
-            particle.setSprite(K2L("이팩트\\굴뚝연기.spr"))
-            particle.setAction(K2L("이팩트\\굴뚝연기.act"))
+            particle.setSprite("이팩트\\굴뚝연기.spr")
+            particle.setAction("이팩트\\굴뚝연기.act")
             particle.scale = 1.5
             puffs[index].spin = 0.75
             particle.frameDelay = Float(Int.random(in: 0..<3) + 3) / 10.0

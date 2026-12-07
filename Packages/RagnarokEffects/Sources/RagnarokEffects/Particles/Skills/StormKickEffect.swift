@@ -25,7 +25,7 @@ final class StormKickEffect: ParticleEffect {
         case .ef_stormkick:
             effectLifetime = 100
             color = (50, 50, 255)
-            events.append(ParticleEffectEvent(kind: .sound, frame: 5, text: K2L("effect\\T_회오리차기.wav")))
+            events.append(ParticleEffectEvent(kind: .sound, frame: 5, text: "effect\\T_회오리차기.wav"))
         case .ef_stormkick2:
             effectLifetime = 100
             color = (120, 200, 255)

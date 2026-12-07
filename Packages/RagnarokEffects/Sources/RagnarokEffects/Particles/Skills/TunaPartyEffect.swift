@@ -24,8 +24,8 @@ final class TunaPartyEffect: ParticleEffect {
         sprite.columnIndex = 1
         sprite.rowIndex = 0
         sprite.groupIndex = 1
-        sprite.setSprite(K2L("이팩트\\su_tunaparty\\su_tunaparty.spr"))
-        sprite.setAction(K2L("이팩트\\su_tunaparty\\su_tunaparty.act"))
+        sprite.setSprite("이팩트\\su_tunaparty\\su_tunaparty.spr")
+        sprite.setAction("이팩트\\su_tunaparty\\su_tunaparty.act")
         sprite.loopMode = .manual
         particle = sprite
     }

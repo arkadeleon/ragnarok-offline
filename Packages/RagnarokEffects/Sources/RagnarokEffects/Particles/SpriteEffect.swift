@@ -209,21 +209,21 @@ final class SpriteEffect: ParticleEffect {
 
         switch effectID {
         case .ef_ground_explosion:
-            particle.setSprite(K2L("이팩트\\m_ef03.spr"))
-            particle.setAction(K2L("이팩트\\m_ef03.act"))
+            particle.setSprite("이팩트\\m_ef03.spr")
+            particle.setAction("이팩트\\m_ef03.act")
             particle.frameDelay = 4.0
             particle.scale = 1.5
         case .ef_bakuretsu_hadou:
-            particle.setSprite(K2L("이팩트\\bakuretsu_hadou\\bakuretsu_hadou.spr"))
-            particle.setAction(K2L("이팩트\\bakuretsu_hadou\\bakuretsu_hadou.act"))
+            particle.setSprite("이팩트\\bakuretsu_hadou\\bakuretsu_hadou.spr")
+            particle.setAction("이팩트\\bakuretsu_hadou\\bakuretsu_hadou.act")
             particle.renderOptions |= 0x200
             particle.depthOffset = 0.0003
             particle.flags = RenderFlag.alpha | RenderFlag.depthSorted
             particle.loopMode = .loop
             particle.frameDelay = 8.0
         case .ef_popcorn:
-            particle.setSprite(K2L("이팩트\\EF_POPCORN\\EF_POPCORN.spr"))
-            particle.setAction(K2L("이팩트\\EF_POPCORN\\EF_POPCORN.act"))
+            particle.setSprite("이팩트\\EF_POPCORN\\EF_POPCORN.spr")
+            particle.setAction("이팩트\\EF_POPCORN\\EF_POPCORN.act")
             particle.loopMode = .oneTime
             particle.depthOffset = 0.0003
             particle.frameDelay = 8.0
@@ -248,15 +248,15 @@ final class SpriteEffect: ParticleEffect {
         case .ef_immune_property_undead:
             configureImmuneProperty(particle, suffix: "UNDEAD")
         case .ef_random_opt_yellow:
-            particle.setSprite(K2L("이팩트\\random_opt_spr\\yellow.spr"))
-            particle.setAction(K2L("이팩트\\random_opt_spr\\yellow.act"))
+            particle.setSprite("이팩트\\random_opt_spr\\yellow.spr")
+            particle.setAction("이팩트\\random_opt_spr\\yellow.act")
             particle.loopMode = .loop
             particle.frameDelay = 4.0
         case .ef_subject_aura_1211,
              .ef_subject_aura_1212,
              .ef_subject_aura_1213:
-            particle.setSprite(K2L("이팩트\\subject_aura\\subject_aura.spr"))
-            particle.setAction(K2L("이팩트\\subject_aura\\subject_aura.act"))
+            particle.setSprite("이팩트\\subject_aura\\subject_aura.spr")
+            particle.setAction("이팩트\\subject_aura\\subject_aura.act")
             particle.frameDelay = 8.0
             particle.loopMode = .loop
             particle.depthOffset = 0.0003
@@ -285,95 +285,95 @@ final class SpriteEffect: ParticleEffect {
         case .ef_soul_explosion:
             configureOneTimeAlphaSprite(particle, folder: "soul_explosion", depthOffset: 0.0003)
         case .ef_valkyrie_wing:
-            particle.setSprite(K2L("이팩트\\valkyrie_wing\\valkyrie_wing.spr"))
-            particle.setAction(K2L("이팩트\\valkyrie_wing\\valkyrie_wing.act"))
+            particle.setSprite("이팩트\\valkyrie_wing\\valkyrie_wing.spr")
+            particle.setAction("이팩트\\valkyrie_wing\\valkyrie_wing.act")
             particle.loopMode = .loop
             particle.depthOffset = 0.001
             particle.frameDelay = 6.0
             particle.flags = RenderFlag.alpha | RenderFlag.depthSorted
         case .ef_c_amdarais_effect:
-            particle.setSprite(K2L("이팩트\\c_amdarais_effect.spr"))
-            particle.setAction(K2L("이팩트\\c_amdarais_effect.act"))
+            particle.setSprite("이팩트\\c_amdarais_effect.spr")
+            particle.setAction("이팩트\\c_amdarais_effect.act")
             particle.depthOffset = 0.0001
             particle.frameDelay = 6.0
             particle.loopMode = .loop
             particle.flags = RenderFlag.alpha
         case .ef_blackbubble_small:
-            particle.setSprite(K2L("이팩트\\black_bubble\\small\\blackbubble_small.spr"))
-            particle.setAction(K2L("이팩트\\black_bubble\\small\\blackbubble_small.act"))
+            particle.setSprite("이팩트\\black_bubble\\small\\blackbubble_small.spr")
+            particle.setAction("이팩트\\black_bubble\\small\\blackbubble_small.act")
             particle.depthOffset = 0.0001
             particle.frameDelay = 6.0
             particle.loopMode = .loop
             particle.flags = RenderFlag.alpha
         case .ef_blackbubble_midium:
-            particle.setSprite(K2L("이팩트\\black_bubble\\midium\\blackbubble_midium.spr"))
-            particle.setAction(K2L("이팩트\\black_bubble\\midium\\blackbubble_midium.act"))
+            particle.setSprite("이팩트\\black_bubble\\midium\\blackbubble_midium.spr")
+            particle.setAction("이팩트\\black_bubble\\midium\\blackbubble_midium.act")
             particle.depthOffset = 0.0001
             particle.frameDelay = 6.0
             particle.loopMode = .loop
             particle.flags = RenderFlag.alpha
         case .ef_blackbubble_large:
-            particle.setSprite(K2L("이팩트\\black_bubble\\large\\blackbubble_large.spr"))
-            particle.setAction(K2L("이팩트\\black_bubble\\large\\blackbubble_large.act"))
+            particle.setSprite("이팩트\\black_bubble\\large\\blackbubble_large.spr")
+            particle.setAction("이팩트\\black_bubble\\large\\blackbubble_large.act")
             particle.depthOffset = 0.0001
             particle.frameDelay = 6.0
             particle.loopMode = .loop
             particle.flags = RenderFlag.alpha
         case .ef_serpent_shadow:
-            particle.setSprite(K2L("이팩트\\Serpent_Shadow\\Serpent_Shadow.spr"))
-            particle.setAction(K2L("이팩트\\Serpent_Shadow\\Serpent_Shadow.act"))
+            particle.setSprite("이팩트\\Serpent_Shadow\\Serpent_Shadow.spr")
+            particle.setAction("이팩트\\Serpent_Shadow\\Serpent_Shadow.act")
             particle.loopMode = .loop
             particle.depthOffset = 0.001
             particle.frameDelay = 4.0
             particle.flags = RenderFlag.alpha | RenderFlag.customBlend | RenderFlag.topmost
         case .ef_violen_hit:
-            particle.setSprite(K2L("몬스터\\violen_hit.spr"))
-            particle.setAction(K2L("몬스터\\violen_hit.act"))
+            particle.setSprite("몬스터\\violen_hit.spr")
+            particle.setAction("몬스터\\violen_hit.act")
             particle.loopMode = .oneTime
             particle.depthOffset = 0.001
             particle.frameDelay = 4.0
         case .ef_c_aura_of_ghost_s:
-            particle.setSprite(K2L("이팩트\\C_Aura_Of_Ghost_S\\C_Aura_Of_Ghost_S.spr"))
-            particle.setAction(K2L("이팩트\\C_Aura_Of_Ghost_S\\C_Aura_Of_Ghost_S.act"))
+            particle.setSprite("이팩트\\C_Aura_Of_Ghost_S\\C_Aura_Of_Ghost_S.spr")
+            particle.setAction("이팩트\\C_Aura_Of_Ghost_S\\C_Aura_Of_Ghost_S.act")
             particle.loopMode = .loop
             particle.depthOffset = 0.001
             particle.frameDelay = 4.0
         case .ef_c_guide_of_dead_text:
-            particle.setSprite(K2L("이팩트\\C_Guide_Of_Dead_Text\\C_Guide_Of_Dead_Text.spr"))
-            particle.setAction(K2L("이팩트\\C_Guide_Of_Dead_Text\\C_Guide_Of_Dead_Text.act"))
+            particle.setSprite("이팩트\\C_Guide_Of_Dead_Text\\C_Guide_Of_Dead_Text.spr")
+            particle.setAction("이팩트\\C_Guide_Of_Dead_Text\\C_Guide_Of_Dead_Text.act")
             particle.loopMode = .loop
             particle.depthOffset = 0.001
             particle.frameDelay = 12.0
         case .ef_c_medjed_text:
-            particle.setSprite(K2L("이팩트\\C_Medjed_Text\\C_Medjed_Text.spr"))
-            particle.setAction(K2L("이팩트\\C_Medjed_Text\\C_Medjed_Text.act"))
+            particle.setSprite("이팩트\\C_Medjed_Text\\C_Medjed_Text.spr")
+            particle.setAction("이팩트\\C_Medjed_Text\\C_Medjed_Text.act")
             particle.loopMode = .loop
             particle.depthOffset = 0.001
             particle.frameDelay = 12.0
         case .ef_atque_poenitentia:
-            particle.setSprite(K2L("이팩트\\Atque_Poenitentia\\Atque_Poenitentia.spr"))
-            particle.setAction(K2L("이팩트\\Atque_Poenitentia\\Atque_Poenitentia.act"))
+            particle.setSprite("이팩트\\Atque_Poenitentia\\Atque_Poenitentia.spr")
+            particle.setAction("이팩트\\Atque_Poenitentia\\Atque_Poenitentia.act")
             particle.loopMode = .loop
             particle.depthOffset = 0.001
             particle.frameDelay = 4.0
             particle.flags = RenderFlag.alpha | RenderFlag.customBlend | RenderFlag.topmost
         case .ef_perm_frost_oblivion:
-            particle.setSprite(K2L("이팩트\\Perm_Frost_Oblivion\\Perm_Frost_Oblivion.spr"))
-            particle.setAction(K2L("이팩트\\Perm_Frost_Oblivion\\Perm_Frost_Oblivion.act"))
+            particle.setSprite("이팩트\\Perm_Frost_Oblivion\\Perm_Frost_Oblivion.spr")
+            particle.setAction("이팩트\\Perm_Frost_Oblivion\\Perm_Frost_Oblivion.act")
             particle.depthOffset = 0.001
             particle.frameDelay = 4.0
             particle.loopMode = .loop
             particle.flags = RenderFlag.alpha
         case .ef_s_beelzebub_wing:
-            particle.setSprite(K2L("이팩트\\S_Beelzebub_Wing\\S_Beelzebub_Wing.spr"))
-            particle.setAction(K2L("이팩트\\S_Beelzebub_Wing\\S_Beelzebub_Wing.act"))
+            particle.setSprite("이팩트\\S_Beelzebub_Wing\\S_Beelzebub_Wing.spr")
+            particle.setAction("이팩트\\S_Beelzebub_Wing\\S_Beelzebub_Wing.act")
             particle.flags = RenderFlag.alpha
             particle.depthOffset = 0.0015
             particle.loopMode = .loop
             particle.frameDelay = 8.0
         case .ef_c_2025rosfesta:
-            particle.setSprite(K2L("이팩트\\C_2025RosFesta.spr"))
-            particle.setAction(K2L("이팩트\\C_2025RosFesta.act"))
+            particle.setSprite("이팩트\\C_2025RosFesta.spr")
+            particle.setAction("이팩트\\C_2025RosFesta.act")
             particle.depthOffset = 0.0015
             particle.flags = RenderFlag.alpha
             particle.loopMode = .loop
@@ -384,8 +384,8 @@ final class SpriteEffect: ParticleEffect {
     }
 
     private func configureImmuneProperty(_ particle: SpriteParticle, suffix: String) {
-        particle.setSprite(K2L("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_\(suffix).spr"))
-        particle.setAction(K2L("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_\(suffix).act"))
+        particle.setSprite("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_\(suffix).spr")
+        particle.setAction("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_\(suffix).act")
         particle.loopMode = .loop
         particle.depthOffset = 0.0003
     }
@@ -395,8 +395,8 @@ final class SpriteEffect: ParticleEffect {
         folder: String,
         depthOffset: Float
     ) {
-        particle.setSprite(K2L("이팩트\\\(folder)\\\(folder).spr"))
-        particle.setAction(K2L("이팩트\\\(folder)\\\(folder).act"))
+        particle.setSprite("이팩트\\\(folder)\\\(folder).spr")
+        particle.setAction("이팩트\\\(folder)\\\(folder).act")
         particle.frameDelay = 4.0
         particle.loopMode = .oneTime
         particle.depthOffset = depthOffset

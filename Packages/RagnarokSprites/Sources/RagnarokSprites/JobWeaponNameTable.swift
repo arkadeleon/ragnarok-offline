@@ -381,6 +381,6 @@ enum JobWeaponNameTable {
     ]
 
     static func name(for jobID: Int) -> (String, String)? {
-        table[jobID].flatMap { (K2L($0.0), K2L($0.1)) }
+        table[jobID]
     }
 }

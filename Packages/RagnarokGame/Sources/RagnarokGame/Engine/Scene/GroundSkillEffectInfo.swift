@@ -131,9 +131,9 @@ extension GroundSkillEffectInfo {
             soundNames.append("effect\\wizard_earthspike.wav")
             effects.append(EffectSpawn(effectID: .ef_gravitation, durationTicks: 260))
         case .gs_grounddrift:
-            soundNames.append(K2L("effect\\그라운드.wav"))
+            soundNames.append("effect\\그라운드.wav")
         case .nj_suiton:
-            soundNames.append(K2L("effect\\수둔.wav"))
+            soundNames.append("effect\\수둔.wav")
         case .cr_cultivation:
             effects.append(EffectSpawn(effectID: .ef_beginspell6, anchor: .caster))
         case .npc_iceexplo:

@@ -352,10 +352,10 @@ struct EffectPrimitiveTests {
 
     @Test("EffectSpriteAsset unified batching and multi-segment ACT/SPR trails")
     func spriteAssetUnifiedBatchingAndSegmentTrails() async throws {
-        let particle1Spr = K2L("이팩트\\particle1.spr")
-        let particle1Act = K2L("이팩트\\particle1.act")
-        let particle7Spr = K2L("이팩트\\particle7.spr")
-        let particle7Act = K2L("이팩트\\particle7.act")
+        let particle1Spr = "이팩트\\particle1.spr"
+        let particle1Act = "이팩트\\particle1.act"
+        let particle7Spr = "이팩트\\particle7.spr"
+        let particle7Act = "이팩트\\particle7.act"
 
         let assets: EffectAssetStore?
         let p1CellCount: Int

@@ -41,8 +41,8 @@ final class SvgSpiritEffect: ParticleEffect {
         particle.columnIndex = 0
         particle.rowIndex = 0
         particle.groupIndex = 1
-        particle.setSprite(K2L("몬스터\\svg_spirit.spr"))
-        particle.setAction(K2L("몬스터\\svg_spirit.act"))
+        particle.setSprite("몬스터\\svg_spirit.spr")
+        particle.setAction("몬스터\\svg_spirit.act")
         emitter = particle
     }
 

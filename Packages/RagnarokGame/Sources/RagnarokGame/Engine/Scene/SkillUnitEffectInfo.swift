@@ -65,43 +65,43 @@ struct SkillUnitEffectInfo {
     static func trapModelName(for unitID: SkillUnitID) -> String? {
         switch unitID {
         case .blastmine, .reverberation, .netherworld, .wallofthorn:
-            K2L("외부소품\\트랩03_3.rsm")
+            "외부소품\\트랩03_3.rsm"
         case .skidtrap:
-            K2L("외부소품\\트랩02.rsm")
+            "외부소품\\트랩02.rsm"
         case .thorns_trap:
-            K2L("event\\3차트랩_가시01.rsm")
+            "event\\3차트랩_가시01.rsm"
         case .landmine:
-            K2L("외부소품\\트랩03.rsm")
+            "외부소품\\트랩03.rsm"
         case .shockwave:
-            K2L("외부소품\\트랩03_6.rsm")
+            "외부소품\\트랩03_6.rsm"
         case .sandman:
-            K2L("외부소품\\트랩03_4.rsm")
+            "외부소품\\트랩03_4.rsm"
         case .flasher:
-            K2L("외부소품\\트랩03_5.rsm")
+            "외부소품\\트랩03_5.rsm"
         case .freezingtrap:
-            K2L("외부소품\\트랩03_2.rsm")
+            "외부소품\\트랩03_2.rsm"
         case .claymoretrap:
-            K2L("외부소품\\트랩04.rsm")
+            "외부소품\\트랩04.rsm"
         case .talkiebox:
-            K2L("외부소품\\트랩05.rsm")
+            "외부소품\\트랩05.rsm"
         case .anklesnare, .earthstrain:
-            K2L("외부소품\\트랩01.rsm")
+            "외부소품\\트랩01.rsm"
         case .magentatrap:
-            K2L("event\\3차트랩_변화01.rsm")
+            "event\\3차트랩_변화01.rsm"
         case .cobalttrap:
-            K2L("event\\3차트랩_변수01.rsm")
+            "event\\3차트랩_변수01.rsm"
         case .maizetrap:
-            K2L("event\\3차트랩_변지01.rsm")
+            "event\\3차트랩_변지01.rsm"
         case .verduretrap:
-            K2L("event\\3차트랩_변풍01.rsm")
+            "event\\3차트랩_변풍01.rsm"
         case .firingtrap:
-            K2L("event\\3차트랩_화01.rsm")
+            "event\\3차트랩_화01.rsm"
         case .iceboundtrap:
-            K2L("event\\3차트랩_수01.rsm")
+            "event\\3차트랩_수01.rsm"
         case .electricshocker:
-            K2L("event\\3차트랩_풍01.rsm")
+            "event\\3차트랩_풍01.rsm"
         case .clusterbomb:
-            K2L("event\\3차트랩_지01.rsm")
+            "event\\3차트랩_지01.rsm"
         case .deepblindtrap:
             "effect\\deepblindtrap\\deep_trap.rsm2"
         case .solidtrap:
@@ -145,7 +145,7 @@ struct SkillUnitEffectInfo {
         case .firewall, .fire_mantle:
             "effect\\EF_FireWall.wav"
         case .kaen:
-            Int.random(in: 0..<8) == 0 ? K2L("effect\\화염진.wav") : nil
+            Int.random(in: 0..<8) == 0 ? "effect\\화염진.wav" : nil
         case .kings_grace:
             "effect\\lg_kings_grace.wav"
         case .magma_eruption:
@@ -153,7 +153,7 @@ struct SkillUnitEffectInfo {
         case .nyanggrass:
             "effect\\su_nyanggrass.wav"
         case .creatingstar:
-            K2L("effect\\g카트토네이도.wav")
+            "effect\\g카트토네이도.wav"
         default:
             nil
         }
@@ -437,9 +437,9 @@ struct SkillUnitEffectInfo {
         case .electricwalk:
             .periodic(effectID: .ef_shockwave2, intervalOffset: 7)
         case .vacuum_extreme:
-            .periodic(effectID: .ef_vacuum, intervalOffset: 1, soundName: K2L("effect\\S스펠피스트.wav"))
+            .periodic(effectID: .ef_vacuum, intervalOffset: 1, soundName: "effect\\S스펠피스트.wav")
         case .hells_plant:
-            .periodic(effectID: .ef_hellsplant, intervalOffset: 1, soundName: K2L("effect\\G가시나무덫.wav"))
+            .periodic(effectID: .ef_hellsplant, intervalOffset: 1, soundName: "effect\\G가시나무덫.wav")
         case .kaen:
             .periodic(effectID: .ef_kaen, intervalOffset: 1)
         case .grounddrift_wind:
@@ -488,7 +488,7 @@ struct SkillUnitEffectInfo {
         case .fire_expansion_tear_gas:
             .periodic(effectID: .ef_demonicfire3, intervalOffset: 1, soundName: "effect\\EF_FireWall.wav")
         case .warmer:
-            .periodic(effectID: .ef_demonicfire4, intervalOffset: 1, soundName: K2L("effect\\S워머.wav"))
+            .periodic(effectID: .ef_demonicfire4, intervalOffset: 1, soundName: "effect\\S워머.wav")
         case .icemine:
             .periodic(effectID: .ef_icemine, intervalOffset: 1)
         case .flamecross, .hellburning:

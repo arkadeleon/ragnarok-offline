@@ -42,8 +42,8 @@ struct CombatTextGlyphSet: Sendable {
     let geometries: [CombatTextGlyph : CombatTextGlyphGeometry]
 
     init(resourceManager: ResourceManager) async throws {
-        let effectSpriteDirectory = ResourcePath.spriteDirectory.appending(K2L("이팩트"))
-        let numberPath = effectSpriteDirectory.appending(K2L("숫자"))
+        let effectSpriteDirectory = ResourcePath.spriteDirectory.appending("이팩트")
+        let numberPath = effectSpriteDirectory.appending("숫자")
         let messagePath = effectSpriteDirectory.appending("msg")
 
         let numberSprite = try await resourceManager.sprite(at: numberPath)

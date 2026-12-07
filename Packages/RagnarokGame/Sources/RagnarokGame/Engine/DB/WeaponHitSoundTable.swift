@@ -40,6 +40,6 @@ enum WeaponHitSoundTable {
     ]
 
     static func hitSoundNames(for weaponType: WeaponType) -> [String] {
-        (table[weaponType] ?? []).map(K2L)
+        table[weaponType] ?? []
     }
 }

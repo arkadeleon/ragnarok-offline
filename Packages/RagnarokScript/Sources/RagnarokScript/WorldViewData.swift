@@ -244,7 +244,7 @@ private struct WorldViewDataLoader {
     }
 
     private func name(from value: LuaValue) -> String {
-        value.string(using: .dosKorean) ?? value.stringValue ?? ""
+        value.koreanStringValue ?? ""
     }
 
     private func call(_ name: String, with arguments: [LuaValue], in context: LuaContext) -> LuaValue {

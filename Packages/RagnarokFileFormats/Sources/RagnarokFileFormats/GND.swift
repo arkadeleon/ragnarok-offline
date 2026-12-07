@@ -7,6 +7,7 @@
 
 import BinaryIO
 import Foundation
+import RagnarokCore
 
 public struct GND: FileFormat {
     public var header: String
@@ -38,7 +39,7 @@ public struct GND: FileFormat {
         let textureNameLength = try decoder.decode(Int32.self)
 
         for _ in 0..<textureCount {
-            let texture = try decoder.decode(String.self, lengthOfBytes: Int(textureNameLength), encoding: .isoLatin1)
+            let texture = try decoder.decode(String.self, lengthOfBytes: Int(textureNameLength), encoding: .dosKorean, fallbackEncoding: .isoLatin1)
             textures.append(texture)
         }
 

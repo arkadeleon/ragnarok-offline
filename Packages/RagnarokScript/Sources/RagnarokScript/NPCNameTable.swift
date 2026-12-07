@@ -77,7 +77,7 @@ private struct NPCNameTableLoader {
         namesByJobID.reserveCapacity(jobIDs.count)
 
         for jobID in jobIDs.compactMap(\.intValue) {
-            if let name = call("ReqJobName", with: [.number(Double(jobID))], in: context).stringValue,
+            if let name = call("ReqJobName", with: [.number(Double(jobID))], in: context).koreanStringValue,
                !name.isEmpty {
                 namesByJobID[jobID] = name
             }

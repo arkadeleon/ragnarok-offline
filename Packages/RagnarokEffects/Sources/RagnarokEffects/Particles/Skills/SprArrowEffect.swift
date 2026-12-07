@@ -32,8 +32,8 @@ final class SprArrowEffect: ParticleEffect {
             isActiveState = false
             return
         }
-        spriteParticle.setSprite(K2L("몬스터\\\(name).spr"))
-        spriteParticle.setAction(K2L("몬스터\\\(name).act"))
+        spriteParticle.setSprite("몬스터\\\(name).spr")
+        spriteParticle.setAction("몬스터\\\(name).act")
     }
 
     override func open(context: EffectTickContext) {
@@ -44,8 +44,8 @@ final class SprArrowEffect: ParticleEffect {
         particle.rowIndex = 0
         particle.groupIndex = 1
         particle.loopMode = .manual
-        particle.setSprite(K2L("몬스터\\skel_archer_arrow.spr"))
-        particle.setAction(K2L("몬스터\\skel_archer_arrow.act"))
+        particle.setSprite("몬스터\\skel_archer_arrow.spr")
+        particle.setAction("몬스터\\skel_archer_arrow.act")
         spriteParticle = particle
 
         startPosition = origin

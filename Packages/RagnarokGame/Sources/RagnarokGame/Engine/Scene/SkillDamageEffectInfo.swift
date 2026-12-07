@@ -270,12 +270,12 @@ extension SkillDamageEffectInfo {
             info.effects.append(EffectSpawn(effectID: .ef_chaincombo, anchor: .target))
         case .mo_combofinish:
             info.shakesCamera = true
-            info.sounds.append(SoundCue(name: K2L("effect\\mon_맹룡과강.wav")))
+            info.sounds.append(SoundCue(name: "effect\\mon_맹룡과강.wav"))
             info.effects.append(EffectSpawn(effectID: .ef_gumgang3, anchor: .source))
             info.effects.append(EffectSpawn(effectID: .ef_hitline, anchor: .source))
         case .ch_palmstrike:
             info.shakesCamera = true
-            info.sounds.append(SoundCue(name: K2L("effect\\맹호경파산.wav")))
+            info.sounds.append(SoundCue(name: "effect\\맹호경파산.wav"))
             info.effects.append(EffectSpawn(effectID: .ef_hitline2, anchor: .target))
         case .ch_tigerfist:
             info.shakesCamera = true

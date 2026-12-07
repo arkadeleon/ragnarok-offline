@@ -5,8 +5,8 @@
 //  Created by Leon Li on 2025/10/30.
 //
 
-import BinaryIO
 import Foundation
+import RagnarokCore
 
 final public class ResourceNameTable: Resource {
     let resourceNamesByAlias: [String : String]
@@ -31,15 +31,12 @@ extension ResourceManager {
                 return ResourceNameTable()
             }
 
-            let stream = MemoryStream(data: data)
-            let reader = StreamReader(stream: stream, delimiter: "\r\n")
-            defer {
-                reader.close()
-            }
+            let contents = String(koreanBytes: data)
+            let lines = contents.components(separatedBy: "\r\n")
 
             var resourceNamesByAlias: [String : String] = [:]
 
-            while let line = reader.readLine() {
+            for line in lines {
                 if line.trimmingCharacters(in: .whitespaces).starts(with: "//") {
                     continue
                 }

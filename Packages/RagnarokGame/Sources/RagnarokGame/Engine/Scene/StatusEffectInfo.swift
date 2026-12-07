@@ -241,7 +241,7 @@ extension StatusEffectInfo {
         case .efst_soulcurse:
             if isActive {
                 info.effects.append(EffectSpawn(effectID: .ef_qscaraba_visual))
-                info.sounds.append(SoundCue(name: K2L("effect\\s포이즌버스터.wav")))
+                info.sounds.append(SoundCue(name: "effect\\s포이즌버스터.wav"))
             }
         case .efst_manhole:
             if isActive {
@@ -262,7 +262,7 @@ extension StatusEffectInfo {
         case .efst_ting:
             info.removesExistingStatusEffects = false
             info.additionalStatusIDsToClear.append(.efst_run)
-            info.sounds.append(SoundCue(name: K2L("effect\\T_벽튕김.wav")))
+            info.sounds.append(SoundCue(name: "effect\\T_벽튕김.wav"))
             info.effects.append(EffectSpawn(effectID: .ef_quakebody, attachesToStatusSlot: false))
         case .efst_h_mine_splash:
             info.removesExistingStatusEffects = false

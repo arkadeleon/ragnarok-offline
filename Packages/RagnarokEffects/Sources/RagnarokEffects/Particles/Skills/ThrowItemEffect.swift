@@ -57,11 +57,11 @@ final class ThrowItemEffect: ParticleEffect {
 
         switch effectID {
         case .ef_throwitem7, .ef_throwitem8, .ef_throwitem9, .ef_throwitem10:
-            events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: K2L("effect\\닌자_던지기.wav")))
+            events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\닌자_던지기.wav"))
         case .ef_throwitem:
             events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "_heal_effect.wav"))
         case .ef_throwitem11:
-            events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: K2L("effect\\G스포어익스플로젼.wav")))
+            events.append(ParticleEffectEvent(kind: .sound, frame: 0, text: "effect\\G스포어익스플로젼.wav"))
         default:
             break
         }
@@ -174,7 +174,7 @@ final class ThrowItemEffect: ParticleEffect {
             effectLifetime = 300
             arcHeight = 30.0
             initTrajectory(&state)
-            particle.setTexture(K2L("유저인터페이스\\item\\빈병.bmp"))
+            particle.setTexture("유저인터페이스\\item\\빈병.bmp")
             particle.scale = 1.5
             particle.setColor(135, 255, 135)
             state.angle = 0.0
@@ -185,13 +185,13 @@ final class ThrowItemEffect: ParticleEffect {
             particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
 
         case .ef_throwitem2:
-            particle.setTexture(K2L("유저인터페이스\\item\\빈포션병.bmp"))
+            particle.setTexture("유저인터페이스\\item\\빈포션병.bmp")
             initPotionParticle(&state, kind: potionKind)
 
         case .ef_throwitem3:
             effectLifetime = 300
             arcHeight = 10.0
-            particle.setTexture(K2L("유저인터페이스\\item\\돌.bmp"))
+            particle.setTexture("유저인터페이스\\item\\돌.bmp")
             particle.scale = 1.0
             particle.setColor(255, 255, 255)
             state.angle = 0.0
@@ -203,27 +203,27 @@ final class ThrowItemEffect: ParticleEffect {
 
         case .ef_throwitem4:
             launchDelay = 5
-            particle.setTexture(K2L("유저인터페이스\\item\\화염병.bmp"))
+            particle.setTexture("유저인터페이스\\item\\화염병.bmp")
             initFlameParticle(&state)
 
         case .ef_throwitem5:
-            particle.setTexture(K2L("유저인터페이스\\item\\버서크포션.bmp"))
+            particle.setTexture("유저인터페이스\\item\\버서크포션.bmp")
             initPotionParticle(&state, kind: potionKind)
 
         case .ef_throwitem6:
-            particle.setTexture(K2L("유저인터페이스\\item\\베넘나이프.bmp"))
+            particle.setTexture("유저인터페이스\\item\\베넘나이프.bmp")
             initSpinParticle(&state)
 
         case .ef_throwitem7:
-            particle.setTexture(K2L("유저인터페이스\\item\\수리검.bmp"))
+            particle.setTexture("유저인터페이스\\item\\수리검.bmp")
             initSpinParticle(&state)
 
         case .ef_throwitem8:
-            particle.setTexture(K2L("유저인터페이스\\item\\쿠나이_독.bmp"))
+            particle.setTexture("유저인터페이스\\item\\쿠나이_독.bmp")
             initSpinParticle(&state)
 
         case .ef_throwitem9:
-            particle.setTexture(K2L("유저인터페이스\\item\\풍마_열화.bmp"))
+            particle.setTexture("유저인터페이스\\item\\풍마_열화.bmp")
             initSpinParticle(&state)
 
         case .ef_throwitem10:
@@ -231,18 +231,18 @@ final class ThrowItemEffect: ParticleEffect {
             initSpinParticle(&state)
 
         case .ef_throwitem11:
-            particle.setTexture(K2L("유저인터페이스\\item\\폭탄버섯포자.bmp"))
+            particle.setTexture("유저인터페이스\\item\\폭탄버섯포자.bmp")
             initPotionParticle(&state, kind: potionKind)
 
         case .ef_throwitem4_1:
             launchDelay = 10
-            particle.setTexture(K2L("유저인터페이스\\item\\염산병.bmp"))
+            particle.setTexture("유저인터페이스\\item\\염산병.bmp")
             initFlameParticle(&state)
 
         case .ef_throw_bakuretsu, .ef_throw_happokunai:
             effectLifetime = 200
             arcHeight = 1.0
-            particle.setTexture(K2L("유저인터페이스\\item\\쿠나이_독.bmp"))
+            particle.setTexture("유저인터페이스\\item\\쿠나이_독.bmp")
             particle.scale = 3.0
             particle.setColor(255, 200, 255)
             state.angle = 330.0

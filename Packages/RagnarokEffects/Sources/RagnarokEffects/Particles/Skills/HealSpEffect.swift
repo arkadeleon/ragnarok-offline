@@ -26,8 +26,8 @@ final class HealSpEffect: ParticleEffect {
         beam.alpha = 200
         column = beam
 
-        let sprPath = K2L("이팩트\\particle2.spr")
-        let actPath = K2L("이팩트\\particle2.act")
+        let sprPath = "이팩트\\particle2.spr"
+        let actPath = "이팩트\\particle2.act"
         for _ in 0..<8 {
             let spot = ParticleMath.randomDiscPoint(center: position, radius: 5.0)
             let sparkle = SpriteParticle(position: spot)

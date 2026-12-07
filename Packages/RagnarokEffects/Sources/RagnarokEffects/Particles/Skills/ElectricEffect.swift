@@ -26,7 +26,7 @@ final class ElectricEffect: ParticleEffect {
     override func open(context: EffectTickContext) {
         effectLifetime = 300
         arcs.removeAll()
-        events.append(ParticleEffectEvent(kind: .sound, frame: 25, text: K2L("effect\\T_전기.wav")))
+        events.append(ParticleEffectEvent(kind: .sound, frame: 25, text: "effect\\T_전기.wav"))
     }
 
     override func close() {
