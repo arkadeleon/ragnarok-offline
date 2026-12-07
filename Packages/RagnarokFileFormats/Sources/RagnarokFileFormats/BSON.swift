@@ -13,7 +13,6 @@ public enum BSONError: Error, Equatable, Sendable {
     case invalidDocumentLength(Int)
     case missingDocumentTerminator
     case invalidUTF8String
-    case invalidBooleanValue(UInt8)
     case unsupportedElementType(UInt8)
 }
 
@@ -44,19 +43,23 @@ extension BSON {
             let endRemaining = startRemaining - length
             let minRemaining = endRemaining + 1
 
-            while decoder.bytesRemaining > minRemaining {
+            while decoder.bytesRemaining > endRemaining {
                 let type = try decoder.decode(UInt8.self)
                 if type == 0 {
-                    break
+                    guard decoder.bytesRemaining == endRemaining else {
+                        throw BSONError.invalidDocumentLength(length)
+                    }
+                    return
+                }
+                guard decoder.bytesRemaining > endRemaining else {
+                    throw BSONError.missingDocumentTerminator
                 }
                 let key = try decoder.decode(BSON.CString.self, configuration: minRemaining).value
                 let value = try decoder.decode(BSON.Value.self, configuration: BSON.Value.BinaryDecodingConfiguration(type: type, minRemaining: minRemaining))
                 elements[key] = value
             }
 
-            guard decoder.bytesRemaining == minRemaining, try decoder.decode(UInt8.self) == 0 else {
-                throw BSONError.missingDocumentTerminator
-            }
+            throw BSONError.missingDocumentTerminator
         }
     }
 
@@ -77,19 +80,23 @@ extension BSON {
             let endRemaining = startRemaining - length
             let minRemaining = endRemaining + 1
 
-            while decoder.bytesRemaining > minRemaining {
+            while decoder.bytesRemaining > endRemaining {
                 let type = try decoder.decode(UInt8.self)
                 if type == 0 {
-                    break
+                    guard decoder.bytesRemaining == endRemaining else {
+                        throw BSONError.invalidDocumentLength(length)
+                    }
+                    return
+                }
+                guard decoder.bytesRemaining > endRemaining else {
+                    throw BSONError.missingDocumentTerminator
                 }
                 _ = try decoder.decode(BSON.CString.self, configuration: minRemaining)
                 let value = try decoder.decode(BSON.Value.self, configuration: BSON.Value.BinaryDecodingConfiguration(type: type, minRemaining: minRemaining))
                 elements.append(value)
             }
 
-            guard decoder.bytesRemaining == minRemaining, try decoder.decode(UInt8.self) == 0 else {
-                throw BSONError.missingDocumentTerminator
-            }
+            throw BSONError.missingDocumentTerminator
         }
     }
 
@@ -188,7 +195,7 @@ extension BSON {
                     throw BSONError.truncatedData
                 }
                 let bytes = try decoder.decode([UInt8].self, count: byteCount)
-                guard bytes.last == 0, let string = String(bytes: bytes.dropLast(), encoding: .utf8) else {
+                guard let string = String(bytes: bytes.dropLast(), encoding: .utf8) else {
                     throw BSONError.invalidUTF8String
                 }
                 self = .string(string)
@@ -222,14 +229,7 @@ extension BSON {
                     throw BSONError.truncatedData
                 }
                 let flag = try decoder.decode(UInt8.self)
-                switch flag {
-                case 0:
-                    self = .bool(false)
-                case 1:
-                    self = .bool(true)
-                default:
-                    throw BSONError.invalidBooleanValue(flag)
-                }
+                self = .bool(flag != 0)
             case 0x09:
                 guard decoder.bytesRemaining - 8 >= minRemaining else {
                     throw BSONError.truncatedData
