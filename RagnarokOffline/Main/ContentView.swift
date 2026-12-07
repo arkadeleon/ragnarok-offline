@@ -109,11 +109,13 @@ struct ContentView: View {
 
             incomingFile = File(node: .regularFile(url), location: .external)
         }
+        #if PATRON_FEATURE
         .task(id: scenePhase) {
             if scenePhase == .active {
                 await appModel.settings.patron.refreshEntitlements()
             }
         }
+        #endif
     }
 
     @ViewBuilder private func detailView(for item: SidebarItem) -> some View {

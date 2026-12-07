@@ -17,6 +17,7 @@ struct SettingsView: View {
         @Bindable var settings = settings
 
         Form {
+            #if PATRON_FEATURE
             Section {
                 NavigationLink {
                     PatronView()
@@ -31,6 +32,7 @@ struct SettingsView: View {
             } footer: {
                 Text("Support RagOff and get early access to new features.", tableName: "Settings")
             }
+            #endif
 
             Section {
                 NavigationLink {
@@ -67,6 +69,7 @@ struct SettingsView: View {
             }
 
             Section {
+                #if PATRON_FEATURE
                 Picker(selection: $settings.serverMode) {
                     Text("Pre-Renewal", tableName: "Settings")
                         .tag(ServerMode.prerenewal)
@@ -82,6 +85,7 @@ struct SettingsView: View {
                     }
                 }
                 .disabled(!settings.patron.hasActiveSubscription)
+                #endif
 
                 NavigationLink {
                     ServerConfigurationView(serverConfiguration: serverConfiguration)

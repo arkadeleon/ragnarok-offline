@@ -11,6 +11,7 @@ import StoreKitTest
 import XCTest
 @testable import RagnarokOffline
 
+#if PATRON_FEATURE
 final class PatronTests: XCTestCase {
     @MainActor
     func testSubscriptionLifecyclePreservesServerMode() async throws {
@@ -82,3 +83,4 @@ final class PatronTests: XCTestCase {
         XCTAssertEqual(patron.hasActiveSubscription, expected, file: file, line: line)
     }
 }
+#endif

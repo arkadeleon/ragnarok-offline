@@ -25,7 +25,9 @@ private enum SettingsKey {
 @MainActor
 @Observable
 final class SettingsModel {
+    #if PATRON_FEATURE
     let patron: PatronModel
+    #endif
 
     @ObservationIgnored private let defaults: UserDefaults
 
@@ -72,7 +74,9 @@ final class SettingsModel {
     }
 
     init(defaults: UserDefaults = .standard) {
+        #if PATRON_FEATURE
         self.patron = PatronModel()
+        #endif
 
         self.defaults = defaults
 
