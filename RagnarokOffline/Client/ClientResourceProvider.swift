@@ -12,9 +12,24 @@ import RagnarokResources
 let localClientURL = URL.documentsDirectory
 let remoteClientCacheURL = URL.cachesDirectory.appending(path: "com.github.arkadeleon.ragnarok-offline.remote-client")
 
+enum ClientResourceStatus: Equatable, Sendable {
+    case local
+    case remote
+    case missing
+
+    var isAvailable: Bool {
+        self != .missing
+    }
+}
+
 actor ClientResourceProvider: ResourceProvider {
     let localProvider: LocalClientResourceProvider
     private(set) var remoteProvider: RemoteClientResourceProvider
+
+    nonisolated var hasLocalResources: Bool {
+        let grfURL = localClientURL.appending(path: "data.grf")
+        return FileManager.default.fileExists(atPath: grfURL.path(percentEncoded: false))
+    }
 
     init(remoteClientURL: URL?, isRemoteClientEnabled: Bool) {
         localProvider = LocalClientResourceProvider(url: localClientURL)

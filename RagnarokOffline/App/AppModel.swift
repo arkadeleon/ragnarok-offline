@@ -22,6 +22,8 @@ final class AppModel {
     let resourceProvider: ClientResourceProvider
     let resourceManager: ResourceManager
 
+    private(set) var clientResourceStatus: ClientResourceStatus = .missing
+
     let localClientDirectory = File(node: .directory(localClientURL), location: .client)
     let remoteClientCacheDirectory = File(node: .directory(remoteClientCacheURL), location: .client)
     let gameSession: GameSession
@@ -57,11 +59,23 @@ final class AppModel {
         characterSimulator = CharacterSimulator(resourceManager: resourceManager)
         skillSimulator = SkillSimulator()
 
+        updateClientResourceStatus()
+
         observeRemoteClientSettings()
         observeServerMode()
         observeDatabaseMode()
 
         setupHelpFile()
+    }
+
+    private func updateClientResourceStatus() {
+        if resourceProvider.hasLocalResources {
+            clientResourceStatus = .local
+        } else if settings.isRemoteClientEnabled, settings.remoteClientURL != nil {
+            clientResourceStatus = .remote
+        } else {
+            clientResourceStatus = .missing
+        }
     }
 
     private func observeRemoteClientSettings() {
@@ -81,6 +95,8 @@ final class AppModel {
                     isRemoteClientEnabled: self.settings.isRemoteClientEnabled
                 )
                 await self.resourceManager.clearCaches()
+
+                self.updateClientResourceStatus()
             }
         }
     }
