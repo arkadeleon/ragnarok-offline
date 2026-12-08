@@ -7,15 +7,10 @@
 
 import SwiftUI
 import TipKit
-import UniformTypeIdentifiers
-
-#if os(macOS)
-import AppKit
-#endif
 
 struct ClientResourceTip: Tip {
     enum ActionID {
-        static let openLocalClient = "open-local-client"
+        static let setUpLocalClient = "set-up-local-client"
         static let setUpRemoteClient = "set-up-remote-client"
     }
 
@@ -35,11 +30,7 @@ struct ClientResourceTip: Tip {
     }
 
     var actions: [Action] {
-        #if os(macOS)
-        Action(id: ActionID.openLocalClient, title: String(localized: "Open Local Client Folder"))
-        #else
-        Action(id: ActionID.openLocalClient, title: String(localized: "Import Local Files"))
-        #endif
+        Action(id: ActionID.setUpLocalClient, title: String(localized: "Set Up Local Client"))
         Action(id: ActionID.setUpRemoteClient, title: String(localized: "Set Up Remote Client"))
     }
 
@@ -51,40 +42,31 @@ struct ClientResourceTip: Tip {
 }
 
 struct ClientResourceTipView: View {
-    @Environment(\.fileSystem) private var fileSystem
     @Environment(SettingsModel.self) private var settings
 
     private let tip = ClientResourceTip()
 
-    @State private var isFileImporterPresented = false
-    @State private var isRestartAlertPresented = false
+    @State private var isLocalClientSettingsPresented = false
     @State private var isRemoteClientSettingsPresented = false
 
     var body: some View {
         TipView(tip) { action in
             switch action.id {
-            case ClientResourceTip.ActionID.openLocalClient:
-                #if os(macOS)
-                NSWorkspace.shared.open(localClientURL)
-                #else
-                isFileImporterPresented = true
-                #endif
+            case ClientResourceTip.ActionID.setUpLocalClient:
+                isLocalClientSettingsPresented = true
             case ClientResourceTip.ActionID.setUpRemoteClient:
                 isRemoteClientSettingsPresented = true
             default:
                 break
             }
         }
-        .fileImporter(
-            isPresented: $isFileImporterPresented,
-            allowedContentTypes: [.data],
-            onCompletion: onFileImporterCompletion
-        )
-        .alert("Restart Required", isPresented: $isRestartAlertPresented) {
-            Button("OK") {
+        .sheet(isPresented: $isLocalClientSettingsPresented) {
+            NavigationStack {
+                LocalClientSettingsView(showsCloseButton: true)
             }
-        } message: {
-            Text("Restart the app to load the imported client files.")
+            #if os(macOS)
+            .frame(width: 480, height: 520)
+            #endif
         }
         .sheet(isPresented: $isRemoteClientSettingsPresented) {
             NavigationStack {
@@ -94,20 +76,6 @@ struct ClientResourceTipView: View {
             .frame(width: 480, height: 520)
             #endif
             .environment(settings)
-        }
-    }
-
-    private func onFileImporterCompletion(_ result: Result<URL, any Error>) {
-        switch result {
-        case .success(let url):
-            do {
-                try fileSystem.importFile(from: url, to: localClientURL)
-                isRestartAlertPresented = true
-            } catch {
-                logger.warning("\(error)")
-            }
-        case .failure(let error):
-            logger.warning("\(error)")
         }
     }
 }

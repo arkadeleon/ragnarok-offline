@@ -52,6 +52,12 @@ struct SettingsView: View {
 
             Section {
                 NavigationLink {
+                    LocalClientSettingsView()
+                } label: {
+                    Text("Local Client", tableName: "Settings")
+                }
+
+                NavigationLink {
                     RemoteClientSettingsView()
                 } label: {
                     LabeledContent {

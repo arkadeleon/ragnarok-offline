@@ -9,10 +9,6 @@ import TipKit
 
 func configureTips() {
     do {
-        #if DEBUG
-        Tips.showAllTipsForTesting()
-        #endif
-
         try Tips.configure([
             .displayFrequency(.immediate),
             .datastoreLocation(.applicationDefault)

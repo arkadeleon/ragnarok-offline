@@ -1,6 +1,82 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "**Local Client** loads game resources directly from your device so you can use the app entirely offline. Add your **data.grf** file and optional **BGM** folder to the local client directory, then restart the app to apply changes.\nYou must have the rights or permission to use these files." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Lokaler Client** lädt Spielressourcen direkt von deinem Gerät, sodass du die App vollständig offline nutzen kannst. Füge deine **data.grf**-Datei und optional den **BGM**-Ordner zum lokalen Client-Verzeichnis hinzu und starte die App neu, um die Änderungen zu übernehmen.\nDu musst über die erforderlichen Rechte oder eine Genehmigung zur Nutzung dieser Dateien verfügen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Cliente local** carga los recursos del juego directamente desde tu dispositivo para que puedas usar la app completamente sin conexión. Añade tu archivo **data.grf** y, opcionalmente, la carpeta **BGM** al directorio del cliente local, y reinicia la app para aplicar los cambios.\nDebes tener los derechos o la autorización necesarios para usar estos archivos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Client local** charge les ressources du jeu directement depuis votre appareil afin que vous puissiez utiliser l’app entièrement hors ligne. Ajoutez votre fichier **data.grf** ainsi que le dossier **BGM** (facultatif) dans le répertoire du client local, puis redémarrez l’app pour appliquer les modifications.\nVous devez disposer des droits ou de l’autorisation nécessaires pour utiliser ces fichiers."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Klien lokal** memuat sumber daya game langsung dari perangkat Anda sehingga Anda dapat menggunakan aplikasi sepenuhnya secara offline. Tambahkan file **data.grf** dan folder **BGM** opsional ke direktori klien lokal, lalu mulai ulang aplikasi untuk menerapkan perubahan.\nAnda harus memiliki hak atau izin untuk menggunakan file-file ini."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**ローカルクライアント**はデバイスから直接ゲームリソースを読み込むため、アプリを完全にオフラインで使用できます。ローカルクライアントのディレクトリに **data.grf** ファイルと任意の **BGM** フォルダを追加し、アプリを再起動して変更を反映してください。\nこれらのファイルを使用する権利または許可が必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**로컬 클라이언트**는 기기에서 게임 리소스를 직접 불러와 앱을 완전히 오프라인으로 사용할 수 있게 해줍니다. 로컬 클라이언트 디렉터리에 **data.grf** 파일과 선택 사항인 **BGM** 폴더를 추가한 뒤 앱을 재시작해 변경 사항을 적용하세요.\n이 파일을 사용할 권리나 허가가 있어야 합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Cliente local** carrega os recursos do jogo diretamente do seu dispositivo para que você possa usar o app totalmente offline. Adicione seu arquivo **data.grf** e a pasta **BGM** opcional ao diretório do cliente local e reinicie o app para aplicar as alterações.\nVocê precisa ter os direitos ou a autorização necessários para usar esses arquivos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Локальный клиент** загружает игровые ресурсы напрямую с вашего устройства, позволяя использовать приложение полностью офлайн. Добавьте файл **data.grf** и при желании папку **BGM** в каталог локального клиента, затем перезапустите приложение, чтобы применить изменения.\nУ вас должны быть права или разрешение на использование этих файлов."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**ไคลเอนต์ในเครื่อง** โหลดทรัพยากรเกมจากอุปกรณ์ของคุณโดยตรงเพื่อให้ใช้งานแอปแบบออฟไลน์ได้ทั้งหมด เพิ่มไฟล์ **data.grf** และโฟลเดอร์ **BGM** (ไม่บังคับ) ลงในโฟลเดอร์ไคลเอนต์ในเครื่อง จากนั้นเปิดแอปใหม่เพื่อเริ่มใช้งาน\nคุณต้องมีสิทธิ์หรือได้รับอนุญาตให้ใช้ไฟล์เหล่านี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Yerel istemci**, uygulamayı tamamen çevrimdışı kullanabilmeniz için oyun kaynaklarını doğrudan cihazınızdan yükler. **data.grf** dosyanızı ve isteğe bağlı **BGM** klasörünü yerel istemci dizinine ekleyin, ardından değişiklikleri uygulamak için uygulamayı yeniden başlatın.\nBu dosyaları kullanma hakkına veya iznine sahip olmalısınız."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**本地客户端**会直接从你的设备加载游戏资源，让你可以完全离线使用本应用。请将你的 **data.grf** 文件和可选的 **BGM** 文件夹添加到本地客户端目录，然后重启应用以生效。\n使用这些文件前，请确认你拥有相应权利或已获得许可。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**本機用戶端**會直接從你的裝置載入遊戲資源，讓你可以完全離線使用本 App。請將你的 **data.grf** 檔案與選用的 **BGM** 資料夾加入本機用戶端目錄，然後重新啟動 App 以套用變更。\n使用這些檔案前，請確認你擁有相關權利或已取得許可。"
+          }
+        }
+      }
+    },
     "**Remote Client** downloads game resources as needed, so you don't have to store the full client on your device. To get started, [build your own remote client](https://github.com/arkadeleon/ragnarok-remote-client) and enter its URL below. Downloaded resources are cached in **Remote Client Files**, so disk usage grows as you use the app.\nIf you prefer to use the app entirely offline, leave **Use Remote Client** off and add your local client files, including data.grf and the BGM folder.\nYou must have the rights or permission to use these files." : {
       "localizations" : {
         "de" : {
@@ -858,6 +934,82 @@
         }
       }
     },
+    "Import Local Files" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokale Dateien importieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar archivos locales"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importer des fichiers locaux"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impor file lokal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ローカルファイルを読み込む"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 파일 가져오기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar arquivos locais"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импортировать локальные файлы"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "นำเข้าไฟล์ในเครื่อง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerel dosyaları içe aktar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导入本地文件"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯入本機檔案"
+          }
+        }
+      }
+    },
     "Inactive" : {
       "localizations" : {
         "de" : {
@@ -1246,6 +1398,82 @@
         }
       }
     },
+    "OK" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceptar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ОК"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตกลง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamam"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好"
+          }
+        }
+      }
+    },
     "On" : {
       "localizations" : {
         "de" : {
@@ -1318,6 +1546,82 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "開啟"
+          }
+        }
+      }
+    },
+    "Open Local Client Folder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokalen Client-Ordner öffnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir carpeta del cliente local"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir le dossier du client local"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka folder klien lokal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ローカルクライアントフォルダを開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 클라이언트 폴더 열기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir pasta do cliente local"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть папку локального клиента"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิดโฟลเดอร์ไคลเอนต์ในเครื่อง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerel istemci klasörünü aç"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开本地客户端文件夹"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打開本機用戶端資料夾"
           }
         }
       }
@@ -2013,6 +2317,82 @@
         }
       }
     },
+    "Restart Required" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neustart erforderlich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reinicio necesario"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redémarrage requis"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perlu mulai ulang"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再起動が必要です"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "재시작 필요"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reinicialização necessária"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Требуется перезапуск"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "จำเป็นต้องเปิดแอปใหม่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden başlatma gerekli"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要重启"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要重新啟動"
+          }
+        }
+      }
+    },
     "Restart Servers Automatically" : {
       "localizations" : {
         "de" : {
@@ -2085,6 +2465,82 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自動重新啟動伺服器"
+          }
+        }
+      }
+    },
+    "Restart the app to load the imported client files." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starte die App neu, um die importierten Client-Dateien zu laden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reinicia la app para cargar los archivos del cliente importados."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redémarrez l’app pour charger les fichiers du client importés."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mulai ulang aplikasi untuk memuat file klien yang diimpor."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込んだクライアントファイルを反映するには、アプリを再起動してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가져온 클라이언트 파일을 불러오려면 앱을 재시작하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reinicie o app para carregar os arquivos do cliente importados."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перезапустите приложение, чтобы загрузить импортированные файлы клиента."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิดแอปใหม่เพื่อโหลดไฟล์ไคลเอนต์ที่นำเข้า"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İçe aktarılan istemci dosyalarını yüklemek için uygulamayı yeniden başlatın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请重启应用以加载导入的客户端文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請重新啟動 App 以載入匯入的用戶端檔案。"
           }
         }
       }
