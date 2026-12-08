@@ -52,6 +52,21 @@ final class FileSystem: Sendable {
             break
         }
     }
+
+    func importFile(from sourceURL: URL, to directoryURL: URL) throws {
+        let accessed = sourceURL.startAccessingSecurityScopedResource()
+        defer {
+            if accessed {
+                sourceURL.stopAccessingSecurityScopedResource()
+            }
+        }
+
+        let destinationURL = directoryURL.appending(component: sourceURL.lastPathComponent)
+        if FileManager.default.fileExists(atPath: destinationURL.path(percentEncoded: false)) {
+            try FileManager.default.removeItem(at: destinationURL)
+        }
+        try FileManager.default.copyItem(at: sourceURL, to: destinationURL)
+    }
 }
 
 extension EnvironmentValues {

@@ -70,7 +70,7 @@ struct MonsterDatabaseView: View {
                             .fontWeight(.medium)
                             .padding(.horizontal)
                         }
-                        .adaptiveProminentButtonStyle()
+                        .adaptiveGlassButtonStyle(prominent: true)
                     }
                 }
             }

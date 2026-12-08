@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct RemoteClientSettingsView: View {
+    var showsCloseButton = false
+
+    @Environment(\.dismiss) private var dismiss
     @Environment(SettingsModel.self) private var settings
 
     @State private var remoteClientURLInput = ""
@@ -66,6 +69,14 @@ struct RemoteClientSettingsView: View {
         .formStyle(.grouped)
         .navigationTitle(Text("Remote Client", tableName: "Settings"))
         .toolbarTitleDisplayMode(.inline)
+        .toolbar {
+            if showsCloseButton {
+                ToolbarCloseButton {
+                    saveRemoteClientURL()
+                    dismiss()
+                }
+            }
+        }
         .onAppear {
             remoteClientURLInput = settings.remoteClientURL?.absoluteString ?? ""
         }

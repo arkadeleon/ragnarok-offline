@@ -53,7 +53,7 @@ struct ServerView: View {
                         .fontWeight(.medium)
                         .padding(.horizontal)
                     }
-                    .adaptiveProminentButtonStyle()
+                    .adaptiveGlassButtonStyle(prominent: true)
                 }
                 .padding(.horizontal, 32)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

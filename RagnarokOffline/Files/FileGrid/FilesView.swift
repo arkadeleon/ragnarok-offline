@@ -173,19 +173,14 @@ struct FilesView: View {
     private func onFileImporterCompletion(_ result: Result<URL, any Error>) {
         switch result {
         case .success(let url):
-            let accessed = url.startAccessingSecurityScopedResource()
-            if accessed {
-                let dstURL = directory.url.appending(component: url.lastPathComponent)
-                do {
-                    try FileManager.default.copyItem(at: url, to: dstURL)
-                } catch {
-                    logger.warning("\(error)")
-                }
+            do {
+                try fileSystem.importFile(from: url, to: directory.url)
                 Task {
                     await reload()
                 }
+            } catch {
+                logger.warning("\(error)")
             }
-            url.stopAccessingSecurityScopedResource()
         case .failure(let error):
             logger.warning("\(error)")
         }

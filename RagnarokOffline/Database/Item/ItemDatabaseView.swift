@@ -96,7 +96,7 @@ struct ItemDatabaseView: View {
                             .fontWeight(.medium)
                             .padding(.horizontal)
                         }
-                        .adaptiveProminentButtonStyle()
+                        .adaptiveGlassButtonStyle(prominent: true)
                     }
                 }
             }

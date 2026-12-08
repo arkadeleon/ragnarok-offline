@@ -111,7 +111,7 @@ struct GameClientView: View {
                             .fontWeight(.medium)
                             .frame(maxWidth: .infinity)
                     }
-                    .adaptiveProminentButtonStyle()
+                    .adaptiveGlassButtonStyle(prominent: true)
                     .disabled(startState == .testingServerConnection)
 
                     if startState == .testingServerConnection {

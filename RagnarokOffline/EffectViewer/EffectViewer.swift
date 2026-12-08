@@ -60,7 +60,7 @@ struct EffectViewer: View {
                             .fontWeight(.medium)
                             .padding(.horizontal)
                         }
-                        .adaptiveProminentButtonStyle()
+                        .adaptiveGlassButtonStyle(prominent: true)
                         .matchedTransitionSource(id: "effect", in: effectNamespace)
                     }
                 }

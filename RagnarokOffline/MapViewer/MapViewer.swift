@@ -43,7 +43,7 @@ struct MapViewer: View {
                         .fontWeight(.medium)
                         .padding(.horizontal)
                     }
-                    .adaptiveProminentButtonStyle()
+                    .adaptiveGlassButtonStyle(prominent: true)
                     .matchedTransitionSource(id: "map", in: mapNamespace)
                 }
             }

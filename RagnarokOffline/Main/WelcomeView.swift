@@ -81,7 +81,7 @@ struct WelcomeView: View {
                         .fontWeight(.medium)
                         .frame(maxWidth: .infinity)
                 }
-                .adaptiveProminentButtonStyle()
+                .adaptiveGlassButtonStyle(prominent: true)
                 .keyboardShortcut(.defaultAction)
             }
             .frame(maxWidth: 460)

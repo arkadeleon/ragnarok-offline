@@ -76,6 +76,8 @@ final class AppModel {
         } else {
             clientResourceStatus = .missing
         }
+
+        ClientResourceTip.isClientResourceAvailable = clientResourceStatus.isAvailable
     }
 
     private func observeRemoteClientSettings() {
