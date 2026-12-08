@@ -13,13 +13,12 @@ struct RemoteClientSettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(SettingsModel.self) private var settings
 
+    @State private var isRemoteClientEnabled = false
     @State private var remoteClientURLInput = ""
 
     @FocusState private var isURLFocused: Bool
 
     var body: some View {
-        @Bindable var settings = settings
-
         Form {
             Section {
                 VStack(alignment: .leading, spacing: 12) {
@@ -42,11 +41,11 @@ struct RemoteClientSettingsView: View {
                 }
                 .padding(.vertical)
 
-                Toggle(isOn: $settings.isRemoteClientEnabled) {
+                Toggle(isOn: $isRemoteClientEnabled) {
                     Text("Use Remote Client", tableName: "Settings")
                 }
 
-                if settings.isRemoteClientEnabled {
+                if isRemoteClientEnabled {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Remote Client URL", tableName: "Settings")
                             .font(.subheadline)
@@ -56,7 +55,9 @@ struct RemoteClientSettingsView: View {
                             Text(verbatim: "https://example.com")
                         }
                         .focused($isURLFocused)
-                        .onSubmit(saveRemoteClientURL)
+                        .onSubmit {
+                            isURLFocused = false
+                        }
                         #if !os(macOS)
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
@@ -72,21 +73,16 @@ struct RemoteClientSettingsView: View {
         .toolbar {
             if showsCloseButton {
                 ToolbarCloseButton {
-                    saveRemoteClientURL()
                     dismiss()
                 }
             }
         }
         .onAppear {
+            isRemoteClientEnabled = settings.isRemoteClientEnabled
             remoteClientURLInput = settings.remoteClientURL?.absoluteString ?? ""
         }
         .onDisappear {
-            saveRemoteClientURL()
-        }
-        .onChange(of: isURLFocused) { _, isFocused in
-            if !isFocused {
-                saveRemoteClientURL()
-            }
+            save()
         }
     }
 
@@ -110,9 +106,15 @@ struct RemoteClientSettingsView: View {
         return URL(string: input)
     }
 
-    private func saveRemoteClientURL() {
+    private func save() {
+        if settings.isRemoteClientEnabled != isRemoteClientEnabled {
+            settings.isRemoteClientEnabled = isRemoteClientEnabled
+        }
+
         if remoteClientURLInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            settings.remoteClientURL = nil
+            if settings.remoteClientURL != nil {
+                settings.remoteClientURL = nil
+            }
             return
         }
 
@@ -123,8 +125,6 @@ struct RemoteClientSettingsView: View {
         if settings.remoteClientURL != url {
             settings.remoteClientURL = url
         }
-
-        remoteClientURLInput = url.absoluteString
     }
 }
 

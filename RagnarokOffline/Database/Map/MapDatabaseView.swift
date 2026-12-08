@@ -39,6 +39,10 @@ struct MapDatabaseView: View {
             .listStyle(.plain)
         }
         .background(.background)
+        .safeAreaInset(edge: .top) {
+            ClientResourceTipView()
+                .padding(.horizontal)
+        }
         .navigationTitle(Text("Map Database", tableName: "Database"))
         .adaptiveSearch(text: $searchText)
         .overlay {
@@ -90,6 +94,7 @@ struct MapDatabaseView: View {
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .environment(DatabaseModel(mode: .prerenewal, resourceManager: .previewing))
+    .environment(SettingsModel())
 }
 
 #Preview("Renewal Map Database") {
@@ -98,4 +103,5 @@ struct MapDatabaseView: View {
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .environment(DatabaseModel(mode: .renewal, resourceManager: .previewing))
+    .environment(SettingsModel())
 }

@@ -31,6 +31,10 @@ struct StatusChangeDatabaseView: View {
             .listStyle(.plain)
         }
         .background(.background)
+        .safeAreaInset(edge: .top) {
+            ClientResourceTipView()
+                .padding(.horizontal)
+        }
         .navigationTitle(Text("Status Change Database", tableName: "Database"))
         .adaptiveSearch(text: $searchText)
         .overlay {
@@ -82,6 +86,7 @@ struct StatusChangeDatabaseView: View {
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .environment(DatabaseModel(mode: .prerenewal, resourceManager: .previewing))
+    .environment(SettingsModel())
 }
 
 #Preview("Renewal Status Change Database") {
@@ -90,4 +95,5 @@ struct StatusChangeDatabaseView: View {
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .environment(DatabaseModel(mode: .renewal, resourceManager: .previewing))
+    .environment(SettingsModel())
 }

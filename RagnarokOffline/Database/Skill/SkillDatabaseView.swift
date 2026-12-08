@@ -46,6 +46,10 @@ struct SkillDatabaseView: View {
             .listStyle(.plain)
         }
         .background(.background)
+        .safeAreaInset(edge: .top) {
+            ClientResourceTipView()
+                .padding(.horizontal)
+        }
         .navigationTitle(Text("Skill Database", tableName: "Database"))
         .adaptiveSearch(text: $searchText)
         .toolbar {
@@ -145,6 +149,7 @@ struct SkillDatabaseView: View {
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .environment(DatabaseModel(mode: .prerenewal, resourceManager: .previewing))
+    .environment(SettingsModel())
 }
 
 #Preview("Renewal Skill Database") {
@@ -153,4 +158,5 @@ struct SkillDatabaseView: View {
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .environment(DatabaseModel(mode: .renewal, resourceManager: .previewing))
+    .environment(SettingsModel())
 }

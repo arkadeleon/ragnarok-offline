@@ -53,6 +53,10 @@ struct ItemDatabaseView: View {
             .listStyle(.plain)
         }
         .background(.background)
+        .safeAreaInset(edge: .top) {
+            ClientResourceTipView()
+                .padding(.horizontal)
+        }
         .navigationTitle(Text("Item Database", tableName: "Database"))
         .adaptiveSearch(text: $searchText)
         .toolbar {
@@ -152,6 +156,7 @@ struct ItemDatabaseView: View {
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .environment(DatabaseModel(mode: .prerenewal, resourceManager: .previewing))
+    .environment(SettingsModel())
 }
 
 #Preview("Renewal Item Database") {
@@ -160,4 +165,5 @@ struct ItemDatabaseView: View {
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .environment(DatabaseModel(mode: .renewal, resourceManager: .previewing))
+    .environment(SettingsModel())
 }

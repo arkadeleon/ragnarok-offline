@@ -114,6 +114,10 @@ struct SkillSimulatorView: View {
             }
         }
         .formStyle(.grouped)
+        .safeAreaInset(edge: .top) {
+            ClientResourceTipView()
+                .padding(.horizontal)
+        }
         .navigationTitle(Text("Skill Simulator", tableName: "SkillSimulator"))
         .toolbar {
             ToolbarItem {
@@ -183,4 +187,5 @@ struct SkillSimulatorView: View {
     }
     .environment(DatabaseModel(mode: .renewal, resourceManager: .previewing))
     .environment(SkillSimulator())
+    .environment(SettingsModel())
 }

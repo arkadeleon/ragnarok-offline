@@ -27,6 +27,10 @@ struct MonsterDatabaseView: View {
             }
         }
         .background(.background)
+        .safeAreaInset(edge: .top) {
+            ClientResourceTipView()
+                .padding(.horizontal)
+        }
         .navigationTitle(Text("Monster Database", tableName: "Database"))
         .adaptiveSearch(text: $searchText)
         .toolbar {
@@ -131,6 +135,7 @@ struct MonsterDatabaseView: View {
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .environment(DatabaseModel(mode: .prerenewal, resourceManager: .previewing))
+    .environment(SettingsModel())
 }
 
 #Preview("Renewal Monster Database") {
@@ -139,4 +144,5 @@ struct MonsterDatabaseView: View {
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .environment(DatabaseModel(mode: .renewal, resourceManager: .previewing))
+    .environment(SettingsModel())
 }

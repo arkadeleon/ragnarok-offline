@@ -145,34 +145,59 @@ struct ContentView: View {
         case .itemDatabase:
             ItemDatabaseView()
                 .environment(appModel.database)
+                .environment(appModel.settings)
         case .jobDatabase:
             JobDatabaseView()
                 .environment(appModel.database)
+                .environment(appModel.settings)
         case .mapDatabase:
             MapDatabaseView()
                 .environment(appModel.database)
+                .environment(appModel.settings)
         case .monsterDatabase:
             MonsterDatabaseView()
                 .environment(appModel.database)
+                .environment(appModel.settings)
         case .skillDatabase:
             SkillDatabaseView()
                 .environment(appModel.database)
+                .environment(appModel.settings)
         case .statusChangeDatabase:
             StatusChangeDatabaseView()
                 .environment(appModel.database)
+                .environment(appModel.settings)
         case .characterSimulator:
-            CharacterSimulatorView()
-                .environment(appModel.characterSimulator)
-                .environment(appModel.database)
+            if appModel.clientResourceStatus.isAvailable {
+                CharacterSimulatorView()
+                    .environment(appModel.characterSimulator)
+                    .environment(appModel.database)
+            } else {
+                ClientResourceUnavailableView()
+                    .navigationTitle(Text("Character Simulator", tableName: "CharacterSimulator"))
+                    .environment(appModel.settings)
+            }
         case .skillSimulator:
             SkillSimulatorView()
                 .environment(appModel.skillSimulator)
                 .environment(appModel.database)
+                .environment(appModel.settings)
         case .mapViewer:
-            MapViewer(resourceManager: appModel.resourceManager)
-                .environment(appModel.database)
+            if appModel.clientResourceStatus.isAvailable {
+                MapViewer(resourceManager: appModel.resourceManager)
+                    .environment(appModel.database)
+            } else {
+                ClientResourceUnavailableView()
+                    .navigationTitle(Text("Map Viewer", tableName: "MapViewer"))
+                    .environment(appModel.settings)
+            }
         case .effectViewer:
-            EffectViewer(resourceManager: appModel.resourceManager)
+            if appModel.clientResourceStatus.isAvailable {
+                EffectViewer(resourceManager: appModel.resourceManager)
+            } else {
+                ClientResourceUnavailableView()
+                    .navigationTitle(Text("Effect Viewer", tableName: "EffectViewer"))
+                    .environment(appModel.settings)
+            }
         }
     }
 
