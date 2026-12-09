@@ -7,21 +7,21 @@
 
 struct ConfigurationPreset: Identifiable, Hashable, Sendable {
     let id: String
-    let titleKey: String
-    let descriptionKey: String
+    let title: String
+    let description: String
     let values: [ConfigurationField.ID : ConfigurationValue]
 
     static let official = ConfigurationPreset(
         id: "official",
-        titleKey: "preset.official.title",
-        descriptionKey: "preset.official.description",
+        title: String(localized: "preset.official.title", bundle: .module),
+        description: String(localized: "preset.official.description", bundle: .module),
         values: [:]
     )
 
     static let lowRate = ConfigurationPreset(
         id: "low_rate",
-        titleKey: "preset.low_rate.title",
-        descriptionKey: "preset.low_rate.description",
+        title: String(localized: "preset.low_rate.title", bundle: .module),
+        description: String(localized: "preset.low_rate.description", bundle: .module),
         values: [
             ConfigurationField.ID(targetFile: .battleConf, key: "base_exp_rate"): .int(500),
             ConfigurationField.ID(targetFile: .battleConf, key: "job_exp_rate"): .int(500),
@@ -39,8 +39,8 @@ struct ConfigurationPreset: Identifiable, Hashable, Sendable {
 
     static let highRate = ConfigurationPreset(
         id: "high_rate",
-        titleKey: "preset.high_rate.title",
-        descriptionKey: "preset.high_rate.description",
+        title: String(localized: "preset.high_rate.title", bundle: .module),
+        description: String(localized: "preset.high_rate.description", bundle: .module),
         values: [
             ConfigurationField.ID(targetFile: .battleConf, key: "base_exp_rate"): .int(5000),
             ConfigurationField.ID(targetFile: .battleConf, key: "job_exp_rate"): .int(5000),

@@ -18,8 +18,8 @@ extension ConfigurationField {
                 category: .drops,
                 kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
                 confDefault: .int(100),
-                titleKey: "field.battle_conf.item_rate_common.title",
-                descriptionKey: "field.battle_conf.item_rate_common.description"
+                title: String(localized: "field.battle_conf.item_rate_common.title", bundle: .module),
+                description: String(localized: "field.battle_conf.item_rate_common.description", bundle: .module)
             ),
             ConfigurationField(
                 targetFile: .battleConf,
@@ -28,8 +28,8 @@ extension ConfigurationField {
                 category: .drops,
                 kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
                 confDefault: .int(100),
-                titleKey: "field.battle_conf.item_rate_heal.title",
-                descriptionKey: "field.battle_conf.item_rate_heal.description"
+                title: String(localized: "field.battle_conf.item_rate_heal.title", bundle: .module),
+                description: String(localized: "field.battle_conf.item_rate_heal.description", bundle: .module)
             ),
             ConfigurationField(
                 targetFile: .battleConf,
@@ -38,8 +38,8 @@ extension ConfigurationField {
                 category: .drops,
                 kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
                 confDefault: .int(100),
-                titleKey: "field.battle_conf.item_rate_use.title",
-                descriptionKey: "field.battle_conf.item_rate_use.description"
+                title: String(localized: "field.battle_conf.item_rate_use.title", bundle: .module),
+                description: String(localized: "field.battle_conf.item_rate_use.description", bundle: .module)
             ),
             ConfigurationField(
                 targetFile: .battleConf,
@@ -48,8 +48,8 @@ extension ConfigurationField {
                 category: .drops,
                 kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
                 confDefault: .int(100),
-                titleKey: "field.battle_conf.item_rate_equip.title",
-                descriptionKey: "field.battle_conf.item_rate_equip.description"
+                title: String(localized: "field.battle_conf.item_rate_equip.title", bundle: .module),
+                description: String(localized: "field.battle_conf.item_rate_equip.description", bundle: .module)
             ),
             ConfigurationField(
                 targetFile: .battleConf,
@@ -58,8 +58,8 @@ extension ConfigurationField {
                 category: .drops,
                 kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
                 confDefault: .int(100),
-                titleKey: "field.battle_conf.item_rate_card.title",
-                descriptionKey: "field.battle_conf.item_rate_card.description"
+                title: String(localized: "field.battle_conf.item_rate_card.title", bundle: .module),
+                description: String(localized: "field.battle_conf.item_rate_card.description", bundle: .module)
             ),
             ConfigurationField(
                 targetFile: .battleConf,
@@ -68,8 +68,8 @@ extension ConfigurationField {
                 category: .drops,
                 kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
                 confDefault: .int(100),
-                titleKey: "field.battle_conf.item_rate_mvp.title",
-                descriptionKey: "field.battle_conf.item_rate_mvp.description"
+                title: String(localized: "field.battle_conf.item_rate_mvp.title", bundle: .module),
+                description: String(localized: "field.battle_conf.item_rate_mvp.description", bundle: .module)
             ),
         ]
     }()

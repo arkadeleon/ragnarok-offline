@@ -75,11 +75,130 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
                 Int((displayValue * 1000.0).rounded())
             }
         }
+
+        var suffix: String? {
+            switch self {
+            case .none:
+                nil
+            case .multiplier:
+                "×"
+            case .percentage:
+                "%"
+            case .milliseconds, .seconds:
+                "s"
+            }
+        }
+
+        var allowsDecimalInput: Bool {
+            switch self {
+            case .none, .seconds:
+                false
+            case .multiplier(let base), .percentage(let base):
+                base > 1
+            case .milliseconds:
+                true
+            }
+        }
+
+        func editableText(from rawValue: Int) -> String {
+            guard allowsDecimalInput else {
+                return String(rawValue)
+            }
+            return displayValue(from: rawValue).formatted(
+                .number
+                    .grouping(.never)
+                    .precision(.fractionLength(0...3))
+                    .locale(Locale(identifier: "en_US_POSIX"))
+            )
+        }
+
+        func formattedValue(from rawValue: Int) -> String {
+            let numberText: String
+            if allowsDecimalInput {
+                numberText = displayValue(from: rawValue).formatted(
+                    .number.precision(.fractionLength(0...3))
+                )
+            } else {
+                numberText = rawValue.formatted()
+            }
+
+            switch self {
+            case .none:
+                return numberText
+            case .multiplier:
+                return "\(numberText)×"
+            case .percentage:
+                return "\(numberText)%"
+            case .milliseconds, .seconds:
+                return "\(numberText) s"
+            }
+        }
+
+        func parseRawValue(from text: String) -> Int? {
+            var cleaned = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !cleaned.isEmpty else {
+                return nil
+            }
+
+            switch self {
+            case .none:
+                break
+            case .multiplier:
+                if cleaned.hasSuffix("×") || cleaned.hasSuffix("x") || cleaned.hasSuffix("X") {
+                    cleaned.removeLast()
+                }
+            case .percentage:
+                if cleaned.hasSuffix("%") {
+                    cleaned.removeLast()
+                }
+            case .milliseconds, .seconds:
+                if cleaned.hasSuffix("s") || cleaned.hasSuffix("S") {
+                    cleaned.removeLast()
+                }
+            }
+
+            cleaned = cleaned.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !cleaned.isEmpty else {
+                return nil
+            }
+
+            if !allowsDecimalInput {
+                return Int(cleaned)
+            }
+
+            let normalized: String
+            if let decimalSeparator = Locale.current.decimalSeparator,
+               decimalSeparator != ".",
+               cleaned.contains(decimalSeparator),
+               !cleaned.contains(".") {
+                normalized = cleaned.replacingOccurrences(of: decimalSeparator, with: ".")
+            } else {
+                normalized = cleaned
+            }
+
+            guard let display = Double(normalized), display.isFinite else {
+                return nil
+            }
+
+            let scaled: Double = switch self {
+            case .none, .seconds:
+                display
+            case .multiplier(let base), .percentage(let base):
+                display * Double(base)
+            case .milliseconds:
+                display * 1000.0
+            }
+
+            guard scaled.isFinite else {
+                return nil
+            }
+            return Int(exactly: scaled.rounded())
+        }
     }
 
     struct EnumOption: Hashable, Identifiable, Sendable {
         let value: Int
-        let titleKey: String
+        let title: String
 
         var id: Int {
             value
@@ -88,7 +207,7 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
 
     struct BitmaskOption: Hashable, Identifiable, Sendable {
         let bit: Int
-        let titleKey: String
+        let title: String
 
         var id: Int {
             bit
@@ -143,8 +262,8 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
     let confDefault: ConfigurationValue
     let appDefault: ConfigurationValue?
     let dependencies: [Dependency]
-    let titleKey: String
-    let descriptionKey: String
+    let title: String
+    let description: String
 
     var effectiveDefault: ConfigurationValue {
         appDefault ?? confDefault
@@ -160,8 +279,8 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
         confDefault: ConfigurationValue,
         appDefault: ConfigurationValue? = nil,
         dependencies: [Dependency] = [],
-        titleKey: String,
-        descriptionKey: String
+        title: String,
+        description: String
     ) {
         self.id = ID(targetFile: targetFile, key: key)
         self.targetFile = targetFile
@@ -173,8 +292,8 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
         self.confDefault = confDefault
         self.appDefault = appDefault
         self.dependencies = dependencies
-        self.titleKey = titleKey
-        self.descriptionKey = descriptionKey
+        self.title = title
+        self.description = description
     }
 
     func validate(_ value: ConfigurationValue) -> ValidationError? {
@@ -219,6 +338,66 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
             value.serialized(hexEncoded: hexEncoded)
         case .int, .enumeration, .string:
             value.serialized()
+        }
+    }
+
+    func formattedValue(_ value: ConfigurationValue) -> String {
+        switch (kind, value) {
+        case (.bool, .bool(let flag)):
+            return flag ? "On" : "Off"
+
+        case (.int(_, let unit, _), .int(let intValue)):
+            return unit.formattedValue(from: intValue)
+
+        case (.enumeration(let options), .int(let intValue)):
+            if let option = options.first(where: { $0.value == intValue }) {
+                return option.title
+            }
+            return String(intValue)
+
+        case (.bitmask(let options, _), .int(let intValue)):
+            let selectedCount = options.filter { (intValue & $0.bit) != 0 }.count
+            if selectedCount == 0 {
+                return String(localized: "control.bitmask.none", bundle: .module)
+            }
+            let format = String(localized: "control.bitmask.selected_count", bundle: .module)
+            return String(format: format, locale: .current, Int64(selectedCount))
+
+        case (.string, .string(let stringValue)):
+            return stringValue
+
+        default:
+            return serialize(value)
+        }
+    }
+
+    func validationMessage(for error: ValidationError) -> String {
+        switch error {
+        case .typeMismatch:
+            return String(localized: "validation.type_mismatch", bundle: .module)
+        case .outOfRange(let range):
+            let format = String(localized: "validation.out_of_range", bundle: .module)
+            if case .int(_, let unit, _) = kind {
+                return String(
+                    format: format,
+                    locale: .current,
+                    unit.formattedValue(from: range.lowerBound),
+                    unit.formattedValue(from: range.upperBound)
+                )
+            }
+            return String(
+                format: format,
+                locale: .current,
+                String(range.lowerBound),
+                String(range.upperBound)
+            )
+        case .invalidEnumValue:
+            return String(localized: "validation.invalid_enum", bundle: .module)
+        case .negativeBitmask:
+            return String(localized: "validation.negative_bitmask", bundle: .module)
+        case .stringTooLong(let maxLength):
+            let format = String(localized: "validation.string_too_long", bundle: .module)
+            return String(format: format, locale: .current, Int64(maxLength))
         }
     }
 }

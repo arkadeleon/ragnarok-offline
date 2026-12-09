@@ -15,14 +15,24 @@ struct ServerConfigurationTests {
         let multiplier = ConfigurationField.Unit.multiplier(base: 100)
         #expect(multiplier.displayValue(from: 500) == 5.0)
         #expect(multiplier.rawValue(from: 2.5) == 250)
+        #expect(multiplier.editableText(from: 250) == "2.5")
+        #expect(multiplier.formattedValue(from: 500) == "5×")
+        #expect(multiplier.parseRawValue(from: "2.5") == 250)
+        #expect(multiplier.parseRawValue(from: "5x") == 500)
+        #expect(multiplier.parseRawValue(from: "abc") == nil)
+        #expect(multiplier.parseRawValue(from: "99999999999999999999") == nil)
 
         let percentage = ConfigurationField.Unit.percentage(base: 100)
         #expect(percentage.displayValue(from: 100) == 1.0)
         #expect(percentage.rawValue(from: 5.0) == 500)
+        #expect(percentage.formattedValue(from: 100) == "1%")
+        #expect(percentage.parseRawValue(from: "2.5%") == 250)
 
         let ms = ConfigurationField.Unit.milliseconds
         #expect(ms.displayValue(from: 60_000) == 60.0)
         #expect(ms.rawValue(from: 3.5) == 3_500)
+        #expect(ms.formattedValue(from: 3_500) == "3.5 s")
+        #expect(ms.parseRawValue(from: "3.5s") == 3_500)
     }
 
     @Test func validationAndDependencies() throws {

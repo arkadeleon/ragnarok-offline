@@ -5,6 +5,7 @@ import PackageDescription
 
 let package = Package(
     name: "RagnarokServerConfiguration",
+    defaultLocalization: "en",
     platforms: [
         .macOS(.v13),
         .iOS(.v16),
@@ -17,7 +18,10 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RagnarokServerConfiguration"
+            name: "RagnarokServerConfiguration",
+            resources: [
+                .process("Resources"),
+            ]
         ),
         .testTarget(
             name: "RagnarokServerConfigurationTests",
