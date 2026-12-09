@@ -40,6 +40,7 @@
 		357A5DF830908868009089BD /* rAthenaMapPre in Embed Frameworks */ = {isa = PBXBuildFile; productRef = 357A5DF630908868009089BD /* rAthenaMapPre */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		357A5DFA30908868009089BD /* rAthenaWebPre in Frameworks */ = {isa = PBXBuildFile; productRef = 357A5DF930908868009089BD /* rAthenaWebPre */; };
 		357A5DFB30908868009089BD /* rAthenaWebPre in Embed Frameworks */ = {isa = PBXBuildFile; productRef = 357A5DF930908868009089BD /* rAthenaWebPre */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		35915AEA30C86CDD001C5792 /* RagnarokServerConfiguration in Frameworks */ = {isa = PBXBuildFile; productRef = 35915AE930C86CDD001C5792 /* RagnarokServerConfiguration */; };
 		359915452E0EA35500D94655 /* QuickLookThumbnailing.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 359915442E0EA35500D94655 /* QuickLookThumbnailing.framework */; };
 		3599154C2E0EA35500D94655 /* RagnarokOfflineThumbnailExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 359915432E0EA35500D94655 /* RagnarokOfflineThumbnailExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		35A5F9142FD2627A00669A12 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 35A5F9132FD2627A00669A12 /* StoreKit.framework */; };
@@ -176,6 +177,7 @@
 				3558A3B52DFC22EA0038DFC3 /* rAthenaLogin in Frameworks */,
 				357A5DF730908868009089BD /* rAthenaMapPre in Frameworks */,
 				357A5DF430908867009089BD /* rAthenaLoginPre in Frameworks */,
+				35915AEA30C86CDD001C5792 /* RagnarokServerConfiguration in Frameworks */,
 				35C00B80305BEDC400E58975 /* DataCompression in Frameworks */,
 				357A5DFA30908868009089BD /* rAthenaWebPre in Frameworks */,
 				354FCEA42F14B9FA00995F35 /* JSONViewer in Frameworks */,
@@ -324,6 +326,7 @@
 				357A5DF330908867009089BD /* rAthenaLoginPre */,
 				357A5DF630908868009089BD /* rAthenaMapPre */,
 				357A5DF930908868009089BD /* rAthenaWebPre */,
+				35915AE930C86CDD001C5792 /* RagnarokServerConfiguration */,
 			);
 			productName = RagnarokOffline;
 			productReference = 35B3B8D42A08BEA600B4540B /* RagnarokOffline.app */;
@@ -967,6 +970,10 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 3558A3AA2DFBECDB0038DFC3 /* XCLocalSwiftPackageReference "swift-rathena" */;
 			productName = rAthenaWebPre;
+		};
+		35915AE930C86CDD001C5792 /* RagnarokServerConfiguration */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RagnarokServerConfiguration;
 		};
 		35B2C16E2EAF5AC400A4FD11 /* RagnarokGame */ = {
 			isa = XCSwiftPackageProductDependency;
