@@ -30,10 +30,10 @@ struct ConfigurationNumericControl: View {
                     #endif
                     .frame(maxWidth: 120)
                     .disabled(isDisabled)
-                    .onChange(of: text) { newText in
+                    .onChange(of: text) { _, newText in
                         handleTextChange(newText)
                     }
-                    .onChange(of: rawValue) { newRawValue in
+                    .onChange(of: rawValue) { _, newRawValue in
                         syncTextIfNeeded(with: newRawValue)
                     }
 

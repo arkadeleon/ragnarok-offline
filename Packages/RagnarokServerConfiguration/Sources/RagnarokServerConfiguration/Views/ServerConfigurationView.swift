@@ -8,82 +8,43 @@
 import SwiftUI
 
 public struct ServerConfigurationView: View {
+    private struct ProfileDestination: Hashable {
+        let profileID: ServerConfigurationProfile.ID
+    }
+
     public var mode: ServerConfigurationMode
     @Binding public var preferences: ServerConfigurationPreferences
     public var isEditable: Bool
 
-    @State private var isShowingResetAllConfirmation = false
-
     public var body: some View {
         Form {
             Section {
-                ForEach(ConfigurationPreset.all) { preset in
-                    let isSelected = preferences.matchesPreset(preset, mode: mode)
-                    Button {
-                        preferences.applyPreset(preset, mode: mode)
-                    } label: {
-                        HStack {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(preset.title)
-                                    .foregroundStyle(.primary)
-                                Text(preset.description)
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-
-                            Spacer()
-
-                            if isSelected {
-                                Image(systemName: "checkmark")
-                                    .foregroundStyle(.tint)
-                            }
-                        }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(!isEditable)
+                ForEach(preferences.presetProfiles) { profile in
+                    profileRow(profile)
                 }
             } header: {
                 Text(String(localized: "view.section.presets", bundle: .module))
             }
 
             Section {
-                ForEach(availableCategories) { category in
-                    let modifiedCount = preferences.modifiedFieldCount(in: category, mode: mode)
-                    NavigationLink {
-                        ConfigurationCategoryView(
-                            category: category,
-                            mode: mode,
-                            preferences: $preferences,
-                            isEditable: isEditable
-                        )
-                    } label: {
-                        HStack {
-                            Label(category.title, systemImage: category.systemImage)
+                ForEach(preferences.customProfiles) { profile in
+                    profileRow(profile)
+                }
 
-                            Spacer()
-
-                            if modifiedCount > 0 {
-                                let format = String(localized: "view.category.modified_count", bundle: .module)
-                                Text(String(format: format, locale: .current, Int64(modifiedCount)))
-                                    .font(.caption)
-                                    .foregroundStyle(.tint)
-                            }
+                if isEditable {
+                    Button {
+                        withAnimation {
+                            _ = preferences.addCustomProfile()
                         }
+                    } label: {
+                        Label(
+                            String(localized: "view.profile.add", bundle: .module),
+                            systemImage: "plus"
+                        )
                     }
                 }
             } header: {
-                Text(String(localized: "view.section.categories", bundle: .module))
-            }
-
-            if preferences.hasCustomizations(for: mode) {
-                Section {
-                    Button(role: .destructive) {
-                        isShowingResetAllConfirmation = true
-                    } label: {
-                        Text(String(localized: "view.reset_all", bundle: .module))
-                    }
-                }
+                Text(String(localized: "view.section.custom", bundle: .module))
             }
         }
         .formStyle(.grouped)
@@ -93,21 +54,38 @@ public struct ServerConfigurationView: View {
             }
         }
         .navigationTitle(String(localized: "view.title", bundle: .module))
-        .confirmationDialog(
-            String(localized: "view.reset_all.confirm_title", bundle: .module),
-            isPresented: $isShowingResetAllConfirmation,
-            titleVisibility: .visible
-        ) {
-            Button(String(localized: "view.reset_all", bundle: .module), role: .destructive) {
-                preferences.reset(for: mode)
-            }
-        } message: {
-            Text(String(localized: "view.reset_all.confirm_message", bundle: .module))
+        .navigationDestination(for: ProfileDestination.self) { destination in
+            ConfigurationProfileView(
+                profileID: destination.profileID,
+                mode: mode,
+                preferences: $preferences,
+                isEditable: isEditable
+            )
         }
     }
 
-    private var availableCategories: [ConfigurationCategory] {
-        ConfigurationField.availableCategories(for: mode)
+    @ViewBuilder
+    private func profileRow(_ profile: ServerConfigurationProfile) -> some View {
+        NavigationLink(value: ProfileDestination(profileID: profile.id)) {
+            let isSelected = preferences.isSelected(profile.id, for: mode)
+            HStack(spacing: 12) {
+                Image(systemName: "checkmark")
+                    .fontWeight(.semibold)
+                    .foregroundStyle(.tint)
+                    .opacity(isSelected ? 1 : 0)
+                    .accessibilityHidden(!isSelected)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(profile.name)
+                        .foregroundStyle(.primary)
+                    if let description = profile.description, !description.isEmpty {
+                        Text(description)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+        }
     }
 
     public init(

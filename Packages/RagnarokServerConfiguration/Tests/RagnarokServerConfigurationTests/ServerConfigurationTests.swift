@@ -79,10 +79,12 @@ struct ServerConfigurationTests {
         #expect(!builder.isModified(cardRateID, customValues: customValues))
     }
 
-    @Test func preferencesIsolateModesAndRoundTripJSON() throws {
+    @Test func preferencesIsolateModeSelectionAndRoundTripJSON() throws {
         var preferences = ServerConfigurationPreferences()
-        preferences.applyPreset(.lowRate, mode: .renewal)
+        #expect(preferences.selectedProfileID(for: .renewal) == ServerConfigurationProfile.officialID)
+        #expect(!preferences.hasCustomizations(for: .renewal))
 
+        preferences.selectProfile(ServerConfigurationProfile.lowRateID, for: .renewal)
         #expect(preferences.hasCustomizations(for: .renewal))
         #expect(!preferences.hasCustomizations(for: .prerenewal))
 
@@ -93,21 +95,43 @@ struct ServerConfigurationTests {
         #expect(decoded.configuration(for: .prerenewal) == ConfigurationBuilder.appBaseline)
 
         preferences.reset(for: .renewal)
+        #expect(preferences.selectedProfileID(for: .renewal) == ServerConfigurationProfile.officialID)
         #expect(!preferences.hasCustomizations(for: .renewal))
     }
 
-    @Test func presetMatchingAndCategoryReset() {
+    @Test func customProfileLifecycleAndPresetProtection() {
         var preferences = ServerConfigurationPreferences()
-        #expect(preferences.matchesPreset(.official, mode: .renewal))
+        let baseExpID = ConfigurationField.ID(targetFile: .battleConf, key: "base_exp_rate")
 
-        preferences.applyPreset(.lowRate, mode: .renewal)
-        #expect(preferences.matchesPreset(.lowRate, mode: .renewal))
-        #expect(preferences.modifiedFieldCount(in: .experience, mode: .renewal) == 5)
-        #expect(preferences.modifiedFieldCount(in: .drops, mode: .renewal) == 6)
+        // Preset profiles cannot be modified or deleted.
+        preferences.setValue(.int(900), for: baseExpID, in: ServerConfigurationProfile.officialID, mode: .renewal)
+        #expect(preferences.values(for: ServerConfigurationProfile.officialID).isEmpty)
 
-        preferences.resetCategory(.drops, mode: .renewal)
-        #expect(preferences.modifiedFieldCount(in: .drops, mode: .renewal) == 0)
-        #expect(preferences.modifiedFieldCount(in: .experience, mode: .renewal) == 5)
-        #expect(!preferences.matchesPreset(.lowRate, mode: .renewal))
+        // Duplicate preset profile into a custom profile.
+        let custom = preferences.addCustomProfile(name: "Weekend Farm", duplicating: ServerConfigurationProfile.lowRateID)
+        #expect(preferences.modifiedFieldCount(in: .experience, in: custom.id, mode: .renewal) == 5)
+        #expect(preferences.modifiedFieldCount(in: .drops, in: custom.id, mode: .renewal) == 6)
+
+        preferences.selectProfile(custom.id, for: .renewal)
+        #expect(preferences.isSelected(custom.id, for: .renewal))
+        #expect(preferences.isSelected(ServerConfigurationProfile.officialID, for: .prerenewal))
+
+        preferences.renameProfile(custom.id, to: "Card Hunt")
+        #expect(preferences.profile(for: custom.id)?.name == "Card Hunt")
+
+        preferences.resetCategory(.drops, in: custom.id, mode: .renewal)
+        #expect(preferences.modifiedFieldCount(in: .drops, in: custom.id, mode: .renewal) == 0)
+        #expect(preferences.modifiedFieldCount(in: .experience, in: custom.id, mode: .renewal) == 5)
+
+        // Deleting an active custom profile reverts that mode to Official.
+        preferences.deleteProfile(custom.id)
+        #expect(preferences.profile(for: custom.id) == nil)
+        #expect(preferences.selectedProfileID(for: .renewal) == ServerConfigurationProfile.officialID)
+
+        // Default names auto-increment when adding multiple profiles.
+        let first = preferences.addCustomProfile()
+        let second = preferences.addCustomProfile()
+        #expect(first.name != second.name)
+        #expect(second.name.hasSuffix(" 2"))
     }
 }

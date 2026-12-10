@@ -1,27 +1,30 @@
 //
-//  ConfigurationPreset.swift
+//  ServerConfigurationProfile.swift
 //  RagnarokServerConfiguration
 //
-//  Created by Leon Li on 2026/12/8.
+//  Created by Leon Li on 2026/12/10.
 //
 
-struct ConfigurationPreset: Identifiable, Hashable, Sendable {
-    let id: String
-    let title: String
-    let description: String
-    let values: [ConfigurationField.ID : ConfigurationValue]
+import Foundation
 
-    static let official = ConfigurationPreset(
-        id: "official",
-        title: String(localized: "preset.official.title", bundle: .module),
+struct ServerConfigurationProfile: Identifiable, Codable, Hashable, Sendable {
+    static let officialID = "official"
+    static let lowRateID = "low_rate"
+    static let highRateID = "high_rate"
+
+    static let official = ServerConfigurationProfile(
+        id: officialID,
+        name: String(localized: "preset.official.title", bundle: .module),
         description: String(localized: "preset.official.description", bundle: .module),
+        isPreset: true,
         values: [:]
     )
 
-    static let lowRate = ConfigurationPreset(
-        id: "low_rate",
-        title: String(localized: "preset.low_rate.title", bundle: .module),
+    static let lowRate = ServerConfigurationProfile(
+        id: lowRateID,
+        name: String(localized: "preset.low_rate.title", bundle: .module),
         description: String(localized: "preset.low_rate.description", bundle: .module),
+        isPreset: true,
         values: [
             ConfigurationField.ID(targetFile: .battleConf, key: "base_exp_rate"): .int(500),
             ConfigurationField.ID(targetFile: .battleConf, key: "job_exp_rate"): .int(500),
@@ -37,10 +40,11 @@ struct ConfigurationPreset: Identifiable, Hashable, Sendable {
         ]
     )
 
-    static let highRate = ConfigurationPreset(
-        id: "high_rate",
-        title: String(localized: "preset.high_rate.title", bundle: .module),
+    static let highRate = ServerConfigurationProfile(
+        id: highRateID,
+        name: String(localized: "preset.high_rate.title", bundle: .module),
         description: String(localized: "preset.high_rate.description", bundle: .module),
+        isPreset: true,
         values: [
             ConfigurationField.ID(targetFile: .battleConf, key: "base_exp_rate"): .int(5000),
             ConfigurationField.ID(targetFile: .battleConf, key: "job_exp_rate"): .int(5000),
@@ -56,9 +60,29 @@ struct ConfigurationPreset: Identifiable, Hashable, Sendable {
         ]
     )
 
-    static let all: [ConfigurationPreset] = [
+    static let presets: [ServerConfigurationProfile] = [
         .official,
         .lowRate,
         .highRate,
     ]
+
+    let id: String
+    var name: String
+    var description: String?
+    let isPreset: Bool
+    var values: [ConfigurationField.ID : ConfigurationValue]
+
+    static func custom(
+        id: String = UUID().uuidString,
+        name: String,
+        values: [ConfigurationField.ID : ConfigurationValue] = [:]
+    ) -> ServerConfigurationProfile {
+        ServerConfigurationProfile(
+            id: id,
+            name: name,
+            description: nil,
+            isPreset: false,
+            values: values
+        )
+    }
 }

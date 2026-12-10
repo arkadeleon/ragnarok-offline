@@ -22,7 +22,7 @@ struct ConfigurationStringControl: View {
                 .labelsHidden()
                 .textFieldStyle(.roundedBorder)
                 .disabled(isDisabled)
-                .onChange(of: text) { newText in
+                .onChange(of: text) { _, newText in
                     if let validationError = field.validate(.string(newText)) {
                         errorMessage = field.validationMessage(for: validationError)
                         return
@@ -32,7 +32,7 @@ struct ConfigurationStringControl: View {
                         onChange(newText)
                     }
                 }
-                .onChange(of: stringValue) { newValue in
+                .onChange(of: stringValue) { _, newValue in
                     if text != newValue {
                         text = newValue
                         errorMessage = nil

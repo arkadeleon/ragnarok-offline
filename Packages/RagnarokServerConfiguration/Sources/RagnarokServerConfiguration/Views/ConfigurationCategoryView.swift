@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ConfigurationCategoryView: View {
+    var profileID: ServerConfigurationProfile.ID
     var category: ConfigurationCategory
     var mode: ServerConfigurationMode
     @Binding var preferences: ServerConfigurationPreferences
@@ -21,21 +22,21 @@ struct ConfigurationCategoryView: View {
                 ForEach(fields) { field in
                     ConfigurationFieldRow(
                         field: field,
-                        value: preferences.value(for: field, mode: mode),
-                        isModified: preferences.isModified(field, mode: mode),
-                        isDependencySatisfied: preferences.areDependenciesSatisfied(for: field, mode: mode),
-                        isEditable: isEditable,
+                        value: preferences.value(for: field, in: profileID),
+                        isModified: preferences.isModified(field, in: profileID),
+                        isDependencySatisfied: preferences.areDependenciesSatisfied(for: field, in: profileID),
+                        isEditable: canEdit,
                         onChange: { newValue in
-                            preferences.setValue(newValue, for: field.id, mode: mode)
+                            preferences.setValue(newValue, for: field.id, in: profileID, mode: mode)
                         },
                         onReset: {
-                            preferences.resetField(field.id, mode: mode)
+                            preferences.resetField(field.id, in: profileID)
                         }
                     )
                 }
             }
 
-            if preferences.hasCustomizations(in: category, mode: mode) {
+            if canEdit && preferences.hasCustomizations(in: category, in: profileID, mode: mode) {
                 Section {
                     Button(role: .destructive) {
                         isShowingResetConfirmation = true
@@ -58,12 +59,16 @@ struct ConfigurationCategoryView: View {
             titleVisibility: .visible
         ) {
             Button(String(localized: "view.reset_category", bundle: .module), role: .destructive) {
-                preferences.resetCategory(category, mode: mode)
+                preferences.resetCategory(category, in: profileID, mode: mode)
             }
         }
     }
 
     private var fields: [ConfigurationField] {
         ConfigurationField.fields(in: category, for: mode)
+    }
+
+    private var canEdit: Bool {
+        isEditable && !(preferences.profile(for: profileID)?.isPreset ?? true)
     }
 }

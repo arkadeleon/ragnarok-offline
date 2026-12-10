@@ -913,50 +913,210 @@
         }
       }
     },
-    "view.reset_all" : {
+    "view.profile.add" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reset All to Defaults"
+            "value" : "Add Profile"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "全部恢复默认"
+            "value" : "添加方案"
           }
         }
       }
     },
-    "view.reset_all.confirm_message" : {
+    "view.profile.default_name" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "All custom values for this server mode will be cleared. Required system settings will be kept."
+            "value" : "Custom Profile"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "当前服务器模式的自定义配置将被清除，系统必需配置会继续保留。"
+            "value" : "自定义方案"
           }
         }
       }
     },
-    "view.reset_all.confirm_title" : {
+    "view.profile.delete" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reset all settings for this mode?"
+            "value" : "Delete Profile"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "确定恢复当前模式的全部默认设置？"
+            "value" : "删除方案"
+          }
+        }
+      }
+    },
+    "view.profile.delete.confirm_message" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This custom profile will be permanently removed. If it is currently active, the server will revert to Official."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此自定义方案将被永久删除；若当前正在使用，将回退到官方默认方案。"
+          }
+        }
+      }
+    },
+    "view.profile.delete.confirm_title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this profile?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "确定删除此方案？"
+          }
+        }
+      }
+    },
+    "view.profile.duplicate" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplicate as Custom Profile"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "复制为自定义方案"
+          }
+        }
+      }
+    },
+    "view.profile.duplicate_name" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Copy"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 副本"
+          }
+        }
+      }
+    },
+    "view.profile.name" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名称"
+          }
+        }
+      }
+    },
+    "view.profile.name_placeholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile Name"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方案名称"
+          }
+        }
+      }
+    },
+    "view.profile.reset" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset Profile"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复方案默认"
+          }
+        }
+      }
+    },
+    "view.profile.reset.confirm_message" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All custom values in this profile will be cleared. Required system settings will be kept."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此方案中的所有自定义设置将被清除，系统必需配置会继续保留。"
+          }
+        }
+      }
+    },
+    "view.profile.reset.confirm_title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset this profile to defaults?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "确定恢复此方案的默认设置？"
+          }
+        }
+      }
+    },
+    "view.profile.use" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use This Profile"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设为当前配置"
           }
         }
       }
@@ -1009,6 +1169,22 @@
         }
       }
     },
+    "view.section.custom" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自定义方案"
+          }
+        }
+      }
+    },
     "view.section.presets" : {
       "localizations" : {
         "en" : {
@@ -1020,7 +1196,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "快速预设"
+            "value" : "预设方案"
           }
         }
       }
