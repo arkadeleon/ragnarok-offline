@@ -95,4 +95,19 @@ struct ServerConfigurationTests {
         preferences.reset(for: .renewal)
         #expect(!preferences.hasCustomizations(for: .renewal))
     }
+
+    @Test func presetMatchingAndCategoryReset() {
+        var preferences = ServerConfigurationPreferences()
+        #expect(preferences.matchesPreset(.official, mode: .renewal))
+
+        preferences.applyPreset(.lowRate, mode: .renewal)
+        #expect(preferences.matchesPreset(.lowRate, mode: .renewal))
+        #expect(preferences.modifiedFieldCount(in: .experience, mode: .renewal) == 5)
+        #expect(preferences.modifiedFieldCount(in: .drops, mode: .renewal) == 6)
+
+        preferences.resetCategory(.drops, mode: .renewal)
+        #expect(preferences.modifiedFieldCount(in: .drops, mode: .renewal) == 0)
+        #expect(preferences.modifiedFieldCount(in: .experience, mode: .renewal) == 5)
+        #expect(!preferences.matchesPreset(.lowRate, mode: .renewal))
+    }
 }

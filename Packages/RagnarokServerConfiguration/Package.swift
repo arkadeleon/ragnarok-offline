@@ -7,8 +7,8 @@ let package = Package(
     name: "RagnarokServerConfiguration",
     defaultLocalization: "en",
     platforms: [
-        .macOS(.v13),
-        .iOS(.v16),
+        .macOS(.v14),
+        .iOS(.v17),
     ],
     products: [
         .library(

@@ -68,11 +68,11 @@ struct ConfigurationBuilder: Sendable {
 
     init(
         baseline: ServerConfigurationOutput = Self.appBaseline,
-        fields: [ConfigurationField] = ConfigurationField.all,
+        fieldsByID: [ConfigurationField.ID : ConfigurationField] = ConfigurationField.byID,
         protectedFieldIDs: Set<ConfigurationField.ID> = ConfigurationField.protectedIDs
     ) {
         self.baseline = baseline
-        self.fieldsByID = Dictionary(uniqueKeysWithValues: fields.map { ($0.id, $0) })
+        self.fieldsByID = fieldsByID
         self.protectedFieldIDs = protectedFieldIDs
     }
 

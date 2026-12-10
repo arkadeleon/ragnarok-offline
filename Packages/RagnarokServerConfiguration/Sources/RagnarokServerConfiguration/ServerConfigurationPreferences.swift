@@ -16,6 +16,8 @@ public struct ServerConfigurationPreferences: Codable, Equatable, Sendable {
         self.customValuesByMode = [:]
     }
 
+    // MARK: - Public API
+
     public func configuration(for mode: ServerConfigurationMode) -> ServerConfigurationOutput {
         let builder = ConfigurationBuilder()
         return builder.build(mode: mode, customValues: customValues(for: mode))
@@ -37,11 +39,76 @@ public struct ServerConfigurationPreferences: Codable, Equatable, Sendable {
         customValuesByMode.removeAll()
     }
 
-    // MARK: - Internal Editing Helpers
+    // MARK: - Querying
 
     func customValues(for mode: ServerConfigurationMode) -> [ConfigurationField.ID : ConfigurationValue] {
         customValuesByMode[mode] ?? [:]
     }
+
+    func value(
+        for field: ConfigurationField,
+        mode: ServerConfigurationMode
+    ) -> ConfigurationValue {
+        let builder = ConfigurationBuilder()
+        return builder.effectiveValue(for: field.id, customValues: customValues(for: mode))
+            ?? field.effectiveDefault
+    }
+
+    func isModified(
+        _ field: ConfigurationField,
+        mode: ServerConfigurationMode
+    ) -> Bool {
+        let builder = ConfigurationBuilder()
+        return builder.isModified(field.id, customValues: customValues(for: mode))
+    }
+
+    func areDependenciesSatisfied(
+        for field: ConfigurationField,
+        mode: ServerConfigurationMode
+    ) -> Bool {
+        let builder = ConfigurationBuilder()
+        return builder.areDependenciesSatisfied(for: field, customValues: customValues(for: mode))
+    }
+
+    func hasCustomizations(
+        in category: ConfigurationCategory,
+        mode: ServerConfigurationMode
+    ) -> Bool {
+        modifiedFieldCount(in: category, mode: mode) > 0
+    }
+
+    func modifiedFieldCount(
+        in category: ConfigurationCategory,
+        mode: ServerConfigurationMode
+    ) -> Int {
+        let builder = ConfigurationBuilder()
+        let modeValues = customValues(for: mode)
+        return ConfigurationField.fields(in: category, for: mode).count { field in
+            builder.isModified(field.id, customValues: modeValues)
+        }
+    }
+
+    func matchesPreset(
+        _ preset: ConfigurationPreset,
+        mode: ServerConfigurationMode
+    ) -> Bool {
+        var expected = ServerConfigurationPreferences()
+        expected.applyPreset(preset, mode: mode)
+
+        let builder = ConfigurationBuilder()
+        let currentValues = customValues(for: mode)
+        let expectedValues = expected.customValues(for: mode)
+
+        return ConfigurationField.all.allSatisfy { field in
+            guard field.modeScope.applies(to: mode) else {
+                return true
+            }
+            return builder.effectiveValue(for: field.id, customValues: currentValues)
+                == builder.effectiveValue(for: field.id, customValues: expectedValues)
+        }
+    }
+
+    // MARK: - Editing
 
     mutating func setValue(
         _ value: ConfigurationValue,
