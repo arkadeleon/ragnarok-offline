@@ -710,13 +710,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "50× EXP, 10× drops, 20× cards, no death penalty."
+            "value" : "500× EXP, 50× drops, 100× cards, no death penalty."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "50 倍经验、10 倍掉落、20 倍卡片，无死亡惩罚。"
+            "value" : "500 倍经验、50 倍掉落、100 倍卡片，无死亡惩罚。"
           }
         }
       }
@@ -726,13 +726,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "High Rate (50×)"
+            "value" : "High Rate (500×)"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "高倍率 (50×)"
+            "value" : "高倍率 (500×)"
           }
         }
       }
@@ -765,6 +765,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "低倍率 (5×)"
+          }
+        }
+      }
+    },
+    "preset.mid_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "50× EXP, 10× drops, 20× cards, no death penalty."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "50 倍经验、10 倍掉落、20 倍卡片，无死亡惩罚。"
+          }
+        }
+      }
+    },
+    "preset.mid_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mid Rate (50×)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中倍率 (50×)"
           }
         }
       }
