@@ -1057,54 +1057,6 @@
         }
       }
     },
-    "view.profile.reset" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reset Profile"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "恢复方案默认"
-          }
-        }
-      }
-    },
-    "view.profile.reset.confirm_message" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All custom values in this profile will be cleared. Required system settings will be kept."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此方案中的所有自定义设置将被清除，系统必需配置会继续保留。"
-          }
-        }
-      }
-    },
-    "view.profile.reset.confirm_title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reset this profile to defaults?"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "确定恢复此方案的默认设置？"
-          }
-        }
-      }
-    },
     "view.profile.use" : {
       "localizations" : {
         "en" : {
@@ -1117,38 +1069,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "设为当前配置"
-          }
-        }
-      }
-    },
-    "view.reset_category" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reset Category"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "恢复此分类默认"
-          }
-        }
-      }
-    },
-    "view.reset_category.confirm_title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reset this category to defaults?"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "确定恢复此分类的默认设置？"
           }
         }
       }

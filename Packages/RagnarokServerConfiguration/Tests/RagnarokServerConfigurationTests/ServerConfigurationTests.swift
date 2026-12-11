@@ -119,9 +119,9 @@ struct ServerConfigurationTests {
         preferences.renameProfile(custom.id, to: "Card Hunt")
         #expect(preferences.profile(for: custom.id)?.name == "Card Hunt")
 
-        preferences.resetCategory(.drops, in: custom.id, mode: .renewal)
-        #expect(preferences.modifiedFieldCount(in: .drops, in: custom.id, mode: .renewal) == 0)
-        #expect(preferences.modifiedFieldCount(in: .experience, in: custom.id, mode: .renewal) == 5)
+        preferences.resetField(baseExpID, in: custom.id)
+        #expect(preferences.modifiedFieldCount(in: .experience, in: custom.id, mode: .renewal) == 4)
+        #expect(preferences.modifiedFieldCount(in: .drops, in: custom.id, mode: .renewal) == 6)
 
         // Deleting an active custom profile reverts that mode to Official.
         preferences.deleteProfile(custom.id)

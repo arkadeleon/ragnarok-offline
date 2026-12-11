@@ -109,14 +109,6 @@ public struct ServerConfigurationPreferences: Codable, Equatable, Sendable {
         }
     }
 
-    func hasCustomizations(
-        in category: ConfigurationCategory,
-        in profileID: ServerConfigurationProfile.ID,
-        mode: ServerConfigurationMode
-    ) -> Bool {
-        modifiedFieldCount(in: category, in: profileID, mode: mode) > 0
-    }
-
     func modifiedFieldCount(
         in category: ConfigurationCategory,
         in profileID: ServerConfigurationProfile.ID,
@@ -220,25 +212,5 @@ public struct ServerConfigurationPreferences: Codable, Equatable, Sendable {
             return
         }
         customProfiles[index].values.removeValue(forKey: fieldID)
-    }
-
-    mutating func resetCategory(
-        _ category: ConfigurationCategory,
-        in profileID: ServerConfigurationProfile.ID,
-        mode: ServerConfigurationMode
-    ) {
-        guard let index = customProfiles.firstIndex(where: { $0.id == profileID }) else {
-            return
-        }
-        for field in ConfigurationField.fields(in: category, for: mode) {
-            customProfiles[index].values.removeValue(forKey: field.id)
-        }
-    }
-
-    mutating func resetProfile(_ profileID: ServerConfigurationProfile.ID) {
-        guard let index = customProfiles.firstIndex(where: { $0.id == profileID }) else {
-            return
-        }
-        customProfiles[index].values.removeAll()
     }
 }

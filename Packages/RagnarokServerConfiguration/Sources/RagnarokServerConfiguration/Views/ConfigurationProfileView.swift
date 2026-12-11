@@ -16,22 +16,10 @@ struct ConfigurationProfileView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var profileName = ""
     @State private var isSelectingProfile = false
-    @State private var isShowingResetConfirmation = false
     @State private var isShowingDeleteConfirmation = false
 
     var body: some View {
         profileForm
-            .confirmationDialog(
-                String(localized: "view.profile.reset.confirm_title", bundle: .module),
-                isPresented: $isShowingResetConfirmation,
-                titleVisibility: .visible
-            ) {
-                Button(String(localized: "view.profile.reset", bundle: .module), role: .destructive) {
-                    preferences.resetProfile(profileID)
-                }
-            } message: {
-                Text(String(localized: "view.profile.reset.confirm_message", bundle: .module))
-            }
             .confirmationDialog(
                 String(localized: "view.profile.delete.confirm_title", bundle: .module),
                 isPresented: $isShowingDeleteConfirmation,
@@ -123,14 +111,6 @@ struct ConfigurationProfileView: View {
                                 dismiss()
                             } label: {
                                 Text(String(localized: "view.profile.duplicate", bundle: .module))
-                            }
-
-                            if !profile.isPreset && preferences.hasCustomizations(in: profileID, mode: mode) {
-                                Button(role: .destructive) {
-                                    isShowingResetConfirmation = true
-                                } label: {
-                                    Text(String(localized: "view.profile.reset", bundle: .module))
-                                }
                             }
 
                             if !profile.isPreset {

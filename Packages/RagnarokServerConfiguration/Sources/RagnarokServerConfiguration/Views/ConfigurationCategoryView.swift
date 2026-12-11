@@ -14,8 +14,6 @@ struct ConfigurationCategoryView: View {
     @Binding var preferences: ServerConfigurationPreferences
     var isEditable: Bool
 
-    @State private var isShowingResetConfirmation = false
-
     var body: some View {
         Form {
             Section {
@@ -35,16 +33,6 @@ struct ConfigurationCategoryView: View {
                     )
                 }
             }
-
-            if canEdit && preferences.hasCustomizations(in: category, in: profileID, mode: mode) {
-                Section {
-                    Button(role: .destructive) {
-                        isShowingResetConfirmation = true
-                    } label: {
-                        Text(String(localized: "view.reset_category", bundle: .module))
-                    }
-                }
-            }
         }
         .formStyle(.grouped)
         .safeAreaInset(edge: .bottom) {
@@ -53,15 +41,6 @@ struct ConfigurationCategoryView: View {
             }
         }
         .navigationTitle(category.title)
-        .confirmationDialog(
-            String(localized: "view.reset_category.confirm_title", bundle: .module),
-            isPresented: $isShowingResetConfirmation,
-            titleVisibility: .visible
-        ) {
-            Button(String(localized: "view.reset_category", bundle: .module), role: .destructive) {
-                preferences.resetCategory(category, in: profileID, mode: mode)
-            }
-        }
     }
 
     private var fields: [ConfigurationField] {
