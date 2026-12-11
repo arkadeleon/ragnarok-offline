@@ -193,18 +193,34 @@
         }
       }
     },
-    "control.dependency_inactive" : {
+    "control.bool.off" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inactive under current related setting"
+            "value" : "Off"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "当前关联设置下此项不生效"
+            "value" : "关"
+          }
+        }
+      }
+    },
+    "control.bool.on" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开"
           }
         }
       }

@@ -16,46 +16,99 @@ struct ConfigurationFieldRow: View {
     var onChange: (ConfigurationValue) -> Void
     var onReset: () -> Void
 
+    @State private var errorMessage: String?
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            headerView
+        VStack(alignment: .leading, spacing: 6) {
+            if case (.bitmask(let options, _), .int(let intValue)) = (field.kind, value) {
+                ConfigurationBitmaskControl(
+                    field: field,
+                    rawValue: intValue,
+                    options: options,
+                    isEditable: isEditable,
+                    isDisabled: isControlDisabled,
+                    onChange: { onChange(.int($0)) }
+                ) {
+                    labelView
+                }
 
-            controlView
+                if isEditable && isModified {
+                    resetButton
+                }
+            } else {
+                HStack(alignment: .top, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        labelView
 
-            footerView
+                        if isEditable && isModified {
+                            resetButton
+                        }
+                    }
+
+                    Spacer(minLength: 8)
+
+                    if isEditable {
+                        editableControlView
+                    } else {
+                        readOnlyValueView
+                    }
+                }
+            }
+
+            if let errorMessage, isEditable {
+                Text(errorMessage)
+                    .font(.caption)
+                    .foregroundStyle(.red)
+            }
         }
         .padding(.vertical, 2)
         .opacity(isDependencySatisfied ? 1.0 : 0.6)
     }
 
     @ViewBuilder
-    private var headerView: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text(field.title)
-                .font(.body)
+    private var labelView: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(field.title)
+                    .font(.body)
+                    .fixedSize(horizontal: false, vertical: true)
 
-            if isModified {
-                Circle()
-                    .fill(Color.accentColor)
-                    .frame(width: 7, height: 7)
-            }
-
-            Spacer()
-
-            if isModified {
-                Button(action: onReset) {
-                    Image(systemName: "arrow.counterclockwise")
-                        .font(.caption)
+                if isModified {
+                    Circle()
+                        .fill(Color.accentColor)
+                        .frame(width: 7, height: 7)
                 }
-                .buttonStyle(.borderless)
-                .help(String(localized: "control.reset_field", bundle: .module))
-                .accessibilityLabel(String(localized: "control.reset_field", bundle: .module))
             }
+
+            Text(field.description)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
     @ViewBuilder
-    private var controlView: some View {
+    private var resetButton: some View {
+        Button {
+            errorMessage = nil
+            onReset()
+        } label: {
+            Text(String(localized: "control.reset_field", bundle: .module))
+                .font(.caption)
+        }
+        .buttonStyle(.borderless)
+    }
+
+    @ViewBuilder
+    private var readOnlyValueView: some View {
+        Text(field.formattedValue(value))
+            .foregroundStyle(.secondary)
+            .monospacedDigit()
+            .multilineTextAlignment(.trailing)
+    }
+
+    @ViewBuilder
+    private var editableControlView: some View {
         switch (field.kind, value) {
         case (.bool, .bool(let flag)):
             Toggle(
@@ -81,6 +134,7 @@ struct ConfigurationFieldRow: View {
                 unit: unit,
                 quickValues: quickValues,
                 isDisabled: isControlDisabled,
+                errorMessage: $errorMessage,
                 onChange: { onChange(.int($0)) }
             )
 
@@ -93,45 +147,17 @@ struct ConfigurationFieldRow: View {
                 onChange: { onChange(.int($0)) }
             )
 
-        case (.bitmask(let options, _), .int(let intValue)):
-            ConfigurationBitmaskControl(
-                field: field,
-                rawValue: intValue,
-                options: options,
-                isDisabled: isControlDisabled,
-                onChange: { onChange(.int($0)) }
-            )
-
         case (.string, .string(let stringValue)):
             ConfigurationStringControl(
                 field: field,
                 stringValue: stringValue,
                 isDisabled: isControlDisabled,
+                errorMessage: $errorMessage,
                 onChange: { onChange(.string($0)) }
             )
 
         default:
-            Text(field.formattedValue(value))
-                .foregroundStyle(.secondary)
-        }
-    }
-
-    @ViewBuilder
-    private var footerView: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(field.description)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-
-            if !isDependencySatisfied {
-                Text(String(localized: "control.dependency_inactive", bundle: .module))
-                    .font(.caption)
-                    .foregroundStyle(.orange)
-            }
-
-            Text(field.key)
-                .font(.caption2.monospaced())
-                .foregroundStyle(.tertiary)
+            readOnlyValueView
         }
     }
 
@@ -140,7 +166,7 @@ struct ConfigurationFieldRow: View {
     }
 }
 
-#Preview {
+#Preview("Editable") {
     Form {
         ForEach(ConfigurationField.experienceFields) { field in
             ConfigurationFieldRow(
@@ -149,6 +175,23 @@ struct ConfigurationFieldRow: View {
                 isModified: field.key == "base_exp_rate",
                 isDependencySatisfied: field.key != "death_penalty_job",
                 isEditable: true,
+                onChange: { _ in },
+                onReset: {}
+            )
+        }
+    }
+    .formStyle(.grouped)
+}
+
+#Preview("Read-Only") {
+    Form {
+        ForEach(ConfigurationField.experienceFields) { field in
+            ConfigurationFieldRow(
+                field: field,
+                value: field.effectiveDefault,
+                isModified: field.key == "base_exp_rate",
+                isDependencySatisfied: field.key != "death_penalty_job",
+                isEditable: false,
                 onChange: { _ in },
                 onReset: {}
             )

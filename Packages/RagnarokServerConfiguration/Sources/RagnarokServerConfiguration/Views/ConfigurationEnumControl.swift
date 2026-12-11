@@ -34,6 +34,7 @@ struct ConfigurationEnumControl: View {
         }
         .labelsHidden()
         .pickerStyle(.menu)
+        .fixedSize(horizontal: true, vertical: false)
         .disabled(isDisabled)
     }
 }

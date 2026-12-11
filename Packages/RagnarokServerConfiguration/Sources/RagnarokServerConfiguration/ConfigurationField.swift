@@ -344,7 +344,7 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
     func formattedValue(_ value: ConfigurationValue) -> String {
         switch (kind, value) {
         case (.bool, .bool(let flag)):
-            return flag ? "On" : "Off"
+            return String(localized: flag ? "control.bool.on" : "control.bool.off", bundle: .module)
 
         case (.int(_, let unit, _), .int(let intValue)):
             return unit.formattedValue(from: intValue)
