@@ -6,6 +6,7 @@
 //
 
 import RagnarokDatabase
+import RagnarokServerConfiguration
 import rAthenaCommon
 import SwiftUI
 
@@ -91,13 +92,23 @@ struct SettingsView: View {
                     }
                 }
                 .disabled(!settings.patron.hasActiveSubscription)
-                #endif
 
                 NavigationLink {
-                    ServerConfigurationView(serverConfiguration: serverConfiguration)
+                    ServerConfigurationView(
+                        mode: ServerConfigurationMode(settings.serverMode),
+                        preferences: $settings.serverConfigurationPreferences,
+                        isEditable: settings.patron.hasActiveSubscription
+                    )
                 } label: {
-                    Text("Server Configuration", tableName: "Settings")
+                    HStack {
+                        Text("Server Configuration", tableName: "Settings")
+
+                        if !settings.patron.hasActiveSubscription {
+                            PatronBadgeView()
+                        }
+                    }
                 }
+                #endif
 
                 Toggle(isOn: $settings.automaticallyRestartsServers) {
                     Text("Restart Servers Automatically", tableName: "Settings")

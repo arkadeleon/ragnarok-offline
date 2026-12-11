@@ -8,10 +8,6 @@
 import SwiftUI
 
 public struct ServerConfigurationView: View {
-    private struct ProfileDestination: Hashable {
-        let profileID: ServerConfigurationProfile.ID
-    }
-
     public var mode: ServerConfigurationMode
     @Binding public var preferences: ServerConfigurationPreferences
     public var isEditable: Bool
@@ -54,19 +50,28 @@ public struct ServerConfigurationView: View {
             }
         }
         .navigationTitle(String(localized: "view.title", bundle: .module))
-        .navigationDestination(for: ProfileDestination.self) { destination in
-            ConfigurationProfileView(
-                profileID: destination.profileID,
-                mode: mode,
-                preferences: $preferences,
-                isEditable: isEditable
-            )
-        }
+    }
+
+    public init(
+        mode: ServerConfigurationMode,
+        preferences: Binding<ServerConfigurationPreferences>,
+        isEditable: Bool = true
+    ) {
+        self.mode = mode
+        self._preferences = preferences
+        self.isEditable = isEditable
     }
 
     @ViewBuilder
     private func profileRow(_ profile: ServerConfigurationProfile) -> some View {
-        NavigationLink(value: ProfileDestination(profileID: profile.id)) {
+        NavigationLink {
+            ConfigurationProfileView(
+                profileID: profile.id,
+                mode: mode,
+                preferences: $preferences,
+                isEditable: isEditable
+            )
+        } label: {
             let isSelected = preferences.isSelected(profile.id, for: mode)
             HStack(spacing: 12) {
                 Image(systemName: "checkmark")
@@ -86,16 +91,6 @@ public struct ServerConfigurationView: View {
                 }
             }
         }
-    }
-
-    public init(
-        mode: ServerConfigurationMode,
-        preferences: Binding<ServerConfigurationPreferences>,
-        isEditable: Bool = true
-    ) {
-        self.mode = mode
-        self._preferences = preferences
-        self.isEditable = isEditable
     }
 }
 
