@@ -175,13 +175,13 @@ private struct HatEffectTableLoader {
                         addID(key)
                     end
                 end
-                if HatEffectID ~= nil then
-                    for _, id in pairs(HatEffectID) do
+                if HatEFID ~= nil then
+                    for _, id in pairs(HatEFID) do
                         addID(id)
                     end
                 end
                 for name, value in pairs(_G) do
-                    if not __beforeHatEffectGlobals[name] and type(value) == "table" and name ~= "HatEffectID" then
+                    if not __beforeHatEffectGlobals[name] and type(value) == "table" and name ~= "HatEFID" then
                         for key, _ in pairs(value) do
                             if type(key) == "number" and GetEffectType ~= nil then
                                 local effectType = GetEffectType(key)
@@ -197,8 +197,8 @@ private struct HatEffectTableLoader {
             end
 
             function GetHatEffectName(hatEffectID)
-                if HatEffectID ~= nil then
-                    for name, id in pairs(HatEffectID) do
+                if HatEFID ~= nil then
+                    for name, id in pairs(HatEFID) do
                         if id == hatEffectID then
                             return name
                         end
@@ -229,7 +229,7 @@ private struct HatEffectTableLoader {
                     end
                 end
                 for name, value in pairs(_G) do
-                    if not __beforeHatEffectGlobals[name] and type(value) == "table" and name ~= "hatEffectTable" and name ~= "HatEffectID" then
+                    if not __beforeHatEffectGlobals[name] and type(value) == "table" and name ~= "hatEffectTable" and name ~= "HatEFID" then
                         for key, entry in pairs(value) do
                             tryAdd(key)
                             tryAdd(entry)
