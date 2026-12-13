@@ -38,7 +38,7 @@ public struct WorldAssetLoader: Sendable {
             }
         }
 
-        async let groundTextureImages = resourceManager.textureImages(forNames: gnd.textures, removesMagentaPixels: true) { _, _ in
+        async let groundTextureImages = resourceManager.textureImages(forNames: gnd.textures) { _, _ in
             if let progress {
                 Task { @MainActor in
                     progress.completedUnitCount += 1
@@ -46,7 +46,7 @@ public struct WorldAssetLoader: Sendable {
             }
         }
 
-        async let modelTextureImages = resourceManager.textureImages(forNames: modelTextureNames, removesMagentaPixels: true) { _, _ in
+        async let modelTextureImages = resourceManager.textureImages(forNames: modelTextureNames) { _, _ in
             if let progress {
                 Task { @MainActor in
                     progress.completedUnitCount += 1

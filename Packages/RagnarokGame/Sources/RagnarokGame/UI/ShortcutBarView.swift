@@ -131,7 +131,7 @@ struct ShortcutIconView: View {
                 }
 
                 let path = ResourcePath.generateSkillIconImagePath(skillAegisName: skillID.stringValue)
-                iconImage = try? await gameContext.resourceManager.image(at: path, removesMagentaPixels: true)
+                iconImage = try? await gameContext.resourceManager.image(at: path)
             }
         }
     }

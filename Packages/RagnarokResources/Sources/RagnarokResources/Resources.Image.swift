@@ -6,6 +6,7 @@
 //
 
 import CoreGraphics
+import Foundation
 import RagnarokCore
 
 enum ImageResourceError: Error {
@@ -23,19 +24,15 @@ extension Resources {
 }
 
 extension ResourceManager {
-    public func image(at path: ResourcePath, removesMagentaPixels: Bool = false, thumbnailPixelSize: CGSize? = nil) async throws -> Resources.Image {
+    public func image(at path: ResourcePath, thumbnailPixelSize: CGSize? = nil) async throws -> Resources.Image {
         let thumbnailPixelSizeString = thumbnailPixelSize.map({ "\($0.width)x\($0.height)" }) ?? "original"
-        let resourceIdentifier = "\(path)?removesMagentaPixels=\(removesMagentaPixels)&thumbnailPixelSize=\(thumbnailPixelSizeString)"
+        let resourceIdentifier = "\(path)?thumbnailPixelSize=\(thumbnailPixelSizeString)"
         return try await imageResourceCache.resource(forIdentifier: resourceIdentifier) { [self] in
             let data = try await self.contentsOfResource(at: path)
 
-            let isTGA = path.components.last?.lowercased().hasSuffix(".tga") == true
-            guard var cgImage = (isTGA ? CGImageCreateWithTGAData(data) : nil) ?? CGImageCreateWithData(data) else {
+            let fileExtension = path.components.last.map({ ($0 as NSString).pathExtension }) ?? ""
+            guard var cgImage = CGImageCreateWithRagnarokImageData(data, fileExtension: fileExtension) else {
                 throw ImageResourceError.cannotCreateImage
-            }
-
-            if removesMagentaPixels {
-                cgImage = cgImage.removingMagentaPixels() ?? cgImage
             }
 
             if let thumbnailPixelSize,
@@ -55,7 +52,7 @@ extension ResourceManager {
             throw ResourceError.scriptContextIncomplete("identifiedItemResourceName")
         }
         let path = ResourcePath.generateItemIconImagePath(itemResourceName: itemResourceName)
-        let image = try await image(at: path, removesMagentaPixels: true)
+        let image = try await image(at: path)
         return image
     }
 
@@ -65,13 +62,13 @@ extension ResourceManager {
             throw ResourceError.scriptContextIncomplete("identifiedItemResourceName")
         }
         let path = ResourcePath.generateItemPreviewImagePath(itemResourceName: itemResourceName)
-        let image = try await image(at: path, removesMagentaPixels: true)
+        let image = try await image(at: path)
         return image
     }
 
     public func mapImage(forMapName mapName: String, thumbnailPixelSize: CGSize? = nil) async throws -> Resources.Image {
         let path = ResourcePath.generateMapImagePath(mapName: mapName)
-        let image = try await image(at: path, removesMagentaPixels: true, thumbnailPixelSize: thumbnailPixelSize)
+        let image = try await image(at: path, thumbnailPixelSize: thumbnailPixelSize)
         return image
     }
 

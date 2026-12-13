@@ -89,7 +89,26 @@ extension SPR {
             let alphaInfo = CGImageAlphaInfo.last
             let bitmapInfo = CGBitmapInfo(rawValue: byteOrder.rawValue | alphaInfo.rawValue)
 
-            guard let provider = CGDataProvider(data: sprite.data as CFData) else {
+            var data = sprite.data
+            data.withUnsafeMutableBytes { rawBuffer in
+                let bytes = rawBuffer.bindMemory(to: UInt8.self)
+                let count = bytes.count - (bytes.count % 4)
+                var offset = 0
+                while offset < count {
+                    let blue = bytes[offset + 1]
+                    let green = bytes[offset + 2]
+                    let red = bytes[offset + 3]
+                    if red >= 0xF0 && green < 0x10 && blue >= 0xF0 {
+                        bytes[offset] = 0
+                        bytes[offset + 1] = 0
+                        bytes[offset + 2] = 0
+                        bytes[offset + 3] = 0
+                    }
+                    offset += 4
+                }
+            }
+
+            guard let provider = CGDataProvider(data: data as CFData) else {
                 return nil
             }
 

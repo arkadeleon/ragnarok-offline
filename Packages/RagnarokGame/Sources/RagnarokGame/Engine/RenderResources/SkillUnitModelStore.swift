@@ -153,10 +153,7 @@ final class SkillUnitModelStore {
                 guard !Task.isCancelled else {
                     return
                 }
-                let textureImages = await resourceManager.textureImages(
-                    forNames: modelResource.textureNames,
-                    removesMagentaPixels: true
-                )
+                let textureImages = await resourceManager.textureImages(forNames: modelResource.textureNames)
                 guard !Task.isCancelled else {
                     return
                 }

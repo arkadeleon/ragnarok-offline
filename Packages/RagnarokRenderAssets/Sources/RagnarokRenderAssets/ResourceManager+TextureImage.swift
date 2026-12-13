@@ -12,7 +12,6 @@ import RagnarokResources
 extension ResourceManager {
     public func textureImages(
         forNames textureNames: some Collection<String>,
-        removesMagentaPixels: Bool,
         perTextureCompletionBlock: (@MainActor (String, CGImage?) -> Void)? = nil
     ) async -> [String : CGImage] {
         await withTaskGroup(
@@ -22,7 +21,7 @@ extension ResourceManager {
             for textureName in textureNames {
                 taskGroup.addTask {
                     let texturePath = ResourcePath.textureDirectory.appending(subpath: textureName)
-                    let textureImage = try? await self.image(at: texturePath, removesMagentaPixels: removesMagentaPixels)
+                    let textureImage = try? await self.image(at: texturePath)
                     return (textureName, textureImage)
                 }
             }

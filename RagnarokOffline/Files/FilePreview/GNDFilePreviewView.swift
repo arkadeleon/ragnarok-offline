@@ -102,7 +102,7 @@ struct GNDFileGroundView: View {
         progress.totalUnitCount = Int64(gnd.textures.count)
         progress.completedUnitCount = 0
 
-        let textureImages = await resourceManager.textureImages(forNames: gnd.textures, removesMagentaPixels: true) { _, _ in
+        let textureImages = await resourceManager.textureImages(forNames: gnd.textures) { _, _ in
             progress.completedUnitCount += 1
         }
 
@@ -196,7 +196,7 @@ struct GNDFileGroundView: View {
         progress.totalUnitCount = Int64(gnd.textures.count)
         progress.completedUnitCount = 0
 
-        let textureImages = await resourceManager.textureImages(forNames: gnd.textures, removesMagentaPixels: true) { _, _ in
+        let textureImages = await resourceManager.textureImages(forNames: gnd.textures) { _, _ in
             progress.completedUnitCount += 1
         }
 

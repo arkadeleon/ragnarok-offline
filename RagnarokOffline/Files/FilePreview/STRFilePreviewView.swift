@@ -81,8 +81,9 @@ struct STRFileEffectView: View {
         let textureNames = Set(str.layers.flatMap(\.textures))
         for textureName in textureNames {
             let texturePath = node.path.replacingLastComponent(textureName)
+            let fileExtension = (textureName as NSString).pathExtension
             if let data = try? await grfArchive.contentsOfEntryNode(at: texturePath),
-               let textureImage = CGImageCreateWithData(data)?.removingMagentaPixels() {
+               let textureImage = CGImageCreateWithRagnarokImageData(data, fileExtension: fileExtension) {
                 textureImages[textureName] = textureImage
             }
         }

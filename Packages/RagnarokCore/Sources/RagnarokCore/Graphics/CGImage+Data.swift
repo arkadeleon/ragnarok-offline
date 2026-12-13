@@ -10,16 +10,20 @@ import AVFoundation
 import CoreGraphics
 import ImageIO
 
-public func CGImageCreateWithData(_ data: Data) -> CGImage? {
-    guard let imageSource = CGImageSourceCreateWithData(data as CFData, nil) else {
+public func CGImageCreateWithRagnarokImageData(_ data: Data, fileExtension: String) -> CGImage? {
+    var image: CGImage?
+    if fileExtension.lowercased() == "tga" {
+        image = CGImageCreateWithTGAData(data)
+    }
+    if image == nil, let imageSource = CGImageSourceCreateWithData(data as CFData, nil) {
+        image = CGImageSourceCreateImageAtIndex(imageSource, 0, nil)
+    }
+
+    guard let image else {
         return nil
     }
 
-    guard let image = CGImageSourceCreateImageAtIndex(imageSource, 0, nil) else {
-        return nil
-    }
-
-    return image
+    return image.removingMagentaPixels() ?? image
 }
 
 extension CGImage {
@@ -141,13 +145,29 @@ extension CGImage {
             return nil
         }
 
-        // Remove magenta pixels.
+        // Remove magenta pixels in straight-alpha space.
         for i in 0..<pixelCount {
-            if pixels[i].0 > 230 && pixels[i].1 < 20 && pixels[i].2 > 230 {
-                pixels[i].0 = 0
-                pixels[i].1 = 0
-                pixels[i].2 = 0
-                pixels[i].3 = 0
+            let alpha = Int(pixels[i].3)
+            guard alpha > 0 else {
+                pixels[i] = (0, 0, 0, 0)
+                continue
+            }
+
+            let blue: Int
+            let green: Int
+            let red: Int
+            if alpha == 255 {
+                blue = Int(pixels[i].0)
+                green = Int(pixels[i].1)
+                red = Int(pixels[i].2)
+            } else {
+                blue = min(255, (Int(pixels[i].0) * 255 + alpha / 2) / alpha)
+                green = min(255, (Int(pixels[i].1) * 255 + alpha / 2) / alpha)
+                red = min(255, (Int(pixels[i].2) * 255 + alpha / 2) / alpha)
+            }
+
+            if red >= 0xF0 && green < 0x10 && blue >= 0xF0 {
+                pixels[i] = (0, 0, 0, 0)
             }
         }
 

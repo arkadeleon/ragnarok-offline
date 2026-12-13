@@ -21,7 +21,7 @@ struct GameImage<Content>: View where Content: View {
             .task {
                 let components = name.split(separator: "/").map(String.init)
                 let path = ResourcePath.userInterfaceDirectory.appending(components)
-                image = try? await gameContext.resourceManager.image(at: path, removesMagentaPixels: true)
+                image = try? await gameContext.resourceManager.image(at: path)
             }
     }
 

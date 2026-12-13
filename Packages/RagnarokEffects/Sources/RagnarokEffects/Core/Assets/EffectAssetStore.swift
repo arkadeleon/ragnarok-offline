@@ -222,11 +222,7 @@ public final class EffectAssetStore {
     ) async -> SendableTexture? {
         let normalizedPath = path.replacingOccurrences(of: "\\", with: "/")
         let texturePath = ResourcePath.textureDirectory.appending(subpath: normalizedPath)
-        let removesMagentaPixels = normalizedPath.lowercased().hasSuffix(".bmp")
-        guard let image = try? await resourceManager.image(
-            at: texturePath,
-            removesMagentaPixels: removesMagentaPixels
-        ), !Task.isCancelled else {
+        guard let image = try? await resourceManager.image(at: texturePath), !Task.isCancelled else {
             return nil
         }
         let straightImage = image.cgImage.unpremultiplyingAlpha() ?? image.cgImage
@@ -372,8 +368,7 @@ public final class EffectAssetStore {
             }
             let fileName = textureName.contains(".") ? textureName : "\(textureName).bmp"
             let texturePath = strPath.removingLastComponent().appending(subpath: fileName)
-            let removesMagentaPixels = fileName.lowercased().hasSuffix(".bmp")
-            if let image = try? await resourceManager.image(at: texturePath, removesMagentaPixels: removesMagentaPixels) {
+            if let image = try? await resourceManager.image(at: texturePath) {
                 let straightImage = image.cgImage.unpremultiplyingAlpha() ?? image.cgImage
                 if let texture = MetalTextureFactory.makeTexture(from: straightImage, device: device, label: textureName) {
                     textures[textureName] = texture

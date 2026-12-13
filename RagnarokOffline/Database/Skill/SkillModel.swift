@@ -69,7 +69,7 @@ final class SkillModel {
     func fetchIconImage() async {
         if iconImage == nil {
             let path = ResourcePath.generateSkillIconImagePath(skillAegisName: skill.aegisName)
-            iconImage = try? await resourceManager.image(at: path, removesMagentaPixels: true)
+            iconImage = try? await resourceManager.image(at: path)
         }
     }
 }

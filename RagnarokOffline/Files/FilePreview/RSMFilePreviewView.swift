@@ -86,7 +86,7 @@ struct RSMFileModelView: View {
         progress.totalUnitCount = Int64(textureNames.count)
         progress.completedUnitCount = 0
 
-        let textureImages = await resourceManager.textureImages(forNames: textureNames, removesMagentaPixels: true) { _, _ in
+        let textureImages = await resourceManager.textureImages(forNames: textureNames) { _, _ in
             progress.completedUnitCount += 1
         }
 
@@ -152,7 +152,7 @@ struct RSMFileModelView: View {
         progress.totalUnitCount = Int64(textureNames.count)
         progress.completedUnitCount = 0
 
-        let textureImages = await resourceManager.textureImages(forNames: textureNames, removesMagentaPixels: true) { _, _ in
+        let textureImages = await resourceManager.textureImages(forNames: textureNames) { _, _ in
             progress.completedUnitCount += 1
         }
 
