@@ -31,9 +31,15 @@ final class ShadowExceedEffect: ParticleEffect {
 
         if isBack {
             shadow.load("shadow_exceed\\shadow_exceed\\shadow_exceed_b_shadow.str")
+            if direction == 4 || direction == 5 {
+                shadow.transform.flipX = true
+            }
             bottom.load("shadow_exceed\\shadow_exceed\\shadow_exceed_b_shadow_bottom.str")
         } else {
             shadow.load("shadow_exceed\\shadow_exceed\\shadow_exceed_f_shadow.str")
+            if direction == 0 || direction == 1 {
+                shadow.transform.flipX = true
+            }
             bottom.load("shadow_exceed\\shadow_exceed\\shadow_exceed_f_shadow_bottom.str")
         }
 
