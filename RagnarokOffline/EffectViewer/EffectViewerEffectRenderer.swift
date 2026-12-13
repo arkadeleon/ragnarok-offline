@@ -395,7 +395,8 @@ final class EffectViewerEffectRenderer: Renderer {
             targetWorldPosition: .zero,
             ownerObjectID: EffectViewerEffectWorldContext.targetObjectID,
             targetObjectID: EffectViewerEffectWorldContext.targetObjectID,
-            sourceObjectID: EffectViewerEffectWorldContext.sourceObjectID
+            sourceObjectID: EffectViewerEffectWorldContext.sourceObjectID,
+            level: 1
         )
         manager.spawn(request)
         simulateNextTick()
