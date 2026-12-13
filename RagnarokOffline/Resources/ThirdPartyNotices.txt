@@ -23,6 +23,12 @@ Includes code referenced or ported for GRF decryption and game sound tables.
 Licensed under GNU GPLv3; see the full GNU GPLv3 text below.
 
 
+rodecomp
+https://github.com/rodecomp/rodecomp
+A matching decompilation of the Ragnarok Online client.
+Referenced for client rendering and game effect behavior.
+
+
 ragnarok-lua
 https://github.com/arkadeleon/ragnarok-lua
 Licensed under GNU GPLv3; see the full GNU GPLv3 text below.
