@@ -124,6 +124,7 @@ final class EffectViewerEffectRenderer: Renderer {
     @ObservationIgnored private var manager: EffectManager
     @ObservationIgnored private var tickHistory: [CachedTick] = []
     @ObservationIgnored private var frameTimer: FrameTimer = .default
+    @ObservationIgnored private var isWaitingForAssets = false
 
     init(
         device: any MTLDevice,
@@ -382,6 +383,7 @@ final class EffectViewerEffectRenderer: Renderer {
         actualTotalTicks = nil
         currentTick = 0
         isCompleted = false
+        isWaitingForAssets = false
         frameTimer.reset()
     }
 
@@ -410,6 +412,9 @@ final class EffectViewerEffectRenderer: Renderer {
                 effectPayloads: effectPayloads
             )
         )
+        if assetStore.hasPendingLoads {
+            isWaitingForAssets = true
+        }
 
         if tickHistory.count > Self.maxHistoryTicks {
             let overflow = tickHistory.count - Self.maxHistoryTicks
@@ -430,6 +435,30 @@ final class EffectViewerEffectRenderer: Renderer {
             return
         }
 
+        if isWaitingForAssets {
+            if assetStore.hasPendingLoads {
+                frameTimer.resetTimestamp()
+                return
+            }
+
+            isWaitingForAssets = false
+            if historyBaseTick == 0 && tickHistory.count <= 1, let effectID {
+                resetSimulation()
+                spawnEffect(effectID)
+            } else if let lastTick = tickHistory.last {
+                let effectPayloads = manager.collectPayloads(fog: fog, world: world)
+                tickHistory[tickHistory.count - 1] = CachedTick(
+                    targetPayloads: lastTick.targetPayloads,
+                    effectPayloads: effectPayloads
+                )
+                if assetStore.hasPendingLoads {
+                    isWaitingForAssets = true
+                }
+            }
+            frameTimer.resetTimestamp()
+            return
+        }
+
         let ticks = frameTimer.advance(atTime: time, maxDeltaTime: 0.1, scale: playbackRate.rawValue)
         for _ in 0..<ticks {
             let nextTick = currentTick + 1
@@ -440,6 +469,10 @@ final class EffectViewerEffectRenderer: Renderer {
             } else if manager.hasEffects {
                 simulateNextTick()
                 currentTick = max(historyBaseTick, historyBaseTick + tickHistory.count - 1)
+                if isWaitingForAssets {
+                    frameTimer.resetTimestamp()
+                    return
+                }
             } else if isLooping {
                 if historyBaseTick == 0 && !tickHistory.isEmpty {
                     currentTick = 0

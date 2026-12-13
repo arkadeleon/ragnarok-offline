@@ -32,6 +32,13 @@ public final class EffectAssetStore {
         case inProgress(Task<Value?, Never>)
         case loaded(Value)
         case failed
+
+        var isInProgress: Bool {
+            if case .inProgress = self {
+                return true
+            }
+            return false
+        }
     }
 
     public let device: any MTLDevice
@@ -40,6 +47,13 @@ public final class EffectAssetStore {
     private var strAssets: [STRCacheKey : EffectAssetStore.Phase<STREffectAsset>] = [:]
     private var spriteAssets: [SpriteCacheKey : EffectAssetStore.Phase<EffectSpriteAsset>] = [:]
     private var textures: [String : EffectAssetStore.Phase<SendableTexture>] = [:]
+
+    public var hasPendingLoads: Bool {
+        let hasPendingSTR = strAssets.values.contains(where: \.isInProgress)
+        let hasPendingSprites = spriteAssets.values.contains(where: \.isInProgress)
+        let hasPendingTextures = textures.values.contains(where: \.isInProgress)
+        return hasPendingSTR || hasPendingSprites || hasPendingTextures
+    }
 
     public init(device: any MTLDevice, resourceManager: ResourceManager) {
         self.device = device
