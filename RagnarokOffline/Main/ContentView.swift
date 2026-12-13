@@ -67,9 +67,7 @@ struct ContentView: View {
                 SettingsView()
             }
             .interactiveDismissDisabled()
-            #if os(macOS)
-            .frame(width: 480, height: 560)
-            #endif
+            .adaptiveSheetSizing()
             .adaptiveNavigationTransition(sourceID: "settings", in: settingsNamespace)
             .environment(appModel.settings)
         }
@@ -78,7 +76,7 @@ struct ContentView: View {
                 hasCompletedWelcome = true
                 isWelcomePresented = false
             }
-            .presentationSizing(.page)
+            .adaptiveSheetSizing()
         }
         .sheet(item: $incomingFile) { file in
             NavigationStack {
@@ -89,7 +87,7 @@ struct ContentView: View {
                         }
                     }
             }
-            .presentationSizing(.page)
+            .adaptiveSheetSizing()
         }
         .onAppear {
             selectDefaultItemIfNeeded()

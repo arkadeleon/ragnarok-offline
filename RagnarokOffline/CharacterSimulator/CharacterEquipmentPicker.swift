@@ -36,7 +36,7 @@ struct CharacterEquipmentPicker: View {
             NavigationStack {
                 CharacterEquipmentListView(category: category, selection: $selection)
             }
-            .presentationSizing(.form)
+            .adaptiveSheetSizing()
             .adaptiveNavigationTransition(sourceID: "equipment", in: equipmentNamespace)
         }
     }

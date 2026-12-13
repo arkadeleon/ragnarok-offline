@@ -83,6 +83,7 @@ struct MonsterDatabaseView: View {
             NavigationStack {
                 MonsterDatabaseFilterView(filter: $filter)
             }
+            .adaptiveSheetSizing()
             .adaptiveNavigationTransition(sourceID: "filter", in: filterNamespace)
         }
         .task(id: query) {

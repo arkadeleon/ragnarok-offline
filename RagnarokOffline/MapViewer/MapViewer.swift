@@ -69,7 +69,7 @@ struct MapViewer: View {
             NavigationStack {
                 MapViewerMapListView(selection: $selectedMap)
             }
-            .presentationSizing(.form)
+            .adaptiveSheetSizing()
             .adaptiveNavigationTransition(sourceID: "map", in: mapNamespace)
         }
     }

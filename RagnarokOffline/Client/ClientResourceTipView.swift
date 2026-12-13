@@ -64,17 +64,13 @@ struct ClientResourceTipView: View {
             NavigationStack {
                 LocalClientSettingsView(showsCloseButton: true)
             }
-            #if os(macOS)
-            .frame(width: 480, height: 520)
-            #endif
+            .adaptiveSheetSizing()
         }
         .sheet(isPresented: $isRemoteClientSettingsPresented) {
             NavigationStack {
                 RemoteClientSettingsView(showsCloseButton: true)
             }
-            #if os(macOS)
-            .frame(width: 480, height: 520)
-            #endif
+            .adaptiveSheetSizing()
             .environment(settings)
         }
     }

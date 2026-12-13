@@ -91,9 +91,6 @@ struct WelcomeView: View {
             .background(.background)
         }
         .interactiveDismissDisabled()
-        #if os(macOS)
-        .frame(width: 560, height: 680)
-        #endif
     }
 }
 

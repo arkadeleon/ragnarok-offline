@@ -109,6 +109,7 @@ struct ItemDatabaseView: View {
             NavigationStack {
                 ItemDatabaseFilterView(filter: $filter)
             }
+            .adaptiveSheetSizing()
             .adaptiveNavigationTransition(sourceID: "filter", in: filterNamespace)
         }
         .task(id: query) {

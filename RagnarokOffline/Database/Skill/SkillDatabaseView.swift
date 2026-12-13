@@ -102,6 +102,7 @@ struct SkillDatabaseView: View {
             NavigationStack {
                 SkillDatabaseFilterView(filter: $filter)
             }
+            .adaptiveSheetSizing()
             .adaptiveNavigationTransition(sourceID: "filter", in: filterNamespace)
         }
         .task(id: query) {

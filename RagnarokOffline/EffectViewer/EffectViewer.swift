@@ -123,7 +123,7 @@ struct EffectViewer: View {
                     selection: $selectedEffect
                 )
             }
-            .presentationSizing(.form)
+            .adaptiveSheetSizing()
             .adaptiveNavigationTransition(sourceID: "effect", in: effectNamespace)
         }
         .task {
