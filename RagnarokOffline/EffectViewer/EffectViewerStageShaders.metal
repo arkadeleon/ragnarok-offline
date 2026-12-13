@@ -77,8 +77,9 @@ fragment float4 effectViewerGridFragment(EffectViewerGridOut in [[stage_in]]) {
     float2 majorGrid = abs(fract(majorCoord - 0.5) - 0.5) / max(majorDeriv, float2(1e-4));
     float majorLine = 1.0 - min(min(majorGrid.x, majorGrid.y), 1.0);
 
-    float axisX = 1.0 - min(abs(coord.y) / max(minorDeriv.y, 1e-4), 1.0);
-    float axisZ = 1.0 - min(abs(coord.x) / max(minorDeriv.x, 1e-4), 1.0);
+    float axisHalfWidth = 1.75;
+    float axisX = 1.0 - saturate(abs(coord.y) / max(minorDeriv.y, 1e-4) - (axisHalfWidth - 1.0));
+    float axisZ = 1.0 - saturate(abs(coord.x) / max(minorDeriv.x, 1e-4) - (axisHalfWidth - 1.0));
     float axisLine = max(axisX, axisZ);
 
     float dist = length(coord);
@@ -93,11 +94,5 @@ fragment float4 effectViewerGridFragment(EffectViewerGridOut in [[stage_in]]) {
     }
 
     float3 color = float3(0.72, 0.76, 0.84);
-    if (axisX > axisZ && axisX > 0.1) {
-        color = mix(color, float3(0.75, 0.40, 0.42), 0.45);
-    } else if (axisZ > 0.1) {
-        color = mix(color, float3(0.42, 0.58, 0.80), 0.45);
-    }
-
     return float4(color, alpha);
 }
