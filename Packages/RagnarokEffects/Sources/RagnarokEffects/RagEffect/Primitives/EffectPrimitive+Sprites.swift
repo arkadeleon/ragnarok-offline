@@ -564,7 +564,12 @@ extension EffectPrimitive {
             }
 
             if process > 2000 {
-                state.slots[index].life = 0
+                state.slots[index].process = 0
+                state.slots[index].flag1[1] = 0
+                state.slots[index].riseAngle = Int16(Int.random(in: 0..<360))
+                state.slots[index].vecBNow = position
+                state.slots[index].vecBNow.x -= 15.0
+                state.slots[index].distance = 0.4 + Float(Int.random(in: 0..<100)) * 0.004
             }
         }
     }
