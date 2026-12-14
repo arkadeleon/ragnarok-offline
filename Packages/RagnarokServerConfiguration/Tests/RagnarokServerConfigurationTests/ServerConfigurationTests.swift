@@ -178,16 +178,26 @@ struct ServerConfigurationTests {
     }
 
     @Test func categoryFieldSectionsAndModeFiltering() {
-        // Unsectioned category remains a single untitled section.
+        // Drops category splits into 5 sections.
         let dropSections = ConfigurationCategory.drops.sections(for: .renewal)
-        #expect(dropSections.count == 1)
-        #expect(dropSections[0].title == nil)
-        #expect(dropSections[0].fields.count == 6)
+        #expect(dropSections.map(\.id) == [
+            "drops.rates",
+            "drops.boss_mvp_rates",
+            "drops.special_rates",
+            "drops.limits",
+            "drops.mechanics",
+        ])
+        #expect(dropSections.map(\.fields.count) == [6, 6, 3, 1, 9])
 
-        // Experience category splits into EXP Rates and Death Penalty.
+        // Experience category splits into 4 sections.
         let expSections = ConfigurationCategory.experience.sections(for: .renewal)
-        #expect(expSections.map(\.id) == ["experience.rates", "experience.death_penalty"])
-        #expect(expSections.map(\.fields.count) == [4, 3])
+        #expect(expSections.map(\.id) == [
+            "experience.rates",
+            "experience.leveling",
+            "experience.death_penalty",
+            "experience.notifications",
+        ])
+        #expect(expSections.map(\.fields.count) == [4, 6, 4, 2])
 
         // Commands category splits into QoL, GM, and Permissions.
         let commandSections = ConfigurationCategory.commands.sections(for: .renewal)
@@ -235,4 +245,52 @@ struct ServerConfigurationTests {
         let renewalFiltered = syntheticSections.compactMap { $0.filtered(for: .renewal) }
         #expect(renewalFiltered.map(\.id) == ["shared", "renewal"])
     }
+
+    @Test func phase09FieldsValidationDependenciesAndSerialization() throws {
+        let builder = ConfigurationBuilder()
+
+        // multi_level_up_base / multi_level_up_job depend on multi_level_up == true.
+        let multiBase = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "multi_level_up_base"))
+        )
+        #expect(!builder.areDependenciesSatisfied(for: multiBase, customValues: [:]))
+        #expect(builder.areDependenciesSatisfied(for: multiBase, customValues: [
+            ConfigurationField.multiLevelUpID: .bool(true),
+        ]))
+        #expect(multiBase.validate(.int(275)) == nil)
+        #expect(multiBase.validate(.int(276)) == .outOfRange(0...275))
+
+        // max_exp_gain_rate uses 10 = 1% percentage unit.
+        let maxExpGain = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "max_exp_gain_rate"))
+        )
+        #expect(maxExpGain.formattedValue(.int(500)) == "50%")
+
+        // death_penalty_maxlv supports 0...3 and depends on death_penalty_type != 0.
+        let maxLvPenalty = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "death_penalty_maxlv"))
+        )
+        #expect(maxLvPenalty.validate(.int(3)) == nil)
+        #expect(maxLvPenalty.validate(.int(4)) == .invalidEnumValue(4))
+        #expect(builder.areDependenciesSatisfied(for: maxLvPenalty, customValues: [:]))
+        #expect(!builder.areDependenciesSatisfied(for: maxLvPenalty, customValues: [
+            ConfigurationField.deathPenaltyTypeID: .int(0),
+        ]))
+
+        // rndopt_drop_pillar serializes using on/off format.
+        let pillarID = ConfigurationField.ID(target: .battleConf, key: "rndopt_drop_pillar")
+        let pillarField = try #require(ConfigurationField.field(for: pillarID))
+        #expect(pillarField.serialize(.bool(false)) == "off")
+        #expect(pillarField.serialize(.bool(true)) == "on")
+        let pillarConfig = builder.build(mode: .renewal, customValues: [pillarID: .bool(false)])
+        #expect(pillarConfig.battleConf?.contains("rndopt_drop_pillar: off") == true)
+
+        // flooritem_lifetime enforces minimum of 1000 ms.
+        let lifetimeField = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "flooritem_lifetime"))
+        )
+        #expect(lifetimeField.validate(.int(999)) == .outOfRange(1000...Int(Int32.max)))
+        #expect(lifetimeField.validate(.int(1000)) == nil)
+    }
+
 }

@@ -361,6 +361,102 @@
         }
       }
     },
+    "field.battle_conf.death_penalty_maxlv.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whether characters at maximum Base or Job level still lose experience on death."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角色达到满级后死亡是否仍会扣除经验。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.death_penalty_maxlv.option.0" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Never"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不扣除"
+          }
+        }
+      }
+    },
+    "field.battle_conf.death_penalty_maxlv.option.1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Base EXP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅扣除 Base 经验"
+          }
+        }
+      }
+    },
+    "field.battle_conf.death_penalty_maxlv.option.2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Job EXP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅扣除 Job 经验"
+          }
+        }
+      }
+    },
+    "field.battle_conf.death_penalty_maxlv.option.3" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Base & Job EXP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扣除 Base 与 Job 经验"
+          }
+        }
+      }
+    },
+    "field.battle_conf.death_penalty_maxlv.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max-Level Death Penalty"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "满级死亡经验惩罚"
+          }
+        }
+      }
+    },
     "field.battle_conf.death_penalty_type.description" : {
       "localizations" : {
         "en" : {
@@ -441,6 +537,534 @@
         }
       }
     },
+    "field.battle_conf.disp_experience.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Base and Job experience gained in chat after defeating monsters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "击杀怪物后在聊天栏显示获得的 Base 与 Job 经验。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.disp_experience.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display Gained EXP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示获得经验"
+          }
+        }
+      }
+    },
+    "field.battle_conf.disp_zeny.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show a chat message whenever your character gains Zeny."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角色获得 Zeny 时在聊天栏显示提示。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.disp_zeny.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display Gained Zeny"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示获得 Zeny"
+          }
+        }
+      }
+    },
+    "field.battle_conf.drop_rate_cap.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum drop chance allowed after applying drop-rate bonuses such as Bubble Gum."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用掉宝糖等掉率加成后的最高掉率上限。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.drop_rate_cap.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonus Drop Rate Cap"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加成后掉率总上限"
+          }
+        }
+      }
+    },
+    "field.battle_conf.drops_by_luk.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flat drop chance added per point of LUK (100 adds 0.01% per LUK)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每点 LUK 增加的固定掉率（100 表示每点 LUK +0.01%）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.drops_by_luk.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LUK Flat Drop Bonus"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LUK 绝对掉率加成"
+          }
+        }
+      }
+    },
+    "field.battle_conf.drops_by_luk2.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relative drop rate increase per point of LUK (100 adds 1% relative per LUK)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每点 LUK 带来的相对掉率提升（100 表示每点 LUK +1% 相对加成）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.drops_by_luk2.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LUK Relative Drop Bonus"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LUK 相对掉率加成"
+          }
+        }
+      }
+    },
+    "field.battle_conf.enable_bonus_map_drops.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply drop-rate bonuses to map-specific bonus drops."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许掉率加成道具与状态同时作用于地图附加掉落。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.enable_bonus_map_drops.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonus Affects Map Drops"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加成作用于地图掉落"
+          }
+        }
+      }
+    },
+    "field.battle_conf.flooritem_lifetime.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How long dropped items remain on the ground before disappearing."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "掉落在地面的物品消失前保留的时长。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.flooritem_lifetime.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ground Item Lifetime"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地面掉落物保留时间"
+          }
+        }
+      }
+    },
+    "field.battle_conf.heal_exp.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Job EXP gained from healing others (100 equals the heal amount; 5–10 recommended, 0 disables)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用治愈术治疗他人时获得的 Job 经验系数（100 等于治疗量，建议 5–10，0 关闭）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.heal_exp.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heal Skill EXP Factor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "治愈术经验系数"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_auto_get.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send monster drops directly into your inventory instead of dropping them on the ground."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "魔物掉落的物品直接进入背包，不再掉落到地面。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_auto_get.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto-Loot to Inventory"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "掉落物直接入包"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_drop_mvp_mode.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How the server rolls bonus MVP reward items when an MVP is defeated."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "击杀 MVP 时结算额外奖品掉落的方式。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_drop_mvp_mode.option.0" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Official Order"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "官方顺序（单个）"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_drop_mvp_mode.option.1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Random Order"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "随机顺序（单个）"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_drop_mvp_mode.option.2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All Items"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部尝试掉落"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_drop_mvp_mode.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVP Reward Drop Mode"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVP 奖品掉落模式"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_group_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop rate multiplier for item group drops such as Ore Discovery."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "矿石发现等物品组触发掉落的倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_group_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Item Group Drop Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "物品组掉落倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_logarithmic_drops.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scale drop rates non-linearly so rare drops benefit more than common drops."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启用非线性对数曲线，使高倍率更偏向提升稀有掉落而非普通杂物。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_logarithmic_drops.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logarithmic Drop Curve"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "对数掉率曲线"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_rate_adddrop.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop rate multiplier for extra items granted by card or equipment bonuses."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由卡片或装备效果触发的额外掉落倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_rate_adddrop.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonus Equipment Drop Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "装备附加掉落倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_rate_card_boss.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop rate multiplier for cards from Boss monsters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boss 魔物掉落卡片的倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_rate_card_boss.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boss Card Drop Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boss 卡片掉落倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_rate_card_mvp.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop rate multiplier for cards from MVP monsters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVP 魔物掉落卡片的倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_rate_card_mvp.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVP Card Drop Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVP 卡片掉落倍率"
+          }
+        }
+      }
+    },
     "field.battle_conf.item_rate_card.description" : {
       "localizations" : {
         "en" : {
@@ -473,6 +1097,70 @@
         }
       }
     },
+    "field.battle_conf.item_rate_common_boss.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop rate multiplier for common miscellaneous items from Boss monsters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boss 魔物掉落普通杂物道具的倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_rate_common_boss.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boss Common Item Drop Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boss 普通杂物掉落倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_rate_common_mvp.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop rate multiplier for common miscellaneous items from MVP monsters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVP 魔物掉落普通杂物道具的倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_rate_common_mvp.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVP Common Item Drop Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVP 普通杂物掉落倍率"
+          }
+        }
+      }
+    },
     "field.battle_conf.item_rate_common.description" : {
       "localizations" : {
         "en" : {
@@ -501,6 +1189,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "普通杂物掉落倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_rate_equip_boss.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop rate multiplier for weapons and armor from Boss monsters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boss 魔物掉落武器与防具装备的倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_rate_equip_boss.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boss Equipment Drop Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boss 装备掉落倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_rate_equip_mvp.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop rate multiplier for weapons and armor from MVP monsters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVP 魔物掉落武器与防具装备的倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_rate_equip_mvp.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVP Equipment Drop Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVP 装备掉落倍率"
           }
         }
       }
@@ -601,6 +1353,38 @@
         }
       }
     },
+    "field.battle_conf.item_rate_treasure.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop rate multiplier for guild castle treasure boxes."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公会城池宝箱的掉落倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_rate_treasure.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treasure Box Drop Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宝箱掉落倍率"
+          }
+        }
+      }
+    },
     "field.battle_conf.item_rate_use.description" : {
       "localizations" : {
         "en" : {
@@ -665,6 +1449,134 @@
         }
       }
     },
+    "field.battle_conf.max_exp_gain_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum percentage of the current EXP bar gained from a single kill (0% for unlimited)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单次击杀最多可获得的当前等级经验条百分比（0% 表示不限制）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_exp_gain_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max EXP Gain per Kill"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单次击杀经验上限"
+          }
+        }
+      }
+    },
+    "field.battle_conf.multi_level_up_base.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum Base level allowed for multi-leveling (0 for unlimited)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许连续升级的最高 Base 等级（0 表示不限制）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.multi_level_up_base.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multi-Level Up Base Cap"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连续升级 Base 等级上限"
+          }
+        }
+      }
+    },
+    "field.battle_conf.multi_level_up_job.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum Job level allowed for multi-leveling (0 for unlimited)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许连续升级的最高 Job 等级（0 表示不限制）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.multi_level_up_job.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multi-Level Up Job Cap"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连续升级 Job 等级上限"
+          }
+        }
+      }
+    },
+    "field.battle_conf.multi_level_up.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow gaining more than one level from a single kill."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许单次击杀获得的经验连续提升多个等级。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.multi_level_up.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multi-Level Up"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单次击杀连续升级"
+          }
+        }
+      }
+    },
     "field.battle_conf.mvp_exp_rate.description" : {
       "localizations" : {
         "en" : {
@@ -725,6 +1637,102 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "任务经验倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.rare_drop_announce.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Broadcast drops whose rate is at or below this threshold (0% disables)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "掉率不高于该阈值的物品掉落时进行全服公告（0% 关闭）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.rare_drop_announce.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rare Drop Announcement"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "稀有掉落公告阈值"
+          }
+        }
+      }
+    },
+    "field.battle_conf.rndopt_drop_pillar.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display a light pillar effect when equipment with random options drops."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "带有随机属性的装备掉落时显示光柱特效。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.rndopt_drop_pillar.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Random Option Drop Pillar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "随机属性掉落光柱"
+          }
+        }
+      }
+    },
+    "field.battle_conf.shop_exp.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percentage of bonus Job EXP gained from Discount and Overcharge skills (0% disables)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用低价买进与高价卖出技能时获得的 Job 经验比例（0% 关闭）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.shop_exp.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merchant Shop EXP Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "低买高卖经验比例"
           }
         }
       }
@@ -1833,6 +2841,86 @@
         }
       }
     },
+    "section.drops.boss_mvp_rates.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boss & MVP Drop Rates"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boss 与 MVP 掉落倍率"
+          }
+        }
+      }
+    },
+    "section.drops.limits.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop Rate Limits"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "掉率上下限"
+          }
+        }
+      }
+    },
+    "section.drops.mechanics.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loot & Mechanics"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拾取与掉落机制"
+          }
+        }
+      }
+    },
+    "section.drops.rates.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Base Drop Rates"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基础掉落倍率"
+          }
+        }
+      }
+    },
+    "section.drops.special_rates.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Special Drop Rates"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "特殊掉落倍率"
+          }
+        }
+      }
+    },
     "section.experience.death_penalty.title" : {
       "localizations" : {
         "en" : {
@@ -1845,6 +2933,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "死亡惩罚"
+          }
+        }
+      }
+    },
+    "section.experience.leveling.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leveling & Skill EXP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "升级与技能经验"
+          }
+        }
+      }
+    },
+    "section.experience.notifications.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gain Notifications"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "获取提示"
           }
         }
       }
