@@ -29,6 +29,7 @@ struct ConfigurationCategoryView: View {
             }
         }
         .formStyle(.grouped)
+        .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) {
             if preferences.hasCustomizations(for: mode) {
                 ConfigurationRestartNotice()

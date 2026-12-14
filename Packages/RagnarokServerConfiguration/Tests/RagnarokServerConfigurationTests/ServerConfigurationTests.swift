@@ -88,6 +88,11 @@ struct ServerConfigurationTests {
         #expect(ms.rawValue(from: 3.5) == 3_500)
         #expect(ms.formattedValue(from: 3_500) == "3.5 s")
         #expect(ms.parseRawValue(from: "3.5s") == 3_500)
+
+        let germanLocale = Locale(identifier: "de_DE")
+        #expect(multiplier.editableText(from: 250, locale: germanLocale) == "2,5")
+        #expect(multiplier.formattedValue(from: 250, locale: germanLocale) == "2,5×")
+        #expect(multiplier.parseRawValue(from: "2,5", locale: germanLocale) == 250)
     }
 
     @Test func fieldValidationSerializationAndDependencies() throws {

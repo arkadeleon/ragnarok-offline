@@ -100,7 +100,7 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
             }
         }
 
-        func editableText(from rawValue: Int) -> String {
+        func editableText(from rawValue: Int, locale: Locale = .current) -> String {
             guard allowsDecimalInput else {
                 return String(rawValue)
             }
@@ -108,18 +108,20 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
                 .number
                     .grouping(.never)
                     .precision(.fractionLength(0...3))
-                    .locale(Locale(identifier: "en_US_POSIX"))
+                    .locale(locale)
             )
         }
 
-        func formattedValue(from rawValue: Int) -> String {
+        func formattedValue(from rawValue: Int, locale: Locale = .current) -> String {
             let numberText: String
             if allowsDecimalInput {
                 numberText = displayValue(from: rawValue).formatted(
-                    .number.precision(.fractionLength(0...3))
+                    .number
+                        .precision(.fractionLength(0...3))
+                        .locale(locale)
                 )
             } else {
-                numberText = rawValue.formatted()
+                numberText = rawValue.formatted(.number.locale(locale))
             }
 
             switch self {
@@ -134,7 +136,7 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
             }
         }
 
-        func parseRawValue(from text: String) -> Int? {
+        func parseRawValue(from text: String, locale: Locale = .current) -> Int? {
             var cleaned = text.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !cleaned.isEmpty else {
                 return nil
@@ -167,7 +169,7 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
             }
 
             let normalized: String
-            if let decimalSeparator = Locale.current.decimalSeparator,
+            if let decimalSeparator = locale.decimalSeparator,
                decimalSeparator != ".",
                cleaned.contains(decimalSeparator),
                !cleaned.contains(".") {

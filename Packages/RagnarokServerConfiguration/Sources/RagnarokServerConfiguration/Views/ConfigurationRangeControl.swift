@@ -96,7 +96,7 @@ private struct RangeEndpointInput: View {
                     .labelsHidden()
                     .multilineTextAlignment(.trailing)
                     .textFieldStyle(.roundedBorder)
-                    #if os(iOS)
+                    #if os(iOS) || os(visionOS)
                     .keyboardType(unit.allowsDecimalInput ? .decimalPad : .numberPad)
                     #endif
                     .frame(width: Self.textFieldWidth)
