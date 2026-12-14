@@ -635,4 +635,74 @@ struct ServerConfigurationTests {
         #expect(!prerenewalConf.contains("homunculus_exp_gain"))
         #expect(prerenewalConf.contains("hom_setting: 0x29"))
     }
+
+    @Test func phase15PartyAndCharacterFieldsCharConfSynthesisAndProtection() throws {
+        // All 11 V1 categories are registered.
+        #expect(ConfigurationCategory.all.map(\.id) == [
+            "experience",
+            "drops",
+            "player",
+            "battle",
+            "monster",
+            "items",
+            "pet",
+            "homunculus",
+            "party",
+            "character",
+            "commands",
+        ])
+
+        // Party category has 1 untitled section with 5 fields.
+        let partySections = ConfigurationCategory.party.sections(for: .renewal)
+        #expect(partySections.map(\.id) == ["party.general"])
+        #expect(partySections.first?.title == nil)
+        #expect(partySections.map(\.fields.count) == [5])
+
+        // Character category splits into 3 sections with 8 fields.
+        let charSections = ConfigurationCategory.character.sections(for: .renewal)
+        #expect(charSections.map(\.id) == [
+            "character.creation",
+            "character.deletion",
+            "character.slot_movement",
+        ])
+        #expect(charSections.map(\.fields.count) == [3, 3, 2])
+
+        // Protected char_athena.conf baseline keys must never be exposed in CharacterCategory.
+        let charKeys = Set(ConfigurationCategory.character.fields(for: .renewal).map(\.key))
+        #expect(!charKeys.contains("login_ip"))
+        #expect(!charKeys.contains("stdout_with_ansisequence"))
+        #expect(!charKeys.contains("char_name_option"))
+        #expect(!charKeys.contains("pincode_enabled"))
+
+        // char_del_delay uses appDefault 0 (while confDefault is 86400) and appends override only when modified.
+        let delDelayID = ConfigurationField.ID(target: .charConf, key: "char_del_delay")
+        let delDelayField = try #require(ConfigurationField.field(for: delDelayID))
+        #expect(delDelayField.confDefault == .int(86_400))
+        #expect(delDelayField.effectiveDefault == .int(0))
+
+        let builder = ConfigurationBuilder()
+        #expect(!builder.isModified(delDelayID, customValues: [:]))
+        #expect(builder.build(mode: .renewal, customValues: [:]).charConf == ConfigurationBuilder.appBaseline.charConf)
+
+        let startZenyID = ConfigurationField.ID(target: .charConf, key: "start_zeny")
+        let loginIPID = ConfigurationField.ID(target: .charConf, key: "login_ip")
+        let customCharConf = try #require(builder.build(mode: .renewal, customValues: [
+            startZenyID: .int(50_000),
+            delDelayID: .int(3600),
+            loginIPID: .string("0.0.0.0"), // protected -> ignored
+        ]).charConf)
+        #expect(customCharConf.contains("login_ip: 127.0.0.1"))
+        #expect(!customCharConf.contains("0.0.0.0"))
+        #expect(customCharConf.contains("start_zeny: 50000"))
+        #expect(customCharConf.contains("char_del_delay: 3600"))
+
+        // char_moves_unlimited depends on char_move_enabled == true.
+        let movesUnlimited = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .charConf, key: "char_moves_unlimited"))
+        )
+        #expect(builder.areDependenciesSatisfied(for: movesUnlimited, customValues: [:]))
+        #expect(!builder.areDependenciesSatisfied(for: movesUnlimited, customValues: [
+            ConfigurationField.charMoveEnabledID: .bool(false),
+        ]))
+    }
 }

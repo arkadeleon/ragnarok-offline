@@ -54,6 +54,8 @@ extension ConfigurationCategory {
         .items,
         .pet,
         .homunculus,
+        .party,
+        .character,
         .commands,
     ]
 

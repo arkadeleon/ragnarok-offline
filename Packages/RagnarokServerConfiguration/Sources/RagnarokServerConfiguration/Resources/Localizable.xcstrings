@@ -18,7 +18,6 @@
       }
     },
     "category.character.title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -131,7 +130,6 @@
       }
     },
     "category.party.title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -931,6 +929,38 @@
         }
       }
     },
+    "field.battle_conf.change_party_leader_samemap.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Require the new party leader to be on the same map when transferring leadership."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "转移队长权限时，要求目标成员与当前队长位于同一张地图。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.change_party_leader_samemap.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same-Map Leader Transfer"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅允许同地图转移队长"
+          }
+        }
+      }
+    },
     "field.battle_conf.chase_range_rate.description" : {
       "localizations" : {
         "en" : {
@@ -1471,6 +1501,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "显示获得 Zeny"
+          }
+        }
+      }
+    },
+    "field.battle_conf.display_party_name.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display the party name beneath a character even when they do not belong to a guild."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角色未加入公会时，仍在名称下方显示所属队伍名称。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.display_party_name.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Party Name Without Guild"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无公会时显示队伍名称"
           }
         }
       }
@@ -4803,6 +4865,134 @@
         }
       }
     },
+    "field.battle_conf.party_even_share_bonus.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extra experience percentage granted per additional party member in an even-share party."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开启经验均分的队伍中，每多一名队友额外获得的经验百分比。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.party_even_share_bonus.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even-Share EXP Bonus"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "均分组队经验加成"
+          }
+        }
+      }
+    },
+    "field.battle_conf.party_item_share_type.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How items are distributed among members when party item sharing is enabled."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "队伍开启物品共享时，掉落道具在成员间的分配规则。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.party_item_share_type.option.0" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Random"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "随机分配"
+          }
+        }
+      }
+    },
+    "field.battle_conf.party_item_share_type.option.1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mob Drops Only (Random)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅魔物掉落（随机）"
+          }
+        }
+      }
+    },
+    "field.battle_conf.party_item_share_type.option.2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Round-Robin"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轮流分配"
+          }
+        }
+      }
+    },
+    "field.battle_conf.party_item_share_type.option.3" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mob Drops Only (Round-Robin)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅魔物掉落（轮流）"
+          }
+        }
+      }
+    },
+    "field.battle_conf.party_item_share_type.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Party Item Distribution"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "组队物品分配方式"
+          }
+        }
+      }
+    },
     "field.battle_conf.pet_attack_exp_rate.description" : {
       "localizations" : {
         "en" : {
@@ -6211,6 +6401,38 @@
         }
       }
     },
+    "field.battle_conf.show_party_share_picker.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Announce in party chat which member received an item when item sharing is active."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "队伍开启物品共享时，在队伍频道公告获得物品的成员与道具名称。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.show_party_share_picker.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Announce Item Picker"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "队伍公告拾取者与物品"
+          }
+        }
+      }
+    },
     "field.battle_conf.sp_rate.description" : {
       "localizations" : {
         "en" : {
@@ -6575,6 +6797,326 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "怪物直接掉落 Zeny"
+          }
+        }
+      }
+    },
+    "field.char_conf.char_del_delay.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delay in seconds before a queued character deletion can be finalized. Defaults to 0 in offline mode."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角色申请删除后需等待的秒数（单机模式默认 0 秒立即删除）。"
+          }
+        }
+      }
+    },
+    "field.char_conf.char_del_delay.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletion Wait Time"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除角色等待时间"
+          }
+        }
+      }
+    },
+    "field.char_conf.char_del_level.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prevent deleting characters at or above a positive level, or at or below a negative level. Set to 0 to disable."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正数表示禁止删除大于等于该 Base 等级的角色，负数表示禁止删除小于等于其绝对值的角色，0 为不限制。"
+          }
+        }
+      }
+    },
+    "field.char_conf.char_del_level.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletion Level Restriction"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "禁止删除的 Base 等级限制"
+          }
+        }
+      }
+    },
+    "field.char_conf.char_del_restriction.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prevent deleting characters while they remain in a party or guild."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角色仍处于队伍或公会中时是否禁止删除。"
+          }
+        }
+      }
+    },
+    "field.char_conf.char_del_restriction.option.0" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不限制"
+          }
+        }
+      }
+    },
+    "field.char_conf.char_del_restriction.option.1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Party"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "组队中禁止"
+          }
+        }
+      }
+    },
+    "field.char_conf.char_del_restriction.option.2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Guild"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公会中禁止"
+          }
+        }
+      }
+    },
+    "field.char_conf.char_del_restriction.option.3" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Party or Guild"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "组队或公会中均禁止"
+          }
+        }
+      }
+    },
+    "field.char_conf.char_del_restriction.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletion Membership Lock"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "组队或公会中禁止删除"
+          }
+        }
+      }
+    },
+    "field.char_conf.char_move_enabled.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow moving characters between slots on the character select screen."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许在选人界面调整角色所在的栏位顺序。"
+          }
+        }
+      }
+    },
+    "field.char_conf.char_move_enabled.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Moving Character Slots"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许移动角色栏位"
+          }
+        }
+      }
+    },
+    "field.char_conf.char_moves_unlimited.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow moving characters between slots as many times as desired."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许无限次移动角色栏位，不受剩余移动次数限制。"
+          }
+        }
+      }
+    },
+    "field.char_conf.char_moves_unlimited.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlimited Slot Moves"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不限角色栏位移动次数"
+          }
+        }
+      }
+    },
+    "field.char_conf.char_new.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow accounts to create new characters on the character select screen."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许账号在选人界面创建新角色。"
+          }
+        }
+      }
+    },
+    "field.char_conf.char_new.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Character Creation"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许创建新角色"
+          }
+        }
+      }
+    },
+    "field.char_conf.guild_exp_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier applied to taxed experience contributed to guilds."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公会税收经验注入公会升级时的倍率。"
+          }
+        }
+      }
+    },
+    "field.char_conf.guild_exp_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guild EXP Multiplier"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公会经验倍率"
+          }
+        }
+      }
+    },
+    "field.char_conf.start_zeny.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amount of Zeny granted to newly created characters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新建角色出生时默认携带的 Zeny 数量。"
+          }
+        }
+      }
+    },
+    "field.char_conf.start_zeny.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starting Zeny"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新角色初始 Zeny"
           }
         }
       }
@@ -7711,6 +8253,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "被围攻惩罚"
+          }
+        }
+      }
+    },
+    "section.character.creation.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creation & Guild"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角色创建与公会"
+          }
+        }
+      }
+    },
+    "section.character.deletion.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Character Deletion"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角色删除"
+          }
+        }
+      }
+    },
+    "section.character.slot_movement.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slot Movement"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角色栏位移动"
           }
         }
       }
