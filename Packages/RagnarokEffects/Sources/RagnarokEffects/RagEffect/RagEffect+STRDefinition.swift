@@ -545,7 +545,8 @@ extension RagEffect.STRDefinition {
         ),
         RagEffect.STRDefinition(
             effectID: .ef_holycross,
-            strPath: "holy_cross.str"
+            strPath: "holy_cross.str",
+            sounds: [EffectTimedSound(tick: 0, names: ["effect\\cru_holy cross.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_shieldcharge,
@@ -608,15 +609,18 @@ extension RagEffect.STRDefinition {
         ),
         RagEffect.STRDefinition(
             effectID: .ef_pharmacy_ok,
-            strPath: "p_success.str"
+            strPath: "p_success.str",
+            sounds: [EffectTimedSound(tick: 0, names: ["effect\\p_success.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_pharmacy_fail,
-            strPath: "p_failed.str"
+            strPath: "p_failed.str",
+            sounds: [EffectTimedSound(tick: 0, names: ["effect\\p_failed.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_loud,
-            strPath: "loud.str"
+            strPath: "loud.str",
+            sounds: [EffectTimedSound(tick: 0, names: ["effect\\고성방가.wav"])]
         ),
         RagEffect.STRDefinition(
             effectID: .ef_lkconcentration,

@@ -743,6 +743,15 @@ extension MapScene {
             targetObjectID: objectID
         )
         spawnEffect(request)
+
+        if objectID == world.player.objectID {
+            switch effect {
+            case .base_level_up, .super_novice_base_level_up, .taekwon_base_level_up:
+                audioPlayer.playSoundEffect(named: "levelup.wav")
+            default:
+                break
+            }
+        }
     }
 
     public func onVisualEffectSpawned(effectID: EffectID, objectID: GameObjectID, amount: Int) {
