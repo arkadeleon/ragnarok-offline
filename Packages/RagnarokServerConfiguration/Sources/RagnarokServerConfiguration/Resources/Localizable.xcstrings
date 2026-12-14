@@ -117,7 +117,6 @@
       }
     },
     "category.monster.title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -743,6 +742,38 @@
         }
       }
     },
+    "field.battle_conf.boss_spawn_delay.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier for boss and MVP respawn delay. Smaller values make bosses respawn faster."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boss 与 MVP 刷新延迟倍率，数值越小刷新越快。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.boss_spawn_delay.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boss Respawn Delay"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boss 刷新延迟"
+          }
+        }
+      }
+    },
     "field.battle_conf.break_mob_equip.description" : {
       "localizations" : {
         "en" : {
@@ -771,6 +802,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "允许破坏非玩家装备"
+          }
+        }
+      }
+    },
+    "field.battle_conf.chase_range_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier for how far monsters continue chasing a target before giving up."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物放弃目标前的最大追击距离倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.chase_range_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monster Chase Range"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物追击范围"
           }
         }
       }
@@ -1395,6 +1458,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "地面掉落物保留时间"
+          }
+        }
+      }
+    },
+    "field.battle_conf.force_random_spawn.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignore fixed spawn coordinates and place all monsters at random map cells."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "忽略固定刷新坐标，使所有怪物在地图内随机位置刷新。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.force_random_spawn.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Force Random Spawn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "强制全图随机刷新"
           }
         }
       }
@@ -2919,6 +3014,38 @@
         }
       }
     },
+    "field.battle_conf.mob_count_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier for the number of monsters spawned across maps."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地图上刷新怪物数量的倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mob_count_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monster Spawn Count"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刷怪数量倍率"
+          }
+        }
+      }
+    },
     "field.battle_conf.mob_critical_rate.description" : {
       "localizations" : {
         "en" : {
@@ -2947,6 +3074,614 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "怪物暴击率倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mob_respawn_time.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum delay in seconds before a defeated monster can respawn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物被击杀后的最短刷新等待时间（秒）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mob_respawn_time.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum Respawn Time"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最短刷新间隔"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mob_skill_delay.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier for the cooldown delay between monster skill casts."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物技能释放冷却时间的倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mob_skill_delay.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monster Skill Delay"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物技能冷却延迟"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mob_skill_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier for how often monsters use skills. Set to 0 to disable monster skills."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物使用技能的概率倍率，设为 0 可关闭怪物技能。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mob_skill_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monster Skill Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物技能释放概率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mob_spawn_delay.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier for normal monster respawn delay. Smaller values make monsters respawn faster."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通怪物刷新延迟倍率，数值越小刷新越快。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mob_spawn_delay.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monster Respawn Delay"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通怪刷新延迟"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mobs_level_up.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow monsters to level up and grow stronger whenever they defeat a player."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物击杀玩家后提升等级并增强属性。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mobs_level_up.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monsters Level Up on Kill"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物击杀玩家后升级"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mobs_level_up_exp_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extra EXP percentage awarded per level a monster has gained (1 = +1% per level)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物每升一级后额外提供的经验百分比（1 = 每级 +1%）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mobs_level_up_exp_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level-Up EXP Bonus"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物升级经验加成"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_active_enable.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow aggressive monsters to attack players on sight. Disable to make all monsters passive."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许主动型怪物主动攻击进入视野的玩家，关闭后所有怪物均不主动攻击。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_active_enable.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggressive Monsters"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主动怪攻击玩家"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update target cell while chasing"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追击时实时更新目标坐标"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.1024" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixed 9-cell range for all skills"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有技能统一使用 9 格射程"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.128" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch targets when hit by skills"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "被技能命中时切换目标"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.16" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Friend skills also trigger on self"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同伴条件技能也对自己生效"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rude attack on any unreachable attack"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法还击时触发无礼反击"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.2048" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Always switch target when provoked"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "被挑衅时强制切换目标"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.256" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick skills in random order"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "随机顺序选择释放技能"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.32" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Run AI for all mobs on occupied maps"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有人地图上的所有怪物保持 AI 运行"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.4" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch target to ranged attackers"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受远程攻击时切换目标"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.4096" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fallback to another skill if out of range"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "技能射程不足时改放其他技能"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.512" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separate skill cooldown per DB entry"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按技能库条目分别计算冷却"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.64" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chase targets through warps"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目标传送后继续追击"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.8" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scatter when losing target"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "丢失目标后四散移动"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.8192" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move immediately after attacking or casting"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "攻击或施法后立即移动"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Combine advanced monster AI behaviors. Leave all unchecked for official default AI."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "组合启用怪物进阶 AI 行为，全部取消勾选则为官方默认行为。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Advanced Monster AI"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物 AI 进阶行为"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_hp_bars_info.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display an HP bar beneath damaged monsters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在受损怪物下方显示血条。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_hp_bars_info.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Monster HP Bars"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示怪物血条"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_hp_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier applied to the maximum HP of non-MVP monsters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通怪物（非 MVP）最大生命值的倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_hp_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monster HP Multiplier"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通怪物生命倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_loot_type.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How looting monsters handle items they pick up from the ground."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拾取型怪物捡起地面掉落物后的处理方式。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_loot_type.option.0" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consume Item"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "吃掉物品（击杀后可掉落）"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_loot_type.option.1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep Without Consuming"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅捡取不消耗"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_loot_type.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looter Item Handling"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拾取怪处理物品方式"
           }
         }
       }
@@ -3079,6 +3814,102 @@
         }
       }
     },
+    "field.battle_conf.mvp_hp_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier applied to the maximum HP of MVP monsters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVP 怪物最大生命值的倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mvp_hp_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVP HP Multiplier"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVP 生命倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mvp_tomb_delay.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delay in seconds after defeating an MVP before its tombstone appears."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "击杀 MVP 后延迟多少秒生成墓碑。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mvp_tomb_delay.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVP Tombstone Delay"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVP 墓碑出现延迟"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mvp_tomb_enabled.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spawn a tombstone where an MVP was defeated, recording the killer and time of death."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVP 被击杀后在原地生成墓碑，记录击杀者与击杀时间。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mvp_tomb_enabled.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MVP Tombstones"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启用 MVP 墓碑"
+          }
+        }
+      }
+    },
     "field.battle_conf.natural_heal_skill_interval.description" : {
       "localizations" : {
         "en" : {
@@ -3171,6 +4002,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SP 自然恢复间隔"
+          }
+        }
+      }
+    },
+    "field.battle_conf.plant_spawn_delay.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier for plant-type monster respawn delay. Smaller values make plants respawn faster."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "植物类魔物刷新延迟倍率，数值越小刷新越快。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.plant_spawn_delay.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plant Respawn Delay"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "植物类刷新延迟"
           }
         }
       }
@@ -3623,6 +4486,86 @@
         }
       }
     },
+    "field.battle_conf.show_mob_info.bit.1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HP (HP/MaxHP)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生命值（HP/MaxHP）"
+          }
+        }
+      }
+    },
+    "field.battle_conf.show_mob_info.bit.2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HP (%)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生命值百分比（%）"
+          }
+        }
+      }
+    },
+    "field.battle_conf.show_mob_info.bit.4" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monster Level"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物等级"
+          }
+        }
+      }
+    },
+    "field.battle_conf.show_mob_info.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extra details appended to monster names when hovering over them."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鼠标悬停在怪物上时，在名称旁显示的附加信息。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.show_mob_info.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monster Name Info"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物名称附加信息"
+          }
+        }
+      }
+    },
     "field.battle_conf.sp_rate.description" : {
       "localizations" : {
         "en" : {
@@ -3715,6 +4658,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "转生初始额外素质点"
+          }
+        }
+      }
+    },
+    "field.battle_conf.view_range_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier for how far monsters can spot targets."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物发现目标的视野距离倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.view_range_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monster Sight Range"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物视野范围"
           }
         }
       }
@@ -3891,6 +4866,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "游侠同时携带狼与鹰"
+          }
+        }
+      }
+    },
+    "field.battle_conf.zeny_from_mobs.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Award Zeny directly when defeating monsters, scaled by monster level."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "击杀怪物时按怪物等级直接获得 Zeny。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.zeny_from_mobs.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monsters Drop Zeny"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物直接掉落 Zeny"
           }
         }
       }
@@ -5219,6 +6226,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "经验倍率"
+          }
+        }
+      }
+    },
+    "section.monster.behavior_ai.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behavior & AI"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物行为与 AI"
+          }
+        }
+      }
+    },
+    "section.monster.display_mvp.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display & MVP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "信息显示与 MVP"
+          }
+        }
+      }
+    },
+    "section.monster.hp_spawning.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HP & Spawning"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生命与刷新"
+          }
+        }
+      }
+    },
+    "section.monster.skills_aggro.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skills & Aggro"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "技能与仇恨"
           }
         }
       }

@@ -19,69 +19,74 @@ struct ConfigurationFieldRow: View {
     @State private var errorMessage: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            if case (.bitmask(let options, _), .int(let intValue)) = (field.kind, value) {
-                ConfigurationBitmaskControl(
-                    field: field,
-                    rawValue: intValue,
-                    options: options,
-                    isEditable: isEditable,
-                    isDisabled: isControlDisabled,
-                    onChange: { onChange(.int($0)) }
-                ) {
-                    labelView
-                }
-
-                if isEditable && isModified {
-                    resetButton
-                }
-            } else if isEditable, case (.intRange(_, _, let minRange, let maxRange, let unit), .intRange(let range)) = (field.kind, value) {
-                VStack(alignment: .leading, spacing: 8) {
+        if case (.bitmask(let options, _), .int(let intValue)) = (field.kind, value) {
+            ConfigurationBitmaskControl(
+                field: field,
+                rawValue: intValue,
+                options: options,
+                isEditable: isEditable,
+                isDisabled: isControlDisabled,
+                onChange: { onChange(.int($0)) }
+            ) {
+                VStack(alignment: .leading, spacing: 6) {
                     labelView
 
-                    ConfigurationRangeControl(
-                        field: field,
-                        range: range,
-                        minRange: minRange,
-                        maxRange: maxRange,
-                        unit: unit,
-                        isDisabled: isControlDisabled,
-                        errorMessage: $errorMessage,
-                        onChange: { onChange(.intRange($0)) }
-                    )
-
-                    if isModified {
+                    if isEditable && isModified {
                         resetButton
                     }
                 }
-            } else {
-                HStack(alignment: .top, spacing: 12) {
-                    VStack(alignment: .leading, spacing: 6) {
+            }
+            .opacity(isDependencySatisfied ? 1.0 : 0.6)
+        } else {
+            VStack(alignment: .leading, spacing: 6) {
+                if isEditable, case (.intRange(_, _, let minRange, let maxRange, let unit), .intRange(let range)) = (field.kind, value) {
+                    VStack(alignment: .leading, spacing: 8) {
                         labelView
 
-                        if isEditable && isModified {
+                        ConfigurationRangeControl(
+                            field: field,
+                            range: range,
+                            minRange: minRange,
+                            maxRange: maxRange,
+                            unit: unit,
+                            isDisabled: isControlDisabled,
+                            errorMessage: $errorMessage,
+                            onChange: { onChange(.intRange($0)) }
+                        )
+
+                        if isModified {
                             resetButton
                         }
                     }
+                } else {
+                    HStack(alignment: .top, spacing: 12) {
+                        VStack(alignment: .leading, spacing: 6) {
+                            labelView
 
-                    Spacer(minLength: 8)
+                            if isEditable && isModified {
+                                resetButton
+                            }
+                        }
 
-                    if isEditable {
-                        editableControlView
-                    } else {
-                        readOnlyValueView
+                        Spacer(minLength: 8)
+
+                        if isEditable {
+                            editableControlView
+                        } else {
+                            readOnlyValueView
+                        }
                     }
                 }
-            }
 
-            if let errorMessage, isEditable {
-                Text(errorMessage)
-                    .font(.caption)
-                    .foregroundStyle(.red)
+                if let errorMessage, isEditable {
+                    Text(errorMessage)
+                        .font(.caption)
+                        .foregroundStyle(.red)
+                }
             }
+            .padding(.vertical, 2)
+            .opacity(isDependencySatisfied ? 1.0 : 0.6)
         }
-        .padding(.vertical, 2)
-        .opacity(isDependencySatisfied ? 1.0 : 0.6)
     }
 
     @ViewBuilder
@@ -145,7 +150,6 @@ struct ConfigurationFieldRow: View {
             )
             .labelsHidden()
             .disabled(isControlDisabled)
-
         case (.int(_, let unit, let quickValues), .int(let intValue)):
             ConfigurationNumericControl(
                 field: field,
@@ -156,7 +160,6 @@ struct ConfigurationFieldRow: View {
                 errorMessage: $errorMessage,
                 onChange: { onChange(.int($0)) }
             )
-
         case (.enumeration(let options), .int(let intValue)):
             ConfigurationEnumControl(
                 field: field,
@@ -165,7 +168,6 @@ struct ConfigurationFieldRow: View {
                 isDisabled: isControlDisabled,
                 onChange: { onChange(.int($0)) }
             )
-
         case (.string, .string(let stringValue)):
             ConfigurationStringControl(
                 field: field,
@@ -174,7 +176,6 @@ struct ConfigurationFieldRow: View {
                 errorMessage: $errorMessage,
                 onChange: { onChange(.string($0)) }
             )
-
         default:
             readOnlyValueView
         }

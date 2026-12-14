@@ -16,11 +16,42 @@ struct ConfigurationBitmaskControl<Label: View>: View {
     var onChange: (Int) -> Void
     @ViewBuilder var label: () -> Label
 
-    @State private var isExpanded = false
+    var body: some View {
+        NavigationLink {
+            ConfigurationBitmaskSelectionView(
+                field: field,
+                rawValue: rawValue,
+                options: options,
+                isEditable: isEditable,
+                isDisabled: isDisabled,
+                onChange: onChange
+            )
+        } label: {
+            HStack(alignment: .center, spacing: 12) {
+                label()
+
+                Spacer(minLength: 8)
+
+                Text(field.formattedValue(.int(rawValue)))
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+            }
+            .padding(.vertical, 2)
+        }
+    }
+}
+
+private struct ConfigurationBitmaskSelectionView: View {
+    var field: ConfigurationField
+    var rawValue: Int
+    var options: [ConfigurationField.BitmaskOption]
+    var isEditable: Bool
+    var isDisabled: Bool
+    var onChange: (Int) -> Void
 
     var body: some View {
-        DisclosureGroup(isExpanded: $isExpanded) {
-            VStack(alignment: .leading, spacing: 6) {
+        Form {
+            Section {
                 ForEach(options) { option in
                     let isSet = (rawValue & option.bit) != 0
                     if isEditable {
@@ -41,30 +72,17 @@ struct ConfigurationBitmaskControl<Label: View>: View {
                     } else {
                         HStack {
                             Text(option.title)
-                                .foregroundStyle(isSet ? .primary : .secondary)
 
                             Spacer()
 
-                            if isSet {
-                                Image(systemName: "checkmark")
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle(.tint)
-                            }
+                            Text(String(localized: isSet ? "control.bool.on" : "control.bool.off", bundle: .module))
+                                .foregroundStyle(.secondary)
                         }
                     }
                 }
             }
-            .padding(.top, 4)
-        } label: {
-            HStack(alignment: .top, spacing: 12) {
-                label()
-
-                Spacer(minLength: 8)
-
-                Text(field.formattedValue(.int(rawValue)))
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
-            }
         }
+        .formStyle(.grouped)
+        .navigationTitle(field.title)
     }
 }

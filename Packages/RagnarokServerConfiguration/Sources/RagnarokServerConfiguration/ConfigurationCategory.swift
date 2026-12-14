@@ -50,6 +50,7 @@ extension ConfigurationCategory {
         .drops,
         .player,
         .battle,
+        .monster,
         .commands,
     ]
 

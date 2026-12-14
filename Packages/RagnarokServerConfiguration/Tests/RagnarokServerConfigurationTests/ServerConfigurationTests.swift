@@ -451,4 +451,67 @@ struct ServerConfigurationTests {
             ConfigurationField.vitPenaltyTypeID: .int(0),
         ]))
     }
+
+    @Test func phase12MonsterFieldsBitmasksDependenciesAndNoDropOverlap() throws {
+        let monsterSections = ConfigurationCategory.monster.sections(for: .renewal)
+        #expect(monsterSections.map(\.id) == [
+            "monster.hp_spawning",
+            "monster.skills_aggro",
+            "monster.display_mvp",
+            "monster.behavior_ai",
+        ])
+        #expect(monsterSections.map(\.fields.count) == [7, 5, 4, 6])
+
+        // MonsterCategory must not overlap with DropsCategory keys.
+        let monsterKeys = Set(ConfigurationCategory.monster.fields(for: .renewal).map(\.key))
+        let dropKeys = Set(ConfigurationCategory.drops.fields(for: .renewal).map(\.key))
+        #expect(monsterKeys.isDisjoint(with: dropKeys))
+
+        // Source-verified minimum bounds.
+        let monsterHPRate = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "monster_hp_rate"))
+        )
+        let mvpHPRate = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "mvp_hp_rate"))
+        )
+        let respawnTime = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "mob_respawn_time"))
+        )
+        #expect(monsterHPRate.validate(.int(0)) == .outOfRange(1...Int(Int32.max)))
+        #expect(monsterHPRate.validate(.int(1)) == nil)
+        #expect(mvpHPRate.validate(.int(0)) == .outOfRange(1...Int(Int32.max)))
+        #expect(mvpHPRate.validate(.int(1)) == nil)
+        #expect(respawnTime.validate(.int(999)) == .outOfRange(1000...Int(Int32.max)))
+        #expect(respawnTime.validate(.int(1000)) == nil)
+
+        // Dependencies for mvp_tomb_delay and mobs_level_up_exp_rate.
+        let builder = ConfigurationBuilder()
+        let tombDelay = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "mvp_tomb_delay"))
+        )
+        #expect(builder.areDependenciesSatisfied(for: tombDelay, customValues: [:]))
+        #expect(!builder.areDependenciesSatisfied(for: tombDelay, customValues: [
+            ConfigurationField.mvpTombEnabledID: .bool(false),
+        ]))
+
+        let levelUpExpRate = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "mobs_level_up_exp_rate"))
+        )
+        #expect(!builder.areDependenciesSatisfied(for: levelUpExpRate, customValues: [:]))
+        #expect(builder.areDependenciesSatisfied(for: levelUpExpRate, customValues: [
+            ConfigurationField.mobsLevelUpID: .bool(true),
+        ]))
+        #expect(levelUpExpRate.validate(.int(0)) == .outOfRange(1...Int(Int32.max)))
+        #expect(levelUpExpRate.validate(.int(1)) == nil)
+
+        // Decimal vs. hex bitmask serialization.
+        let showMobInfoID = ConfigurationField.ID(target: .battleConf, key: "show_mob_info")
+        let monsterAIID = ConfigurationField.ID(target: .battleConf, key: "monster_ai")
+        let bitmaskConf = try #require(builder.build(mode: .renewal, customValues: [
+            showMobInfoID: .int(1 | 4),
+            monsterAIID: .int(0x0040 | 0x0100),
+        ]).battleConf)
+        #expect(bitmaskConf.contains("show_mob_info: 5"))
+        #expect(bitmaskConf.contains("monster_ai: 0x140"))
+    }
 }
