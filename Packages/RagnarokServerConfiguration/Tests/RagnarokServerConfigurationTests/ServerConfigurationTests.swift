@@ -399,4 +399,56 @@ struct ServerConfigurationTests {
         #expect(prerenewalConf.contains("max_def: 150"))
         #expect(!prerenewalConf.contains("max_ap"))
     }
+
+    @Test func phase11BattleFieldsRangesDependenciesAndBaselineProtection() throws {
+        let battleSections = ConfigurationCategory.battle.sections(for: .renewal)
+        #expect(battleSections.map(\.id) == [
+            "battle.ammo",
+            "battle.hit_critical",
+            "battle.mobbing_penalty",
+            "battle.equipment_break",
+            "battle.combat_rules",
+        ])
+        #expect(battleSections.map(\.fields.count) == [3, 3, 6, 4, 5])
+
+        // Client compatibility baseline keys must never be exposed in BattleCategory.
+        let battleKeys = Set(ConfigurationCategory.battle.fields(for: .renewal).map(\.key))
+        #expect(!battleKeys.contains("area_size"))
+        #expect(!battleKeys.contains("max_walk_path"))
+
+        // Hit rate intRange emits only modified min_hitrate / max_hitrate keys.
+        let hitrateID = ConfigurationField.ID(target: .battleConf, key: "hitrate")
+        let hitrateField = try #require(ConfigurationField.field(for: hitrateID))
+        #expect(hitrateField.formattedValue(.intRange(5...100)) == "5% – 100%")
+        #expect(hitrateField.validate(.intRange(0...100)) == nil)
+        #expect(hitrateField.validate(.intRange(5...101)) == .outOfRange(0...100))
+
+        let builder = ConfigurationBuilder()
+        let hitrateConf = try #require(builder.build(mode: .renewal, customValues: [
+            hitrateID: .intRange(20...100),
+        ]).battleConf)
+        #expect(hitrateConf.contains("min_hitrate: 20"))
+        #expect(!hitrateConf.contains("max_hitrate"))
+
+        // Mobbing penalty dependencies and source-verified minimums.
+        let agiCount = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "agi_penalty_count"))
+        )
+        let vitNum = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "vit_penalty_num"))
+        )
+        #expect(agiCount.validate(.int(1)) == .outOfRange(2...Int(Int32.max)))
+        #expect(agiCount.validate(.int(2)) == nil)
+        #expect(vitNum.validate(.int(0)) == .outOfRange(1...Int(Int32.max)))
+        #expect(vitNum.validate(.int(1)) == nil)
+
+        #expect(builder.areDependenciesSatisfied(for: agiCount, customValues: [:]))
+        #expect(!builder.areDependenciesSatisfied(for: agiCount, customValues: [
+            ConfigurationField.agiPenaltyTypeID: .int(0),
+        ]))
+        #expect(builder.areDependenciesSatisfied(for: vitNum, customValues: [:]))
+        #expect(!builder.areDependenciesSatisfied(for: vitNum, customValues: [
+            ConfigurationField.vitPenaltyTypeID: .int(0),
+        ]))
+    }
 }

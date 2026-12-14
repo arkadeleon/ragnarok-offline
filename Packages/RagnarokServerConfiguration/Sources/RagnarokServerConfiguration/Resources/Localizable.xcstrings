@@ -2,7 +2,6 @@
   "sourceLanguage" : "en",
   "strings" : {
     "category.battle.title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -296,6 +295,214 @@
         }
       }
     },
+    "field.battle_conf.agi_penalty_count.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Number of attacking monsters before FLEE penalty begins to apply (minimum 2)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始触发回避惩罚所需的围攻魔物数量（最低 2 只）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.agi_penalty_count.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FLEE Penalty Monster Threshold"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回避惩罚触发怪数"
+          }
+        }
+      }
+    },
+    "field.battle_conf.agi_penalty_num.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FLEE penalty applied for each additional monster beyond the threshold (% or flat value depending on mode)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "超过阈值后每多一只魔物扣减的回避值（按惩罚模式解释为百分比或固定值）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.agi_penalty_num.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FLEE Penalty per Extra Monster"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每只额外魔物回避扣减"
+          }
+        }
+      }
+    },
+    "field.battle_conf.agi_penalty_type.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How FLEE is reduced when more monsters than the threshold target you simultaneously."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同时被超过阈值数量的魔物攻击时，回避（FLEE）的扣减方式。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.agi_penalty_type.option.0" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无惩罚"
+          }
+        }
+      }
+    },
+    "field.battle_conf.agi_penalty_type.option.1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percentage"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按百分比扣减"
+          }
+        }
+      }
+    },
+    "field.battle_conf.agi_penalty_type.option.2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flat Amount"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按固定值扣减"
+          }
+        }
+      }
+    },
+    "field.battle_conf.agi_penalty_type.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mobbing FLEE Penalty Mode"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "被围攻回避惩罚模式"
+          }
+        }
+      }
+    },
+    "field.battle_conf.ammo_check_weapon.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Require a compatible ranged weapon to be equipped before equipping ammo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "装备箭矢或子弹前检查是否已装备对应的远程武器。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.ammo_check_weapon.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Require Matching Weapon for Ammo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "装备弹药检查武器"
+          }
+        }
+      }
+    },
+    "field.battle_conf.ammo_unequip.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatically unequip arrows or bullets when unequipping a bow or gun."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卸下弓或枪械武器时自动卸下已装备的箭矢或子弹。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.ammo_unequip.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unequip Ammo with Weapon"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卸武器同步卸弹药"
+          }
+        }
+      }
+    },
     "field.battle_conf.ap_rate.description" : {
       "localizations" : {
         "en" : {
@@ -324,6 +531,150 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最大 AP 倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.arrow_decrement.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whether bows and guns consume arrows or ammunition when attacking or using skills."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用弓、枪械普攻或释放技能时是否消耗箭矢与弹药。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.arrow_decrement.option.0" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不消耗"
+          }
+        }
+      }
+    },
+    "field.battle_conf.arrow_decrement.option.1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常消耗"
+          }
+        }
+      }
+    },
+    "field.battle_conf.arrow_decrement.option.2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include Unspecified Ranged Skills"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "含未声明的远程技能"
+          }
+        }
+      }
+    },
+    "field.battle_conf.arrow_decrement.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ammo Consumption"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "箭矢与弹药消耗"
+          }
+        }
+      }
+    },
+    "field.battle_conf.attribute_recover.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow attacks matching the target's own element to heal HP instead of dealing damage."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受到与自身属性相同的攻击时是否改为回复生命值。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.attribute_recover.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same-Element HP Recovery"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同属性攻击回血"
+          }
+        }
+      }
+    },
+    "field.battle_conf.autospell_check_range.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Require autospell item bonuses to respect skill range and line-of-sight obstacles before casting."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "装备自动念咒效果触发时检查技能射程与地形障碍。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.autospell_check_range.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autospell Range & Obstacle Check"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动念咒检查射程与障碍"
           }
         }
       }
@@ -388,6 +739,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "检查基础技能等级"
+          }
+        }
+      }
+    },
+    "field.battle_conf.break_mob_equip.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow player skills and items to apply equipment-break effects to non-player targets."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许玩家技能或道具对魔物等非玩家目标施加坏装（类似脱装）效果。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.break_mob_equip.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Breaking Monster Equipment"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许破坏非玩家装备"
+          }
+        }
+      }
+    },
+    "field.battle_conf.critical_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjustment multiplier for player critical hit chance."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "玩家触发暴击概率的修正倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.critical_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Player Critical Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "玩家暴击率倍率"
           }
         }
       }
@@ -632,6 +1047,38 @@
         }
       }
     },
+    "field.battle_conf.delay_battle_damage.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply combat damage after the attack animation delay instead of instantaneously."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待攻击动画延迟后再结算战斗伤害（官方默认开启）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.delay_battle_damage.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delay Battle Damage"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "伤害延迟结算"
+          }
+        }
+      }
+    },
     "field.battle_conf.disp_experience.description" : {
       "localizations" : {
         "en" : {
@@ -824,6 +1271,102 @@
         }
       }
     },
+    "field.battle_conf.equip_natural_break_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Base probability for equipment to break naturally during combat (0% disables)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "战斗中装备自然损坏的基础概率（0% 关闭）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.equip_natural_break_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natural Equipment Break Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "装备自然损坏基础概率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.equip_self_break_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier for breaking your own equipment via skills such as Power Thrust or failed Endow."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自身使用凶砍、属性附加失败等导致自身装备损坏的概率倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.equip_self_break_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Self Equipment Break Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自身技能坏装倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.equip_skill_break_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier for skills that break a target's equipment, such as Acid Terror and Meltdown."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "强酸攻击、野蛮凶砍等破坏目标装备技能的概率倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.equip_skill_break_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skill Equipment Break Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "技能破坏目标装备倍率"
+          }
+        }
+      }
+    },
     "field.battle_conf.flooritem_lifetime.description" : {
       "localizations" : {
         "en" : {
@@ -884,6 +1427,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "治愈术经验系数"
+          }
+        }
+      }
+    },
+    "field.battle_conf.hitrate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum and maximum hit chance for normal physical attacks."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通物理攻击的最低与最高命中率范围。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.hitrate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal Attack Hit Rate Range"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普攻命中率范围"
           }
         }
       }
@@ -2344,6 +2919,38 @@
         }
       }
     },
+    "field.battle_conf.mob_critical_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjustment multiplier for non-player (monster) critical hit chance."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非玩家单位（魔物）触发暴击概率的修正倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mob_critical_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monster Critical Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物暴击率倍率"
+          }
+        }
+      }
+    },
     "field.battle_conf.multi_level_up.description" : {
       "localizations" : {
         "en" : {
@@ -3048,6 +3655,38 @@
         }
       }
     },
+    "field.battle_conf.synchronize_damage.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchronize normal monster attack damage timing between client and server to reduce position lag."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同步魔物普攻伤害在客户端与服务端的结算时机，减少受击时的位置延迟。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.synchronize_damage.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchronize Monster Damage"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同步客户端与服务端伤害"
+          }
+        }
+      }
+    },
     "field.battle_conf.transcendent_status_points.description" : {
       "localizations" : {
         "en" : {
@@ -3076,6 +3715,182 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "转生初始额外素质点"
+          }
+        }
+      }
+    },
+    "field.battle_conf.vit_penalty_count.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Number of attacking monsters before DEF penalty begins to apply (minimum 2)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始触发防御惩罚所需的围攻魔物数量（最低 2 只）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.vit_penalty_count.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DEF Penalty Monster Threshold"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "防御惩罚触发怪数"
+          }
+        }
+      }
+    },
+    "field.battle_conf.vit_penalty_num.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VIT defense penalty applied for each additional monster beyond the threshold (% or flat value, minimum 1)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "超过阈值后每多一只魔物扣减的防御值（按惩罚模式解释为百分比或固定值，最低 1）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.vit_penalty_num.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DEF Penalty per Extra Monster"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每只额外魔物防御扣减"
+          }
+        }
+      }
+    },
+    "field.battle_conf.vit_penalty_type.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How equipment and VIT defense are reduced when surrounded by multiple monsters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同时被超过阈值数量的魔物攻击时，装备防御与 VIT 防御的扣减方式。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.vit_penalty_type.option.0" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无惩罚"
+          }
+        }
+      }
+    },
+    "field.battle_conf.vit_penalty_type.option.1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percentage"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按百分比扣减"
+          }
+        }
+      }
+    },
+    "field.battle_conf.vit_penalty_type.option.2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flat Amount"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按固定值扣减"
+          }
+        }
+      }
+    },
+    "field.battle_conf.vit_penalty_type.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mobbing DEF Penalty Mode"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "被围攻防御惩罚模式"
+          }
+        }
+      }
+    },
+    "field.battle_conf.warg_can_falcon.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Rangers to use a Falcon and a Warg at the same time."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许游侠职业同时携带猎鹰与座狼。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.warg_can_falcon.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Warg and Falcon Together"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "游侠同时携带狼与鹰"
           }
         }
       }
@@ -4132,6 +4947,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "官方默认 (1×)"
+          }
+        }
+      }
+    },
+    "section.battle.ammo.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ammo & Arrows"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "箭矢与弹药"
+          }
+        }
+      }
+    },
+    "section.battle.combat_rules.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Combat Rules & Timing"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "战斗结算与特殊规则"
+          }
+        }
+      }
+    },
+    "section.battle.equipment_break.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equipment Breakage"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "装备损坏"
+          }
+        }
+      }
+    },
+    "section.battle.hit_critical.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hit & Critical"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "命中与暴击"
+          }
+        }
+      }
+    },
+    "section.battle.mobbing_penalty.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mobbing Penalties"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "被围攻惩罚"
           }
         }
       }

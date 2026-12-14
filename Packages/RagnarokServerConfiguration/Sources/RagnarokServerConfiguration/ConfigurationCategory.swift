@@ -49,6 +49,7 @@ extension ConfigurationCategory {
         .experience,
         .drops,
         .player,
+        .battle,
         .commands,
     ]
 
