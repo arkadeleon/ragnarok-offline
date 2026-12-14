@@ -100,7 +100,6 @@
       }
     },
     "category.items.title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -438,6 +437,70 @@
         }
       }
     },
+    "field.battle_conf.allow_consume_restricted_item.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow consuming items disabled in item_noequip.txt without applying their effects."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许消耗被禁用清单限制的道具（消耗后不产生效果）；关闭时禁止使用。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.allow_consume_restricted_item.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consume Restricted Items"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许消耗受限道具"
+          }
+        }
+      }
+    },
+    "field.battle_conf.allow_equip_restricted_item.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow wearing equipment disabled in item_noequip.txt with its effects disabled."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许穿戴被禁用清单限制的装备（穿戴后不产生效果）；关闭时无法穿戴并自动卸下。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.allow_equip_restricted_item.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equip Restricted Items"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许穿戴受限装备"
+          }
+        }
+      }
+    },
     "field.battle_conf.ammo_check_weapon.description" : {
       "localizations" : {
         "en" : {
@@ -678,6 +741,38 @@
         }
       }
     },
+    "field.battle_conf.autospell_stacking.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow multiple copies of the same autospell card to trigger independently."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许装备多张相同自动念咒卡片时效果各自独立叠加触发。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.autospell_stacking.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stack Same Autospell Cards"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同类自动念咒卡片叠加"
+          }
+        }
+      }
+    },
     "field.battle_conf.base_exp_rate.description" : {
       "localizations" : {
         "en" : {
@@ -806,6 +901,38 @@
         }
       }
     },
+    "field.battle_conf.cashfood_use_interval.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum delay in seconds between consecutive cash food uses."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连续使用商城料理的最短间隔时间（秒）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.cashfood_use_interval.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cash Food Cooldown"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "商城料理使用间隔"
+          }
+        }
+      }
+    },
     "field.battle_conf.chase_range_rate.description" : {
       "localizations" : {
         "en" : {
@@ -866,6 +993,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "玩家暴击率倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.dead_branch_active.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make monsters summoned by Dead Branches aggressive toward players."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过枯树枝召唤出的怪物是否主动攻击玩家。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.dead_branch_active.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggressive Branch Monsters"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "枯树枝召唤怪主动攻击"
           }
         }
       }
@@ -1106,6 +1265,118 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "死亡经验惩罚模式"
+          }
+        }
+      }
+    },
+    "field.battle_conf.default_bind_on_equip.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Binding scope applied when equipping an item marked with BindOnEquip."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "穿戴带有装备绑定标记的道具时默认生效的绑定范围。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.default_bind_on_equip.option.0" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不绑定"
+          }
+        }
+      }
+    },
+    "field.battle_conf.default_bind_on_equip.option.1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Account"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "账号绑定"
+          }
+        }
+      }
+    },
+    "field.battle_conf.default_bind_on_equip.option.2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guild"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公会绑定"
+          }
+        }
+      }
+    },
+    "field.battle_conf.default_bind_on_equip.option.3" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Party"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "组队绑定"
+          }
+        }
+      }
+    },
+    "field.battle_conf.default_bind_on_equip.option.4" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Character"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角色绑定"
+          }
+        }
+      }
+    },
+    "field.battle_conf.default_bind_on_equip.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Default Bind-on-Equip Type"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "装备后默认绑定类型"
           }
         }
       }
@@ -1490,6 +1761,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "强制全图随机刷新"
+          }
+        }
+      }
+    },
+    "field.battle_conf.gtb_sc_immunity.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum magic damage immunity percentage required (such as Golden Thief Bug Card) before status effects are also blocked."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要达到的魔法伤害免疫百分比（如黄金虫卡），达到后才会同时免疫异常状态。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.gtb_sc_immunity.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magic Immunity Status Threshold"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "魔免触发状态免疫阈值"
           }
         }
       }
@@ -2306,6 +2609,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "消耗品掉落倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_use_interval.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum delay in seconds between consecutive usable item activations. Set to 0 for no delay."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连续使用消耗品的最短间隔时间（秒），设为 0 则无冷却。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_use_interval.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Item Use Cooldown"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通道具使用间隔"
           }
         }
       }
@@ -4134,6 +4469,166 @@
         }
       }
     },
+    "field.battle_conf.potion_produce_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier applied to the base success chance when preparing potions."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "炼金制药时基础成功率的倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.potion_produce_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potion Brewing Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "制药成功率倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.produce_item_name_input.bit.1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produced Weapons"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锻造武器"
+          }
+        }
+      }
+    },
+    "field.battle_conf.produce_item_name_input.bit.128" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other Produced Items"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "其他制作物品"
+          }
+        }
+      }
+    },
+    "field.battle_conf.produce_item_name_input.bit.16" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produced Deadly Potions"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "制作致命毒药"
+          }
+        }
+      }
+    },
+    "field.battle_conf.produce_item_name_input.bit.2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produced Potions"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "制作药水"
+          }
+        }
+      }
+    },
+    "field.battle_conf.produce_item_name_input.bit.4" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produced Arrows"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "制作箭矢"
+          }
+        }
+      }
+    },
+    "field.battle_conf.produce_item_name_input.bit.8" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produced Holy Water / Ancilla"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "制作圣水 / 安希拉"
+          }
+        }
+      }
+    },
+    "field.battle_conf.produce_item_name_input.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose which crafted item types display the creator's character name."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择哪些类别的制作物品会刻上制作者的角色名。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.produce_item_name_input.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inscribe Maker's Name"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "制作物品刻上制作者名字"
+          }
+        }
+      }
+    },
     "field.battle_conf.quest_exp_rate.description" : {
       "localizations" : {
         "en" : {
@@ -4162,6 +4657,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "任务经验倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.random_monster_checklv.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restrict Dead and Bloody Branches to summon only monsters at or below the player's Base Level."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅允许枯树枝与血迹树枝召唤不超过玩家 Base 等级的怪物。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.random_monster_checklv.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit Branch Monster Level"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "枯树枝限制召唤等级"
           }
         }
       }
@@ -4198,6 +4725,38 @@
         }
       }
     },
+    "field.battle_conf.rental_item_novalue.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Force rental items to sell for 0 Zeny at NPC shops regardless of their item database price."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将租赁装备卖给 NPC 时忽略道具数据库价格，售价强制为 0 Zeny。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.rental_item_novalue.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zero-Value Rental Sales"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "租赁装备售价强制为 0"
+          }
+        }
+      }
+    },
     "field.battle_conf.rental_mount_speed_boost.description" : {
       "localizations" : {
         "en" : {
@@ -4226,6 +4785,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "租赁坐骑移速加成"
+          }
+        }
+      }
+    },
+    "field.battle_conf.rental_transaction.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow selling timed rental equipment to NPC shops."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许将限时租赁装备出售给 NPC 商店。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.rental_transaction.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sell Rental Items to NPC"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "租赁装备可卖给 NPC"
           }
         }
       }
@@ -4866,6 +5457,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "游侠同时携带狼与鹰"
+          }
+        }
+      }
+    },
+    "field.battle_conf.weapon_produce_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier applied to the base success chance when forging weapons."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锻造武器时基础成功率的倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.weapon_produce_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weapon Forging Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "武器锻造成功率倍率"
           }
         }
       }
@@ -6226,6 +6849,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "经验倍率"
+          }
+        }
+      }
+    },
+    "section.items.cards_effects.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cards & Effects"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卡片与特殊效果"
+          }
+        }
+      }
+    },
+    "section.items.crafting.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crafting & Production"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "制作与锻造"
+          }
+        }
+      }
+    },
+    "section.items.equipment_rental.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equipment & Rental"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "装备限制与租赁"
+          }
+        }
+      }
+    },
+    "section.items.usage_summon.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Item Usage & Branches"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "道具使用与枯树枝"
           }
         }
       }

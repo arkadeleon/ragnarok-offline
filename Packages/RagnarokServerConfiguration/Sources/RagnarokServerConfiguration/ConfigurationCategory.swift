@@ -51,6 +51,7 @@ extension ConfigurationCategory {
         .player,
         .battle,
         .monster,
+        .items,
         .commands,
     ]
 

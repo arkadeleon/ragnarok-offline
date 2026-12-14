@@ -514,4 +514,55 @@ struct ServerConfigurationTests {
         #expect(bitmaskConf.contains("show_mob_info: 5"))
         #expect(bitmaskConf.contains("monster_ai: 0x140"))
     }
+
+    @Test func phase13ItemsFieldsBitmaskEnumAndDependencies() throws {
+        let itemsSections = ConfigurationCategory.items.sections(for: .renewal)
+        #expect(itemsSections.map(\.id) == [
+            "items.crafting",
+            "items.usage_summon",
+            "items.cards_effects",
+            "items.equipment_rental",
+        ])
+        #expect(itemsSections.map(\.fields.count) == [3, 4, 2, 5])
+
+        // Hex bitmask default (0x03) and custom serialization for produce_item_name_input.
+        let produceNameID = ConfigurationField.ID(target: .battleConf, key: "produce_item_name_input")
+        let produceNameField = try #require(ConfigurationField.field(for: produceNameID))
+        #expect(produceNameField.effectiveDefault == .int(0x03))
+        #expect(produceNameField.serialize(.int(0x80 | 0x04)) == "0x84")
+
+        let builder = ConfigurationBuilder()
+        let itemsConf = try #require(builder.build(mode: .renewal, customValues: [
+            produceNameID: .int(0x01 | 0x02 | 0x08 | 0x80),
+        ]).battleConf)
+        #expect(itemsConf.contains("produce_item_name_input: 0x8B"))
+
+        // default_bind_on_equip allows 0...4 and rejects out-of-range enum values.
+        let bindOnEquip = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "default_bind_on_equip"))
+        )
+        #expect(bindOnEquip.validate(.int(0)) == nil)
+        #expect(bindOnEquip.validate(.int(4)) == nil)
+        #expect(bindOnEquip.validate(.int(5)) == .invalidEnumValue(5))
+
+        // gtb_sc_immunity formats as percentage and item_use_interval as seconds.
+        let gtbImmunity = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "gtb_sc_immunity"))
+        )
+        #expect(gtbImmunity.formattedValue(.int(50)) == "50%")
+
+        let itemInterval = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "item_use_interval"))
+        )
+        #expect(itemInterval.formattedValue(.int(100)) == "0.1 s")
+
+        // rental_item_novalue depends on rental_transaction == true.
+        let rentalNoValue = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "rental_item_novalue"))
+        )
+        #expect(builder.areDependenciesSatisfied(for: rentalNoValue, customValues: [:]))
+        #expect(!builder.areDependenciesSatisfied(for: rentalNoValue, customValues: [
+            ConfigurationField.rentalTransactionID: .bool(false),
+        ]))
+    }
 }
