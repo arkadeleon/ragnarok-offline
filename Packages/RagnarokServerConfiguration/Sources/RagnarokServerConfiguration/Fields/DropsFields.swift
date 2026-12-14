@@ -12,7 +12,7 @@ extension ConfigurationField {
 
         return [
             ConfigurationField(
-                targetFile: .battleConf,
+                target: .battleConf,
                 key: "item_rate_common",
                 sourceFile: "battle/drops.conf",
                 category: .drops,
@@ -22,7 +22,7 @@ extension ConfigurationField {
                 description: String(localized: "field.battle_conf.item_rate_common.description", bundle: .module)
             ),
             ConfigurationField(
-                targetFile: .battleConf,
+                target: .battleConf,
                 key: "item_rate_heal",
                 sourceFile: "battle/drops.conf",
                 category: .drops,
@@ -32,7 +32,7 @@ extension ConfigurationField {
                 description: String(localized: "field.battle_conf.item_rate_heal.description", bundle: .module)
             ),
             ConfigurationField(
-                targetFile: .battleConf,
+                target: .battleConf,
                 key: "item_rate_use",
                 sourceFile: "battle/drops.conf",
                 category: .drops,
@@ -42,7 +42,7 @@ extension ConfigurationField {
                 description: String(localized: "field.battle_conf.item_rate_use.description", bundle: .module)
             ),
             ConfigurationField(
-                targetFile: .battleConf,
+                target: .battleConf,
                 key: "item_rate_equip",
                 sourceFile: "battle/drops.conf",
                 category: .drops,
@@ -52,7 +52,7 @@ extension ConfigurationField {
                 description: String(localized: "field.battle_conf.item_rate_equip.description", bundle: .module)
             ),
             ConfigurationField(
-                targetFile: .battleConf,
+                target: .battleConf,
                 key: "item_rate_card",
                 sourceFile: "battle/drops.conf",
                 category: .drops,
@@ -62,7 +62,7 @@ extension ConfigurationField {
                 description: String(localized: "field.battle_conf.item_rate_card.description", bundle: .module)
             ),
             ConfigurationField(
-                targetFile: .battleConf,
+                target: .battleConf,
                 key: "item_rate_mvp",
                 sourceFile: "battle/drops.conf",
                 category: .drops,

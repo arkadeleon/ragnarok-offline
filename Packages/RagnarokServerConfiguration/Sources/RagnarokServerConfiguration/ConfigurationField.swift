@@ -19,8 +19,8 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
             self.rawValue = rawValue
         }
 
-        init(targetFile: ConfigurationTargetFile, key: String) {
-            self.rawValue = "\(targetFile.rawValue).\(key)"
+        init(target: ConfigurationTarget, key: String) {
+            self.rawValue = "\(target.rawValue).\(key)"
         }
 
         static func < (lhs: ID, rhs: ID) -> Bool {
@@ -253,7 +253,7 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
     }
 
     let id: ID
-    let targetFile: ConfigurationTargetFile
+    let target: ConfigurationTarget
     let key: String
     let sourceFile: String
     let category: ConfigurationCategory
@@ -270,7 +270,7 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
     }
 
     init(
-        targetFile: ConfigurationTargetFile,
+        target: ConfigurationTarget,
         key: String,
         sourceFile: String,
         category: ConfigurationCategory,
@@ -282,8 +282,8 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
         title: String,
         description: String
     ) {
-        self.id = ID(targetFile: targetFile, key: key)
-        self.targetFile = targetFile
+        self.id = ID(target: target, key: key)
+        self.target = target
         self.key = key
         self.sourceFile = sourceFile
         self.category = category
@@ -403,7 +403,7 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
 }
 
 extension ConfigurationField {
-    static let all: [ConfigurationField] = experienceFields + dropsFields
+    static let all: [ConfigurationField] = experienceFields + dropsFields + groupsFields
 
     static let byID: [ID : ConfigurationField] = Dictionary(
         uniqueKeysWithValues: all.map { ($0.id, $0) }
@@ -411,23 +411,23 @@ extension ConfigurationField {
 
     /// Keys managed exclusively by the App baseline that user overrides must never overwrite.
     static let protectedIDs: Set<ID> = [
-        ID(targetFile: .battleConf, key: "area_size"),
-        ID(targetFile: .battleConf, key: "max_walk_path"),
-        ID(targetFile: .charConf, key: "login_ip"),
-        ID(targetFile: .charConf, key: "stdout_with_ansisequence"),
-        ID(targetFile: .charConf, key: "char_name_option"),
-        ID(targetFile: .charConf, key: "pincode_enabled"),
-        ID(targetFile: .loginConf, key: "stdout_with_ansisequence"),
-        ID(targetFile: .loginConf, key: "new_account"),
-        ID(targetFile: .mapConf, key: "char_ip"),
-        ID(targetFile: .mapConf, key: "stdout_with_ansisequence"),
-        ID(targetFile: .webConf, key: "stdout_with_ansisequence"),
-        ID(targetFile: .interConf, key: "login_server_db"),
-        ID(targetFile: .interConf, key: "ipban_db_db"),
-        ID(targetFile: .interConf, key: "char_server_db"),
-        ID(targetFile: .interConf, key: "map_server_db"),
-        ID(targetFile: .interConf, key: "web_server_db"),
-        ID(targetFile: .interConf, key: "log_db_db"),
+        ID(target: .battleConf, key: "area_size"),
+        ID(target: .battleConf, key: "max_walk_path"),
+        ID(target: .charConf, key: "login_ip"),
+        ID(target: .charConf, key: "stdout_with_ansisequence"),
+        ID(target: .charConf, key: "char_name_option"),
+        ID(target: .charConf, key: "pincode_enabled"),
+        ID(target: .loginConf, key: "stdout_with_ansisequence"),
+        ID(target: .loginConf, key: "new_account"),
+        ID(target: .mapConf, key: "char_ip"),
+        ID(target: .mapConf, key: "stdout_with_ansisequence"),
+        ID(target: .webConf, key: "stdout_with_ansisequence"),
+        ID(target: .interConf, key: "login_server_db"),
+        ID(target: .interConf, key: "ipban_db_db"),
+        ID(target: .interConf, key: "char_server_db"),
+        ID(target: .interConf, key: "map_server_db"),
+        ID(target: .interConf, key: "web_server_db"),
+        ID(target: .interConf, key: "log_db_db"),
     ]
 
     static func field(for id: ID) -> ConfigurationField? {

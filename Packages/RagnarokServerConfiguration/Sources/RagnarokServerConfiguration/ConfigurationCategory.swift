@@ -8,6 +8,7 @@
 enum ConfigurationCategory: String, CaseIterable, Codable, Hashable, Identifiable, Sendable {
     case experience
     case drops
+    case commands
     case player
     case battle
     case monster
@@ -27,6 +28,8 @@ enum ConfigurationCategory: String, CaseIterable, Codable, Hashable, Identifiabl
             String(localized: "category.experience.title", bundle: .module)
         case .drops:
             String(localized: "category.drops.title", bundle: .module)
+        case .commands:
+            String(localized: "category.commands.title", bundle: .module)
         case .player:
             String(localized: "category.player.title", bundle: .module)
         case .battle:
@@ -52,6 +55,8 @@ enum ConfigurationCategory: String, CaseIterable, Codable, Hashable, Identifiabl
             "sparkles"
         case .drops:
             "shippingbox"
+        case .commands:
+            "terminal"
         case .player:
             "person"
         case .battle:

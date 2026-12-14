@@ -6,7 +6,7 @@
 //
 
 extension ConfigurationField {
-    static let deathPenaltyTypeID = ID(targetFile: .battleConf, key: "death_penalty_type")
+    static let deathPenaltyTypeID = ID(target: .battleConf, key: "death_penalty_type")
 
     static let experienceFields: [ConfigurationField] = {
         let rateQuickValues = [100, 200, 500, 1000, 5000]
@@ -18,7 +18,7 @@ extension ConfigurationField {
 
         return [
             ConfigurationField(
-                targetFile: .battleConf,
+                target: .battleConf,
                 key: "base_exp_rate",
                 sourceFile: "battle/exp.conf",
                 category: .experience,
@@ -28,7 +28,7 @@ extension ConfigurationField {
                 description: String(localized: "field.battle_conf.base_exp_rate.description", bundle: .module)
             ),
             ConfigurationField(
-                targetFile: .battleConf,
+                target: .battleConf,
                 key: "job_exp_rate",
                 sourceFile: "battle/exp.conf",
                 category: .experience,
@@ -38,7 +38,7 @@ extension ConfigurationField {
                 description: String(localized: "field.battle_conf.job_exp_rate.description", bundle: .module)
             ),
             ConfigurationField(
-                targetFile: .battleConf,
+                target: .battleConf,
                 key: "quest_exp_rate",
                 sourceFile: "battle/exp.conf",
                 category: .experience,
@@ -48,7 +48,7 @@ extension ConfigurationField {
                 description: String(localized: "field.battle_conf.quest_exp_rate.description", bundle: .module)
             ),
             ConfigurationField(
-                targetFile: .battleConf,
+                target: .battleConf,
                 key: "mvp_exp_rate",
                 sourceFile: "battle/exp.conf",
                 category: .experience,
@@ -58,7 +58,7 @@ extension ConfigurationField {
                 description: String(localized: "field.battle_conf.mvp_exp_rate.description", bundle: .module)
             ),
             ConfigurationField(
-                targetFile: .battleConf,
+                target: .battleConf,
                 key: "death_penalty_type",
                 sourceFile: "battle/exp.conf",
                 category: .experience,
@@ -72,7 +72,7 @@ extension ConfigurationField {
                 description: String(localized: "field.battle_conf.death_penalty_type.description", bundle: .module)
             ),
             ConfigurationField(
-                targetFile: .battleConf,
+                target: .battleConf,
                 key: "death_penalty_base",
                 sourceFile: "battle/exp.conf",
                 category: .experience,
@@ -83,7 +83,7 @@ extension ConfigurationField {
                 description: String(localized: "field.battle_conf.death_penalty_base.description", bundle: .module)
             ),
             ConfigurationField(
-                targetFile: .battleConf,
+                target: .battleConf,
                 key: "death_penalty_job",
                 sourceFile: "battle/exp.conf",
                 category: .experience,

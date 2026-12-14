@@ -33,6 +33,22 @@
         }
       }
     },
+    "category.commands.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commands & Permissions"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指令与权限"
+          }
+        }
+      }
+    },
     "category.drops.title" : {
       "localizations" : {
         "en" : {
@@ -701,6 +717,934 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "任务经验倍率"
+          }
+        }
+      }
+    },
+    "field.groups_commands.agi.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjust your character's base AGI stat."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接调整角色的基础 AGI 素质。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.agi.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@agi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@agi 调整 AGI"
+          }
+        }
+      }
+    },
+    "field.groups_commands.alive.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revive your character on the spot."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使死亡的角色原地复活。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.alive.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@alive"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@alive 原地复活"
+          }
+        }
+      }
+    },
+    "field.groups_commands.allskill.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learn all skills available to your current job."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一键习得当前职业的全部技能。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.allskill.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@allskill"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@allskill 习得全部技能"
+          }
+        }
+      }
+    },
+    "field.groups_commands.alootid.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatically pick up specific items by name or ID."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按物品名称或 ID 自动拾取指定道具。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.alootid.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@alootid"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@alootid 指定拾取"
+          }
+        }
+      }
+    },
+    "field.groups_commands.autoloot.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatically pick up dropped items up to a drop-rate threshold."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按掉率阈值自动拾取魔物掉落物。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.autoloot.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@autoloot"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@autoloot 自动拾取"
+          }
+        }
+      }
+    },
+    "field.groups_commands.baselevelup.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Increase or decrease your character's Base level."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接增减角色的 Base 等级。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.baselevelup.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@baselevelup"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@baselevelup 提升 Base 等级"
+          }
+        }
+      }
+    },
+    "field.groups_commands.dex.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjust your character's base DEX stat."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接调整角色的基础 DEX 素质。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.dex.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@dex"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@dex 调整 DEX"
+          }
+        }
+      }
+    },
+    "field.groups_commands.go.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quickly warp to major towns."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "快速传送到各大主城。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.go.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@go"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@go 主城传送"
+          }
+        }
+      }
+    },
+    "field.groups_commands.heal.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore HP and SP instantly."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即恢复角色 HP 与 SP。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.heal.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@heal"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@heal 恢复状态"
+          }
+        }
+      }
+    },
+    "field.groups_commands.int.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjust your character's base INT stat."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接调整角色的基础 INT 素质。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.int.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@int"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@int 调整 INT"
+          }
+        }
+      }
+    },
+    "field.groups_commands.item.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create any item directly in your inventory."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接向背包生成任意道具。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.item.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@item"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@item 生成道具"
+          }
+        }
+      }
+    },
+    "field.groups_commands.iteminfo.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inspect item details, prices, and drop availability in chat."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在聊天栏查询物品属性、售价与掉落信息。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.iteminfo.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@iteminfo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@iteminfo 物品查询"
+          }
+        }
+      }
+    },
+    "field.groups_commands.jobchange.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change your character's job class directly."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接切换当前角色的职业。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.jobchange.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@jobchange"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@jobchange 切换职业"
+          }
+        }
+      }
+    },
+    "field.groups_commands.joblevelup.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Increase or decrease your character's Job level."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接增减角色的 Job 等级。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.joblevelup.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@joblevelup"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@joblevelup 提升 Job 等级"
+          }
+        }
+      }
+    },
+    "field.groups_commands.luk.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjust your character's base LUK stat."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接调整角色的基础 LUK 素质。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.luk.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@luk"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@luk 调整 LUK"
+          }
+        }
+      }
+    },
+    "field.groups_commands.mapmove.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teleport directly to any map and coordinates."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接传送到指定地图与坐标。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.mapmove.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@warp / @mapmove"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@warp / @mapmove 传送"
+          }
+        }
+      }
+    },
+    "field.groups_commands.mobinfo.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inspect monster stats, elements, and drop tables in chat."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在聊天栏查询魔物属性、种族与掉落表。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.mobinfo.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@mobinfo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@mobinfo 魔物查询"
+          }
+        }
+      }
+    },
+    "field.groups_commands.monster.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spawn monsters on the current map."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在当前地图召唤指定魔物。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.monster.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@monster"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@monster 召唤魔物"
+          }
+        }
+      }
+    },
+    "field.groups_commands.rates.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display the server's current EXP and drop rates."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看当前服务器的经验与掉落倍率。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.rates.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@rates"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@rates 倍率查询"
+          }
+        }
+      }
+    },
+    "field.groups_commands.refresh.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resynchronize your character's position with the server."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "与服务器重新同步角色位置。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.refresh.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@refresh"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@refresh 刷新位置"
+          }
+        }
+      }
+    },
+    "field.groups_commands.showexp.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toggle displaying gained experience after defeating monsters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开关击杀魔物后在聊天栏显示获得的经验。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.showexp.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@showexp"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@showexp 经验提示"
+          }
+        }
+      }
+    },
+    "field.groups_commands.storage.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Kafra storage from anywhere."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "随时随地打开卡普拉仓库。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.storage.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@storage"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@storage 随身仓库"
+          }
+        }
+      }
+    },
+    "field.groups_commands.str.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjust your character's base STR stat."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接调整角色的基础 STR 素质。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.str.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@str"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@str 调整 STR"
+          }
+        }
+      }
+    },
+    "field.groups_commands.vit.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjust your character's base VIT stat."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接调整角色的基础 VIT 素质。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.vit.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@vit"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@vit 调整 VIT"
+          }
+        }
+      }
+    },
+    "field.groups_commands.whodrops.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find which monsters drop a specific item and at what rate."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查询指定物品由哪些魔物掉落及掉率。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.whodrops.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@whodrops"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@whodrops 掉落来源"
+          }
+        }
+      }
+    },
+    "field.groups_commands.zeny.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add or remove Zeny from your character."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接增减角色的 Zeny。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.zeny.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@zeny"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@zeny 调整 Zeny"
+          }
+        }
+      }
+    },
+    "field.groups_permissions.all_commands.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow using every rAthena atcommand and charcommand."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许使用 rAthena 的全部 @ 与 # 指令。"
+          }
+        }
+      }
+    },
+    "field.groups_permissions.all_commands.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All GM Commands"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解锁全部 GM 指令"
+          }
+        }
+      }
+    },
+    "field.groups_permissions.any_warp.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow warp and teleport commands to ignore nowarp and noteleport mapflags."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许移动类指令无视地图的禁止传送与禁止瞬移标记。"
+          }
+        }
+      }
+    },
+    "field.groups_permissions.any_warp.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bypass Warp Restrictions"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无视传送限制"
+          }
+        }
+      }
+    },
+    "field.groups_permissions.skill_unconditional.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cast skills without checking SP, required items, or skill conditions."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "释放技能时不消耗或检查 SP、催化道具及前置条件。"
+          }
+        }
+      }
+    },
+    "field.groups_permissions.skill_unconditional.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unconditional Skills"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无条件施法"
           }
         }
       }

@@ -10,6 +10,7 @@ enum ConfigurationValue: Codable, Hashable, Sendable {
         case yesNo
         case onOff
         case zeroOne
+        case trueFalse
     }
 
     case bool(Bool)
@@ -50,6 +51,8 @@ enum ConfigurationValue: Codable, Hashable, Sendable {
                 value ? "on" : "off"
             case .zeroOne:
                 value ? "1" : "0"
+            case .trueFalse:
+                value ? "true" : "false"
             }
         case .int(let value):
             if hexEncoded {

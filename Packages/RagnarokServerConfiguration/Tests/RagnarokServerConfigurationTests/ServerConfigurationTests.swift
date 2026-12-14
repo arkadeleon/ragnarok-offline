@@ -37,14 +37,14 @@ struct ServerConfigurationTests {
 
     @Test func validationAndDependencies() throws {
         let cardField = try #require(
-            ConfigurationField.field(for: ConfigurationField.ID(targetFile: .battleConf, key: "item_rate_card"))
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "item_rate_card"))
         )
         #expect(cardField.validate(.int(1_000_000)) == nil)
         #expect(cardField.validate(.int(1_000_001)) == .outOfRange(0...1_000_000))
         #expect(cardField.validate(.bool(true)) == .typeMismatch)
 
         let basePenaltyField = try #require(
-            ConfigurationField.field(for: ConfigurationField.ID(targetFile: .battleConf, key: "death_penalty_base"))
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "death_penalty_base"))
         )
         let builder = ConfigurationBuilder()
         #expect(builder.areDependenciesSatisfied(for: basePenaltyField, customValues: [:]))
@@ -55,10 +55,10 @@ struct ServerConfigurationTests {
 
     @Test func builderMergesCustomValuesAndProtectsBaseline() {
         let builder = ConfigurationBuilder()
-        let baseExpID = ConfigurationField.ID(targetFile: .battleConf, key: "base_exp_rate")
-        let jobExpID = ConfigurationField.ID(targetFile: .battleConf, key: "job_exp_rate")
-        let cardRateID = ConfigurationField.ID(targetFile: .battleConf, key: "item_rate_card")
-        let areaSizeID = ConfigurationField.ID(targetFile: .battleConf, key: "area_size")
+        let baseExpID = ConfigurationField.ID(target: .battleConf, key: "base_exp_rate")
+        let jobExpID = ConfigurationField.ID(target: .battleConf, key: "job_exp_rate")
+        let cardRateID = ConfigurationField.ID(target: .battleConf, key: "item_rate_card")
+        let areaSizeID = ConfigurationField.ID(target: .battleConf, key: "area_size")
 
         let customValues: [ConfigurationField.ID : ConfigurationValue] = [
             baseExpID: .int(500),        // valid custom value
@@ -101,7 +101,7 @@ struct ServerConfigurationTests {
 
     @Test func customProfileLifecycleAndPresetProtection() {
         var preferences = ServerConfigurationPreferences()
-        let baseExpID = ConfigurationField.ID(targetFile: .battleConf, key: "base_exp_rate")
+        let baseExpID = ConfigurationField.ID(target: .battleConf, key: "base_exp_rate")
 
         // Preset profiles cannot be modified or deleted.
         preferences.setValue(.int(900), for: baseExpID, in: ServerConfigurationProfile.officialID, mode: .renewal)
@@ -133,5 +133,47 @@ struct ServerConfigurationTests {
         let second = preferences.addCustomProfile()
         #expect(first.name != second.name)
         #expect(second.name.hasSuffix(" 2"))
+    }
+
+    @Test func groupsYAMLSynthesis() {
+        let builder = ConfigurationBuilder()
+        let mapmoveID = ConfigurationField.ID(target: .groupsCommands, key: "mapmove")
+        let goID = ConfigurationField.ID(target: .groupsCommands, key: "go")
+        let autolootID = ConfigurationField.ID(target: .groupsCommands, key: "autoloot")
+        let anyWarpID = ConfigurationField.ID(target: .groupsPermissions, key: "any_warp")
+
+        // Default baseline enables only mapmove (@warp).
+        let defaultConfig = builder.build(mode: .renewal, customValues: [:])
+        #expect(defaultConfig.groups == ConfigurationBuilder.appBaseline.groups)
+        #expect(!builder.isModified(mapmoveID, customValues: [:]))
+
+        // Adding commands and permissions outputs sorted Commands and Permissions blocks.
+        let customized = builder.build(mode: .renewal, customValues: [
+            goID: .bool(true),
+            autolootID: .bool(true),
+            anyWarpID: .bool(true),
+        ])
+        let expectedGroups = """
+            Header:
+              Type: PLAYER_GROUP_DB
+              Version: 1
+
+            Body:
+              - Id: 0
+                Commands:
+                  autoloot: true
+                  go: true
+                  mapmove: true
+                Permissions:
+                  any_warp: true
+            """
+        #expect(customized.groups == expectedGroups)
+
+        // Disabling mapmove with no other commands or permissions omits groups.yml import.
+        let disabledWarp = builder.build(mode: .renewal, customValues: [
+            mapmoveID: .bool(false),
+        ])
+        #expect(disabledWarp.groups == nil)
+        #expect(builder.isModified(mapmoveID, customValues: [mapmoveID: .bool(false)]))
     }
 }

@@ -28,26 +28,6 @@ struct ConfigurationBuilder: Sendable {
               - Id: 0
                 Commands:
                   mapmove: true
-                  jobchange: true
-                  alive: true
-                  heal: true
-                  item: true
-                  baselevelup: true
-                  joblevelup: true
-                  monster: true
-                  zeny: true
-                  str: true
-                  agi: true
-                  vit: true
-                  int: true
-                  dex: true
-                  luk: true
-                  mount_peco: true
-                  autoloot: true
-                  effect: true
-                  allskill: true
-                Permissions:
-                  any_warp: true
             """,
         loginConf: """
             stdout_with_ansisequence: yes
@@ -117,12 +97,14 @@ struct ConfigurationBuilder: Sendable {
         mode: ServerConfigurationMode,
         customValues: [ConfigurationField.ID : ConfigurationValue]
     ) -> ServerConfigurationOutput {
-        var linesByFile: [ConfigurationTargetFile : [String]] = [:]
+        var linesByTarget: [ConfigurationTarget : [String]] = [:]
 
         for fieldID in customValues.keys.sorted() {
             guard !protectedFieldIDs.contains(fieldID),
                   let field = fieldsByID[fieldID],
                   field.modeScope.applies(to: mode),
+                  field.target != .groupsCommands,
+                  field.target != .groupsPermissions,
                   let value = customValues[fieldID],
                   value != field.effectiveDefault,
                   field.validate(value) == nil else {
@@ -130,27 +112,83 @@ struct ConfigurationBuilder: Sendable {
             }
 
             let line = "\(field.key): \(field.serialize(value))"
-            linesByFile[field.targetFile, default: []].append(line)
+            linesByTarget[field.target, default: []].append(line)
         }
 
         var configuration = baseline
-        configuration.battleConf = appendLines(linesByFile[.battleConf], to: configuration.battleConf)
-        configuration.charConf = appendLines(linesByFile[.charConf], to: configuration.charConf)
-        configuration.loginConf = appendLines(linesByFile[.loginConf], to: configuration.loginConf)
-        configuration.mapConf = appendLines(linesByFile[.mapConf], to: configuration.mapConf)
-        configuration.webConf = appendLines(linesByFile[.webConf], to: configuration.webConf)
-        configuration.interConf = appendLines(linesByFile[.interConf], to: configuration.interConf)
+        configuration.battleConf = buildConf(baseline: configuration.battleConf, appending: linesByTarget[.battleConf])
+        configuration.charConf = buildConf(baseline: configuration.charConf, appending: linesByTarget[.charConf])
+        configuration.groups = buildGroups(mode: mode, customValues: customValues)
+        configuration.loginConf = buildConf(baseline: configuration.loginConf, appending: linesByTarget[.loginConf])
+        configuration.mapConf = buildConf(baseline: configuration.mapConf, appending: linesByTarget[.mapConf])
+        configuration.webConf = buildConf(baseline: configuration.webConf, appending: linesByTarget[.webConf])
+        configuration.interConf = buildConf(baseline: configuration.interConf, appending: linesByTarget[.interConf])
         return configuration
     }
 
-    private func appendLines(_ lines: [String]?, to existing: String?) -> String? {
+    private func buildConf(baseline: String?, appending lines: [String]?) -> String? {
         guard let lines, !lines.isEmpty else {
-            return existing
+            return baseline
         }
         let joined = lines.joined(separator: "\n")
-        if let existing, !existing.isEmpty {
-            return existing + "\n" + joined
+        if let baseline, !baseline.isEmpty {
+            return baseline + "\n" + joined
         }
         return joined
+    }
+
+    private func buildGroups(
+        mode: ServerConfigurationMode,
+        customValues: [ConfigurationField.ID : ConfigurationValue]
+    ) -> String? {
+        var enabledCommands: [String] = []
+        var enabledPermissions: [String] = []
+
+        for field in fieldsByID.values.sorted(by: { $0.key < $1.key }) {
+            guard field.modeScope.applies(to: mode) else {
+                continue
+            }
+            switch field.target {
+            case .groupsCommands:
+                if effectiveValue(for: field.id, customValues: customValues)?.boolValue == true {
+                    enabledCommands.append(field.key)
+                }
+            case .groupsPermissions:
+                if effectiveValue(for: field.id, customValues: customValues)?.boolValue == true {
+                    enabledPermissions.append(field.key)
+                }
+            default:
+                break
+            }
+        }
+
+        guard !enabledCommands.isEmpty || !enabledPermissions.isEmpty else {
+            return nil
+        }
+
+        var lines = [
+            "Header:",
+            "  Type: PLAYER_GROUP_DB",
+            "  Version: 1",
+            "",
+            "Body:",
+            "  - Id: 0",
+        ]
+
+        if !enabledCommands.isEmpty {
+            lines.append("    Commands:")
+            for command in enabledCommands {
+                lines.append("      \(command): true")
+            }
+        }
+
+        if !enabledPermissions.isEmpty {
+            lines.append("    Permissions:")
+            for permission in enabledPermissions {
+                lines.append("      \(permission): true")
+            }
+        }
+
+        return lines.joined(separator: "\n")
     }
 }
