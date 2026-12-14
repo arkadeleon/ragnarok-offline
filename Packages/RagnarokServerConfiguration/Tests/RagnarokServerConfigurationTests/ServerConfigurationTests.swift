@@ -187,7 +187,7 @@ struct ServerConfigurationTests {
             "drops.limits",
             "drops.mechanics",
         ])
-        #expect(dropSections.map(\.fields.count) == [6, 6, 3, 1, 9])
+        #expect(dropSections.map(\.fields.count) == [6, 6, 3, 4, 9])
 
         // Experience category splits into 4 sections.
         let expSections = ConfigurationCategory.experience.sections(for: .renewal)
@@ -293,4 +293,43 @@ struct ServerConfigurationTests {
         #expect(lifetimeField.validate(.int(1000)) == nil)
     }
 
+    @Test func dropRateIntRangeFieldValidationAndSerialization() throws {
+        let cardRangeID = ConfigurationField.ID(target: .battleConf, key: "item_drop_card")
+        let cardRangeField = try #require(ConfigurationField.field(for: cardRangeID))
+
+        // Validation enforces separate minRange (0...10000) and maxRange (1...10000).
+        #expect(cardRangeField.validate(.intRange(0...1)) == nil)
+        #expect(cardRangeField.validate(.intRange(0...0)) == .outOfRange(1...10_000))
+        #expect(cardRangeField.validate(.intRange(-1...100)) == .outOfRange(0...10_000))
+        #expect(cardRangeField.validate(.int(100)) == .typeMismatch)
+        #expect(cardRangeField.formattedValue(.intRange(1...10_000)) == "0.01% – 100%")
+
+        var preferences = ServerConfigurationPreferences()
+        let profile = preferences.addCustomProfile(name: "Drops Range Test")
+        preferences.selectProfile(profile.id, for: .renewal)
+
+        // Modifying only min emits only item_drop_card_min.
+        preferences.setValue(.intRange(100...10_000), for: cardRangeID, in: profile.id, mode: .renewal)
+        let minOnlyBattleConf = try #require(preferences.configuration(for: .renewal).battleConf)
+        #expect(minOnlyBattleConf.contains("item_drop_card_min: 100"))
+        #expect(!minOnlyBattleConf.contains("item_drop_card_max"))
+
+        // Modifying both min and max emits both keys, and JSON round-trip preserves intRange.
+        preferences.setValue(.intRange(100...5000), for: cardRangeID, in: profile.id, mode: .renewal)
+        let bothBattleConf = try #require(preferences.configuration(for: .renewal).battleConf)
+        #expect(bothBattleConf.contains("item_drop_card_min: 100"))
+        #expect(bothBattleConf.contains("item_drop_card_max: 5000"))
+
+        let encoded = try JSONEncoder().encode(preferences)
+        let decoded = try JSONDecoder().decode(ServerConfigurationPreferences.self, from: encoded)
+        #expect(decoded == preferences)
+        #expect(decoded.value(for: cardRangeField, in: profile.id) == .intRange(100...5000))
+
+        // Resetting restores default range and omits both keys.
+        preferences.resetField(cardRangeID, in: profile.id)
+        #expect(!preferences.isModified(cardRangeField, in: profile.id))
+        let resetBattleConf = try #require(preferences.configuration(for: .renewal).battleConf)
+        #expect(!resetBattleConf.contains("item_drop_card_min"))
+        #expect(!resetBattleConf.contains("item_drop_card_max"))
+    }
 }

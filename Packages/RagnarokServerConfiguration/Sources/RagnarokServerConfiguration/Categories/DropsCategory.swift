@@ -175,6 +175,51 @@ extension ConfigurationCategory {
                     fields: [
                         ConfigurationField(
                             target: .battleConf,
+                            key: "item_drop_common",
+                            sourceFile: "battle/drops.conf",
+                            kind: .intRange(
+                                minKey: "item_drop_common_min",
+                                maxKey: "item_drop_common_max",
+                                minRange: 0...10_000,
+                                maxRange: 1...10_000,
+                                unit: .percentage(base: 100)
+                            ),
+                            confDefault: .intRange(1...10_000),
+                            title: String(localized: "field.battle_conf.item_drop_common.title", bundle: .module),
+                            description: String(localized: "field.battle_conf.item_drop_common.description", bundle: .module)
+                        ),
+                        ConfigurationField(
+                            target: .battleConf,
+                            key: "item_drop_equip",
+                            sourceFile: "battle/drops.conf",
+                            kind: .intRange(
+                                minKey: "item_drop_equip_min",
+                                maxKey: "item_drop_equip_max",
+                                minRange: 0...10_000,
+                                maxRange: 1...10_000,
+                                unit: .percentage(base: 100)
+                            ),
+                            confDefault: .intRange(1...10_000),
+                            title: String(localized: "field.battle_conf.item_drop_equip.title", bundle: .module),
+                            description: String(localized: "field.battle_conf.item_drop_equip.description", bundle: .module)
+                        ),
+                        ConfigurationField(
+                            target: .battleConf,
+                            key: "item_drop_card",
+                            sourceFile: "battle/drops.conf",
+                            kind: .intRange(
+                                minKey: "item_drop_card_min",
+                                maxKey: "item_drop_card_max",
+                                minRange: 0...10_000,
+                                maxRange: 1...10_000,
+                                unit: .percentage(base: 100)
+                            ),
+                            confDefault: .intRange(1...10_000),
+                            title: String(localized: "field.battle_conf.item_drop_card.title", bundle: .module),
+                            description: String(localized: "field.battle_conf.item_drop_card.description", bundle: .module)
+                        ),
+                        ConfigurationField(
+                            target: .battleConf,
                             key: "drop_rate_cap",
                             sourceFile: "battle/drops.conf",
                             kind: .int(range: 0...10_000, unit: .percentage(base: 100), quickValues: [5000, 9000, 10_000]),

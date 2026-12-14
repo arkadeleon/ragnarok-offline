@@ -217,6 +217,7 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
     enum Kind: Hashable, Sendable {
         case bool(format: ConfigurationValue.BoolFormat)
         case int(range: ClosedRange<Int>, unit: Unit = .none, quickValues: [Int] = [])
+        case intRange(minKey: String, maxKey: String, minRange: ClosedRange<Int>, maxRange: ClosedRange<Int>, unit: Unit = .none)
         case enumeration(options: [EnumOption])
         case bitmask(options: [BitmaskOption], hexEncoded: Bool = false)
         case string(maxLength: Int? = nil)
@@ -297,31 +298,34 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
         switch (kind, value) {
         case (.bool, .bool):
             return nil
-
         case (.int(let range, _, _), .int(let intValue)):
             guard range.contains(intValue) else {
                 return .outOfRange(range)
             }
             return nil
-
+        case (.intRange(_, _, let minRange, let maxRange, _), .intRange(let range)):
+            guard minRange.contains(range.lowerBound) else {
+                return .outOfRange(minRange)
+            }
+            guard maxRange.contains(range.upperBound) else {
+                return .outOfRange(maxRange)
+            }
+            return nil
         case (.enumeration(let options), .int(let intValue)):
             guard options.contains(where: { $0.value == intValue }) else {
                 return .invalidEnumValue(intValue)
             }
             return nil
-
         case (.bitmask, .int(let intValue)):
             guard intValue >= 0 else {
                 return .negativeBitmask(intValue)
             }
             return nil
-
         case (.string(let maxLength), .string(let stringValue)):
             if let maxLength, stringValue.count > maxLength {
                 return .stringTooLong(maxLength: maxLength)
             }
             return nil
-
         default:
             return .typeMismatch
         }
@@ -333,8 +337,27 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
             value.serialized(boolFormat: format)
         case .bitmask(_, let hexEncoded):
             value.serialized(hexEncoded: hexEncoded)
-        case .int, .enumeration, .string:
+        case .int, .intRange, .enumeration, .string:
             value.serialized()
+        }
+    }
+
+    func serializedEntries(for value: ConfigurationValue) -> [(key: String, value: String)] {
+        switch (kind, value, effectiveDefault) {
+        case (.intRange(let minKey, let maxKey, _, _, _), .intRange(let range), .intRange(let defaultRange)):
+            var entries: [(key: String, value: String)] = []
+            if range.lowerBound != defaultRange.lowerBound {
+                entries.append((key: minKey, value: String(range.lowerBound)))
+            }
+            if range.upperBound != defaultRange.upperBound {
+                entries.append((key: maxKey, value: String(range.upperBound)))
+            }
+            return entries
+        default:
+            guard value != effectiveDefault else {
+                return []
+            }
+            return [(key: key, value: serialize(value))]
         }
     }
 
@@ -342,16 +365,15 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
         switch (kind, value) {
         case (.bool, .bool(let flag)):
             return String(localized: flag ? "control.bool.on" : "control.bool.off", bundle: .module)
-
         case (.int(_, let unit, _), .int(let intValue)):
             return unit.formattedValue(from: intValue)
-
+        case (.intRange(_, _, _, _, let unit), .intRange(let range)):
+            return "\(unit.formattedValue(from: range.lowerBound)) – \(unit.formattedValue(from: range.upperBound))"
         case (.enumeration(let options), .int(let intValue)):
             if let option = options.first(where: { $0.value == intValue }) {
                 return option.title
             }
             return String(intValue)
-
         case (.bitmask(let options, _), .int(let intValue)):
             let selectedCount = options.filter { (intValue & $0.bit) != 0 }.count
             if selectedCount == 0 {
@@ -359,10 +381,8 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
             }
             let format = String(localized: "control.bitmask.selected_count", bundle: .module)
             return String(format: format, locale: .current, Int64(selectedCount))
-
         case (.string, .string(let stringValue)):
             return stringValue
-
         default:
             return serialize(value)
         }
@@ -374,20 +394,22 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
             return String(localized: "validation.type_mismatch", bundle: .module)
         case .outOfRange(let range):
             let format = String(localized: "validation.out_of_range", bundle: .module)
-            if case .int(_, let unit, _) = kind {
+            switch kind {
+            case .int(_, let unit, _), .intRange(_, _, _, _, let unit):
                 return String(
                     format: format,
                     locale: .current,
                     unit.formattedValue(from: range.lowerBound),
                     unit.formattedValue(from: range.upperBound)
                 )
+            default:
+                return String(
+                    format: format,
+                    locale: .current,
+                    String(range.lowerBound),
+                    String(range.upperBound)
+                )
             }
-            return String(
-                format: format,
-                locale: .current,
-                String(range.lowerBound),
-                String(range.upperBound)
-            )
         case .invalidEnumValue:
             return String(localized: "validation.invalid_enum", bundle: .module)
         case .negativeBitmask:

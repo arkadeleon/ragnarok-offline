@@ -249,6 +249,38 @@
         }
       }
     },
+    "control.range.max" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上限"
+          }
+        }
+      }
+    },
+    "control.range.min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Min"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下限"
+          }
+        }
+      }
+    },
     "control.reset_field" : {
       "localizations" : {
         "en" : {
@@ -825,6 +857,102 @@
         }
       }
     },
+    "field.battle_conf.item_drop_card.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum and maximum drop chance for cards after applying rate multipliers."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用掉落倍率后，卡片的最低与最高掉率范围。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_drop_card.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Card Drop Rate Range"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卡片掉率范围"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_drop_common.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum and maximum drop chance for common items after applying rate multipliers."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用掉落倍率后，普通杂物的最低与最高掉率范围。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_drop_common.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Common Drop Rate Range"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通杂物掉率范围"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_drop_equip.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum and maximum drop chance for weapons and armor after applying rate multipliers."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用掉落倍率后，武器与防具的最低与最高掉率范围。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_drop_equip.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equipment Drop Rate Range"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "装备掉率范围"
+          }
+        }
+      }
+    },
     "field.battle_conf.item_drop_mvp_mode.description" : {
       "localizations" : {
         "en" : {
@@ -1001,6 +1129,38 @@
         }
       }
     },
+    "field.battle_conf.item_rate_card.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop rate multiplier for monster cards."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "魔物卡片的掉落倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_rate_card.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Card Drop Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卡片掉落倍率"
+          }
+        }
+      }
+    },
     "field.battle_conf.item_rate_card_boss.description" : {
       "localizations" : {
         "en" : {
@@ -1065,34 +1225,34 @@
         }
       }
     },
-    "field.battle_conf.item_rate_card.description" : {
+    "field.battle_conf.item_rate_common.description" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Drop rate multiplier for monster cards."
+            "value" : "Drop rate multiplier for common miscellaneous items."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "魔物卡片的掉落倍率。"
+            "value" : "普通杂物道具的掉落倍率。"
           }
         }
       }
     },
-    "field.battle_conf.item_rate_card.title" : {
+    "field.battle_conf.item_rate_common.title" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Card Drop Rate"
+            "value" : "Common Item Drop Rate"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "卡片掉落倍率"
+            "value" : "普通杂物掉落倍率"
           }
         }
       }
@@ -1161,34 +1321,34 @@
         }
       }
     },
-    "field.battle_conf.item_rate_common.description" : {
+    "field.battle_conf.item_rate_equip.description" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Drop rate multiplier for common miscellaneous items."
+            "value" : "Drop rate multiplier for weapons and armor."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "普通杂物道具的掉落倍率。"
+            "value" : "武器与防具装备的掉落倍率。"
           }
         }
       }
     },
-    "field.battle_conf.item_rate_common.title" : {
+    "field.battle_conf.item_rate_equip.title" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Common Item Drop Rate"
+            "value" : "Equipment Drop Rate"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "普通杂物掉落倍率"
+            "value" : "装备掉落倍率"
           }
         }
       }
@@ -1253,38 +1413,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "MVP 装备掉落倍率"
-          }
-        }
-      }
-    },
-    "field.battle_conf.item_rate_equip.description" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drop rate multiplier for weapons and armor."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "武器与防具装备的掉落倍率。"
-          }
-        }
-      }
-    },
-    "field.battle_conf.item_rate_equip.title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Equipment Drop Rate"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "装备掉落倍率"
           }
         }
       }
@@ -1481,6 +1609,38 @@
         }
       }
     },
+    "field.battle_conf.multi_level_up.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow gaining more than one level from a single kill."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许单次击杀获得的经验连续提升多个等级。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.multi_level_up.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multi-Level Up"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单次击杀连续升级"
+          }
+        }
+      }
+    },
     "field.battle_conf.multi_level_up_base.description" : {
       "localizations" : {
         "en" : {
@@ -1541,38 +1701,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "连续升级 Job 等级上限"
-          }
-        }
-      }
-    },
-    "field.battle_conf.multi_level_up.description" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Allow gaining more than one level from a single kill."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "允许单次击杀获得的经验连续提升多个等级。"
-          }
-        }
-      }
-    },
-    "field.battle_conf.multi_level_up.title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Multi-Level Up"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "单次击杀连续升级"
           }
         }
       }

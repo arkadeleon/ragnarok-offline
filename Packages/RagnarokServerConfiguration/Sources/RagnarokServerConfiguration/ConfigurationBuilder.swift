@@ -106,13 +106,16 @@ struct ConfigurationBuilder: Sendable {
                   field.target != .groupsCommands,
                   field.target != .groupsPermissions,
                   let value = customValues[fieldID],
-                  value != field.effectiveDefault,
                   field.validate(value) == nil else {
                 continue
             }
 
-            let line = "\(field.key): \(field.serialize(value))"
-            linesByTarget[field.target, default: []].append(line)
+            for entry in field.serializedEntries(for: value) {
+                guard !protectedFieldIDs.contains(ConfigurationField.ID(target: field.target, key: entry.key)) else {
+                    continue
+                }
+                linesByTarget[field.target, default: []].append("\(entry.key): \(entry.value)")
+            }
         }
 
         var configuration = baseline

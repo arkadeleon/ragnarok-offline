@@ -35,6 +35,25 @@ struct ConfigurationFieldRow: View {
                 if isEditable && isModified {
                     resetButton
                 }
+            } else if isEditable, case (.intRange(_, _, let minRange, let maxRange, let unit), .intRange(let range)) = (field.kind, value) {
+                VStack(alignment: .leading, spacing: 8) {
+                    labelView
+
+                    ConfigurationRangeControl(
+                        field: field,
+                        range: range,
+                        minRange: minRange,
+                        maxRange: maxRange,
+                        unit: unit,
+                        isDisabled: isControlDisabled,
+                        errorMessage: $errorMessage,
+                        onChange: { onChange(.intRange($0)) }
+                    )
+
+                    if isModified {
+                        resetButton
+                    }
+                }
             } else {
                 HStack(alignment: .top, spacing: 12) {
                     VStack(alignment: .leading, spacing: 6) {

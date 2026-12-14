@@ -15,6 +15,7 @@ enum ConfigurationValue: Codable, Hashable, Sendable {
 
     case bool(Bool)
     case int(Int)
+    case intRange(ClosedRange<Int>)
     case string(String)
 
     var boolValue: Bool? {
@@ -26,6 +27,13 @@ enum ConfigurationValue: Codable, Hashable, Sendable {
 
     var intValue: Int? {
         if case .int(let value) = self {
+            return value
+        }
+        return nil
+    }
+
+    var intRangeValue: ClosedRange<Int>? {
+        if case .intRange(let value) = self {
             return value
         }
         return nil
@@ -60,6 +68,8 @@ enum ConfigurationValue: Codable, Hashable, Sendable {
             } else {
                 String(value)
             }
+        case .intRange(let range):
+            "\(range.lowerBound)...\(range.upperBound)"
         case .string(let value):
             value
         }
