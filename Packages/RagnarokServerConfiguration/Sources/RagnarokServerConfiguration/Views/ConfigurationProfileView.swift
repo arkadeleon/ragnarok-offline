@@ -48,6 +48,9 @@ struct ConfigurationProfileView: View {
                         )
                         .disabled(!isEditable)
                         .onChange(of: profileName) { _, newValue in
+                            guard isEditable, newValue != profile.name else {
+                                return
+                            }
                             preferences.renameProfile(profileID, to: newValue)
                         }
                     } header: {

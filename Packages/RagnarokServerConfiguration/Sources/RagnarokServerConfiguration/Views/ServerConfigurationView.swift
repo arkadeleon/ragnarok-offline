@@ -22,25 +22,27 @@ public struct ServerConfigurationView: View {
                 Text(String(localized: "view.section.presets", bundle: .module))
             }
 
-            Section {
-                ForEach(preferences.customProfiles) { profile in
-                    profileRow(profile)
-                }
-
-                if isEditable {
-                    Button {
-                        withAnimation {
-                            _ = preferences.addCustomProfile()
-                        }
-                    } label: {
-                        Label(
-                            String(localized: "view.profile.add", bundle: .module),
-                            systemImage: "plus"
-                        )
+            if isEditable || !preferences.customProfiles.isEmpty {
+                Section {
+                    ForEach(preferences.customProfiles) { profile in
+                        profileRow(profile)
                     }
+
+                    if isEditable {
+                        Button {
+                            withAnimation {
+                                _ = preferences.addCustomProfile()
+                            }
+                        } label: {
+                            Label(
+                                String(localized: "view.profile.add", bundle: .module),
+                                systemImage: "plus"
+                            )
+                        }
+                    }
+                } header: {
+                    Text(String(localized: "view.section.custom", bundle: .module))
                 }
-            } header: {
-                Text(String(localized: "view.section.custom", bundle: .module))
             }
         }
         .formStyle(.grouped)

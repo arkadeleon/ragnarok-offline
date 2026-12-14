@@ -63,10 +63,16 @@ struct PatronView: View {
                     Text("Switch between Pre-Renewal and Renewal for your local servers.", tableName: "Settings")
                         .foregroundStyle(.secondary)
                 }
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Server Configuration", tableName: "Settings")
+                    Text("Customize rates, gameplay rules, and player commands for your local servers.", tableName: "Settings")
+                        .foregroundStyle(.secondary)
+                }
             } header: {
                 Text("Early Access", tableName: "Settings")
             } footer: {
-                Text("During early access, an active subscription is required to switch modes. Your current mode is kept if your subscription ends.", tableName: "Settings")
+                Text("During early access, an active subscription is required to change these settings. Your current settings are kept if your subscription ends.", tableName: "Settings")
             }
         }
         .formStyle(.grouped)
