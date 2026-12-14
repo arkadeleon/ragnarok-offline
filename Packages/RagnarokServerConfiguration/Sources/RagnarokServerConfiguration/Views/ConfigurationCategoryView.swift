@@ -16,21 +16,15 @@ struct ConfigurationCategoryView: View {
 
     var body: some View {
         Form {
-            Section {
-                ForEach(fields) { field in
-                    ConfigurationFieldRow(
-                        field: field,
-                        value: preferences.value(for: field, in: profileID),
-                        isModified: preferences.isModified(field, in: profileID),
-                        isDependencySatisfied: preferences.areDependenciesSatisfied(for: field, in: profileID),
-                        isEditable: canEdit,
-                        onChange: { newValue in
-                            preferences.setValue(newValue, for: field.id, in: profileID, mode: mode)
-                        },
-                        onReset: {
-                            preferences.resetField(field.id, in: profileID)
-                        }
-                    )
+            ForEach(sections) { section in
+                if let title = section.title {
+                    Section(title) {
+                        fieldRows(for: section.fields)
+                    }
+                } else {
+                    Section {
+                        fieldRows(for: section.fields)
+                    }
                 }
             }
         }
@@ -43,11 +37,30 @@ struct ConfigurationCategoryView: View {
         .navigationTitle(category.title)
     }
 
-    private var fields: [ConfigurationField] {
-        ConfigurationField.fields(in: category, for: mode)
+    private var sections: [ConfigurationCategory.Section] {
+        category.sections(for: mode)
     }
 
     private var canEdit: Bool {
         isEditable && !(preferences.profile(for: profileID)?.isPreset ?? true)
+    }
+
+    @ViewBuilder
+    private func fieldRows(for fields: [ConfigurationField]) -> some View {
+        ForEach(fields) { field in
+            ConfigurationFieldRow(
+                field: field,
+                value: preferences.value(for: field, in: profileID),
+                isModified: preferences.isModified(field, in: profileID),
+                isDependencySatisfied: preferences.areDependenciesSatisfied(for: field, in: profileID),
+                isEditable: canEdit,
+                onChange: { newValue in
+                    preferences.setValue(newValue, for: field.id, in: profileID, mode: mode)
+                },
+                onReset: {
+                    preferences.resetField(field.id, in: profileID)
+                }
+            )
+        }
     }
 }

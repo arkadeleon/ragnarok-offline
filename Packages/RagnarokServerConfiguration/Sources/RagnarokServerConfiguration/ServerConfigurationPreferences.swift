@@ -116,7 +116,7 @@ public struct ServerConfigurationPreferences: Codable, Equatable, Sendable {
     ) -> Int {
         let builder = ConfigurationBuilder()
         let profileValues = values(for: profileID)
-        return ConfigurationField.fields(in: category, for: mode).count { field in
+        return category.fields(for: mode).count { field in
             builder.isModified(field.id, customValues: profileValues)
         }
     }

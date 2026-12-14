@@ -176,4 +176,63 @@ struct ServerConfigurationTests {
         #expect(disabledWarp.groups == nil)
         #expect(builder.isModified(mapmoveID, customValues: [mapmoveID: .bool(false)]))
     }
+
+    @Test func categoryFieldSectionsAndModeFiltering() {
+        // Unsectioned category remains a single untitled section.
+        let dropSections = ConfigurationCategory.drops.sections(for: .renewal)
+        #expect(dropSections.count == 1)
+        #expect(dropSections[0].title == nil)
+        #expect(dropSections[0].fields.count == 6)
+
+        // Experience category splits into EXP Rates and Death Penalty.
+        let expSections = ConfigurationCategory.experience.sections(for: .renewal)
+        #expect(expSections.map(\.id) == ["experience.rates", "experience.death_penalty"])
+        #expect(expSections.map(\.fields.count) == [4, 3])
+
+        // Commands category splits into QoL, GM, and Permissions.
+        let commandSections = ConfigurationCategory.commands.sections(for: .renewal)
+        #expect(commandSections.map(\.id) == ["commands.qol", "commands.gm", "commands.permissions"])
+        #expect(commandSections.map(\.fields.count) == [11, 15, 3])
+
+        // Sections whose fields do not apply to the active mode are omitted automatically.
+        let syntheticSections = [
+            ConfigurationCategory.Section(
+                id: "shared",
+                title: "Shared",
+                fields: [
+                    ConfigurationField(
+                        target: .battleConf,
+                        key: "shared_key",
+                        sourceFile: "battle/player.conf",
+                        modeScope: .all,
+                        kind: .bool(format: .yesNo),
+                        confDefault: .bool(false),
+                        title: "Shared",
+                        description: ""
+                    ),
+                ]
+            ),
+            ConfigurationCategory.Section(
+                id: "renewal",
+                title: "Renewal",
+                fields: [
+                    ConfigurationField(
+                        target: .battleConf,
+                        key: "renewal_key",
+                        sourceFile: "battle/player.conf",
+                        modeScope: .renewalOnly,
+                        kind: .bool(format: .yesNo),
+                        confDefault: .bool(false),
+                        title: "Renewal",
+                        description: ""
+                    ),
+                ]
+            ),
+        ]
+        let prerenewalFiltered = syntheticSections.compactMap { $0.filtered(for: .prerenewal) }
+        #expect(prerenewalFiltered.map(\.id) == ["shared"])
+
+        let renewalFiltered = syntheticSections.compactMap { $0.filtered(for: .renewal) }
+        #expect(renewalFiltered.map(\.id) == ["shared", "renewal"])
+    }
 }

@@ -138,6 +138,6 @@ struct ConfigurationProfileView: View {
     }
 
     private var availableCategories: [ConfigurationCategory] {
-        ConfigurationField.availableCategories(for: mode)
+        ConfigurationCategory.available(for: mode)
     }
 }

@@ -5,74 +5,53 @@
 //  Created by Leon Li on 2026/12/8.
 //
 
-enum ConfigurationCategory: String, CaseIterable, Codable, Hashable, Identifiable, Sendable {
-    case experience
-    case drops
-    case commands
-    case player
-    case battle
-    case monster
-    case items
-    case pet
-    case homunculus
-    case party
-    case character
+struct ConfigurationCategory: Identifiable, Hashable, Sendable {
+    struct Section: Identifiable, Hashable, Sendable {
+        let id: String
+        let title: String?
+        let fields: [ConfigurationField]
 
-    var id: String {
-        rawValue
-    }
+        init(
+            id: String,
+            title: String? = nil,
+            fields: [ConfigurationField]
+        ) {
+            self.id = id
+            self.title = title
+            self.fields = fields
+        }
 
-    var title: String {
-        switch self {
-        case .experience:
-            String(localized: "category.experience.title", bundle: .module)
-        case .drops:
-            String(localized: "category.drops.title", bundle: .module)
-        case .commands:
-            String(localized: "category.commands.title", bundle: .module)
-        case .player:
-            String(localized: "category.player.title", bundle: .module)
-        case .battle:
-            String(localized: "category.battle.title", bundle: .module)
-        case .monster:
-            String(localized: "category.monster.title", bundle: .module)
-        case .items:
-            String(localized: "category.items.title", bundle: .module)
-        case .pet:
-            String(localized: "category.pet.title", bundle: .module)
-        case .homunculus:
-            String(localized: "category.homunculus.title", bundle: .module)
-        case .party:
-            String(localized: "category.party.title", bundle: .module)
-        case .character:
-            String(localized: "category.character.title", bundle: .module)
+        func filtered(for mode: ServerConfigurationMode) -> ConfigurationCategory.Section? {
+            let applicableFields = fields.filter { $0.modeScope.applies(to: mode) }
+            guard !applicableFields.isEmpty else {
+                return nil
+            }
+            return ConfigurationCategory.Section(id: id, title: title, fields: applicableFields)
         }
     }
 
-    var systemImage: String {
-        switch self {
-        case .experience:
-            "sparkles"
-        case .drops:
-            "shippingbox"
-        case .commands:
-            "terminal"
-        case .player:
-            "person"
-        case .battle:
-            "bolt"
-        case .monster:
-            "flame"
-        case .items:
-            "hammer"
-        case .pet:
-            "pawprint"
-        case .homunculus:
-            "flask"
-        case .party:
-            "person.3"
-        case .character:
-            "person.text.rectangle"
-        }
+    let id: String
+    let title: String
+    let systemImage: String
+    let sections: [ConfigurationCategory.Section]
+
+    func sections(for mode: ServerConfigurationMode) -> [ConfigurationCategory.Section] {
+        sections.compactMap { $0.filtered(for: mode) }
+    }
+
+    func fields(for mode: ServerConfigurationMode) -> [ConfigurationField] {
+        sections.flatMap(\.fields).filter { $0.modeScope.applies(to: mode) }
+    }
+}
+
+extension ConfigurationCategory {
+    static let all: [ConfigurationCategory] = [
+        .experience,
+        .drops,
+        .commands,
+    ]
+
+    static func available(for mode: ServerConfigurationMode) -> [ConfigurationCategory] {
+        all.filter { !$0.sections(for: mode).isEmpty }
     }
 }

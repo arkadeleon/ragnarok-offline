@@ -168,7 +168,7 @@ struct ConfigurationFieldRow: View {
 
 #Preview("Editable") {
     Form {
-        ForEach(ConfigurationField.experienceFields) { field in
+        ForEach(ConfigurationCategory.experience.fields(for: .renewal)) { field in
             ConfigurationFieldRow(
                 field: field,
                 value: field.effectiveDefault,
@@ -185,7 +185,7 @@ struct ConfigurationFieldRow: View {
 
 #Preview("Read-Only") {
     Form {
-        ForEach(ConfigurationField.experienceFields) { field in
+        ForEach(ConfigurationCategory.experience.fields(for: .renewal)) { field in
             ConfigurationFieldRow(
                 field: field,
                 value: field.effectiveDefault,

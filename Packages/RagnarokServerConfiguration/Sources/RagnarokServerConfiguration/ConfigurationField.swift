@@ -256,7 +256,6 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
     let target: ConfigurationTarget
     let key: String
     let sourceFile: String
-    let category: ConfigurationCategory
     let modeScope: ModeScope
     let kind: Kind
     let confDefault: ConfigurationValue
@@ -273,7 +272,6 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
         target: ConfigurationTarget,
         key: String,
         sourceFile: String,
-        category: ConfigurationCategory,
         modeScope: ModeScope = .all,
         kind: Kind,
         confDefault: ConfigurationValue,
@@ -286,7 +284,6 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
         self.target = target
         self.key = key
         self.sourceFile = sourceFile
-        self.category = category
         self.modeScope = modeScope
         self.kind = kind
         self.confDefault = confDefault
@@ -403,7 +400,7 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
 }
 
 extension ConfigurationField {
-    static let all: [ConfigurationField] = experienceFields + dropsFields + groupsFields
+    static let all: [ConfigurationField] = ConfigurationCategory.all.flatMap(\.sections).flatMap(\.fields)
 
     static let byID: [ID : ConfigurationField] = Dictionary(
         uniqueKeysWithValues: all.map { ($0.id, $0) }
@@ -432,18 +429,5 @@ extension ConfigurationField {
 
     static func field(for id: ID) -> ConfigurationField? {
         byID[id]
-    }
-
-    static func fields(
-        in category: ConfigurationCategory,
-        for mode: ServerConfigurationMode
-    ) -> [ConfigurationField] {
-        all.filter { $0.category == category && $0.modeScope.applies(to: mode) }
-    }
-
-    static func availableCategories(for mode: ServerConfigurationMode) -> [ConfigurationCategory] {
-        ConfigurationCategory.allCases.filter { category in
-            all.contains { $0.category == category && $0.modeScope.applies(to: mode) }
-        }
     }
 }
