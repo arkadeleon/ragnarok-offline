@@ -651,7 +651,6 @@ extension RagEffect.STRDefinition {
         RagEffect.STRDefinition(
             effectID: .ef_rejectsword,
             strPath: "sword.str",
-            endsWhenSTRCompletes: false,
             sounds: [EffectTimedSound(tick: 0, names: ["effect\\kyrie_guard.wav"])],
             targetTint: .rejectSwordFlicker(durationTicks: 30)
         ),

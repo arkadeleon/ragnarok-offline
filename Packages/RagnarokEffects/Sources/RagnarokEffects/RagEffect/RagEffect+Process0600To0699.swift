@@ -344,7 +344,7 @@ extension RagEffect {
         case .ef_magicalbullet:
             if stateCnt == 0 {
                 context.world.playSound(
-                    named: "effect\\매지컬불릿.wav",
+                    named: "effect\\매지컬블릿.wav",
                     atWorldPosition: EffectSpace.toWorldPosition(position),
                     delay: 0
                 )
