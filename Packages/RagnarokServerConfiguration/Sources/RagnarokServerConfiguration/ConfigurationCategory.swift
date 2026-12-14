@@ -52,6 +52,8 @@ extension ConfigurationCategory {
         .battle,
         .monster,
         .items,
+        .pet,
+        .homunculus,
         .commands,
     ]
 

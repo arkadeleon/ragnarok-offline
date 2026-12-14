@@ -83,7 +83,6 @@
       }
     },
     "category.homunculus.title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -149,7 +148,6 @@
       }
     },
     "category.pet.title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1857,6 +1855,470 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "普攻命中率范围"
+          }
+        }
+      }
+    },
+    "field.battle_conf.hom_rename.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow changing a homunculus's name more than once."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许对同一只生命体多次修改名字。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.hom_rename.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Renaming Homunculus"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许生命体重复改名"
+          }
+        }
+      }
+    },
+    "field.battle_conf.hom_setting.bit.1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignore non-master support skills"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免疫非主人的辅助技能"
+          }
+        }
+      }
+    },
+    "field.battle_conf.hom_setting.bit.16" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display LUK/3+1 as critical rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "属性栏以 LUK/3+1 显示暴击率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.hom_setting.bit.32" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Min-MATK equals Max-MATK"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最小 MATK 始终等于最大 MATK"
+          }
+        }
+      }
+    },
+    "field.battle_conf.hom_setting.bit.4" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monsters target homunculus first"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物优先攻击生命体而非玩家"
+          }
+        }
+      }
+    },
+    "field.battle_conf.hom_setting.bit.8" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy master's speed on map change"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "召唤或切图时复制主人移动速度"
+          }
+        }
+      }
+    },
+    "field.battle_conf.hom_setting.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Combine special homunculus rules and quirks."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "组合启用生命体的特殊行为规则。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.hom_setting.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homunculus Behavior Flags"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生命体特殊行为开关"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_S_max_level.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum level cap for mutated Homunculus S."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "变异后的生命体 S 可达到的最高等级。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_S_max_level.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homunculus S Max Level"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生命体 S 最大等级"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_auto_vapor.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum HP percentage required for a homunculus to automatically vaporize when its master dies."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主人死亡时，生命体剩余 HP 达到该百分比才会自动安息。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_auto_vapor.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto-Vaporize HP Threshold"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主人死亡自动安息 HP 阈值"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_autofeed_always.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send homunculus auto-feed notifications even when the client auto-feed notice option is turned off."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即使客户端关闭自动喂食提示，也始终发送生命体自动喂食通知。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_autofeed_always.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Always Show Auto-Feed Notice"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "始终显示生命体自动喂食提示"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_autoloot.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow @autoloot to collect drops when a monster is defeated solely by a homunculus."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "魔物完全由生命体击杀时，是否触发主人的自动拾取。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_autoloot.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homunculus Kill Autoloot"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生命体单独击杀触发自动拾取"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_evo_intimacy_need.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum intimacy required before a homunculus can evolve."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生命体使用贤者之石进化所需的最低亲密度。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_evo_intimacy_need.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evolution Intimacy Requirement"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "进化所需亲密度"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_evo_intimacy_reset.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intimacy value a homunculus is reset to immediately after evolving."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生命体进化完成后亲密度重置到的数值。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_evo_intimacy_reset.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Post-Evolution Intimacy"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "进化后重置亲密度"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_exp_gain.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percentage of kill experience awarded to the homunculus (Renewal only)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生命体击杀魔物时自身获得的经验百分比（仅 Renewal 模式生效）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_exp_gain.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homunculus Kill EXP Share"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生命体击杀获取经验比例"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_friendly_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier for intimacy gained when feeding a homunculus."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "喂食生命体时获得亲密度的倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_friendly_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homunculus Intimacy Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生命体喂食亲密度倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_max_level.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum level cap for regular homunculi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通形态生命体可达到的最高等级。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_max_level.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regular Homunculus Max Level"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通生命体最大等级"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_show_growth.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display the stat increases to the owner whenever a homunculus levels up."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生命体升级时向主人显示本次提升的各项属性数值。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_show_growth.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Level-Up Stat Growth"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "升级时显示属性成长"
           }
         }
       }
@@ -4337,6 +4799,598 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SP 自然恢复间隔"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_attack_exp_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier for the experience gained from pet damage."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宠物攻击所获经验的倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_attack_exp_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pet Damage EXP Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宠物伤害经验倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_attack_exp_to_master.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Award the master experience points for damage dealt by their pet."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宠物攻击魔物造成的伤害是否为主人计入经验值。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_attack_exp_to_master.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grant Pet Damage EXP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宠物伤害经验归主人"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_attack_support.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow pets to join in attacking monsters that their master attacks."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主人攻击魔物时，宠物同步协助攻击。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_attack_support.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pet Attack Support"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宠物主动协助攻击"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_autofeed_always.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send pet auto-feed notifications even when the client auto-feed notice option is turned off."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即使客户端关闭自动喂食提示，也始终发送宠物自动喂食通知。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_autofeed_always.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Always Show Auto-Feed Notice"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "始终显示宠物自动喂食提示"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_catch_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier applied to the base capture chance when taming pets."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "驯服捕获宠物时基础成功率的倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_catch_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pet Catch Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宠物捕获成功率倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_damage_support.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow pets to fight back against monsters that damage their master."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主人受到魔物伤害时，宠物主动反击该魔物。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_damage_support.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pet Counter-Attack Support"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宠物受击反击协助"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_equip_required.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Require a pet to wear its accessory before using pet skills."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宠物必须装备专属头饰才能触发宠物技能。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_equip_required.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Require Accessory for Skills"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宠物技能需要头饰"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_friendly_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier for intimacy gained when feeding a pet."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "喂食宠物时获得亲密度的倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_friendly_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pet Intimacy Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宠物喂食亲密度倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_hungry_delay_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier for how long it takes a pet to get hungry. Higher values slow down hunger."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宠物变饿所需时间的倍率，数值越大越不容易饿。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_hungry_delay_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pet Hunger Delay"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宠物饥饿间隔倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_legacy_formula.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the legacy Athena pet capture formula factoring in player level and LUK instead of the official HP-based formula."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "改用考虑玩家等级与 LUK 的旧版 Athena 捕获公式，替代官方公式。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_legacy_formula.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Legacy Catch Formula"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用旧版宠物捕获公式"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_lv_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scale pet level to a percentage of the master's level. Set to 0 to disable pet leveling."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按主人等级的百分比动态缩放宠物等级，设为 0 关闭宠物升级系统。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_lv_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pet Level Scaling"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宠物等级缩放比例"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_rename.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow changing a pet's name more than once."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许对同一只宠物多次修改名字。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_rename.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Renaming Pets"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许宠物重复改名"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_status_support.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow pets to cast their support and offensive skills in combat."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许宠物在战斗中释放辅助或攻击技能（攻击技能需开启攻击或反击协助）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_status_support.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pet Skill Support"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宠物协助释放技能"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_support_min_friendly.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum pet intimacy (0–950) required before the pet assists its master in combat."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宠物在战斗中协助主人所需的最低亲密度（0–950）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_support_min_friendly.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum Support Intimacy"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "协助最低亲密度"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_support_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier for how frequently pets trigger attack and counter-attack support."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宠物触发主动协助攻击与受击反击的概率倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_support_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pet Support Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宠物协助触发倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_unequip_destroy.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destroy the pet accessory if unequipped while the owner's inventory is full. Disable to keep it equipped."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主人背包已满时卸下宠物头饰是否直接销毁；关闭则保留穿戴。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_unequip_destroy.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destroy Accessory When Full"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "背包满时卸下头饰销毁"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_walk_speed.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose how a pet's movement speed is determined."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择宠物跟随主人时的移动速度来源。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_walk_speed.option.1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Match Master's Speed"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跟随主人移速"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_walk_speed.option.2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Default Walk Speed"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "默认移速"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_walk_speed.option.3" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monster Database Speed"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "魔物数据库移速"
+          }
+        }
+      }
+    },
+    "field.battle_conf.pet_walk_speed.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pet Walk Speed"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宠物移动速度"
           }
         }
       }
@@ -6853,6 +7907,54 @@
         }
       }
     },
+    "section.homunculus.behavior.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behavior"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "行为与规则"
+          }
+        }
+      }
+    },
+    "section.homunculus.care_evolution.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Care & Evolution"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "喂养与进化"
+          }
+        }
+      }
+    },
+    "section.homunculus.growth_levels.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Growth & Levels"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "成长与等级"
+          }
+        }
+      }
+    },
     "section.items.cards_effects.title" : {
       "localizations" : {
         "en" : {
@@ -6977,6 +8079,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "技能与仇恨"
+          }
+        }
+      }
+    },
+    "section.pet.catching_care.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catching & Care"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "捕获与喂养"
+          }
+        }
+      }
+    },
+    "section.pet.combat_support.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Combat & Support"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "战斗协助与成长"
+          }
+        }
+      }
+    },
+    "section.pet.equipment.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equipment"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "头饰与装备"
           }
         }
       }

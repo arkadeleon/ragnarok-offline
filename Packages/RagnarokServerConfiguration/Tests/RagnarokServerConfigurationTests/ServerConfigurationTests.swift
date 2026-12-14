@@ -565,4 +565,74 @@ struct ServerConfigurationTests {
             ConfigurationField.rentalTransactionID: .bool(false),
         ]))
     }
+
+    @Test func phase14PetAndHomunculusFieldsModeScopeValidationAndBitmask() throws {
+        // Pet category splits into 3 sections (17 fields).
+        let petSections = ConfigurationCategory.pet.sections(for: .renewal)
+        #expect(petSections.map(\.id) == [
+            "pet.catching_care",
+            "pet.equipment",
+            "pet.combat_support",
+        ])
+        #expect(petSections.map(\.fields.count) == [7, 2, 8])
+
+        // Homunculus category splits into 3 sections and filters homunculus_exp_gain in Pre-Renewal.
+        let homRenewalSections = ConfigurationCategory.homunculus.sections(for: .renewal)
+        #expect(homRenewalSections.map(\.id) == [
+            "homunculus.care_evolution",
+            "homunculus.growth_levels",
+            "homunculus.behavior",
+        ])
+        #expect(homRenewalSections.map(\.fields.count) == [5, 4, 3])
+
+        let homPrerenewalSections = ConfigurationCategory.homunculus.sections(for: .prerenewal)
+        #expect(homPrerenewalSections.map(\.fields.count) == [5, 3, 3])
+
+        // Source-verified bounds in PetCategory.
+        let hungryDelay = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "pet_hungry_delay_rate"))
+        )
+        #expect(hungryDelay.validate(.int(9)) == .outOfRange(10...Int(Int32.max)))
+        #expect(hungryDelay.validate(.int(10)) == nil)
+
+        let minFriendly = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "pet_support_min_friendly"))
+        )
+        #expect(minFriendly.validate(.int(950)) == nil)
+        #expect(minFriendly.validate(.int(951)) == .outOfRange(0...950))
+
+        let walkSpeed = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "pet_walk_speed"))
+        )
+        #expect(walkSpeed.validate(.int(0)) == .invalidEnumValue(0))
+        #expect(walkSpeed.validate(.int(1)) == nil)
+        #expect(walkSpeed.validate(.int(3)) == nil)
+        #expect(walkSpeed.validate(.int(4)) == .invalidEnumValue(4))
+
+        // pet_attack_exp_rate depends on pet_attack_exp_to_master == true.
+        let builder = ConfigurationBuilder()
+        let petExpRate = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "pet_attack_exp_rate"))
+        )
+        #expect(!builder.areDependenciesSatisfied(for: petExpRate, customValues: [:]))
+        #expect(builder.areDependenciesSatisfied(for: petExpRate, customValues: [
+            ConfigurationField.petAttackExpToMasterID: .bool(true),
+        ]))
+
+        // homunculus_exp_gain is emitted only in Renewal; hom_setting serializes as hex bitmask.
+        let homExpGainID = ConfigurationField.ID(target: .battleConf, key: "homunculus_exp_gain")
+        let homSettingID = ConfigurationField.ID(target: .battleConf, key: "hom_setting")
+        let homValues: [ConfigurationField.ID : ConfigurationValue] = [
+            homExpGainID: .int(25),
+            homSettingID: .int(0x01 | 0x08 | 0x20),
+        ]
+
+        let renewalConf = try #require(builder.build(mode: .renewal, customValues: homValues).battleConf)
+        #expect(renewalConf.contains("homunculus_exp_gain: 25"))
+        #expect(renewalConf.contains("hom_setting: 0x29"))
+
+        let prerenewalConf = try #require(builder.build(mode: .prerenewal, customValues: homValues).battleConf)
+        #expect(!prerenewalConf.contains("homunculus_exp_gain"))
+        #expect(prerenewalConf.contains("hom_setting: 0x29"))
+    }
 }
