@@ -169,7 +169,6 @@
       }
     },
     "category.player.title" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -297,6 +296,38 @@
         }
       }
     },
+    "field.battle_conf.ap_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier for 4th-job maximum AP in Renewal mode. Recalculated for existing characters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "四转职业最大 AP 倍率（仅 Renewal 生效），重启后对已有角色同样生效。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.ap_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max AP Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大 AP 倍率"
+          }
+        }
+      }
+    },
     "field.battle_conf.base_exp_rate.description" : {
       "localizations" : {
         "en" : {
@@ -325,6 +356,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Base 经验倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.basic_skill_check.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Require Novice Basic Skill levels to sit, trade, form parties, or open chatrooms."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "坐下、交易、组队与开设聊天室时检查初心者的基础技能等级。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.basic_skill_check.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Require Basic Skill Level"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "检查基础技能等级"
           }
         }
       }
@@ -821,6 +884,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "治愈术经验系数"
+          }
+        }
+      }
+    },
+    "field.battle_conf.hp_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier for players' maximum HP. Recalculated automatically for existing characters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "玩家最大 HP 倍率，重启后对已有角色同样生效。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.hp_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max HP Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大 HP 倍率"
           }
         }
       }
@@ -1577,6 +1672,198 @@
         }
       }
     },
+    "field.battle_conf.loose_ap_on_death.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whether 4th-job characters lose their accumulated AP upon dying in Renewal mode."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "四转角色死亡时是否清空当前累计的 AP（仅 Renewal 生效）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.loose_ap_on_death.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lose AP on Death"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "死亡清空 AP"
+          }
+        }
+      }
+    },
+    "field.battle_conf.major_overweight_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weight percentage at which characters can no longer heal naturally, attack, or use skills."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "进入无法自然恢复、攻击与施法的重度超重状态所需的负重百分比。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.major_overweight_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Major Overweight Threshold"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重度超重负重阈值"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_ap.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hard maximum AP cap for 4th-job characters in Renewal mode. Applies to existing characters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "四转职业最大 AP 硬上限（仅 Renewal 生效），对已有角色生效。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_ap.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max AP Cap"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大 AP 上限"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_aspd.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum attack speed for Novice, 1st, 2nd, and Transcendent classes (up to 199)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "初心者、一转、二转与进阶二转职业的最大攻击速度（最高 199）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_aspd.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max ASPD (1st / 2nd / Trans)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "常规职业最大攻速"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_cart_weight.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum total weight a merchant cart can carry (10 units equals 1 displayed weight)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手推车可承载的最大总负重（默认 8000）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_cart_weight.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max Cart Weight"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手推车最大负重"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_def.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum armor DEF and MDEF cap in Pre-Renewal mode (ignored in Renewal)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "装备物理与魔法防御上限（仅 Pre-Renewal 模式生效）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_def.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max Equipment DEF / MDEF"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "装备防御上限"
+          }
+        }
+      }
+    },
     "field.battle_conf.max_exp_gain_rate.description" : {
       "localizations" : {
         "en" : {
@@ -1605,6 +1892,454 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "单次击杀经验上限"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_extended_aspd.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum attack speed for Kagerou, Oboro, and Rebellion classes (up to 199)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "影狼、胧与反叛者等扩充职业的最大攻击速度（最高 199）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_extended_aspd.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max ASPD (Extended Classes)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扩充职业最大攻速"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_fourth_parameter.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum STR–LUK stat cap for 4th classes. Lowering does not reduce existing stats."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "四转职业的六维素质点上限；调低不会回退已有角色已分配的素质。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_fourth_parameter.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max Stat Cap (4th Classes)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "四转职业素质上限"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_hp.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hard maximum HP cap for characters above Base level 150. Applies to existing characters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Base 等级 150 级以上角色的最大 HP 硬上限，对已有角色生效。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_hp.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max HP Cap (Lv 151+)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "151 级以上最大 HP 上限"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_hp_lv150.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hard maximum HP cap for characters at Base level 100 to 150. Applies to existing characters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Base 等级 100–150 级角色的最大 HP 硬上限，对已有角色生效。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_hp_lv150.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max HP Cap (Lv 100–150)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "150 级以下最大 HP 上限"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_hp_lv99.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hard maximum HP cap for characters at Base level 99 or below. Applies to existing characters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Base 等级 99 级及以下角色的最大 HP 硬上限，对已有角色生效。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_hp_lv99.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max HP Cap (Lv 1–99)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "99 级以下最大 HP 上限"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_parameter.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum STR–LUK stat cap for normal non-trans, non-3rd classes. Lowering does not reduce existing stats."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通一/二转职业的六维素质点上限；调低不会回退已有角色已分配的素质。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_parameter.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max Stat Cap (Normal Classes)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "常规职业素质上限"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_sp.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hard maximum SP cap for all characters. Applies to existing characters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有角色的最大 SP 硬上限，对已有角色生效。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_sp.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max SP Cap"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大 SP 上限"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_summoner_aspd.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum attack speed for the Doram Summoner class (up to 199)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "多兰族召唤师的最大攻击速度（最高 199）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_summoner_aspd.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max ASPD (Summoner)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "召唤师（喵族）最大攻速"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_third_aspd.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum attack speed for 3rd and 4th classes (up to 199)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "三转及四转职业的最大攻击速度（最高 199）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_third_aspd.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max ASPD (3rd & 4th Classes)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "三转 / 四转最大攻速"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_third_parameter.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum STR–LUK stat cap for non-trans 3rd classes. Lowering does not reduce existing stats."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通三转职业的六维素质点上限；调低不会回退已有角色已分配的素质。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_third_parameter.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max Stat Cap (3rd Classes)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "三转职业素质上限"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_third_trans_parameter.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum STR–LUK stat cap for Transcendent 3rd classes. Lowering does not reduce existing stats."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "转生三转职业的六维素质点上限；调低不会回退已有角色已分配的素质。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_third_trans_parameter.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max Stat Cap (Trans 3rd Classes)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "转生三转素质上限"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_trait_parameter.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum cap for 4th-job trait stats (POW, STA, WIS, SPL, CON, CRT). Lowering does not reduce existing stats."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "四转六维特性素质（POW/STA/WIS/SPL/CON/CRT）上限（仅 Renewal 生效）；调低不会回退已有角色数值。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_trait_parameter.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max Trait Stat Cap"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "特性素质上限"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_trans_parameter.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum STR–LUK stat cap for Transcendent classes. Lowering does not reduce existing stats."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "转生进阶二转职业的六维素质点上限；调低不会回退已有角色已分配的素质。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_trans_parameter.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max Stat Cap (Transcendent)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "进阶二转素质上限"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_walk_speed.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum movement speed percentage relative to normal speed (200% is twice normal speed)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相对默认移动速度的最大移速百分比（200% 即两倍速）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.max_walk_speed.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max Walk Speed"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大移动速度上限"
           }
         }
       }
@@ -1737,6 +2472,198 @@
         }
       }
     },
+    "field.battle_conf.natural_heal_skill_interval.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time interval for passive recovery skills such as Increase HP/SP Recovery (minimum 0.5 s)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "快速回复等被动恢复类技能的触发间隔（最短 0.5 秒）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.natural_heal_skill_interval.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recovery Skill Interval"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动恢复技能间隔"
+          }
+        }
+      }
+    },
+    "field.battle_conf.natural_healhp_interval.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time interval between natural HP recovery ticks (minimum 0.5 s)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角色 HP 自然恢复的触发间隔（最短 0.5 秒）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.natural_healhp_interval.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natural HP Recovery Interval"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HP 自然恢复间隔"
+          }
+        }
+      }
+    },
+    "field.battle_conf.natural_healsp_interval.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time interval between natural SP recovery ticks (minimum 0.5 s)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角色 SP 自然恢复的触发间隔（最短 0.5 秒）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.natural_healsp_interval.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natural SP Recovery Interval"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SP 自然恢复间隔"
+          }
+        }
+      }
+    },
+    "field.battle_conf.player_invincible_time.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duration after warping or spawning during which monsters ignore you and you take no damage if you do not move."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "传送或进图后保持静止时，免受怪物发现与伤害的保护时长。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.player_invincible_time.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Post-Warp Invincibility"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "传送后无敌保护时间"
+          }
+        }
+      }
+    },
+    "field.battle_conf.player_skillfree.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow learning any class skill without meeting skill tree prerequisites."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许跳过技能树前置等级直接学习当前职业的任意技能。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.player_skillfree.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bypass Skill Prerequisites"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无视技能前置条件"
+          }
+        }
+      }
+    },
+    "field.battle_conf.player_skillup_limit.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Require Novice and 1st-class skill points to be spent on their respective job tier."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "强制初心者与一转阶段获得的技能点必须投入对应阶位的技能。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.player_skillup_limit.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enforce Tier Skill Point Limit"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "限制低阶技能点分配"
+          }
+        }
+      }
+    },
     "field.battle_conf.quest_exp_rate.description" : {
       "localizations" : {
         "en" : {
@@ -1801,6 +2728,166 @@
         }
       }
     },
+    "field.battle_conf.rental_mount_speed_boost.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movement speed bonus granted while riding a rental mount."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "骑乘租赁坐骑时提供的移动速度加成百分比。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.rental_mount_speed_boost.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rental Mount Speed Boost"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "租赁坐骑移速加成"
+          }
+        }
+      }
+    },
+    "field.battle_conf.restart_ap_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percentage of maximum AP restored upon respawning in Renewal mode (0% respawns with 0 AP)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "四转角色复活时恢复的最大 AP 百分比（仅 Renewal 生效，0% 表示 0 AP）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.restart_ap_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respawn AP Percentage"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "复活恢复 AP 比例"
+          }
+        }
+      }
+    },
+    "field.battle_conf.restart_hp_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percentage of maximum HP restored upon respawning (0% respawns with 1 HP)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角色复活时恢复的最大 HP 百分比（0% 表示仅保留 1 点 HP）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.restart_hp_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respawn HP Percentage"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "复活恢复 HP 比例"
+          }
+        }
+      }
+    },
+    "field.battle_conf.restart_sp_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percentage of maximum SP restored upon respawning (0% respawns with 1 SP)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角色复活时恢复的最大 SP 百分比（0% 表示仅保留 1 点 SP）。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.restart_sp_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respawn SP Percentage"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "复活恢复 SP 比例"
+          }
+        }
+      }
+    },
+    "field.battle_conf.revive_onwarp.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatically revive dead characters when they are warped to another map."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "死亡状态的角色被传送到其他地图时自动复活。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.revive_onwarp.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revive on Warp"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "传送时自动复活"
+          }
+        }
+      }
+    },
     "field.battle_conf.rndopt_drop_pillar.description" : {
       "localizations" : {
         "en" : {
@@ -1861,6 +2948,134 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "低买高卖经验比例"
+          }
+        }
+      }
+    },
+    "field.battle_conf.show_hp_sp_drain.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display HP and SP drained by normal attacks (such as Hunter Fly Card)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示普通攻击触发吸血或吸蓝（如赤苍蝇卡）时的恢复数值。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.show_hp_sp_drain.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show HP / SP Drain"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示吸血吸蓝数值"
+          }
+        }
+      }
+    },
+    "field.battle_conf.show_hp_sp_gain.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display HP and SP restored upon defeating monsters (such as Sky Deleter Card)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示击杀魔物触发回复效果（如天龙卡）时的恢复数值。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.show_hp_sp_gain.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show HP / SP Gain on Kill"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示击杀回复数值"
+          }
+        }
+      }
+    },
+    "field.battle_conf.sp_rate.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiplier for players' maximum SP. Recalculated automatically for existing characters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "玩家最大 SP 倍率，重启后对已有角色同样生效。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.sp_rate.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max SP Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大 SP 倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.transcendent_status_points.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonus stat points granted when rebirthing or resetting stats. Does not retroactively change existing characters."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角色转生或重置素质点时获得的额外素质点；不会自动追溯已转生角色。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.transcendent_status_points.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transcendent Bonus Stat Points"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "转生初始额外素质点"
           }
         }
       }
@@ -3109,6 +4324,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "经验倍率"
+          }
+        }
+      }
+    },
+    "section.player.fourth_job.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4th Job (AP & Traits)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "四转（AP 与特性素质）"
+          }
+        }
+      }
+    },
+    "section.player.skills_behavior.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skills & Behavior"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "技能与角色行为"
+          }
+        }
+      }
+    },
+    "section.player.speed_weight.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speed & Weight"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "攻速、移速与负重"
+          }
+        }
+      }
+    },
+    "section.player.stats_defense.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stats & Defense"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "素质点与防御上限"
+          }
+        }
+      }
+    },
+    "section.player.vitals_recovery.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HP, SP & Recovery"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生命、魔力与恢复"
           }
         }
       }

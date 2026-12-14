@@ -332,4 +332,71 @@ struct ServerConfigurationTests {
         #expect(!resetBattleConf.contains("item_drop_card_min"))
         #expect(!resetBattleConf.contains("item_drop_card_max"))
     }
+
+    @Test func phase10PlayerFieldsModeScopingAndValidation() throws {
+        // Renewal hides Pre-Renewal-only max_def and includes the 4th Job section.
+        let renewalSections = ConfigurationCategory.player.sections(for: .renewal)
+        #expect(renewalSections.map(\.id) == [
+            "player.vitals_recovery",
+            "player.speed_weight",
+            "player.stats_defense",
+            "player.skills_behavior",
+            "player.fourth_job",
+        ])
+        #expect(renewalSections.map(\.fields.count) == [11, 8, 6, 7, 5])
+
+        // Pre-Renewal hides the 4th Job section automatically and includes max_def.
+        let prerenewalSections = ConfigurationCategory.player.sections(for: .prerenewal)
+        #expect(prerenewalSections.map(\.id) == [
+            "player.vitals_recovery",
+            "player.speed_weight",
+            "player.stats_defense",
+            "player.skills_behavior",
+        ])
+        #expect(prerenewalSections.map(\.fields.count) == [11, 8, 7, 7])
+
+        // Source-verified range bounds.
+        let healHP = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "natural_healhp_interval"))
+        )
+        #expect(healHP.validate(.int(499)) == .outOfRange(500...Int(Int32.max)))
+        #expect(healHP.validate(.int(500)) == nil)
+
+        let maxAspd = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "max_aspd"))
+        )
+        #expect(maxAspd.validate(.int(99)) == .outOfRange(100...199))
+        #expect(maxAspd.validate(.int(199)) == nil)
+        #expect(maxAspd.validate(.int(200)) == .outOfRange(100...199))
+
+        let walkSpeed = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "max_walk_speed"))
+        )
+        #expect(walkSpeed.validate(.int(15_000)) == nil)
+        #expect(walkSpeed.validate(.int(15_001)) == .outOfRange(100...15_000))
+        #expect(walkSpeed.formattedValue(.int(300)) == "300%")
+
+        let maxParam = try #require(
+            ConfigurationField.field(for: ConfigurationField.ID(target: .battleConf, key: "max_parameter"))
+        )
+        #expect(maxParam.validate(.int(9)) == .outOfRange(10...Int(Int16.max)))
+        #expect(maxParam.validate(.int(Int(Int16.max))) == nil)
+
+        // Builder filters mode-specific keys when synthesizing battle_athena.conf.
+        let maxDefID = ConfigurationField.ID(target: .battleConf, key: "max_def")
+        let maxApID = ConfigurationField.ID(target: .battleConf, key: "max_ap")
+        let builder = ConfigurationBuilder()
+        let mixedValues: [ConfigurationField.ID : ConfigurationValue] = [
+            maxDefID: .int(150),
+            maxApID: .int(2000),
+        ]
+
+        let renewalConf = try #require(builder.build(mode: .renewal, customValues: mixedValues).battleConf)
+        #expect(!renewalConf.contains("max_def"))
+        #expect(renewalConf.contains("max_ap: 2000"))
+
+        let prerenewalConf = try #require(builder.build(mode: .prerenewal, customValues: mixedValues).battleConf)
+        #expect(prerenewalConf.contains("max_def: 150"))
+        #expect(!prerenewalConf.contains("max_ap"))
+    }
 }

@@ -48,6 +48,7 @@ extension ConfigurationCategory {
     static let all: [ConfigurationCategory] = [
         .experience,
         .drops,
+        .player,
         .commands,
     ]
 
