@@ -144,28 +144,26 @@ struct ConfigurationBuilder: Sendable {
         mode: ServerConfigurationMode,
         customValues: [ConfigurationField.ID : ConfigurationValue]
     ) -> String? {
-        var enabledCommands: [String] = []
-        var enabledPermissions: [String] = []
+        var commandOverrides: [(key: String, value: Bool)] = []
+        var permissionOverrides: [(key: String, value: Bool)] = []
 
         for field in fieldsByID.values.sorted(by: { $0.key < $1.key }) {
-            guard field.modeScope.applies(to: mode) else {
+            guard field.modeScope.applies(to: mode),
+                  let value = effectiveValue(for: field.id, customValues: customValues)?.boolValue,
+                  .bool(value) != field.confDefault else {
                 continue
             }
             switch field.target {
             case .groupsCommands:
-                if effectiveValue(for: field.id, customValues: customValues)?.boolValue == true {
-                    enabledCommands.append(field.key)
-                }
+                commandOverrides.append((key: field.key, value: value))
             case .groupsPermissions:
-                if effectiveValue(for: field.id, customValues: customValues)?.boolValue == true {
-                    enabledPermissions.append(field.key)
-                }
+                permissionOverrides.append((key: field.key, value: value))
             default:
                 break
             }
         }
 
-        guard !enabledCommands.isEmpty || !enabledPermissions.isEmpty else {
+        guard !commandOverrides.isEmpty || !permissionOverrides.isEmpty else {
             return nil
         }
 
@@ -178,17 +176,17 @@ struct ConfigurationBuilder: Sendable {
             "  - Id: 0",
         ]
 
-        if !enabledCommands.isEmpty {
+        if !commandOverrides.isEmpty {
             lines.append("    Commands:")
-            for command in enabledCommands {
-                lines.append("      \(command): true")
+            for entry in commandOverrides {
+                lines.append("      \(entry.key): \(entry.value ? "true" : "false")")
             }
         }
 
-        if !enabledPermissions.isEmpty {
+        if !permissionOverrides.isEmpty {
             lines.append("    Permissions:")
-            for permission in enabledPermissions {
-                lines.append("      \(permission): true")
+            for entry in permissionOverrides {
+                lines.append("      \(entry.key): \(entry.value ? "true" : "false")")
             }
         }
 

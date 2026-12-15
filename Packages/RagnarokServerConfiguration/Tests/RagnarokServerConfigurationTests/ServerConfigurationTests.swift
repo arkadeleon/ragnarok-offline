@@ -13,7 +13,7 @@ import Testing
 struct ServerConfigurationTests {
     @Test func catalogIntegrityAndPresets() throws {
         #expect(ConfigurationCategory.all.count == 11)
-        #expect(ConfigurationField.all.count == 210)
+        #expect(ConfigurationField.all.count == 525)
 
         var seenFieldIDs: Set<ConfigurationField.ID> = []
         var seenEmittedIDs: Set<ConfigurationField.ID> = []
@@ -41,7 +41,7 @@ struct ServerConfigurationTests {
                 #expect(ConfigurationField.field(for: dependency.fieldID) != nil)
             }
         }
-        #expect(seenEmittedIDs.count == 214)
+        #expect(seenEmittedIDs.count == 529)
 
         let builder = ConfigurationBuilder()
         for preset in ServerConfigurationProfile.presets {
@@ -273,12 +273,16 @@ struct ServerConfigurationTests {
         let mapmoveID = ConfigurationField.ID(target: .groupsCommands, key: "mapmove")
         let goID = ConfigurationField.ID(target: .groupsCommands, key: "go")
         let autolootID = ConfigurationField.ID(target: .groupsCommands, key: "autoloot")
+        let resurrectID = ConfigurationField.ID(target: .groupsCommands, key: "resurrect")
         let anyWarpID = ConfigurationField.ID(target: .groupsPermissions, key: "any_warp")
+        let canTradeID = ConfigurationField.ID(target: .groupsPermissions, key: "can_trade")
 
-        // Default baseline enables only mapmove (@warp).
+        // Default baseline enables only mapmove (@warp); confDefault: true entries stay omitted.
         let defaultConfig = builder.build(mode: .renewal, customValues: [:])
         #expect(defaultConfig.groups == ConfigurationBuilder.appBaseline.groups)
         #expect(!builder.isModified(mapmoveID, customValues: [:]))
+        #expect(!builder.isModified(resurrectID, customValues: [:]))
+        #expect(!builder.isModified(canTradeID, customValues: [:]))
 
         // Adding commands and permissions outputs sorted Commands and Permissions blocks.
         let customized = builder.build(mode: .renewal, customValues: [
@@ -301,6 +305,28 @@ struct ServerConfigurationTests {
                   any_warp: true
             """
         #expect(customized.groups == expectedGroups)
+
+        // Disabling confDefault: true commands/permissions emits explicit false overrides.
+        let disabledDefaults = builder.build(mode: .renewal, customValues: [
+            resurrectID: .bool(false),
+            canTradeID: .bool(false),
+        ])
+        let expectedDisabledDefaults = """
+            Header:
+              Type: PLAYER_GROUP_DB
+              Version: 1
+
+            Body:
+              - Id: 0
+                Commands:
+                  mapmove: true
+                  resurrect: false
+                Permissions:
+                  can_trade: false
+            """
+        #expect(disabledDefaults.groups == expectedDisabledDefaults)
+        #expect(builder.isModified(resurrectID, customValues: [resurrectID: .bool(false)]))
+        #expect(builder.isModified(canTradeID, customValues: [canTradeID: .bool(false)]))
 
         // Disabling mapmove with no other commands or permissions omits groups.yml import.
         let disabledWarp = builder.build(mode: .renewal, customValues: [
