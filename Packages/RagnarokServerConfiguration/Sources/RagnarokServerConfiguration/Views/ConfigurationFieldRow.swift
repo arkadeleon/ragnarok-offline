@@ -39,13 +39,23 @@ struct ConfigurationFieldRow: View {
 
                         Spacer(minLength: 8)
 
+                        if isModified {
+                            resetButton
+                        }
+
                         rangeControl
                     }
 
                     VStack(alignment: .leading, spacing: 6) {
                         titleView
 
-                        rangeControl
+                        HStack(alignment: .center, spacing: 8) {
+                            rangeControl
+
+                            if isModified {
+                                resetButton
+                            }
+                        }
                     }
                 }
             } else {
@@ -53,6 +63,10 @@ struct ConfigurationFieldRow: View {
                     titleView
 
                     Spacer(minLength: 8)
+
+                    if isEditable && isModified {
+                        resetButton
+                    }
 
                     trailingControlView
                 }
@@ -62,11 +76,6 @@ struct ConfigurationFieldRow: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-
-            if isEditable && isModified {
-                resetButton
-                    .padding(.top, 2)
-            }
 
             if let errorMessage, isEditable {
                 Text(errorMessage)
@@ -80,17 +89,24 @@ struct ConfigurationFieldRow: View {
 
     @ViewBuilder
     private var titleView: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text(field.title)
-                .font(.body)
-                .fixedSize(horizontal: false, vertical: true)
+        Text(field.title)
+            .font(.body)
+            .fixedSize(horizontal: false, vertical: true)
+            .overlay(alignment: .topLeading) {
+                if isModified {
+                    ZStack {
+                        Text(verbatim: " ")
+                            .font(.body)
+                            .hidden()
 
-            if isModified {
-                Circle()
-                    .fill(Color.accentColor)
-                    .frame(width: 7, height: 7)
+                        Circle()
+                            .fill(Color.accentColor)
+                            .frame(width: 6, height: 6)
+                    }
+                    .frame(width: 6)
+                    .offset(x: -10)
+                }
             }
-        }
     }
 
     @ViewBuilder
@@ -99,10 +115,12 @@ struct ConfigurationFieldRow: View {
             errorMessage = nil
             onReset()
         } label: {
-            Text(String(localized: "control.reset_field", bundle: .module))
-                .font(.caption)
+            Image(systemName: "arrow.counterclockwise")
+                .foregroundStyle(.secondary)
         }
         .buttonStyle(.borderless)
+        .help(String(localized: "control.reset_field", bundle: .module))
+        .accessibilityLabel(String(localized: "control.reset_field", bundle: .module))
     }
 
     @ViewBuilder
