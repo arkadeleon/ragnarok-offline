@@ -23,37 +23,29 @@ struct ConfigurationNumericControl: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 4) {
-                TextField(field.title, text: $text)
-                    .labelsHidden()
-                    .multilineTextAlignment(.trailing)
-                    .textFieldStyle(.roundedBorder)
-                    #if os(iOS) || os(visionOS)
-                    .keyboardType(unit.allowsDecimalInput ? .decimalPad : .numberPad)
-                    #endif
-                    .frame(width: Self.textFieldWidth)
-                    .focused($isFocused)
-                    .disabled(isDisabled)
-                    .onSubmit {
-                        commitOrRestoreText()
-                    }
-                    .onChange(of: text) { _, newText in
-                        handleTextChange(newText)
-                    }
-                    .onChange(of: isFocused) { _, focused in
-                        if !focused {
-                            commitOrRestoreText()
-                        }
-                    }
-                    .onChange(of: rawValue) { _, newRawValue in
-                        syncTextIfNeeded(with: newRawValue)
-                    }
-
-                if let suffix = unit.suffix {
-                    Text(suffix)
-                        .foregroundStyle(.secondary)
-                        .monospacedDigit()
+            ConfigurationUnitTextField(
+                title: field.title,
+                text: $text,
+                suffix: unit.suffix,
+                allowsDecimalInput: unit.allowsDecimalInput,
+                width: Self.textFieldWidth,
+                isDisabled: isDisabled,
+                hasError: errorMessage != nil,
+                isFocused: $isFocused,
+                onSubmit: {
+                    commitOrRestoreText()
                 }
+            )
+            .onChange(of: text) { _, newText in
+                handleTextChange(newText)
+            }
+            .onChange(of: isFocused) { _, focused in
+                if !focused {
+                    commitOrRestoreText()
+                }
+            }
+            .onChange(of: rawValue) { _, newRawValue in
+                syncTextIfNeeded(with: newRawValue)
             }
 
             if !quickValues.isEmpty {

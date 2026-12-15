@@ -85,40 +85,32 @@ private struct RangeEndpointInput: View {
     @FocusState private var isFocused: Bool
 
     var body: some View {
-        HStack(spacing: 4) {
-            TextField(label, text: $text)
-                .labelsHidden()
-                .multilineTextAlignment(.trailing)
-                .textFieldStyle(.roundedBorder)
-                #if os(iOS) || os(visionOS)
-                .keyboardType(unit.allowsDecimalInput ? .decimalPad : .numberPad)
-                #endif
-                .frame(width: Self.textFieldWidth)
-                .focused($isFocused)
-                .disabled(isDisabled)
-                .onSubmit {
-                    commitOrRestoreText()
-                }
-                .onChange(of: text) { _, newText in
-                    handleTextChange(newText)
-                }
-                .onChange(of: isFocused) { _, focused in
-                    if !focused {
-                        commitOrRestoreText()
-                    }
-                }
-                .onChange(of: rawValue) { _, newRawValue in
-                    syncTextIfNeeded(with: newRawValue)
-                }
-                .onDisappear {
-                    commitOrRestoreText()
-                }
-
-            if let suffix = unit.suffix {
-                Text(suffix)
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
+        ConfigurationUnitTextField(
+            title: label,
+            text: $text,
+            suffix: unit.suffix,
+            allowsDecimalInput: unit.allowsDecimalInput,
+            width: Self.textFieldWidth,
+            isDisabled: isDisabled,
+            hasError: errorMessage != nil,
+            isFocused: $isFocused,
+            onSubmit: {
+                commitOrRestoreText()
             }
+        )
+        .onChange(of: text) { _, newText in
+            handleTextChange(newText)
+        }
+        .onChange(of: isFocused) { _, focused in
+            if !focused {
+                commitOrRestoreText()
+            }
+        }
+        .onChange(of: rawValue) { _, newRawValue in
+            syncTextIfNeeded(with: newRawValue)
+        }
+        .onDisappear {
+            commitOrRestoreText()
         }
     }
 
