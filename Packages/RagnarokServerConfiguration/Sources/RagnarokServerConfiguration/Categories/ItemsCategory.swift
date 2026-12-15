@@ -30,7 +30,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "weapon_produce_rate",
                             sourceFile: "battle/items.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100), quickValues: [50, 100, 150, 200]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.weapon_produce_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.weapon_produce_rate.description", bundle: .module)
@@ -39,7 +39,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "potion_produce_rate",
                             sourceFile: "battle/items.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100), quickValues: [50, 100, 150, 200]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.potion_produce_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.potion_produce_rate.description", bundle: .module)
@@ -73,7 +73,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "item_use_interval",
                             sourceFile: "battle/items.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .milliseconds, quickValues: [0, 100, 500, 1000]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .milliseconds),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.item_use_interval.title", bundle: .module),
                             description: String(localized: "field.battle_conf.item_use_interval.description", bundle: .module)
@@ -82,7 +82,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "cashfood_use_interval",
                             sourceFile: "battle/items.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .milliseconds, quickValues: [0, 10_000, 30_000, 60_000]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .milliseconds),
                             confDefault: .int(60_000),
                             title: String(localized: "field.battle_conf.cashfood_use_interval.title", bundle: .module),
                             description: String(localized: "field.battle_conf.cashfood_use_interval.description", bundle: .module)
@@ -124,7 +124,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "gtb_sc_immunity",
                             sourceFile: "battle/items.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .percentage(base: 1), quickValues: [0, 25, 50, 100]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .percentage(base: 1)),
                             confDefault: .int(50),
                             title: String(localized: "field.battle_conf.gtb_sc_immunity.title", bundle: .module),
                             description: String(localized: "field.battle_conf.gtb_sc_immunity.description", bundle: .module)

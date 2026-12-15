@@ -8,7 +8,6 @@
 extension ConfigurationCategory {
     static let drops: ConfigurationCategory = {
         let dropRange = 0...1_000_000
-        let dropQuickValues = [100, 200, 500, 1000, 5000]
         let nonNegativeInt32Range = 0...Int(Int32.max)
 
         return ConfigurationCategory(
@@ -24,7 +23,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "item_rate_common",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
+                            kind: .int(range: dropRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.item_rate_common.title", bundle: .module),
                             description: String(localized: "field.battle_conf.item_rate_common.description", bundle: .module)
@@ -33,7 +32,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "item_rate_heal",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
+                            kind: .int(range: dropRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.item_rate_heal.title", bundle: .module),
                             description: String(localized: "field.battle_conf.item_rate_heal.description", bundle: .module)
@@ -42,7 +41,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "item_rate_use",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
+                            kind: .int(range: dropRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.item_rate_use.title", bundle: .module),
                             description: String(localized: "field.battle_conf.item_rate_use.description", bundle: .module)
@@ -51,7 +50,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "item_rate_equip",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
+                            kind: .int(range: dropRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.item_rate_equip.title", bundle: .module),
                             description: String(localized: "field.battle_conf.item_rate_equip.description", bundle: .module)
@@ -60,7 +59,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "item_rate_card",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
+                            kind: .int(range: dropRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.item_rate_card.title", bundle: .module),
                             description: String(localized: "field.battle_conf.item_rate_card.description", bundle: .module)
@@ -69,7 +68,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "item_rate_mvp",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
+                            kind: .int(range: dropRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.item_rate_mvp.title", bundle: .module),
                             description: String(localized: "field.battle_conf.item_rate_mvp.description", bundle: .module)
@@ -84,7 +83,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "item_rate_common_boss",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
+                            kind: .int(range: dropRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.item_rate_common_boss.title", bundle: .module),
                             description: String(localized: "field.battle_conf.item_rate_common_boss.description", bundle: .module)
@@ -93,7 +92,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "item_rate_common_mvp",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
+                            kind: .int(range: dropRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.item_rate_common_mvp.title", bundle: .module),
                             description: String(localized: "field.battle_conf.item_rate_common_mvp.description", bundle: .module)
@@ -102,7 +101,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "item_rate_equip_boss",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
+                            kind: .int(range: dropRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.item_rate_equip_boss.title", bundle: .module),
                             description: String(localized: "field.battle_conf.item_rate_equip_boss.description", bundle: .module)
@@ -111,7 +110,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "item_rate_equip_mvp",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
+                            kind: .int(range: dropRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.item_rate_equip_mvp.title", bundle: .module),
                             description: String(localized: "field.battle_conf.item_rate_equip_mvp.description", bundle: .module)
@@ -120,7 +119,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "item_rate_card_boss",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
+                            kind: .int(range: dropRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.item_rate_card_boss.title", bundle: .module),
                             description: String(localized: "field.battle_conf.item_rate_card_boss.description", bundle: .module)
@@ -129,7 +128,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "item_rate_card_mvp",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
+                            kind: .int(range: dropRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.item_rate_card_mvp.title", bundle: .module),
                             description: String(localized: "field.battle_conf.item_rate_card_mvp.description", bundle: .module)
@@ -144,7 +143,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "item_rate_adddrop",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
+                            kind: .int(range: dropRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.item_rate_adddrop.title", bundle: .module),
                             description: String(localized: "field.battle_conf.item_rate_adddrop.description", bundle: .module)
@@ -153,7 +152,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "item_group_rate",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
+                            kind: .int(range: dropRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.item_group_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.item_group_rate.description", bundle: .module)
@@ -162,7 +161,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "item_rate_treasure",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: dropRange, unit: .multiplier(base: 100), quickValues: dropQuickValues),
+                            kind: .int(range: dropRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.item_rate_treasure.title", bundle: .module),
                             description: String(localized: "field.battle_conf.item_rate_treasure.description", bundle: .module)
@@ -222,7 +221,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "drop_rate_cap",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: 0...10_000, unit: .percentage(base: 100), quickValues: [5000, 9000, 10_000]),
+                            kind: .int(range: 0...10_000, unit: .percentage(base: 100)),
                             confDefault: .int(9000),
                             title: String(localized: "field.battle_conf.drop_rate_cap.title", bundle: .module),
                             description: String(localized: "field.battle_conf.drop_rate_cap.description", bundle: .module)
@@ -246,7 +245,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "flooritem_lifetime",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: 1000...Int(Int32.max), unit: .milliseconds, quickValues: [30_000, 60_000, 120_000, 300_000]),
+                            kind: .int(range: 1000...Int(Int32.max), unit: .milliseconds),
                             confDefault: .int(60_000),
                             title: String(localized: "field.battle_conf.flooritem_lifetime.title", bundle: .module),
                             description: String(localized: "field.battle_conf.flooritem_lifetime.description", bundle: .module)
@@ -277,7 +276,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "drops_by_luk",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .none, quickValues: [0, 10, 50, 100]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .none),
                             confDefault: .int(0),
                             title: String(localized: "field.battle_conf.drops_by_luk.title", bundle: .module),
                             description: String(localized: "field.battle_conf.drops_by_luk.description", bundle: .module)
@@ -286,7 +285,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "drops_by_luk2",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .none, quickValues: [0, 10, 50, 100]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .none),
                             confDefault: .int(0),
                             title: String(localized: "field.battle_conf.drops_by_luk2.title", bundle: .module),
                             description: String(localized: "field.battle_conf.drops_by_luk2.description", bundle: .module)
@@ -295,7 +294,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "rare_drop_announce",
                             sourceFile: "battle/drops.conf",
-                            kind: .int(range: 0...10_000, unit: .percentage(base: 100), quickValues: [0, 1, 10, 100]),
+                            kind: .int(range: 0...10_000, unit: .percentage(base: 100)),
                             confDefault: .int(0),
                             title: String(localized: "field.battle_conf.rare_drop_announce.title", bundle: .module),
                             description: String(localized: "field.battle_conf.rare_drop_announce.description", bundle: .module)

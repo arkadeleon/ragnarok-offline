@@ -23,7 +23,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "homunculus_friendly_rate",
                             sourceFile: "battle/homunc.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100), quickValues: [100, 200, 500, 1000]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.homunculus_friendly_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.homunculus_friendly_rate.description", bundle: .module)
@@ -41,7 +41,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "homunculus_evo_intimacy_need",
                             sourceFile: "battle/homunc.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .none, quickValues: [10_000, 45_000, 91_100]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .none),
                             confDefault: .int(91_100),
                             title: String(localized: "field.battle_conf.homunculus_evo_intimacy_need.title", bundle: .module),
                             description: String(localized: "field.battle_conf.homunculus_evo_intimacy_need.description", bundle: .module)
@@ -50,7 +50,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "homunculus_evo_intimacy_reset",
                             sourceFile: "battle/homunc.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .none, quickValues: [1000, 10_000, 50_000]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .none),
                             confDefault: .int(1000),
                             title: String(localized: "field.battle_conf.homunculus_evo_intimacy_reset.title", bundle: .module),
                             description: String(localized: "field.battle_conf.homunculus_evo_intimacy_reset.description", bundle: .module)
@@ -83,7 +83,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "homunculus_max_level",
                             sourceFile: "battle/homunc.conf",
-                            kind: .int(range: homunculusLevelRange, unit: .none, quickValues: [99, 150, 200, 275]),
+                            kind: .int(range: homunculusLevelRange, unit: .none),
                             confDefault: .int(99),
                             title: String(localized: "field.battle_conf.homunculus_max_level.title", bundle: .module),
                             description: String(localized: "field.battle_conf.homunculus_max_level.description", bundle: .module)
@@ -92,7 +92,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "homunculus_S_max_level",
                             sourceFile: "battle/homunc.conf",
-                            kind: .int(range: homunculusLevelRange, unit: .none, quickValues: [150, 200, 250, 275]),
+                            kind: .int(range: homunculusLevelRange, unit: .none),
                             confDefault: .int(275),
                             title: String(localized: "field.battle_conf.homunculus_S_max_level.title", bundle: .module),
                             description: String(localized: "field.battle_conf.homunculus_S_max_level.description", bundle: .module)
@@ -102,7 +102,7 @@ extension ConfigurationCategory {
                             key: "homunculus_exp_gain",
                             sourceFile: "battle/homunc.conf",
                             modeScope: .renewalOnly,
-                            kind: .int(range: 0...100, unit: .percentage(base: 1), quickValues: [10, 25, 50, 100]),
+                            kind: .int(range: 0...100, unit: .percentage(base: 1)),
                             confDefault: .int(10),
                             title: String(localized: "field.battle_conf.homunculus_exp_gain.title", bundle: .module),
                             description: String(localized: "field.battle_conf.homunculus_exp_gain.description", bundle: .module)
@@ -126,7 +126,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "homunculus_auto_vapor",
                             sourceFile: "battle/homunc.conf",
-                            kind: .int(range: 0...100, unit: .percentage(base: 1), quickValues: [0, 50, 80, 100]),
+                            kind: .int(range: 0...100, unit: .percentage(base: 1)),
                             confDefault: .int(80),
                             title: String(localized: "field.battle_conf.homunculus_auto_vapor.title", bundle: .module),
                             description: String(localized: "field.battle_conf.homunculus_auto_vapor.description", bundle: .module)

@@ -37,7 +37,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "monster_hp_rate",
                             sourceFile: "battle/monster.conf",
-                            kind: .int(range: positiveInt32Range, unit: .multiplier(base: 100), quickValues: [50, 100, 150, 200]),
+                            kind: .int(range: positiveInt32Range, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.monster_hp_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.monster_hp_rate.description", bundle: .module)
@@ -46,7 +46,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "mvp_hp_rate",
                             sourceFile: "battle/monster.conf",
-                            kind: .int(range: positiveInt32Range, unit: .multiplier(base: 100), quickValues: [50, 100, 150, 200]),
+                            kind: .int(range: positiveInt32Range, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.mvp_hp_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.mvp_hp_rate.description", bundle: .module)
@@ -55,7 +55,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "mob_count_rate",
                             sourceFile: "battle/monster.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100), quickValues: [50, 100, 200, 300]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.mob_count_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.mob_count_rate.description", bundle: .module)
@@ -64,7 +64,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "mob_spawn_delay",
                             sourceFile: "battle/monster.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100), quickValues: [25, 50, 100, 200]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.mob_spawn_delay.title", bundle: .module),
                             description: String(localized: "field.battle_conf.mob_spawn_delay.description", bundle: .module)
@@ -73,7 +73,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "plant_spawn_delay",
                             sourceFile: "battle/monster.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100), quickValues: [25, 50, 100, 200]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.plant_spawn_delay.title", bundle: .module),
                             description: String(localized: "field.battle_conf.plant_spawn_delay.description", bundle: .module)
@@ -82,7 +82,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "boss_spawn_delay",
                             sourceFile: "battle/monster.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100), quickValues: [25, 50, 100, 200]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.boss_spawn_delay.title", bundle: .module),
                             description: String(localized: "field.battle_conf.boss_spawn_delay.description", bundle: .module)
@@ -91,7 +91,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "mob_respawn_time",
                             sourceFile: "battle/monster.conf",
-                            kind: .int(range: respawnTimeRange, unit: .milliseconds, quickValues: [1000, 3000, 5000, 10_000]),
+                            kind: .int(range: respawnTimeRange, unit: .milliseconds),
                             confDefault: .int(1000),
                             title: String(localized: "field.battle_conf.mob_respawn_time.title", bundle: .module),
                             description: String(localized: "field.battle_conf.mob_respawn_time.description", bundle: .module)
@@ -106,7 +106,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "mob_skill_rate",
                             sourceFile: "battle/monster.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100), quickValues: [0, 50, 100, 200]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.mob_skill_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.mob_skill_rate.description", bundle: .module)
@@ -115,7 +115,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "mob_skill_delay",
                             sourceFile: "battle/monster.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100), quickValues: [50, 100, 150, 200]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.mob_skill_delay.title", bundle: .module),
                             description: String(localized: "field.battle_conf.mob_skill_delay.description", bundle: .module)
@@ -133,7 +133,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "view_range_rate",
                             sourceFile: "battle/monster.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100), quickValues: [50, 100, 150, 200]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.view_range_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.view_range_rate.description", bundle: .module)
@@ -142,7 +142,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "chase_range_rate",
                             sourceFile: "battle/monster.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100), quickValues: [50, 100, 150, 200]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.chase_range_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.chase_range_rate.description", bundle: .module)
@@ -191,7 +191,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "mvp_tomb_delay",
                             sourceFile: "battle/monster.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .milliseconds, quickValues: [0, 3000, 9000, 15_000]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .milliseconds),
                             confDefault: .int(9000),
                             dependencies: [mvpTombEnabled],
                             title: String(localized: "field.battle_conf.mvp_tomb_delay.title", bundle: .module),
@@ -225,7 +225,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "mobs_level_up_exp_rate",
                             sourceFile: "battle/monster.conf",
-                            kind: .int(range: positiveInt32Range, unit: .none, quickValues: [1, 5, 10, 25]),
+                            kind: .int(range: positiveInt32Range, unit: .none),
                             confDefault: .int(1),
                             dependencies: [mobsLevelUpEnabled],
                             title: String(localized: "field.battle_conf.mobs_level_up_exp_rate.title", bundle: .module),

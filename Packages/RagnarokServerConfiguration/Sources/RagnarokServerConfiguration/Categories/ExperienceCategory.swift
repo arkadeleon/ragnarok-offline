@@ -12,7 +12,6 @@ extension ConfigurationField {
 
 extension ConfigurationCategory {
     static let experience: ConfigurationCategory = {
-        let rateQuickValues = [100, 200, 500, 1000, 5000]
         let expRange = 0...Int(Int32.max)
         let deathPenaltyEnabled = ConfigurationField.Dependency(
             fieldID: ConfigurationField.deathPenaltyTypeID,
@@ -36,7 +35,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "base_exp_rate",
                             sourceFile: "battle/exp.conf",
-                            kind: .int(range: expRange, unit: .multiplier(base: 100), quickValues: rateQuickValues),
+                            kind: .int(range: expRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.base_exp_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.base_exp_rate.description", bundle: .module)
@@ -45,7 +44,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "job_exp_rate",
                             sourceFile: "battle/exp.conf",
-                            kind: .int(range: expRange, unit: .multiplier(base: 100), quickValues: rateQuickValues),
+                            kind: .int(range: expRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.job_exp_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.job_exp_rate.description", bundle: .module)
@@ -54,7 +53,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "quest_exp_rate",
                             sourceFile: "battle/exp.conf",
-                            kind: .int(range: expRange, unit: .multiplier(base: 100), quickValues: rateQuickValues),
+                            kind: .int(range: expRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.quest_exp_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.quest_exp_rate.description", bundle: .module)
@@ -63,7 +62,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "mvp_exp_rate",
                             sourceFile: "battle/exp.conf",
-                            kind: .int(range: expRange, unit: .multiplier(base: 100), quickValues: rateQuickValues),
+                            kind: .int(range: expRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.mvp_exp_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.mvp_exp_rate.description", bundle: .module)
@@ -87,7 +86,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "multi_level_up_base",
                             sourceFile: "battle/exp.conf",
-                            kind: .int(range: 0...275, unit: .none, quickValues: [0, 99, 175, 250, 275]),
+                            kind: .int(range: 0...275, unit: .none),
                             confDefault: .int(0),
                             dependencies: [multiLevelUpEnabled],
                             title: String(localized: "field.battle_conf.multi_level_up_base.title", bundle: .module),
@@ -97,7 +96,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "multi_level_up_job",
                             sourceFile: "battle/exp.conf",
-                            kind: .int(range: 0...275, unit: .none, quickValues: [0, 50, 60, 70]),
+                            kind: .int(range: 0...275, unit: .none),
                             confDefault: .int(0),
                             dependencies: [multiLevelUpEnabled],
                             title: String(localized: "field.battle_conf.multi_level_up_job.title", bundle: .module),
@@ -107,7 +106,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "max_exp_gain_rate",
                             sourceFile: "battle/exp.conf",
-                            kind: .int(range: expRange, unit: .percentage(base: 10), quickValues: [0, 500, 1000, 2000]),
+                            kind: .int(range: expRange, unit: .percentage(base: 10)),
                             confDefault: .int(0),
                             title: String(localized: "field.battle_conf.max_exp_gain_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.max_exp_gain_rate.description", bundle: .module)
@@ -116,7 +115,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "heal_exp",
                             sourceFile: "battle/exp.conf",
-                            kind: .int(range: expRange, unit: .none, quickValues: [0, 5, 10, 50, 100]),
+                            kind: .int(range: expRange, unit: .none),
                             confDefault: .int(0),
                             title: String(localized: "field.battle_conf.heal_exp.title", bundle: .module),
                             description: String(localized: "field.battle_conf.heal_exp.description", bundle: .module)
@@ -125,7 +124,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "shop_exp",
                             sourceFile: "battle/exp.conf",
-                            kind: .int(range: expRange, unit: .percentage(base: 100), quickValues: [0, 500, 1000, 10_000]),
+                            kind: .int(range: expRange, unit: .percentage(base: 100)),
                             confDefault: .int(0),
                             title: String(localized: "field.battle_conf.shop_exp.title", bundle: .module),
                             description: String(localized: "field.battle_conf.shop_exp.description", bundle: .module)
@@ -153,7 +152,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "death_penalty_base",
                             sourceFile: "battle/exp.conf",
-                            kind: .int(range: 0...10_000, unit: .percentage(base: 100), quickValues: [0, 100, 500, 1000]),
+                            kind: .int(range: 0...10_000, unit: .percentage(base: 100)),
                             confDefault: .int(100),
                             dependencies: [deathPenaltyEnabled],
                             title: String(localized: "field.battle_conf.death_penalty_base.title", bundle: .module),
@@ -163,7 +162,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "death_penalty_job",
                             sourceFile: "battle/exp.conf",
-                            kind: .int(range: 0...10_000, unit: .percentage(base: 100), quickValues: [0, 100, 500, 1000]),
+                            kind: .int(range: 0...10_000, unit: .percentage(base: 100)),
                             confDefault: .int(100),
                             dependencies: [deathPenaltyEnabled],
                             title: String(localized: "field.battle_conf.death_penalty_job.title", bundle: .module),

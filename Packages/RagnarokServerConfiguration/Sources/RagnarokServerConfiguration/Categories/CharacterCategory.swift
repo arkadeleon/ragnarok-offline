@@ -39,7 +39,7 @@ extension ConfigurationCategory {
                             target: .charConf,
                             key: "start_zeny",
                             sourceFile: "char_athena.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .none, quickValues: [0, 10_000, 100_000, 1_000_000]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .none),
                             confDefault: .int(0),
                             title: String(localized: "field.char_conf.start_zeny.title", bundle: .module),
                             description: String(localized: "field.char_conf.start_zeny.description", bundle: .module)
@@ -48,7 +48,7 @@ extension ConfigurationCategory {
                             target: .charConf,
                             key: "guild_exp_rate",
                             sourceFile: "char_athena.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100), quickValues: [100, 200, 500, 1000]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.char_conf.guild_exp_rate.title", bundle: .module),
                             description: String(localized: "field.char_conf.guild_exp_rate.description", bundle: .module)
@@ -63,7 +63,7 @@ extension ConfigurationCategory {
                             target: .charConf,
                             key: "char_del_delay",
                             sourceFile: "char_athena.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .seconds, quickValues: [0, 3600, 86_400]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .seconds),
                             confDefault: .int(86_400),
                             appDefault: .int(0),
                             title: String(localized: "field.char_conf.char_del_delay.title", bundle: .module),
@@ -73,7 +73,7 @@ extension ConfigurationCategory {
                             target: .charConf,
                             key: "char_del_level",
                             sourceFile: "char_athena.conf",
-                            kind: .int(range: -275...275, unit: .none, quickValues: [0, 10, 50, 80]),
+                            kind: .int(range: -275...275, unit: .none),
                             confDefault: .int(0),
                             title: String(localized: "field.char_conf.char_del_level.title", bundle: .module),
                             description: String(localized: "field.char_conf.char_del_level.description", bundle: .module)

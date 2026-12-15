@@ -31,7 +31,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "pet_catch_rate",
                             sourceFile: "battle/pet.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100), quickValues: [50, 100, 200, 500]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.pet_catch_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.pet_catch_rate.description", bundle: .module)
@@ -58,7 +58,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "pet_friendly_rate",
                             sourceFile: "battle/pet.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100), quickValues: [100, 200, 500, 1000]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.pet_friendly_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.pet_friendly_rate.description", bundle: .module)
@@ -67,7 +67,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "pet_hungry_delay_rate",
                             sourceFile: "battle/pet.conf",
-                            kind: .int(range: hungryDelayRange, unit: .multiplier(base: 100), quickValues: [50, 100, 200, 500]),
+                            kind: .int(range: hungryDelayRange, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.pet_hungry_delay_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.pet_hungry_delay_rate.description", bundle: .module)
@@ -155,7 +155,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "pet_support_min_friendly",
                             sourceFile: "battle/pet.conf",
-                            kind: .int(range: 0...950, unit: .none, quickValues: [0, 500, 750, 900]),
+                            kind: .int(range: 0...950, unit: .none),
                             confDefault: .int(900),
                             title: String(localized: "field.battle_conf.pet_support_min_friendly.title", bundle: .module),
                             description: String(localized: "field.battle_conf.pet_support_min_friendly.description", bundle: .module)
@@ -164,7 +164,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "pet_support_rate",
                             sourceFile: "battle/pet.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100), quickValues: [50, 100, 200, 500]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             title: String(localized: "field.battle_conf.pet_support_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.pet_support_rate.description", bundle: .module)
@@ -182,7 +182,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "pet_attack_exp_rate",
                             sourceFile: "battle/pet.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100), quickValues: [50, 100, 150, 200]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .multiplier(base: 100)),
                             confDefault: .int(100),
                             dependencies: [petAttackExpEnabled],
                             title: String(localized: "field.battle_conf.pet_attack_exp_rate.title", bundle: .module),
@@ -192,7 +192,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "pet_lv_rate",
                             sourceFile: "battle/pet.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .percentage(base: 1), quickValues: [0, 50, 100, 200]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .percentage(base: 1)),
                             confDefault: .int(0),
                             title: String(localized: "field.battle_conf.pet_lv_rate.title", bundle: .module),
                             description: String(localized: "field.battle_conf.pet_lv_rate.description", bundle: .module)

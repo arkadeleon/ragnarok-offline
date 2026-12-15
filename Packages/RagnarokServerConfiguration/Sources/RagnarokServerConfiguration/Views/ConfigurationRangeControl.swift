@@ -24,6 +24,7 @@ struct ConfigurationRangeControl: View {
         HStack(alignment: .center, spacing: 6) {
             RangeEndpointInput(
                 label: String(localized: "control.range.min", bundle: .module),
+                placeholder: unit.editableText(from: minRange.lowerBound),
                 field: field,
                 rawValue: range.lowerBound,
                 validRange: minRange,
@@ -44,6 +45,7 @@ struct ConfigurationRangeControl: View {
 
             RangeEndpointInput(
                 label: String(localized: "control.range.max", bundle: .module),
+                placeholder: unit.editableText(from: maxRange.upperBound),
                 field: field,
                 rawValue: range.upperBound,
                 validRange: maxRange,
@@ -72,6 +74,7 @@ private struct RangeEndpointInput: View {
     private static let textFieldWidth: CGFloat = 84
 
     var label: String
+    var placeholder: String
     var field: ConfigurationField
     var rawValue: Int
     var validRange: ClosedRange<Int>
@@ -86,7 +89,7 @@ private struct RangeEndpointInput: View {
 
     var body: some View {
         ConfigurationUnitTextField(
-            title: label,
+            title: placeholder,
             text: $text,
             suffix: unit.suffix,
             allowsDecimalInput: unit.allowsDecimalInput,
@@ -98,6 +101,7 @@ private struct RangeEndpointInput: View {
                 commitOrRestoreText()
             }
         )
+        .accessibilityLabel(label)
         .onChange(of: text) { _, newText in
             handleTextChange(newText)
         }
@@ -116,6 +120,7 @@ private struct RangeEndpointInput: View {
 
     init(
         label: String,
+        placeholder: String,
         field: ConfigurationField,
         rawValue: Int,
         validRange: ClosedRange<Int>,
@@ -126,6 +131,7 @@ private struct RangeEndpointInput: View {
         onCommit: @escaping (Int) -> Void
     ) {
         self.label = label
+        self.placeholder = placeholder
         self.field = field
         self.rawValue = rawValue
         self.validRange = validRange

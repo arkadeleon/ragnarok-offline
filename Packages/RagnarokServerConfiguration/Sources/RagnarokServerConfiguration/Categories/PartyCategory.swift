@@ -21,7 +21,7 @@ extension ConfigurationCategory {
                             target: .battleConf,
                             key: "party_even_share_bonus",
                             sourceFile: "battle/party.conf",
-                            kind: .int(range: nonNegativeInt32Range, unit: .percentage(base: 1), quickValues: [0, 10, 20, 50]),
+                            kind: .int(range: nonNegativeInt32Range, unit: .percentage(base: 1)),
                             confDefault: .int(0),
                             title: String(localized: "field.battle_conf.party_even_share_bonus.title", bundle: .module),
                             description: String(localized: "field.battle_conf.party_even_share_bonus.description", bundle: .module)

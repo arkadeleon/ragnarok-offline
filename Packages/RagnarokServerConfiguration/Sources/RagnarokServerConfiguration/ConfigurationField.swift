@@ -218,7 +218,7 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
 
     enum Kind: Hashable, Sendable {
         case bool(format: ConfigurationValue.BoolFormat)
-        case int(range: ClosedRange<Int>, unit: Unit = .none, quickValues: [Int] = [])
+        case int(range: ClosedRange<Int>, unit: Unit = .none)
         case intRange(minKey: String, maxKey: String, minRange: ClosedRange<Int>, maxRange: ClosedRange<Int>, unit: Unit = .none)
         case enumeration(options: [EnumOption])
         case bitmask(options: [BitmaskOption], hexEncoded: Bool = false)
@@ -300,7 +300,7 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
         switch (kind, value) {
         case (.bool, .bool):
             return nil
-        case (.int(let range, _, _), .int(let intValue)):
+        case (.int(let range, _), .int(let intValue)):
             guard range.contains(intValue) else {
                 return .outOfRange(range)
             }
@@ -367,7 +367,7 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
         switch (kind, value) {
         case (.bool, .bool(let flag)):
             return String(localized: flag ? "control.bool.on" : "control.bool.off", bundle: .module)
-        case (.int(_, let unit, _), .int(let intValue)):
+        case (.int(_, let unit), .int(let intValue)):
             return unit.formattedValue(from: intValue)
         case (.intRange(_, _, _, _, let unit), .intRange(let range)):
             return "\(unit.formattedValue(from: range.lowerBound)) – \(unit.formattedValue(from: range.upperBound))"
@@ -397,7 +397,7 @@ struct ConfigurationField: Identifiable, Hashable, Sendable {
         case .outOfRange(let range):
             let format = String(localized: "validation.out_of_range", bundle: .module)
             switch kind {
-            case .int(_, let unit, _), .intRange(_, _, _, _, let unit):
+            case .int(_, let unit), .intRange(_, _, _, _, let unit):
                 return String(
                     format: format,
                     locale: .current,

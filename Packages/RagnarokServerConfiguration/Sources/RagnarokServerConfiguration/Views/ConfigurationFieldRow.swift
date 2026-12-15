@@ -168,12 +168,12 @@ struct ConfigurationFieldRow: View {
             )
             .labelsHidden()
             .disabled(isControlDisabled)
-        case (.int(_, let unit, let quickValues), .int(let intValue)):
+        case (.int(let range, let unit), .int(let intValue)):
             ConfigurationNumericControl(
                 field: field,
                 rawValue: intValue,
+                validRange: range,
                 unit: unit,
-                quickValues: quickValues,
                 isDisabled: isControlDisabled,
                 errorMessage: $errorMessage,
                 onChange: { onChange(.int($0)) }
