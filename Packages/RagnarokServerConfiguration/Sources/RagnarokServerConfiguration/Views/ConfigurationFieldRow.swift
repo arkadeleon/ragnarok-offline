@@ -39,9 +39,10 @@ struct ConfigurationFieldRow: View {
 
                         Spacer(minLength: 8)
 
-                        if isModified {
-                            resetButton
-                        }
+                        resetButton
+                            .opacity(isModified ? 1 : 0)
+                            .allowsHitTesting(isModified)
+                            .accessibilityHidden(!isModified)
 
                         rangeControl
                     }
@@ -52,9 +53,10 @@ struct ConfigurationFieldRow: View {
                         HStack(alignment: .center, spacing: 8) {
                             rangeControl
 
-                            if isModified {
-                                resetButton
-                            }
+                            resetButton
+                                .opacity(isModified ? 1 : 0)
+                                .allowsHitTesting(isModified)
+                                .accessibilityHidden(!isModified)
                         }
                     }
                 }
