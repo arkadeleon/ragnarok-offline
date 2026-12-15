@@ -19,88 +19,42 @@ struct ConfigurationFieldRow: View {
     @State private var errorMessage: String?
 
     var body: some View {
-        if case (.bitmask(let options, _), .int(let intValue)) = (field.kind, value) {
-            ConfigurationBitmaskControl(
-                field: field,
-                rawValue: intValue,
-                options: options,
-                isEditable: isEditable,
-                isDisabled: isControlDisabled,
-                onChange: { onChange(.int($0)) }
-            ) {
-                VStack(alignment: .leading, spacing: 6) {
-                    labelView
+        VStack(alignment: .leading, spacing: 4) {
+            if isEditable, case (.intRange(_, _, let minRange, let maxRange, let unit), .intRange(let range)) = (field.kind, value) {
+                let rangeControl = ConfigurationRangeControl(
+                    field: field,
+                    range: range,
+                    minRange: minRange,
+                    maxRange: maxRange,
+                    unit: unit,
+                    isDisabled: isControlDisabled,
+                    errorMessage: $errorMessage,
+                    onChange: { onChange(.intRange($0)) }
+                )
 
-                    if isEditable && isModified {
-                        resetButton
-                    }
-                }
-            }
-            .opacity(isDependencySatisfied ? 1.0 : 0.6)
-        } else {
-            VStack(alignment: .leading, spacing: 6) {
-                if isEditable, case (.intRange(_, _, let minRange, let maxRange, let unit), .intRange(let range)) = (field.kind, value) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        labelView
-
-                        ConfigurationRangeControl(
-                            field: field,
-                            range: range,
-                            minRange: minRange,
-                            maxRange: maxRange,
-                            unit: unit,
-                            isDisabled: isControlDisabled,
-                            errorMessage: $errorMessage,
-                            onChange: { onChange(.intRange($0)) }
-                        )
-
-                        if isModified {
-                            resetButton
-                        }
-                    }
-                } else {
-                    HStack(alignment: .top, spacing: 12) {
-                        VStack(alignment: .leading, spacing: 6) {
-                            labelView
-
-                            if isEditable && isModified {
-                                resetButton
-                            }
-                        }
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .center, spacing: 8) {
+                        titleView
+                            .fixedSize(horizontal: true, vertical: false)
 
                         Spacer(minLength: 8)
 
-                        if isEditable {
-                            editableControlView
-                        } else {
-                            readOnlyValueView
-                        }
+                        rangeControl
+                    }
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        titleView
+
+                        rangeControl
                     }
                 }
+            } else {
+                HStack(alignment: .center, spacing: 8) {
+                    titleView
 
-                if let errorMessage, isEditable {
-                    Text(errorMessage)
-                        .font(.caption)
-                        .foregroundStyle(.red)
-                }
-            }
-            .padding(.vertical, 2)
-            .opacity(isDependencySatisfied ? 1.0 : 0.6)
-        }
-    }
+                    Spacer(minLength: 8)
 
-    @ViewBuilder
-    private var labelView: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(field.title)
-                    .font(.body)
-                    .fixedSize(horizontal: false, vertical: true)
-
-                if isModified {
-                    Circle()
-                        .fill(Color.accentColor)
-                        .frame(width: 7, height: 7)
+                    trailingControlView
                 }
             }
 
@@ -108,6 +62,34 @@ struct ConfigurationFieldRow: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
+
+            if isEditable && isModified {
+                resetButton
+                    .padding(.top, 2)
+            }
+
+            if let errorMessage, isEditable {
+                Text(errorMessage)
+                    .font(.caption)
+                    .foregroundStyle(.red)
+            }
+        }
+        .padding(.vertical, 2)
+        .opacity(isDependencySatisfied ? 1.0 : 0.6)
+    }
+
+    @ViewBuilder
+    private var titleView: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text(field.title)
+                .font(.body)
+                .fixedSize(horizontal: false, vertical: true)
+
+            if isModified {
+                Circle()
+                    .fill(Color.accentColor)
+                    .frame(width: 7, height: 7)
+            }
         }
     }
 
@@ -129,6 +111,24 @@ struct ConfigurationFieldRow: View {
             .foregroundStyle(.secondary)
             .monospacedDigit()
             .multilineTextAlignment(.trailing)
+    }
+
+    @ViewBuilder
+    private var trailingControlView: some View {
+        if case (.bitmask(let options, _), .int(let intValue)) = (field.kind, value) {
+            ConfigurationBitmaskControl(
+                field: field,
+                rawValue: intValue,
+                options: options,
+                isEditable: isEditable,
+                isDisabled: isControlDisabled,
+                onChange: { onChange(.int($0)) }
+            )
+        } else if isEditable {
+            editableControlView
+        } else {
+            readOnlyValueView
+        }
     }
 
     @ViewBuilder

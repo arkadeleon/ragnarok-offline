@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@…" : {
+
+    },
     "category.battle.title" : {
       "localizations" : {
         "en" : {
@@ -237,6 +240,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开"
+          }
+        }
+      }
+    },
+    "control.done" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
           }
         }
       }
@@ -1969,38 +1988,6 @@
         }
       }
     },
-    "field.battle_conf.hom_setting.bit.16" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Display LUK/3+1 as critical rate"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "属性栏以 LUK/3+1 显示暴击率"
-          }
-        }
-      }
-    },
-    "field.battle_conf.hom_setting.bit.32" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Min-MATK equals Max-MATK"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最小 MATK 始终等于最大 MATK"
-          }
-        }
-      }
-    },
     "field.battle_conf.hom_setting.bit.4" : {
       "localizations" : {
         "en" : {
@@ -2033,6 +2020,38 @@
         }
       }
     },
+    "field.battle_conf.hom_setting.bit.16" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display LUK/3+1 as critical rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "属性栏以 LUK/3+1 显示暴击率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.hom_setting.bit.32" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Min-MATK equals Max-MATK"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最小 MATK 始终等于最大 MATK"
+          }
+        }
+      }
+    },
     "field.battle_conf.hom_setting.description" : {
       "localizations" : {
         "en" : {
@@ -2061,38 +2080,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "生命体特殊行为开关"
-          }
-        }
-      }
-    },
-    "field.battle_conf.homunculus_S_max_level.description" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Maximum level cap for mutated Homunculus S."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "变异后的生命体 S 可达到的最高等级。"
-          }
-        }
-      }
-    },
-    "field.battle_conf.homunculus_S_max_level.title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Homunculus S Max Level"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "生命体 S 最大等级"
           }
         }
       }
@@ -2349,6 +2336,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "普通生命体最大等级"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_S_max_level.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum level cap for mutated Homunculus S."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "变异后的生命体 S 可达到的最高等级。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.homunculus_S_max_level.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homunculus S Max Level"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生命体 S 最大等级"
           }
         }
       }
@@ -2721,38 +2740,6 @@
         }
       }
     },
-    "field.battle_conf.item_rate_card.description" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drop rate multiplier for monster cards."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "魔物卡片的掉落倍率。"
-          }
-        }
-      }
-    },
-    "field.battle_conf.item_rate_card.title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Card Drop Rate"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "卡片掉落倍率"
-          }
-        }
-      }
-    },
     "field.battle_conf.item_rate_card_boss.description" : {
       "localizations" : {
         "en" : {
@@ -2817,34 +2804,34 @@
         }
       }
     },
-    "field.battle_conf.item_rate_common.description" : {
+    "field.battle_conf.item_rate_card.description" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Drop rate multiplier for common miscellaneous items."
+            "value" : "Drop rate multiplier for monster cards."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "普通杂物道具的掉落倍率。"
+            "value" : "魔物卡片的掉落倍率。"
           }
         }
       }
     },
-    "field.battle_conf.item_rate_common.title" : {
+    "field.battle_conf.item_rate_card.title" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Common Item Drop Rate"
+            "value" : "Card Drop Rate"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "普通杂物掉落倍率"
+            "value" : "卡片掉落倍率"
           }
         }
       }
@@ -2913,34 +2900,34 @@
         }
       }
     },
-    "field.battle_conf.item_rate_equip.description" : {
+    "field.battle_conf.item_rate_common.description" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Drop rate multiplier for weapons and armor."
+            "value" : "Drop rate multiplier for common miscellaneous items."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "武器与防具装备的掉落倍率。"
+            "value" : "普通杂物道具的掉落倍率。"
           }
         }
       }
     },
-    "field.battle_conf.item_rate_equip.title" : {
+    "field.battle_conf.item_rate_common.title" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Equipment Drop Rate"
+            "value" : "Common Item Drop Rate"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "装备掉落倍率"
+            "value" : "普通杂物掉落倍率"
           }
         }
       }
@@ -3005,6 +2992,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "MVP 装备掉落倍率"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_rate_equip.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop rate multiplier for weapons and armor."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "武器与防具装备的掉落倍率。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.item_rate_equip.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equipment Drop Rate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "装备掉落倍率"
           }
         }
       }
@@ -3489,34 +3508,34 @@
         }
       }
     },
-    "field.battle_conf.max_hp.description" : {
+    "field.battle_conf.max_hp_lv99.description" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hard maximum HP cap for characters above Base level 150. Applies to existing characters."
+            "value" : "Hard maximum HP cap for characters at Base level 99 or below. Applies to existing characters."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Base 等级 150 级以上角色的最大 HP 硬上限，对已有角色生效。"
+            "value" : "Base 等级 99 级及以下角色的最大 HP 硬上限，对已有角色生效。"
           }
         }
       }
     },
-    "field.battle_conf.max_hp.title" : {
+    "field.battle_conf.max_hp_lv99.title" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Max HP Cap (Lv 151+)"
+            "value" : "Max HP Cap (Lv 1–99)"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "151 级以上最大 HP 上限"
+            "value" : "99 级以下最大 HP 上限"
           }
         }
       }
@@ -3553,34 +3572,34 @@
         }
       }
     },
-    "field.battle_conf.max_hp_lv99.description" : {
+    "field.battle_conf.max_hp.description" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hard maximum HP cap for characters at Base level 99 or below. Applies to existing characters."
+            "value" : "Hard maximum HP cap for characters above Base level 150. Applies to existing characters."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Base 等级 99 级及以下角色的最大 HP 硬上限，对已有角色生效。"
+            "value" : "Base 等级 150 级以上角色的最大 HP 硬上限，对已有角色生效。"
           }
         }
       }
     },
-    "field.battle_conf.max_hp_lv99.title" : {
+    "field.battle_conf.max_hp.title" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Max HP Cap (Lv 1–99)"
+            "value" : "Max HP Cap (Lv 151+)"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "99 级以下最大 HP 上限"
+            "value" : "151 级以上最大 HP 上限"
           }
         }
       }
@@ -4065,38 +4084,6 @@
         }
       }
     },
-    "field.battle_conf.mobs_level_up.description" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Allow monsters to level up and grow stronger whenever they defeat a player."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "怪物击杀玩家后提升等级并增强属性。"
-          }
-        }
-      }
-    },
-    "field.battle_conf.mobs_level_up.title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monsters Level Up on Kill"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "怪物击杀玩家后升级"
-          }
-        }
-      }
-    },
     "field.battle_conf.mobs_level_up_exp_rate.description" : {
       "localizations" : {
         "en" : {
@@ -4125,6 +4112,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "怪物升级经验加成"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mobs_level_up.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow monsters to level up and grow stronger whenever they defeat a player."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物击杀玩家后提升等级并增强属性。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.mobs_level_up.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monsters Level Up on Kill"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怪物击杀玩家后升级"
           }
         }
       }
@@ -4177,54 +4196,6 @@
         }
       }
     },
-    "field.battle_conf.monster_ai.bit.1024" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fixed 9-cell range for all skills"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "所有技能统一使用 9 格射程"
-          }
-        }
-      }
-    },
-    "field.battle_conf.monster_ai.bit.128" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Switch targets when hit by skills"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "被技能命中时切换目标"
-          }
-        }
-      }
-    },
-    "field.battle_conf.monster_ai.bit.16" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Friend skills also trigger on self"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "同伴条件技能也对自己生效"
-          }
-        }
-      }
-    },
     "field.battle_conf.monster_ai.bit.2" : {
       "localizations" : {
         "en" : {
@@ -4237,54 +4208,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法还击时触发无礼反击"
-          }
-        }
-      }
-    },
-    "field.battle_conf.monster_ai.bit.2048" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Always switch target when provoked"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "被挑衅时强制切换目标"
-          }
-        }
-      }
-    },
-    "field.battle_conf.monster_ai.bit.256" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pick skills in random order"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "随机顺序选择释放技能"
-          }
-        }
-      }
-    },
-    "field.battle_conf.monster_ai.bit.32" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Run AI for all mobs on occupied maps"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有人地图上的所有怪物保持 AI 运行"
           }
         }
       }
@@ -4305,34 +4228,50 @@
         }
       }
     },
-    "field.battle_conf.monster_ai.bit.4096" : {
+    "field.battle_conf.monster_ai.bit.8" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fallback to another skill if out of range"
+            "value" : "Scatter when losing target"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "技能射程不足时改放其他技能"
+            "value" : "丢失目标后四散移动"
           }
         }
       }
     },
-    "field.battle_conf.monster_ai.bit.512" : {
+    "field.battle_conf.monster_ai.bit.16" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Separate skill cooldown per DB entry"
+            "value" : "Friend skills also trigger on self"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "按技能库条目分别计算冷却"
+            "value" : "同伴条件技能也对自己生效"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.32" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Run AI for all mobs on occupied maps"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有人地图上的所有怪物保持 AI 运行"
           }
         }
       }
@@ -4353,18 +4292,98 @@
         }
       }
     },
-    "field.battle_conf.monster_ai.bit.8" : {
+    "field.battle_conf.monster_ai.bit.128" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scatter when losing target"
+            "value" : "Switch targets when hit by skills"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "丢失目标后四散移动"
+            "value" : "被技能命中时切换目标"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.256" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick skills in random order"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "随机顺序选择释放技能"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.512" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separate skill cooldown per DB entry"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按技能库条目分别计算冷却"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.1024" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixed 9-cell range for all skills"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有技能统一使用 9 格射程"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.2048" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Always switch target when provoked"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "被挑衅时强制切换目标"
+          }
+        }
+      }
+    },
+    "field.battle_conf.monster_ai.bit.4096" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fallback to another skill if out of range"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "技能射程不足时改放其他技能"
           }
         }
       }
@@ -4545,38 +4564,6 @@
         }
       }
     },
-    "field.battle_conf.multi_level_up.description" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Allow gaining more than one level from a single kill."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "允许单次击杀获得的经验连续提升多个等级。"
-          }
-        }
-      }
-    },
-    "field.battle_conf.multi_level_up.title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Multi-Level Up"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "单次击杀连续升级"
-          }
-        }
-      }
-    },
     "field.battle_conf.multi_level_up_base.description" : {
       "localizations" : {
         "en" : {
@@ -4637,6 +4624,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "连续升级 Job 等级上限"
+          }
+        }
+      }
+    },
+    "field.battle_conf.multi_level_up.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow gaining more than one level from a single kill."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许单次击杀获得的经验连续提升多个等级。"
+          }
+        }
+      }
+    },
+    "field.battle_conf.multi_level_up.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multi-Level Up"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单次击杀连续升级"
           }
         }
       }
@@ -5761,38 +5780,6 @@
         }
       }
     },
-    "field.battle_conf.produce_item_name_input.bit.128" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Other Produced Items"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "其他制作物品"
-          }
-        }
-      }
-    },
-    "field.battle_conf.produce_item_name_input.bit.16" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Produced Deadly Potions"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "制作致命毒药"
-          }
-        }
-      }
-    },
     "field.battle_conf.produce_item_name_input.bit.2" : {
       "localizations" : {
         "en" : {
@@ -5837,6 +5824,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "制作圣水 / 安希拉"
+          }
+        }
+      }
+    },
+    "field.battle_conf.produce_item_name_input.bit.16" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produced Deadly Potions"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "制作致命毒药"
+          }
+        }
+      }
+    },
+    "field.battle_conf.produce_item_name_input.bit.128" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other Produced Items"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "其他制作物品"
           }
         }
       }
@@ -12881,38 +12900,6 @@
         }
       }
     },
-    "field.groups_commands.mount2.description" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toggle the cash-shop boarding halter mount."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "直接上下商城通用坐骑。"
-          }
-        }
-      }
-    },
-    "field.groups_commands.mount2.title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "@mount2"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "@mount2 商城坐骑"
-          }
-        }
-      }
-    },
     "field.groups_commands.mount_peco.description" : {
       "localizations" : {
         "en" : {
@@ -12941,6 +12928,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "@mount_peco 职业坐骑"
+          }
+        }
+      }
+    },
+    "field.groups_commands.mount2.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toggle the cash-shop boarding halter mount."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接上下商城通用坐骑。"
+          }
+        }
+      }
+    },
+    "field.groups_commands.mount2.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@mount2"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@mount2 商城坐骑"
           }
         }
       }
@@ -17393,38 +17412,6 @@
         }
       }
     },
-    "field.groups_permissions.can_trade.description" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Allow trading items and Zeny with other players."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "允许与其他玩家进行物品和 Zeny 交易（默认开启）。"
-          }
-        }
-      }
-    },
-    "field.groups_permissions.can_trade.title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Allow Trading"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "允许交易"
-          }
-        }
-      }
-    },
     "field.groups_permissions.can_trade_bounded.description" : {
       "localizations" : {
         "en" : {
@@ -17453,6 +17440,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "交易绑定物品"
+          }
+        }
+      }
+    },
+    "field.groups_permissions.can_trade.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow trading items and Zeny with other players."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许与其他玩家进行物品和 Zeny 交易（默认开启）。"
+          }
+        }
+      }
+    },
+    "field.groups_permissions.can_trade.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Trading"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许交易"
           }
         }
       }

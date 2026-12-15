@@ -7,36 +7,48 @@
 
 import SwiftUI
 
-struct ConfigurationBitmaskControl<Label: View>: View {
+struct ConfigurationBitmaskControl: View {
     var field: ConfigurationField
     var rawValue: Int
     var options: [ConfigurationField.BitmaskOption]
     var isEditable: Bool
     var isDisabled: Bool
     var onChange: (Int) -> Void
-    @ViewBuilder var label: () -> Label
+
+    @State private var isPresentingSheet = false
 
     var body: some View {
-        NavigationLink {
-            ConfigurationBitmaskSelectionView(
-                field: field,
-                rawValue: rawValue,
-                options: options,
-                isEditable: isEditable,
-                isDisabled: isDisabled,
-                onChange: onChange
-            )
+        Button {
+            isPresentingSheet = true
         } label: {
-            HStack(alignment: .center, spacing: 12) {
-                label()
-
-                Spacer(minLength: 8)
-
-                Text(field.formattedValue(.int(rawValue)))
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
+            Text("\(field.formattedValue(.int(rawValue)))…")
+                .monospacedDigit()
+        }
+        .buttonStyle(.bordered)
+        .disabled(isEditable && isDisabled)
+        .sheet(isPresented: $isPresentingSheet) {
+            NavigationStack {
+                ConfigurationBitmaskSelectionView(
+                    field: field,
+                    rawValue: rawValue,
+                    options: options,
+                    isEditable: isEditable,
+                    isDisabled: isDisabled,
+                    onChange: onChange
+                )
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(String(localized: "control.done", bundle: .module)) {
+                            isPresentingSheet = false
+                        }
+                    }
+                }
             }
-            .padding(.vertical, 2)
+            #if os(macOS)
+            .frame(minWidth: 360, minHeight: 320)
+            #elseif os(iOS)
+            .presentationDetents([.medium, .large])
+            #endif
         }
     }
 }
@@ -84,5 +96,6 @@ private struct ConfigurationBitmaskSelectionView: View {
         }
         .formStyle(.grouped)
         .navigationTitle(field.title)
+        .toolbarTitleDisplayMode(.inline)
     }
 }

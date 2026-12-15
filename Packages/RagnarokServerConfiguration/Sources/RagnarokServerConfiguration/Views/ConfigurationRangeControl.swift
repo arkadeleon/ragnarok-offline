@@ -21,7 +21,7 @@ struct ConfigurationRangeControl: View {
     @State private var maxErrorMessage: String?
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: 8) {
+        HStack(alignment: .center, spacing: 6) {
             RangeEndpointInput(
                 label: String(localized: "control.range.min", bundle: .module),
                 field: field,
@@ -41,7 +41,6 @@ struct ConfigurationRangeControl: View {
 
             Text(verbatim: "–")
                 .foregroundStyle(.secondary)
-                .padding(.bottom, 6)
 
             RangeEndpointInput(
                 label: String(localized: "control.range.max", bundle: .module),
@@ -70,7 +69,7 @@ struct ConfigurationRangeControl: View {
 }
 
 private struct RangeEndpointInput: View {
-    private static let textFieldWidth: CGFloat = 90
+    private static let textFieldWidth: CGFloat = 84
 
     var label: String
     var field: ConfigurationField
@@ -86,45 +85,39 @@ private struct RangeEndpointInput: View {
     @FocusState private var isFocused: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(label)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-
-            HStack(spacing: 4) {
-                TextField(label, text: $text)
-                    .labelsHidden()
-                    .multilineTextAlignment(.trailing)
-                    .textFieldStyle(.roundedBorder)
-                    #if os(iOS) || os(visionOS)
-                    .keyboardType(unit.allowsDecimalInput ? .decimalPad : .numberPad)
-                    #endif
-                    .frame(width: Self.textFieldWidth)
-                    .focused($isFocused)
-                    .disabled(isDisabled)
-                    .onSubmit {
-                        commitOrRestoreText()
-                    }
-                    .onChange(of: text) { _, newText in
-                        handleTextChange(newText)
-                    }
-                    .onChange(of: isFocused) { _, focused in
-                        if !focused {
-                            commitOrRestoreText()
-                        }
-                    }
-                    .onChange(of: rawValue) { _, newRawValue in
-                        syncTextIfNeeded(with: newRawValue)
-                    }
-                    .onDisappear {
-                        commitOrRestoreText()
-                    }
-
-                if let suffix = unit.suffix {
-                    Text(suffix)
-                        .foregroundStyle(.secondary)
-                        .monospacedDigit()
+        HStack(spacing: 4) {
+            TextField(label, text: $text)
+                .labelsHidden()
+                .multilineTextAlignment(.trailing)
+                .textFieldStyle(.roundedBorder)
+                #if os(iOS) || os(visionOS)
+                .keyboardType(unit.allowsDecimalInput ? .decimalPad : .numberPad)
+                #endif
+                .frame(width: Self.textFieldWidth)
+                .focused($isFocused)
+                .disabled(isDisabled)
+                .onSubmit {
+                    commitOrRestoreText()
                 }
+                .onChange(of: text) { _, newText in
+                    handleTextChange(newText)
+                }
+                .onChange(of: isFocused) { _, focused in
+                    if !focused {
+                        commitOrRestoreText()
+                    }
+                }
+                .onChange(of: rawValue) { _, newRawValue in
+                    syncTextIfNeeded(with: newRawValue)
+                }
+                .onDisappear {
+                    commitOrRestoreText()
+                }
+
+            if let suffix = unit.suffix {
+                Text(suffix)
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
             }
         }
     }
