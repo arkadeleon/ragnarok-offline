@@ -52,7 +52,10 @@ final class AppModel {
             serverPort: settings.serverPort
         )
 
-        serverManager = ServerManager(mode: settings.serverMode)
+        serverManager = ServerManager(
+            mode: settings.serverMode,
+            configuration: settings.makeServerConfiguration()
+        )
 
         database = DatabaseModel(mode: settings.databaseMode, resourceManager: resourceManager)
 
@@ -63,6 +66,7 @@ final class AppModel {
 
         observeRemoteClientSettings()
         observeServerMode()
+        observeServerConfiguration()
         observeDatabaseMode()
 
         setupHelpFile()
@@ -114,7 +118,26 @@ final class AppModel {
 
                 self.observeServerMode()
 
-                await self.serverManager.setMode(self.settings.serverMode)
+                await self.serverManager.setMode(
+                    self.settings.serverMode,
+                    configuration: self.settings.makeServerConfiguration()
+                )
+            }
+        }
+    }
+
+    private func observeServerConfiguration() {
+        withObservationTracking {
+            _ = settings.serverConfigurationPreferences
+        } onChange: { [weak self] in
+            Task { @MainActor in
+                guard let self else {
+                    return
+                }
+
+                self.observeServerConfiguration()
+
+                self.serverManager.setConfiguration(self.settings.makeServerConfiguration())
             }
         }
     }

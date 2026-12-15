@@ -8,7 +8,9 @@
 import Foundation
 import Observation
 import RagnarokDatabase
+import RagnarokServerConfiguration
 import rAthenaCommon
+import rAthenaResources
 
 private enum SettingsKey {
     static let isRemoteClientEnabled = "client.is_remote_client_enabled"
@@ -17,6 +19,7 @@ private enum SettingsKey {
     static let serverPort = "client.server_port"
 
     static let serverMode = "server.mode"
+    static let serverConfigurationPreferences = "server.configuration_preferences"
     static let automaticallyRestartsServers = "server.automatically_restarts_servers"
 
     static let databaseMode = "database.mode"
@@ -61,6 +64,14 @@ final class SettingsModel {
         }
     }
 
+    var serverConfigurationPreferences: ServerConfigurationPreferences {
+        didSet {
+            if let data = try? JSONEncoder().encode(serverConfigurationPreferences) {
+                defaults.set(data, forKey: SettingsKey.serverConfigurationPreferences)
+            }
+        }
+    }
+
     var automaticallyRestartsServers: Bool {
         didSet {
             defaults.set(automaticallyRestartsServers, forKey: SettingsKey.automaticallyRestartsServers)
@@ -86,8 +97,51 @@ final class SettingsModel {
         serverPort = defaults.string(forKey: SettingsKey.serverPort) ?? "6900"
 
         serverMode = (defaults.object(forKey: SettingsKey.serverMode) as? Int).flatMap(ServerMode.init) ?? .renewal
+        if let data = defaults.data(forKey: SettingsKey.serverConfigurationPreferences),
+           let preferences = try? JSONDecoder().decode(ServerConfigurationPreferences.self, from: data) {
+            serverConfigurationPreferences = preferences
+        } else {
+            serverConfigurationPreferences = ServerConfigurationPreferences()
+        }
         automaticallyRestartsServers = defaults.bool(forKey: SettingsKey.automaticallyRestartsServers)
 
         databaseMode = defaults.string(forKey: SettingsKey.databaseMode).flatMap(DatabaseMode.init) ?? .renewal
+    }
+
+    func makeServerConfiguration() -> ServerConfiguration {
+        let output = serverConfigurationPreferences.configuration(
+            for: ServerConfigurationMode(serverMode)
+        )
+        return ServerConfiguration(output)
+    }
+}
+
+extension ServerConfigurationMode {
+    init(_ mode: ServerMode) {
+        switch mode {
+        case .prerenewal:
+            self = .prerenewal
+        case .renewal:
+            self = .renewal
+        }
+    }
+}
+
+extension ServerConfiguration {
+    init(_ output: ServerConfigurationOutput) {
+        self.init(
+            atcommands: output.atcommands,
+            battle_conf: output.battleConf,
+            char_conf: output.charConf,
+            groups: output.groups,
+            inter_conf: output.interConf,
+            inter_server: output.interServer,
+            log_conf: output.logConf,
+            login_conf: output.loginConf,
+            map_conf: output.mapConf,
+            packet_conf: output.packetConf,
+            script_conf: output.scriptConf,
+            web_conf: output.webConf
+        )
     }
 }

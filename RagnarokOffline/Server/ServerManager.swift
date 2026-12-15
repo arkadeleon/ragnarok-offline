@@ -20,65 +20,25 @@ import rAthenaWebPre
 
 let serverWorkingDirectoryURL = URL.libraryDirectory.appending(path: "rathena", directoryHint: .isDirectory)
 
-let serverConfiguration = ServerConfiguration(
-    battle_conf: """
-        area_size: 26
-        max_walk_path: 32
-        """,
-    char_conf: """
-        login_ip: 127.0.0.1
-        stdout_with_ansisequence: yes
-        char_name_option: 0
-        char_del_delay: 0
-        pincode_enabled: no
-        """,
-    groups: """
-        Header:
-          Type: PLAYER_GROUP_DB
-          Version: 1
-
-        Body:
-          - Id: 0
-            Commands:
-              mapmove: true
-              jobchange: true
-              alive: true
-              heal: true
-              item: true
-              baselevelup: true
-              joblevelup: true
-              monster: true
-              zeny: true
-              str: true
-              agi: true
-              vit: true
-              int: true
-              dex: true
-              luk: true
-              mount_peco: true
-              autoloot: true
-              effect: true
-              allskill: true
-            Permissions:
-              any_warp: true
-        """,
-    login_conf: """
-        stdout_with_ansisequence: yes
-        new_account: yes
-        """,
-    map_conf: """
-        char_ip: 127.0.0.1
-        stdout_with_ansisequence: yes
-        """,
-    web_conf: """
-        stdout_with_ansisequence: yes
-        """
-)
-
 @MainActor
 @Observable
 final class ServerManager {
     private(set) var mode: ServerMode
+    private(set) var configuration: ServerConfiguration
+
+    private let renewalLoginServer = ServerModel(server: LoginServer.shared)
+    private let renewalCharServer = ServerModel(server: CharServer.shared)
+    private let renewalMapServer = ServerModel(server: MapServer.shared)
+    private let renewalWebServer = ServerModel(server: WebServer.shared)
+
+    private let prerenewalLoginServer = ServerModel(server: LoginServerPre.shared)
+    private let prerenewalCharServer = ServerModel(server: CharServerPre.shared)
+    private let prerenewalMapServer = ServerModel(server: MapServerPre.shared)
+    private let prerenewalWebServer = ServerModel(server: WebServerPre.shared)
+
+    private let serverResourceManager = ServerResourceManager()
+
+    @ObservationIgnored private var serversToResume: [ServerModel] = []
 
     var loginServer: ServerModel {
         switch mode {
@@ -108,49 +68,42 @@ final class ServerManager {
         }
     }
 
-    private let renewalLoginServer = ServerModel(server: LoginServer.shared)
-    private let renewalCharServer = ServerModel(server: CharServer.shared)
-    private let renewalMapServer = ServerModel(server: MapServer.shared)
-    private let renewalWebServer = ServerModel(server: WebServer.shared)
-
-    private let prerenewalLoginServer = ServerModel(server: LoginServerPre.shared)
-    private let prerenewalCharServer = ServerModel(server: CharServerPre.shared)
-    private let prerenewalMapServer = ServerModel(server: MapServerPre.shared)
-    private let prerenewalWebServer = ServerModel(server: WebServerPre.shared)
-
     private var allServers: [ServerModel] {
         [loginServer, charServer, mapServer, webServer]
     }
-
-    private let serverResourceManager = ServerResourceManager()
-
-    @ObservationIgnored private var serversToResume: [ServerModel] = []
 
     var allServersAreRunning: Bool {
         allServers.allSatisfy({ $0.status == .running })
     }
 
-    init(mode: ServerMode) {
+    init(mode: ServerMode, configuration: ServerConfiguration = ServerConfiguration()) {
         self.mode = mode
+        self.configuration = configuration
     }
 
-    func setMode(_ mode: ServerMode) async {
+    func setMode(_ mode: ServerMode, configuration: ServerConfiguration) async {
         guard mode != self.mode else {
+            self.configuration = configuration
             return
         }
 
         await stopAllServers()
 
         self.mode = mode
+        self.configuration = configuration
+    }
+
+    func setConfiguration(_ configuration: ServerConfiguration) {
+        self.configuration = configuration
     }
 
     func startServer(_ server: ServerModel) async throws {
-        try await serverResourceManager.prepareWorkingDirectory(at: serverWorkingDirectoryURL, mode: mode, configuration: serverConfiguration)
+        try await serverResourceManager.prepareWorkingDirectory(at: serverWorkingDirectoryURL, mode: mode, configuration: configuration)
         _ = await server.start()
     }
 
     func startAllServers() async throws {
-        try await serverResourceManager.prepareWorkingDirectory(at: serverWorkingDirectoryURL, mode: mode, configuration: serverConfiguration)
+        try await serverResourceManager.prepareWorkingDirectory(at: serverWorkingDirectoryURL, mode: mode, configuration: configuration)
         await startServers(allServers)
     }
 
@@ -172,7 +125,7 @@ final class ServerManager {
         let servers = serversToResume
         serversToResume.removeAll()
 
-        try await serverResourceManager.prepareWorkingDirectory(at: serverWorkingDirectoryURL, mode: mode, configuration: serverConfiguration)
+        try await serverResourceManager.prepareWorkingDirectory(at: serverWorkingDirectoryURL, mode: mode, configuration: configuration)
         await startServers(servers)
     }
 

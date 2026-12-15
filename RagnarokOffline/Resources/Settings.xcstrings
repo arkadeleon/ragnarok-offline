@@ -464,6 +464,89 @@
         }
       }
     },
+    "Customize rates, gameplay rules, and player commands for your local servers." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passe Raten, Spielregeln und Spielerbefehle für deine lokalen Server an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Customize rates, gameplay rules, and player commands for your local servers."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personaliza las tasas, las reglas del juego y los comandos de jugador para tus servidores locales."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personnalisez les taux, les règles de jeu et les commandes de joueur pour vos serveurs locaux."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sesuaikan rate, aturan permainan, dan perintah pemain untuk server lokal Anda."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ローカルサーバーの倍率、ゲームルール、プレイヤーコマンドをカスタマイズできます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 서버의 배율, 게임 규칙, 플레이어 명령어를 사용자 지정할 수 있습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalize taxas, regras de jogo e comandos de jogador para seus servidores locais."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настраивайте рейты, правила игры и команды игроков для ваших локальных серверов."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ปรับแต่งอัตรา กฎการเล่น และคำสั่งผู้เล่นสำหรับเซิร์ฟเวอร์ในเครื่องของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerel sunucularınız için oranları, oyun kurallarını ve oyuncu komutlarını özelleştirin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自定义本地服务器的倍率、玩法规则和玩家指令。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自訂本機伺服器的倍率、玩法規則和玩家指令。"
+          }
+        }
+      }
+    },
     "Database" : {
       "localizations" : {
         "de" : {
@@ -616,85 +699,85 @@
         }
       }
     },
-    "During early access, an active subscription is required to switch modes. Your current mode is kept if your subscription ends." : {
+    "During early access, an active subscription is required to change these settings. Your current settings are kept if your subscription ends." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Während des Vorabzugangs ist zum Wechseln des Modus ein aktives Abonnement erforderlich. Wenn dein Abonnement endet, bleibt dein aktueller Modus erhalten."
+            "value" : "Während des Vorabzugangs ist zum Ändern dieser Einstellungen ein aktives Abonnement erforderlich. Wenn dein Abonnement endet, bleiben deine aktuellen Einstellungen erhalten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "During early access, an active subscription is required to switch modes. Your current mode is kept if your subscription ends."
+            "value" : "During early access, an active subscription is required to change these settings. Your current settings are kept if your subscription ends."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Durante el acceso anticipado, se necesita una suscripción activa para cambiar de modo. Si tu suscripción termina, se mantiene el modo actual."
+            "value" : "Durante el acceso anticipado, se necesita una suscripción activa para cambiar estos ajustes. Si tu suscripción termina, se mantienen tus ajustes actuales."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pendant l’accès anticipé, un abonnement actif est nécessaire pour changer de mode. Si votre abonnement prend fin, votre mode actuel est conservé."
+            "value" : "Pendant l’accès anticipé, un abonnement actif est nécessaire pour modifier ces réglages. Si votre abonnement prend fin, vos réglages actuels sont conservés."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selama akses awal, langganan aktif diperlukan untuk beralih mode. Mode saat ini tetap dipertahankan jika langganan Anda berakhir."
+            "value" : "Selama akses awal, langganan aktif diperlukan untuk mengubah pengaturan ini. Pengaturan Anda saat ini tetap dipertahankan jika langganan Anda berakhir."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "先行アクセス期間中にモードを切り替えるには、有効なサブスクリプションが必要です。サブスクリプションが終了しても、現在のモードは維持されます。"
+            "value" : "先行アクセス期間中にこれらの設定を変更するには、有効なサブスクリプションが必要です。サブスクリプションが終了しても、現在の設定は維持されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "미리 체험 기간에는 모드를 전환하려면 유효한 구독이 필요합니다. 구독이 종료되어도 현재 모드는 유지됩니다."
+            "value" : "미리 체험 기간에는 이 설정을 변경하려면 유효한 구독이 필요합니다. 구독이 종료되어도 현재 설정은 유지됩니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Durante o acesso antecipado, é necessária uma assinatura ativa para alternar entre os modos. Se a assinatura terminar, o modo atual será mantido."
+            "value" : "Durante o acesso antecipado, é necessária uma assinatura ativa para alterar essas configurações. Se a assinatura terminar, suas configurações atuais serão mantidas."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В период раннего доступа для переключения режимов требуется действующая подписка. Если подписка закончится, текущий режим сохранится."
+            "value" : "В период раннего доступа для изменения этих настроек требуется действующая подписка. Если подписка закончится, текущие настройки сохранятся."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ในช่วงทดลองใช้ก่อนใคร ต้องมีการสมัครสมาชิกที่ยังใช้งานอยู่เพื่อสลับโหมด หากการสมัครสมาชิกสิ้นสุดลง โหมดปัจจุบันจะยังคงเดิม"
+            "value" : "ในช่วงทดลองใช้ก่อนใคร ต้องมีการสมัครสมาชิกที่ยังใช้งานอยู่เพื่อเปลี่ยนการตั้งค่าเหล่านี้ หากการสมัครสมาชิกสิ้นสุดลง การตั้งค่าปัจจุบันของคุณจะยังคงเดิม"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erken erişim sırasında mod değiştirmek için etkin bir abonelik gerekir. Aboneliğiniz sona ererse mevcut modunuz korunur."
+            "value" : "Erken erişim sırasında bu ayarları değiştirmek için etkin bir abonelik gerekir. Aboneliğiniz sona ererse mevcut ayarlarınız korunur."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "提前体验期间，切换模式需要有效订阅。订阅结束后会保留当前服务器模式。"
+            "value" : "提前体验期间，更改这些设置需要有效订阅。订阅结束后会保留当前设置。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "提前體驗期間，切換模式需要有效訂閱。訂閱結束後會保留目前的伺服器模式。"
+            "value" : "提前體驗期間，更改這些設定需要有效訂閱。訂閱結束後會保留目前的設定。"
           }
         }
       }

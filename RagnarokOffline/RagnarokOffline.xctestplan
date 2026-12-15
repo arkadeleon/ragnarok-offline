@@ -165,6 +165,13 @@
         "identifier" : "DataCompressionTests",
         "name" : "DataCompressionTests"
       }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/RagnarokServerConfiguration",
+        "identifier" : "RagnarokServerConfigurationTests",
+        "name" : "RagnarokServerConfigurationTests"
+      }
     }
   ],
   "version" : 1
