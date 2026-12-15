@@ -14,15 +14,21 @@ public struct ServerConfigurationView: View {
 
     public var body: some View {
         Form {
+            let showsCustomSection = isEditable || !preferences.customProfiles.isEmpty
+
             Section {
                 ForEach(preferences.presetProfiles) { profile in
                     profileRow(profile)
                 }
             } header: {
                 Text(String(localized: "view.section.presets", bundle: .module))
+            } footer: {
+                if !showsCustomSection {
+                    Text(String(localized: "view.notice.restart_required", bundle: .module))
+                }
             }
 
-            if isEditable || !preferences.customProfiles.isEmpty {
+            if showsCustomSection {
                 Section {
                     ForEach(preferences.customProfiles) { profile in
                         profileRow(profile)
@@ -42,15 +48,12 @@ public struct ServerConfigurationView: View {
                     }
                 } header: {
                     Text(String(localized: "view.section.custom", bundle: .module))
+                } footer: {
+                    Text(String(localized: "view.notice.restart_required", bundle: .module))
                 }
             }
         }
         .formStyle(.grouped)
-        .safeAreaInset(edge: .bottom) {
-            if preferences.hasCustomizations(for: mode) {
-                ConfigurationRestartNotice()
-            }
-        }
         .navigationTitle(String(localized: "view.title", bundle: .module))
     }
 

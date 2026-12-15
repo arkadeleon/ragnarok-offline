@@ -59,7 +59,7 @@ struct ServerConfigurationTests {
                 for fieldID in preset.values.keys {
                     preferences.resetField(fieldID, in: custom.id)
                 }
-                #expect(!preferences.hasCustomizations(for: mode))
+                #expect(preferences.values(for: custom.id).isEmpty)
                 #expect(preferences.configuration(for: mode) == ConfigurationBuilder.appBaseline)
                 #expect(builder.build(mode: mode, customValues: preferences.values(for: custom.id)) == ConfigurationBuilder.appBaseline)
             }
@@ -339,11 +339,11 @@ struct ServerConfigurationTests {
     @Test func preferencesIsolateModeSelectionAndRoundTripJSON() throws {
         var preferences = ServerConfigurationPreferences()
         #expect(preferences.selectedProfileID(for: .renewal) == ServerConfigurationProfile.officialID)
-        #expect(!preferences.hasCustomizations(for: .renewal))
+        #expect(preferences.configuration(for: .renewal) == ConfigurationBuilder.appBaseline)
 
         preferences.selectProfile(ServerConfigurationProfile.lowRateID, for: .renewal)
-        #expect(preferences.hasCustomizations(for: .renewal))
-        #expect(!preferences.hasCustomizations(for: .prerenewal))
+        #expect(preferences.selectedProfileID(for: .renewal) == ServerConfigurationProfile.lowRateID)
+        #expect(preferences.selectedProfileID(for: .prerenewal) == ServerConfigurationProfile.officialID)
 
         let data = try JSONEncoder().encode(preferences)
         let decoded = try JSONDecoder().decode(ServerConfigurationPreferences.self, from: data)
@@ -353,7 +353,7 @@ struct ServerConfigurationTests {
 
         preferences.reset(for: .renewal)
         #expect(preferences.selectedProfileID(for: .renewal) == ServerConfigurationProfile.officialID)
-        #expect(!preferences.hasCustomizations(for: .renewal))
+        #expect(preferences.configuration(for: .renewal) == ConfigurationBuilder.appBaseline)
     }
 
     @Test func customProfileLifecycleAndPresetProtection() {

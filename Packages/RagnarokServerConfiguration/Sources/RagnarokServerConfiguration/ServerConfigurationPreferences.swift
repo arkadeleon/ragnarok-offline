@@ -25,9 +25,6 @@ public struct ServerConfigurationPreferences: Codable, Equatable, Sendable {
         return builder.build(mode: mode, customValues: selectedProfile(for: mode).values)
     }
 
-    public func hasCustomizations(for mode: ServerConfigurationMode) -> Bool {
-        hasCustomizations(in: selectedProfileID(for: mode), mode: mode)
-    }
 
     public mutating func reset(for mode: ServerConfigurationMode) {
         selectedProfileIDByMode[mode] = nil
@@ -98,16 +95,6 @@ public struct ServerConfigurationPreferences: Codable, Equatable, Sendable {
         return builder.areDependenciesSatisfied(for: field, customValues: values(for: profileID))
     }
 
-    func hasCustomizations(
-        in profileID: ServerConfigurationProfile.ID,
-        mode: ServerConfigurationMode
-    ) -> Bool {
-        let builder = ConfigurationBuilder()
-        let profileValues = values(for: profileID)
-        return ConfigurationField.all.contains { field in
-            field.modeScope.applies(to: mode) && builder.isModified(field.id, customValues: profileValues)
-        }
-    }
 
     func modifiedFieldCount(
         in category: ConfigurationCategory,
