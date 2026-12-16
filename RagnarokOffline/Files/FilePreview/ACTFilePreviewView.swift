@@ -44,13 +44,13 @@ struct ACTFilePreviewView: View {
 }
 
 struct ACTFileActionView: View {
-    struct ActionSection {
+    struct ActionSection: Sendable {
         var index: Int
         var actionSize: CGSize
         var actions: [Action]
     }
 
-    struct Action {
+    struct Action: Sendable {
         var index: Int
         var animatedImage: AnimatedImage
     }
@@ -59,7 +59,7 @@ struct ACTFileActionView: View {
 
     var body: some View {
         AsyncContentView {
-            try await loadACTFile()
+            try await loadActionSections(from: file)
         } content: { sections in
             ScrollView {
                 ForEach(sections, id: \.index) { section in
@@ -81,8 +81,9 @@ struct ACTFileActionView: View {
         }
     }
 
-    private func loadACTFile() async throws -> [ActionSection] {
-        let actData = try await file.contents()
+    @concurrent
+    private func loadActionSections(from file: File) async throws -> [ActionSection] {
+        let actData = try file.contents()
 
         let sprData: Data
         switch file.node {

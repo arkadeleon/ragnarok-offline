@@ -142,7 +142,7 @@ final class File: Sendable {
         self.init(node: node, location: .client)
     }
 
-    func size() async -> Int {
+    func size() -> Int {
         switch node {
         case .directory:
             return 0
@@ -161,7 +161,7 @@ final class File: Sendable {
         }
     }
 
-    func contents() async throws -> Data {
+    func contents() throws -> Data {
         switch node {
         case .directory:
             throw FileError.fileIsDirectory
@@ -178,7 +178,7 @@ final class File: Sendable {
         }
     }
 
-    func files() async -> [File] {
+    func files() -> [File] {
         switch node {
         case .directory(let url):
             let urls = (try? FileManager.default.contentsOfDirectory(at: url, includingPropertiesForKeys: nil, options: [])) ?? []
@@ -207,7 +207,7 @@ final class File: Sendable {
                 return []
             }
             let file = File(node: .grfArchiveNode(grfArchive, directoryNode), location: location)
-            return await file.files()
+            return file.files()
         case .grfArchiveNode(let grfArchive, let node):
             guard node.isDirectory else {
                 return []
@@ -220,7 +220,7 @@ final class File: Sendable {
         }
     }
 
-    func fileCount() async -> Int {
+    func fileCount() -> Int {
         switch node {
         case .directory(let url):
             let urls = (try? FileManager.default.contentsOfDirectory(at: url, includingPropertiesForKeys: nil, options: [])) ?? []

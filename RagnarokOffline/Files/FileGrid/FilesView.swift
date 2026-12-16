@@ -124,15 +124,20 @@ struct FilesView: View {
 
         loadingState = .loading
 
-        files = await directory.files()
+        files = await loadFiles(in: directory)
         filterFiles(searchText: searchText)
 
         loadingState = .loaded
     }
 
     private func reload() async {
-        files = await directory.files()
+        files = await loadFiles(in: directory)
         filterFiles(searchText: searchText)
+    }
+
+    @concurrent
+    private func loadFiles(in directory: File) async -> [File] {
+        directory.files()
     }
 
     private func filterFiles(searchText: String) {

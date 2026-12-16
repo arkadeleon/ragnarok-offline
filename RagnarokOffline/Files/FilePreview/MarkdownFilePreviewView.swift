@@ -12,16 +12,21 @@ struct MarkdownFilePreviewView: View {
 
     var body: some View {
         AsyncContentView {
-            let data = try await file.contents()
-            let markdown = String(data: data, encoding: .utf8) ?? ""
-            return markdownToHTML(markdown)
-        } content: { html in
-            WebView(htmlString: html, baseURL: nil)
+            try await loadHTMLString(from: file)
+        } content: { htmlString in
+            WebView(htmlString: htmlString, baseURL: nil)
                 .ignoresSafeArea()
         }
     }
 
-    private func markdownToHTML(_ markdown: String) -> String {
+    @concurrent
+    private func loadHTMLString(from file: File) async throws -> String {
+        let data = try file.contents()
+        let markdown = String(data: data, encoding: .utf8) ?? ""
+        return markdownToHTML(markdown)
+    }
+
+    nonisolated private func markdownToHTML(_ markdown: String) -> String {
         let lines = markdown.components(separatedBy: "\n")
         var blocks: [String] = []
         var inOrderedList = false
@@ -115,7 +120,7 @@ struct MarkdownFilePreviewView: View {
         """
     }
 
-    private func inlineHTML(_ text: String) -> String {
+    nonisolated private func inlineHTML(_ text: String) -> String {
         var result = text
             .replacingOccurrences(of: "&", with: "&amp;")
             .replacingOccurrences(of: "<", with: "&lt;")

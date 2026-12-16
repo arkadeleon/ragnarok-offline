@@ -72,7 +72,7 @@ struct GNDFileGroundView: View {
 
     var body: some View {
         RealityView { content in
-            if let entity = try? await loadGNDFile() {
+            if let entity = try? await loadGroundEntity() {
                 content.add(entity)
             }
         } placeholder: {
@@ -81,23 +81,8 @@ struct GNDFileGroundView: View {
         }
     }
 
-    private func loadGNDFile() async throws -> Entity {
-        let gndData = try await file.contents()
-        let gnd = try GND(data: gndData)
-
-        let gatData: Data
-        switch file.node {
-        case .regularFile(let url):
-            let gatURL = url.deletingPathExtension().appendingPathExtension("gat")
-            gatData = try Data(contentsOf: gatURL)
-        case .grfArchiveNode(let grfArchive, let node) where !node.isDirectory:
-            let gatPath = node.path.replacingExtension("gat")
-            gatData = try grfArchive.contentsOfEntryNode(at: gatPath)
-        default:
-            throw FileError.fileIsDirectory
-        }
-
-        let gat = try GAT(data: gatData)
+    private func loadGroundEntity() async throws -> Entity {
+        let (gnd, gat) = try await loadGNDAndGAT(from: file)
 
         progress.totalUnitCount = Int64(gnd.textures.count)
         progress.completedUnitCount = 0
@@ -125,6 +110,27 @@ struct GNDFileGroundView: View {
 
         return entity
     }
+
+    @concurrent
+    private func loadGNDAndGAT(from file: File) async throws -> (GND, GAT) {
+        let gndData = try file.contents()
+        let gnd = try GND(data: gndData)
+
+        let gatData: Data
+        switch file.node {
+        case .regularFile(let url):
+            let gatURL = url.deletingPathExtension().appendingPathExtension("gat")
+            gatData = try Data(contentsOf: gatURL)
+        case .grfArchiveNode(let grfArchive, let node) where !node.isDirectory:
+            let gatPath = node.path.replacingExtension("gat")
+            gatData = try grfArchive.contentsOfEntryNode(at: gatPath)
+        default:
+            throw FileError.fileIsDirectory
+        }
+
+        let gat = try GAT(data: gatData)
+        return (gnd, gat)
+    }
 }
 
 #else
@@ -142,7 +148,7 @@ struct GNDFileGroundView: View {
 
     var body: some View {
         AsyncContentView {
-            try await loadGNDFile()
+            try await loadGNDRenderer()
         } content: { renderer in
             MetalViewContainer(renderer: renderer)
                 .gesture(
@@ -175,8 +181,25 @@ struct GNDFileGroundView: View {
         }
     }
 
-    private func loadGNDFile() async throws -> GNDFilePreviewRenderer {
-        let gndData = try await file.contents()
+    private func loadGNDRenderer() async throws -> GNDFilePreviewRenderer {
+        let (gnd, gat) = try await loadGNDAndGAT(from: file)
+
+        progress.totalUnitCount = Int64(gnd.textures.count)
+        progress.completedUnitCount = 0
+
+        let textureImages = await resourceManager.textureImages(forNames: gnd.textures) { _, _ in
+            progress.completedUnitCount += 1
+        }
+
+        let device = MTLCreateSystemDefaultDevice()!
+        let groundAsset = GroundRenderAsset(gat: gat, gnd: gnd, textureImages: textureImages)
+        let renderer = try GNDFilePreviewRenderer(device: device, configuration: .default, asset: groundAsset)
+        return renderer
+    }
+
+    @concurrent
+    private func loadGNDAndGAT(from file: File) async throws -> (GND, GAT) {
+        let gndData = try file.contents()
         let gnd = try GND(data: gndData)
 
         let gatData: Data
@@ -192,23 +215,7 @@ struct GNDFileGroundView: View {
         }
 
         let gat = try GAT(data: gatData)
-
-        progress.totalUnitCount = Int64(gnd.textures.count)
-        progress.completedUnitCount = 0
-
-        let textureImages = await resourceManager.textureImages(forNames: gnd.textures) { _, _ in
-            progress.completedUnitCount += 1
-        }
-
-        let groundAsset = GroundRenderAsset(
-            gat: gat,
-            gnd: gnd,
-            textureImages: textureImages
-        )
-
-        let device = MTLCreateSystemDefaultDevice()!
-        let renderer = try GNDFilePreviewRenderer(device: device, configuration: .default, asset: groundAsset)
-        return renderer
+        return (gnd, gat)
     }
 }
 
@@ -219,7 +226,7 @@ struct GNDFileLightmapView: View {
 
     var body: some View {
         AsyncContentView {
-            try await loadGNDLightmapImage()
+            try await loadGNDLightmapImage(from: file)
         } content: { image in
             Image(decorative: image, scale: 1)
                 .resizable()
@@ -227,8 +234,9 @@ struct GNDFileLightmapView: View {
         }
     }
 
-    private func loadGNDLightmapImage() async throws -> CGImage {
-        let gndData = try await file.contents()
+    @concurrent
+    private func loadGNDLightmapImage(from file: File) async throws -> CGImage {
+        let gndData = try file.contents()
         let gnd = try GND(data: gndData)
 
         guard let image = gnd.lightmapImage() else {
@@ -244,7 +252,7 @@ struct GNDFileShadowmapView: View {
 
     var body: some View {
         AsyncContentView {
-            try await loadGNDShadowmapImage()
+            try await loadGNDShadowmapImage(from: file)
         } content: { image in
             Image(decorative: image, scale: 1)
                 .resizable()
@@ -252,8 +260,9 @@ struct GNDFileShadowmapView: View {
         }
     }
 
-    private func loadGNDShadowmapImage() async throws -> CGImage {
-        let gndData = try await file.contents()
+    @concurrent
+    private func loadGNDShadowmapImage(from file: File) async throws -> CGImage {
+        let gndData = try file.contents()
         let gnd = try GND(data: gndData)
 
         guard let image = gnd.shadowmapImage() else {

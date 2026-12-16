@@ -12,13 +12,16 @@ struct FileJSONViewer: View {
     var file: File
 
     var body: some View {
-        AsyncContentView(load: loadJSON) { json in
+        AsyncContentView {
+            try await loadJSON(from: file)
+        } content: { json in
             JSONViewer(data: json)
         }
     }
 
-    private func loadJSON() async throws -> Data {
-        try await file.json()
+    @concurrent
+    private func loadJSON(from file: File) async throws -> Data {
+        try file.json()
     }
 }
 

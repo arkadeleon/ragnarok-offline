@@ -47,7 +47,7 @@ struct GATFileAltitudeView: View {
 
     var body: some View {
         AsyncContentView {
-            try await loadGATFile()
+            try await loadGATImage(from: file)
         } content: { image in
             Image(image, scale: 1, label: Text(file.name))
                 .resizable()
@@ -55,8 +55,9 @@ struct GATFileAltitudeView: View {
         }
     }
 
-    private func loadGATFile() async throws -> CGImage {
-        let data = try await file.contents()
+    @concurrent
+    private func loadGATImage(from file: File) async throws -> CGImage {
+        let data = try file.contents()
         let gat = try GAT(data: data)
 
         guard let image = gat.image() else {

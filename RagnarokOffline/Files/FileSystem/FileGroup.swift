@@ -5,7 +5,7 @@
 //  Created by Leon Li on 2025/10/29.
 //
 
-struct FileGroup: Hashable {
+struct FileGroup: Hashable, Sendable {
     enum GroupType {
         case references
     }
@@ -20,10 +20,10 @@ struct FileGroup: Hashable {
         }
     }
 
-    func files() async -> [File] {
+    func files() -> [File] {
         switch type {
         case .references:
-            await file.referenceFiles()
+            file.referenceFiles()
         }
     }
 }

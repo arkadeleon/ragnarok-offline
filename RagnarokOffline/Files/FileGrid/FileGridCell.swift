@@ -10,28 +10,21 @@ import SwiftUI
 struct FileGridCell: View {
     var file: File
 
-    @State private var subtitle: AttributedString?
-
     var body: some View {
         ImageGridCell(title: file.name) {
-            if let subtitle {
-                Text(subtitle)
-            }
+            Text(subtitle)
         } image: {
             FileThumbnailView(file: file)
         }
-        .task {
-            await loadSubtitle()
-        }
     }
 
-    private func loadSubtitle() async {
+    private var subtitle: AttributedString {
         if file.isDirectory {
-            let fileCount = await file.fileCount()
-            subtitle = AttributedString(localized: "^[\(fileCount) item](inflect: true)")
+            let fileCount = file.fileCount()
+            return AttributedString(localized: "^[\(fileCount) item](inflect: true)")
         } else {
-            let fileSize = await file.size()
-            subtitle = AttributedString(fileSize.formatted(.byteCount(style: .file)))
+            let fileSize = file.size()
+            return AttributedString(fileSize.formatted(.byteCount(style: .file)))
         }
     }
 }

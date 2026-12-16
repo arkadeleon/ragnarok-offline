@@ -21,19 +21,19 @@ extension File {
         }
     }
 
-    func referenceFiles() async -> [File] {
+    func referenceFiles() -> [File] {
         switch utType {
         case .gnd:
-            await gndReferenceFiles()
+            gndReferenceFiles()
         case .rsw:
-            await rswReferenceFiles()
+            rswReferenceFiles()
         default:
             []
         }
     }
 
-    func gndReferenceFiles() async -> [File] {
-        guard let data = try? await contents(),
+    func gndReferenceFiles() -> [File] {
+        guard let data = try? contents(),
               let gnd = try? GND(data: data) else {
             return []
         }
@@ -67,8 +67,8 @@ extension File {
         }
     }
 
-    func rswReferenceFiles() async -> [File] {
-        guard let data = try? await contents(),
+    func rswReferenceFiles() -> [File] {
+        guard let data = try? contents(),
               let rsw = try? RSW(data: data) else {
             return []
         }

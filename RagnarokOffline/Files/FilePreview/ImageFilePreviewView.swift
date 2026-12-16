@@ -14,15 +14,16 @@ struct ImageFilePreviewView: View {
 
     var body: some View {
         AsyncContentView {
-            try await loadImageFile()
+            try await loadImage(from: file)
         } content: { image in
             ZoomableImageView(image: image)
                 .ignoresSafeArea()
         }
     }
 
-    private func loadImageFile() async throws -> CGImage {
-        let data = try await file.contents()
+    @concurrent
+    private func loadImage(from file: File) async throws -> CGImage {
+        let data = try file.contents()
 
         switch file.utType {
         case .ebm:

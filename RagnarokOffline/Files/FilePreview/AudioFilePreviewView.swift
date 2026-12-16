@@ -15,7 +15,7 @@ struct AudioFilePreviewView: View {
 
     var body: some View {
         AsyncContentView {
-            try await loadAudioFile()
+            try await loadAudio(from: file)
         } content: { data in
             let player = try? AVAudioPlayer(data: data)
 
@@ -31,8 +31,9 @@ struct AudioFilePreviewView: View {
         }
     }
 
-    private func loadAudioFile() async throws -> Data {
-        let data = try await file.contents()
+    @concurrent
+    private func loadAudio(from file: File) async throws -> Data {
+        let data = try file.contents()
         return data
     }
 }

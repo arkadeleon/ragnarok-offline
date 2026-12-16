@@ -13,15 +13,16 @@ struct TextFilePreviewView: View {
 
     var body: some View {
         AsyncContentView {
-            try await loadTextFile()
+            try await loadText(from: file)
         } content: { text in
             HighlightTextView(text: text)
                 .ignoresSafeArea()
         }
     }
 
-    private func loadTextFile() async throws -> String {
-        var data = try await file.contents()
+    @concurrent
+    private func loadText(from file: File) async throws -> String {
+        var data = try file.contents()
 
         switch file.utType {
         case .lub:

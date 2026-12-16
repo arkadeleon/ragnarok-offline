@@ -22,8 +22,13 @@ struct FileGroupView: View {
         .navigationTitle(group.name)
         .toolbarTitleDisplayMode(.inline)
         .task {
-            files = await group.files()
+            files = await loadFiles(in: group)
         }
+    }
+
+    @concurrent
+    private func loadFiles(in group: FileGroup) async -> [File] {
+        group.files()
     }
 }
 

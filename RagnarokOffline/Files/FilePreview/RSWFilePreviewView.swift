@@ -60,7 +60,7 @@ struct RSWFileWorldView: View {
 
     var body: some View {
         RealityView { content in
-            if let entity = try? await loadRSWFile() {
+            if let entity = try? await loadWorldEntity() {
                 content.add(entity)
             }
         } placeholder: {
@@ -69,8 +69,28 @@ struct RSWFileWorldView: View {
         }
     }
 
-    private func loadRSWFile() async throws -> Entity {
-        let rswData = try await file.contents()
+    private func loadWorldEntity() async throws -> Entity {
+        let worldAsset = try await loadWorldAsset(from: file, resourceManager: resourceManager, progress: progress)
+        let worldEntity = try await Entity(from: worldAsset)
+
+        let width = worldAsset.ground.width
+        let height = worldAsset.ground.height
+        let translation = simd_float4x4(translation: [-Float(width / 2), 0, Float(height / 2)])
+        let rotation = simd_float4x4(rotationX: radians(90))
+        let scaleFactor = 2 / Float(max(width, height)) / 5
+        let scale = simd_float4x4(scale: [scaleFactor, scaleFactor, scaleFactor])
+
+        worldEntity.transform.matrix = scale * rotation * translation
+
+        let entity = Entity()
+        entity.addChild(worldEntity)
+
+        return entity
+    }
+
+    @concurrent
+    private func loadWorldAsset(from file: File, resourceManager: ResourceManager, progress: Progress) async throws -> WorldAsset {
+        let rswData = try file.contents()
         let rsw = try RSW(data: rswData)
 
         let gatData: Data
@@ -96,27 +116,9 @@ struct RSWFileWorldView: View {
         let gnd = try GND(data: gndData)
 
         let world = WorldResource(gat: gat, gnd: gnd, rsw: rsw)
-
         let worldAssetLoader = WorldAssetLoader()
-        let worldAsset = try await worldAssetLoader.load(
-            world: world,
-            resourceManager: resourceManager,
-            progress: progress
-        )
-
-        let worldEntity = try await Entity(from: worldAsset)
-
-        let translation = simd_float4x4(translation: [-Float(gat.width / 2), 0, Float(gat.height / 2)])
-        let rotation = simd_float4x4(rotationX: radians(90))
-        let scaleFactor = 2 / Float(max(gat.width, gat.height)) / 5
-        let scale = simd_float4x4(scale: [scaleFactor, scaleFactor, scaleFactor])
-
-        worldEntity.transform.matrix = scale * rotation * translation
-
-        let entity = Entity()
-        entity.addChild(worldEntity)
-
-        return entity
+        let worldAsset = try await worldAssetLoader.load(world: world, resourceManager: resourceManager, progress: progress)
+        return worldAsset
     }
 }
 
@@ -135,7 +137,7 @@ struct RSWFileWorldView: View {
 
     var body: some View {
         AsyncContentView {
-            try await loadRSWFile()
+            try await loadRSWRenderer()
         } content: { renderer in
             MetalViewContainer(renderer: renderer)
                 .gesture(
@@ -168,8 +170,17 @@ struct RSWFileWorldView: View {
         }
     }
 
-    private func loadRSWFile() async throws -> RSWFilePreviewRenderer {
-        let rswData = try await file.contents()
+    private func loadRSWRenderer() async throws -> RSWFilePreviewRenderer {
+        let worldAsset = try await loadWorldAsset(from: file, resourceManager: resourceManager, progress: progress)
+
+        let device = MTLCreateSystemDefaultDevice()!
+        let renderer = try RSWFilePreviewRenderer(device: device, configuration: .default, worldAsset: worldAsset)
+        return renderer
+    }
+
+    @concurrent
+    private func loadWorldAsset(from file: File, resourceManager: ResourceManager, progress: Progress) async throws -> WorldAsset {
+        let rswData = try file.contents()
         let rsw = try RSW(data: rswData)
 
         let gatData: Data
@@ -195,17 +206,9 @@ struct RSWFileWorldView: View {
         let gnd = try GND(data: gndData)
 
         let world = WorldResource(gat: gat, gnd: gnd, rsw: rsw)
-
         let worldAssetLoader = WorldAssetLoader()
-        let worldAsset = try await worldAssetLoader.load(
-            world: world,
-            resourceManager: resourceManager,
-            progress: progress
-        )
-
-        let device = MTLCreateSystemDefaultDevice()!
-        let renderer = try RSWFilePreviewRenderer(device: device, configuration: .default, worldAsset: worldAsset)
-        return renderer
+        let worldAsset = try await worldAssetLoader.load(world: world, resourceManager: resourceManager, progress: progress)
+        return worldAsset
     }
 }
 

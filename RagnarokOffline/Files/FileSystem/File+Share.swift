@@ -10,7 +10,7 @@ import CoreTransferable
 extension File: Transferable {
     static var transferRepresentation: some TransferRepresentation {
         ProxyRepresentation { file in
-            let url = await file.shareURL() ?? file.url
+            let url = file.shareURL() ?? file.url
             return url
         }
     }
@@ -26,14 +26,14 @@ extension File: Transferable {
         }
     }
 
-    func shareURL() async -> URL? {
+    func shareURL() -> URL? {
         switch node {
         case .directory:
             return nil
         case .regularFile, .grfArchive:
             return url
         case .grfArchiveNode:
-            guard let data = try? await contents() else {
+            guard let data = try? contents() else {
                 return nil
             }
             do {

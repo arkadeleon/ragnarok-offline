@@ -43,12 +43,12 @@ struct SPRFilePreviewView: View {
 }
 
 struct SPRFileSpritesView: View {
-    struct SpriteSection {
+    struct SpriteSection: Sendable {
         var spriteSize: CGSize
         var sprites: [Sprite]
     }
 
-    struct Sprite {
+    struct Sprite: Sendable {
         var index: Int
         var image: CGImage
     }
@@ -57,7 +57,7 @@ struct SPRFileSpritesView: View {
 
     var body: some View {
         AsyncContentView {
-            try await loadSPRFile()
+            try await loadSpriteSection(from: file)
         } content: { section in
             ScrollView {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: section.spriteSize.width), spacing: 16)], spacing: 32) {
@@ -77,8 +77,9 @@ struct SPRFileSpritesView: View {
         }
     }
 
-    private func loadSPRFile() async throws -> SpriteSection {
-        let data = try await file.contents()
+    @concurrent
+    private func loadSpriteSection(from file: File) async throws -> SpriteSection {
+        let data = try file.contents()
         let spr = try SPR(data: data)
 
         let images = (0..<spr.sprites.count).compactMap { index in

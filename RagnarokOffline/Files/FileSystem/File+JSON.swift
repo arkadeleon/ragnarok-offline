@@ -18,12 +18,12 @@ extension File {
         }
     }
 
-    func json() async throws -> Data {
+    func json() throws -> Data {
         guard jsonRepresentable else {
             throw FileError.jsonConversionFailed
         }
 
-        let data = try await contents()
+        let data = try contents()
 
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]

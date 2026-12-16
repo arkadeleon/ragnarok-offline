@@ -59,7 +59,7 @@ struct RSMFileModelView: View {
 
     var body: some View {
         RealityView { content in
-            if let entity = try? await loadRSMFile() {
+            if let entity = try? await loadModelEntity() {
                 content.add(entity)
             }
         } placeholder: {
@@ -68,9 +68,8 @@ struct RSMFileModelView: View {
         }
     }
 
-    private func loadRSMFile() async throws -> Entity {
-        let data = try await file.contents()
-        let rsm = try RSM(data: data)
+    private func loadModelEntity() async throws -> Entity {
+        let rsm = try await loadRSM(from: file)
 
         let instance = RSMModelInstance(
             position: .zero,
@@ -100,6 +99,12 @@ struct RSMFileModelView: View {
         modelEntity.scale *= instance.scale
         return modelEntity
     }
+
+    @concurrent
+    private func loadRSM(from file: File) async throws -> RSM {
+        let data = try file.contents()
+        return try RSM(data: data)
+    }
 }
 
 #else
@@ -116,7 +121,7 @@ struct RSMFileModelView: View {
 
     var body: some View {
         AsyncContentView {
-            try await loadRSMFile()
+            try await loadRSMRenderer()
         } content: { renderer in
             MetalViewContainer(renderer: renderer)
                 .gesture(
@@ -134,9 +139,8 @@ struct RSMFileModelView: View {
         }
     }
 
-    private func loadRSMFile() async throws -> RSMFilePreviewRenderer {
-        let data = try await file.contents()
-        let rsm = try RSM(data: data)
+    private func loadRSMRenderer() async throws -> RSMFilePreviewRenderer {
+        let rsm = try await loadRSM(from: file)
 
         let instance = RSMModelInstance(
             position: .zero,
@@ -166,6 +170,12 @@ struct RSMFileModelView: View {
         let device = MTLCreateSystemDefaultDevice()!
         let renderer = try RSMFilePreviewRenderer(device: device, configuration: .default, asset: modelAsset)
         return renderer
+    }
+
+    @concurrent
+    private func loadRSM(from file: File) async throws -> RSM {
+        let data = try file.contents()
+        return try RSM(data: data)
     }
 }
 

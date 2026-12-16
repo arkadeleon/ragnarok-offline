@@ -18,10 +18,11 @@ enum FileThumbnailError: Error {
 }
 
 final class FileThumbnailGenerator: Sendable {
+    @concurrent
     func generateThumbnail(for request: FileThumbnailRequest) async throws -> FileThumbnail {
         switch request.file.utType {
         case let utType where utType.conforms(to: .image):
-            let data = try await request.file.contents()
+            let data = try request.file.contents()
 
             guard let imageSource = CGImageSourceCreateWithData(data as CFData, nil) else {
                 throw FileThumbnailError.cannotCreateImageSource
@@ -39,7 +40,7 @@ final class FileThumbnailGenerator: Sendable {
 
             return FileThumbnail(cgImage: thumbnail)
         case .ebm:
-            let data = try await request.file.contents()
+            let data = try request.file.contents()
 
             let decompressedData = try Data(Zlib.inflate(Array(data)).data)
 
@@ -53,7 +54,7 @@ final class FileThumbnailGenerator: Sendable {
 
             return FileThumbnail(cgImage: thumbnail)
         case .gat:
-            let data = try await request.file.contents()
+            let data = try request.file.contents()
             let gat = try GAT(data: data)
 
             guard let image = gat.image() else {
@@ -62,7 +63,7 @@ final class FileThumbnailGenerator: Sendable {
 
             return FileThumbnail(cgImage: image)
         case .pal:
-            let data = try await request.file.contents()
+            let data = try request.file.contents()
             let pal = try PAL(data: data)
 
             let size = CGSize(width: 32 * request.scale, height: 32 * request.scale)
@@ -72,7 +73,7 @@ final class FileThumbnailGenerator: Sendable {
 
             return FileThumbnail(cgImage: image)
         case .spr:
-            let data = try await request.file.contents()
+            let data = try request.file.contents()
             let spr = try SPR(data: data)
 
             guard let image = spr.imageForSprite(at: 0) else {

@@ -54,7 +54,7 @@ struct STRFileEffectView: View {
 
     var body: some View {
         AsyncContentView {
-            try await loadSTRFile()
+            try await loadSTRRenderer()
         } content: { renderer in
             MetalViewContainer(renderer: renderer)
                 .gesture(
@@ -69,12 +69,22 @@ struct STRFileEffectView: View {
         }
     }
 
-    private func loadSTRFile() async throws -> STRFilePreviewRenderer {
+    private func loadSTRRenderer() async throws -> STRFilePreviewRenderer {
+        let (str, textureImages) = try await loadSTRResources(from: file)
+
+        let device = MTLCreateSystemDefaultDevice()!
+        let asset = STREffectAsset(device: device, str: str, textureImages: textureImages)
+        let renderer = try STRFilePreviewRenderer(device: device, configuration: .default, asset: asset)
+        return renderer
+    }
+
+    @concurrent
+    private func loadSTRResources(from file: File) async throws -> (str: STR, textureImages: [String : CGImage]) {
         guard case .grfArchiveNode(let grfArchive, let node) = file.node, !node.isDirectory else {
             throw FileError.fileIsDirectory
         }
 
-        let data = try await file.contents()
+        let data = try file.contents()
         let str = try STR(data: data)
 
         var textureImages: [String : CGImage] = [:]
@@ -88,10 +98,7 @@ struct STRFileEffectView: View {
             }
         }
 
-        let device = MTLCreateSystemDefaultDevice()!
-        let asset = STREffectAsset(device: device, str: str, textureImages: textureImages)
-        let renderer = try STRFilePreviewRenderer(device: device, configuration: .default, asset: asset)
-        return renderer
+        return (str, textureImages)
     }
 }
 
