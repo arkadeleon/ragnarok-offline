@@ -5,11 +5,13 @@
 //  Created by Leon Li on 2024/4/25.
 //
 
+import RagnarokCore
 import RagnarokFileFormats
 import RagnarokReality
 import RagnarokRenderAssets
 import RagnarokRendering
 import RagnarokResources
+import simd
 import SwiftUI
 
 struct RSMFilePreviewView: View {
@@ -74,7 +76,8 @@ struct RSMFileModelView: View {
         let instance = RSMModelInstance(
             position: .zero,
             rotation: .zero,
-            scale: [-0.25, -0.25, -0.25] / 5
+            scale: [0.25, 0.25, 0.25] / 5,
+            worldTransform: matrix_rotate(matrix_identity_float4x4, radians(-180), [1, 0, 0])
         )
 
         var textureNames: Set<String> = []
@@ -96,6 +99,7 @@ struct RSMFileModelView: View {
             textureImages: textureImages
         )
         let modelEntity = try await Entity(from: modelAsset)
+        modelEntity.orientation = simd_quatf(angle: radians(-180), axis: [1, 0, 0])
         modelEntity.scale *= instance.scale
         return modelEntity
     }
@@ -145,7 +149,8 @@ struct RSMFileModelView: View {
         let instance = RSMModelInstance(
             position: .zero,
             rotation: .zero,
-            scale: [-0.25, -0.25, -0.25]
+            scale: [0.25, 0.25, 0.25],
+            worldTransform: matrix_rotate(matrix_identity_float4x4, radians(-180), [1, 0, 0])
         )
 
         var textureNames: Set<String> = []

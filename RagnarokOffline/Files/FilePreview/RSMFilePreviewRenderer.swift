@@ -61,7 +61,7 @@ public class RSMFilePreviewRenderer: Renderer {
 
         var modelMatrix = matrix_identity_float4x4
         modelMatrix = matrix_scale(modelMatrix, [scale, scale, scale])
-        modelMatrix = matrix_rotate(modelMatrix, radians(-15), [1, 0, 0])
+        modelMatrix = matrix_rotate(modelMatrix, radians(15), [1, 0, 0])
         modelMatrix = matrix_rotate(modelMatrix, Float(radians(frame.time.truncatingRemainder(dividingBy: 8) * 360 / 8)), [0, 1, 0])
 
         guard let renderCommandEncoder = frame.commandBuffer.makeRenderCommandEncoder(descriptor: renderPassDescriptor) else {

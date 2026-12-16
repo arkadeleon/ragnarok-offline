@@ -35,16 +35,13 @@ public class Camera {
         perspective(radians(fovy), aspectRatio, nearZ, farZ)
     }
 
+    private var rotationMatrix: simd_float4x4 {
+        simd_float4x4(rotationY: rotation.y) * simd_float4x4(rotationX: -rotation.x)
+    }
+
     public var viewMatrix: simd_float4x4 {
-        if target == position {
-            let translationMatrix = simd_float4x4(translation: target)
-            let rotationMatrix = simd_float4x4(rotationXYZ: rotation)
-            return (translationMatrix * rotationMatrix).inverse
-        } else {
-            let translationMatrix = simd_float4x4(translation: position)
-            let rotationMatrix = simd_float4x4(rotationXYZ: rotation)
-            return (translationMatrix * rotationMatrix).inverse
-        }
+        let translationMatrix = simd_float4x4(translation: position)
+        return (translationMatrix * rotationMatrix).inverse
     }
 
     public init() {
@@ -64,7 +61,6 @@ public class Camera {
         rotation.y = Float(dragTranslation.x) * sensitivity
         rotation.x = max(-.pi / 2, min(rotation.x, .pi / 2))
 
-        let rotationMatrix = simd_float4x4(rotationXYZ: [-rotation.x, rotation.y, 0])
         let distanceVector: SIMD4<Float> = [0, 0, distance, 0]
         let rotatedVector = rotationMatrix * distanceVector
         position = target + [rotatedVector.x, rotatedVector.y, rotatedVector.z]
