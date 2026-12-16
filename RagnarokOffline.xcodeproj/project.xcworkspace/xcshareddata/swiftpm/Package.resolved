@@ -1,6 +1,15 @@
 {
-  "originHash" : "8504f8d2e45a0b282d05892c6973caa53b0b9753b40a6b300bee80529729cf3b",
+  "originHash" : "3365b99f412b0d232246d196c94e19c8184122f476a62ac7c4f1b97783cc7dd0",
   "pins" : [
+    {
+      "identity" : "ragnarok-grf",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/arkadeleon/ragnarok-grf.git",
+      "state" : {
+        "branch" : "master",
+        "revision" : "f27915ad09433c1487d0dc778ef616925b4ea723"
+      }
+    },
     {
       "identity" : "ragnarok-lua",
       "kind" : "remoteSourceControl",

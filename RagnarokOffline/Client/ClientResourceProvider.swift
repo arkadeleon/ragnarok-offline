@@ -57,18 +57,28 @@ actor ClientResourceProvider: ResourceProvider {
     }
 }
 
-final class LocalClientResourceProvider: ResourceProvider {
-    let url: URL
+actor LocalClientResourceProvider: ResourceProvider {
+    nonisolated let url: URL
 
-    private let grfArchives: [GRFArchive]
+    private var grfArchives: [GRFArchive]?
 
     init(url: URL) {
         self.url = url
+    }
 
-        let grfURL = url.appending(path: "data.grf")
-        grfArchives = [
-            GRFArchive(url: grfURL),
+    private func loadedGRFArchives() -> [GRFArchive] {
+        if let grfArchives {
+            return grfArchives
+        }
+
+        let grfURLs = [
+            url.appending(path: "data.grf"),
         ]
+        grfArchives = grfURLs.compactMap { url in
+            try? GRFArchive(url: url)
+        }
+
+        return grfArchives ?? []
     }
 
     func contentsOfResource(at path: ResourcePath) async throws -> Data {
@@ -78,9 +88,9 @@ final class LocalClientResourceProvider: ResourceProvider {
         }
 
         let grfPath = GRFPath(components: path.components)
-        for grfArchive in grfArchives {
-            if let entryNode = await grfArchive.entryNode(at: grfPath) {
-                return try await grfArchive.contentsOfEntryNode(at: entryNode.path)
+        for grfArchive in loadedGRFArchives() {
+            if let entryNode = grfArchive.entryNode(at: grfPath) {
+                return try grfArchive.contentsOfEntryNode(at: entryNode.path)
             }
         }
 
@@ -94,8 +104,8 @@ final class LocalClientResourceProvider: ResourceProvider {
         }
 
         let grfPath = GRFPath(components: path.components)
-        for grfArchive in grfArchives {
-            if let entryNode = await grfArchive.entryNode(at: grfPath) {
+        for grfArchive in loadedGRFArchives() {
+            if let entryNode = grfArchive.entryNode(at: grfPath) {
                 return .grfArchiveNode(grfArchive, entryNode)
             }
         }

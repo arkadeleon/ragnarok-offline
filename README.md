@@ -42,33 +42,34 @@ Ragnarok Offline combines embedded server code, Swift libraries, client data and
 
 ```mermaid
 flowchart TD
-    Offline["ragnarok-offline"]
-    Rathena["swift-rathena"]
-    Lua["ragnarok-lua"]
-    YAML["swift-rapidyaml"]
-    Highlight["swift-highlight"]
-    Remote["ragnarok-remote-client"]
-    GRF["ragnarok-grf"]
-    Converter["ragnarok-data-converter"]
-    Translator["ragnarok-script-translator"]
+    RagnarokOffline["ragnarok-offline"]
+    SwiftRathena["swift-rathena"]
+    RagnarokLua["ragnarok-lua"]
+    SwiftRapidYAML["swift-rapidyaml"]
+    SwiftHighlight["swift-highlight"]
+    RagnarokRemoteClient["ragnarok-remote-client"]
+    RagnarokGRF["ragnarok-grf"]
+    RagnarokDataConverter["ragnarok-data-converter"]
+    RagnarokScriptTranslator["ragnarok-script-translator"]
 
-    Offline -->|Embedded server and resources| Rathena
-    Offline -->|RagnarokScript| Lua
-    Offline -->|RagnarokDatabase| YAML
-    Offline -->|Text file highlighting| Highlight
-    Offline -.->|Remote Client files| Remote
-    Remote -->|GRF archive reading| GRF
-    Offline -.->|Client data and localization| Converter
-    Converter -->|Lua and Lub parsing| Lua
-    Offline -.->|NPC script translations| Translator
-    Translator -.->|NPC scripts| Rathena
-    Translator -.->|Glossary and official translations| Converter
+    RagnarokOffline -->|Embedded server and resources| SwiftRathena
+    RagnarokOffline -->|RagnarokScript| RagnarokLua
+    RagnarokOffline -->|RagnarokDatabase| SwiftRapidYAML
+    RagnarokOffline -->|GRF archive reading| RagnarokGRF
+    RagnarokOffline -->|Text file highlighting| SwiftHighlight
+    RagnarokOffline -.->|Remote Client files| RagnarokRemoteClient
+    RagnarokRemoteClient -->|GRF archive reading| RagnarokGRF
+    RagnarokOffline -.->|Client data and localization| RagnarokDataConverter
+    RagnarokDataConverter -->|Lua and Lub parsing| RagnarokLua
+    RagnarokOffline -.->|NPC script translations| RagnarokScriptTranslator
+    RagnarokScriptTranslator -.->|NPC scripts| SwiftRathena
+    RagnarokScriptTranslator -.->|Glossary and official translations| RagnarokDataConverter
 ```
 
 | Project | Role in Ragnarok Offline |
 | --- | --- |
 | [swift-rathena](https://github.com/arkadeleon/swift-rathena) | Git submodule and local Swift package providing the embedded rAthena servers, databases, and NPC scripts. Also supplies source definitions for the constants and packet generator. |
-| [ragnarok-grf](https://github.com/arkadeleon/ragnarok-grf) | Standalone GRF archive reader used by the remote client. This app currently reads local archives through its own `Packages/RagnarokGRF` package. |
+| [ragnarok-grf](https://github.com/arkadeleon/ragnarok-grf) | Standalone GRF archive reader used by Ragnarok Offline and the remote client. |
 | [ragnarok-lua](https://github.com/arkadeleon/ragnarok-lua) | Swift package used by `RagnarokScript` to execute Lua and decompile client `.lub` files; also used by the data converter. |
 | [ragnarok-remote-client](https://github.com/arkadeleon/ragnarok-remote-client) | Optional HTTP server that serves client files and extracts GRF entries on demand. Configure its URL in the app's Remote Client settings. |
 | [ragnarok-script-translator](https://github.com/arkadeleon/ragnarok-script-translator) | Tool that extracts and translates rAthena NPC scripts and exports the translations to `ScriptText.json`. Uses the data converter's resources for the glossary and official translations. |

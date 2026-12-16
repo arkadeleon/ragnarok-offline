@@ -84,10 +84,10 @@ struct RSWFileWorldView: View {
             gndData = try Data(contentsOf: gndURL)
         case .grfArchiveNode(let grfArchive, let node) where !node.isDirectory:
             let gatPath = node.path.replacingExtension("gat")
-            gatData = try await grfArchive.contentsOfEntryNode(at: gatPath)
+            gatData = try grfArchive.contentsOfEntryNode(at: gatPath)
 
             let gndPath = node.path.replacingExtension("gnd")
-            gndData = try await grfArchive.contentsOfEntryNode(at: gndPath)
+            gndData = try grfArchive.contentsOfEntryNode(at: gndPath)
         default:
             throw FileError.fileIsDirectory
         }
@@ -183,10 +183,10 @@ struct RSWFileWorldView: View {
             gndData = try Data(contentsOf: gndURL)
         case .grfArchiveNode(let grfArchive, let node) where !node.isDirectory:
             let gatPath = node.path.replacingExtension("gat")
-            gatData = try await grfArchive.contentsOfEntryNode(at: gatPath)
+            gatData = try grfArchive.contentsOfEntryNode(at: gatPath)
 
             let gndPath = node.path.replacingExtension("gnd")
-            gndData = try await grfArchive.contentsOfEntryNode(at: gndPath)
+            gndData = try grfArchive.contentsOfEntryNode(at: gndPath)
         default:
             throw FileError.fileIsDirectory
         }

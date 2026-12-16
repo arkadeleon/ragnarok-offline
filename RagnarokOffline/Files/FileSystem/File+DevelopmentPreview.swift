@@ -7,7 +7,6 @@
 
 import Foundation
 import RagnarokCore
-import RagnarokGRF
 import RagnarokResources
 
 extension ResourceManager {
@@ -27,8 +26,7 @@ extension File {
 
     static func previewGRF() -> File {
         let url = localClientURL.appending(path: "data.grf")
-        let grfArchive = GRFArchive(url: url)
-        let file = File(node: .grfArchive(grfArchive), location: .client)
+        let file = File(node: .grfArchive(url), location: .client)
         return file
     }
 

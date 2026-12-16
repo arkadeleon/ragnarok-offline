@@ -55,7 +55,7 @@ extension File {
             var referenceFiles: [File] = []
             for textureName in gnd.textures {
                 let path = GRFPath(components: ["data", "texture", textureName])
-                guard let node = await grfArchive.entryNode(at: path) else {
+                guard let node = grfArchive.entryNode(at: path) else {
                     continue
                 }
                 let file = File(node: .grfArchiveNode(grfArchive, node), location: location)
@@ -92,7 +92,7 @@ extension File {
             var referenceFiles: [File] = []
             for model in rsw.models {
                 let path = GRFPath(components: ["data", "model", model.modelName])
-                guard let node = await grfArchive.entryNode(at: path) else {
+                guard let node = grfArchive.entryNode(at: path) else {
                     continue
                 }
                 let file = File(node: .grfArchiveNode(grfArchive, node), location: location)

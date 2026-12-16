@@ -31,7 +31,6 @@
 		3558A3E02DFC288D0038DFC3 /* rAthenaCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 3558A3DF2DFC288D0038DFC3 /* rAthenaCommon */; };
 		3558A3E22DFC28960038DFC3 /* rAthenaCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 3558A3E12DFC28960038DFC3 /* rAthenaCommon */; };
 		356B59FB302F010200D3FE6A /* RagnarokReality in Frameworks */ = {isa = PBXBuildFile; productRef = 356B59FA302F010200D3FE6A /* RagnarokReality */; };
-		357396A3305BC94400B317C9 /* RagnarokGRF in Frameworks */ = {isa = PBXBuildFile; productRef = 357396A2305BC94400B317C9 /* RagnarokGRF */; };
 		357A5DF130908867009089BD /* rAthenaCharPre in Frameworks */ = {isa = PBXBuildFile; productRef = 357A5DF030908867009089BD /* rAthenaCharPre */; };
 		357A5DF230908867009089BD /* rAthenaCharPre in Embed Frameworks */ = {isa = PBXBuildFile; productRef = 357A5DF030908867009089BD /* rAthenaCharPre */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		357A5DF430908867009089BD /* rAthenaLoginPre in Frameworks */ = {isa = PBXBuildFile; productRef = 357A5DF330908867009089BD /* rAthenaLoginPre */; };
@@ -48,6 +47,7 @@
 		35B2C4712EAF5D2900A4FD11 /* RagnarokDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = 35B2C4702EAF5D2900A4FD11 /* RagnarokDatabase */; };
 		35BB2F9A2EFE86FC0047040D /* RagnarokLocalization in Frameworks */ = {isa = PBXBuildFile; productRef = 35BB2F992EFE86FC0047040D /* RagnarokLocalization */; };
 		35C00B80305BEDC400E58975 /* DataCompression in Frameworks */ = {isa = PBXBuildFile; productRef = 35C00B7F305BEDC400E58975 /* DataCompression */; };
+		35C49F8E30D20B7E005E6C3A /* RagnarokGRF in Frameworks */ = {isa = PBXBuildFile; productRef = 35C49F8D30D20B7E005E6C3A /* RagnarokGRF */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -189,11 +189,11 @@
 				35B2C16F2EAF5AC400A4FD11 /* RagnarokGame in Frameworks */,
 				3558A3B82DFC22EA0038DFC3 /* rAthenaMap in Frameworks */,
 				3558A3BB2DFC22EA0038DFC3 /* rAthenaWeb in Frameworks */,
-				357396A3305BC94400B317C9 /* RagnarokGRF in Frameworks */,
 				35BB2F9A2EFE86FC0047040D /* RagnarokLocalization in Frameworks */,
 				3558A3AC2DFBECDB0038DFC3 /* rAthenaResources in Frameworks */,
 				35B2C4712EAF5D2900A4FD11 /* RagnarokDatabase in Frameworks */,
 				353725ED2D83FDF2008590F6 /* Highlight in Frameworks */,
+				35C49F8E30D20B7E005E6C3A /* RagnarokGRF in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -320,13 +320,13 @@
 				35BB2F992EFE86FC0047040D /* RagnarokLocalization */,
 				354FCEA32F14B9FA00995F35 /* JSONViewer */,
 				356B59FA302F010200D3FE6A /* RagnarokReality */,
-				357396A2305BC94400B317C9 /* RagnarokGRF */,
 				35C00B7F305BEDC400E58975 /* DataCompression */,
 				357A5DF030908867009089BD /* rAthenaCharPre */,
 				357A5DF330908867009089BD /* rAthenaLoginPre */,
 				357A5DF630908868009089BD /* rAthenaMapPre */,
 				357A5DF930908868009089BD /* rAthenaWebPre */,
 				35915AE930C86CDD001C5792 /* RagnarokServerConfiguration */,
+				35C49F8D30D20B7E005E6C3A /* RagnarokGRF */,
 			);
 			productName = RagnarokOffline;
 			productReference = 35B3B8D42A08BEA600B4540B /* RagnarokOffline.app */;
@@ -379,6 +379,7 @@
 			packageReferences = (
 				353725EB2D83FDF2008590F6 /* XCRemoteSwiftPackageReference "swift-highlight" */,
 				3558A3AA2DFBECDB0038DFC3 /* XCLocalSwiftPackageReference "swift-rathena" */,
+				35C49F8C30D20B7E005E6C3A /* XCRemoteSwiftPackageReference "ragnarok-grf" */,
 			);
 			productRefGroup = 35B3B8D52A08BEA600B4540B /* Products */;
 			projectDirPath = "";
@@ -868,6 +869,14 @@
 				kind = branch;
 			};
 		};
+		35C49F8C30D20B7E005E6C3A /* XCRemoteSwiftPackageReference "ragnarok-grf" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/arkadeleon/ragnarok-grf.git";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -947,10 +956,6 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = RagnarokReality;
 		};
-		357396A2305BC94400B317C9 /* RagnarokGRF */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = RagnarokGRF;
-		};
 		357A5DF030908867009089BD /* rAthenaCharPre */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 3558A3AA2DFBECDB0038DFC3 /* XCLocalSwiftPackageReference "swift-rathena" */;
@@ -990,6 +995,11 @@
 		35C00B7F305BEDC400E58975 /* DataCompression */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DataCompression;
+		};
+		35C49F8D30D20B7E005E6C3A /* RagnarokGRF */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 35C49F8C30D20B7E005E6C3A /* XCRemoteSwiftPackageReference "ragnarok-grf" */;
+			productName = RagnarokGRF;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

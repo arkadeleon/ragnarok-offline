@@ -91,7 +91,7 @@ struct ACTFileActionView: View {
             sprData = try Data(contentsOf: sprURL)
         case .grfArchiveNode(let grfArchive, let node) where !node.isDirectory:
             let sprPath = node.path.replacingExtension("spr")
-            sprData = try await grfArchive.contentsOfEntryNode(at: sprPath)
+            sprData = try grfArchive.contentsOfEntryNode(at: sprPath)
         default:
             throw FileError.fileIsDirectory
         }
