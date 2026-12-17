@@ -119,12 +119,16 @@ final class SpriteParticle {
         }
 
         let pixelToWorld: Float = 1.0 / 35.0
-        let dstBlend: EffectBlendFactor = (flags == 5) ? .one : .oneMinusSourceAlpha
+        let additiveFlags = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
+        let dstBlend: EffectBlendFactor = (flags == additiveFlags) ? .one : .oneMinusSourceAlpha
+        let isTopmost = (flags & EffectPrimitiveState.RenderFlag.topmost) != 0
+        let depthTest = !isTopmost && (flags & EffectPrimitiveState.RenderFlag.noDepth) == 0
         let renderState = EffectPrimitiveRenderState(
             srcBlend: .sourceAlpha,
             dstBlend: dstBlend,
-            depthTest: true,
+            depthTest: depthTest,
             depthWrite: false,
+            bucket: isTopmost ? .overlay : .translucent,
             depthBias: depthOffset
         )
 

@@ -15,12 +15,12 @@ import simd
 final class SpriteEffect: ParticleEffect {
     private(set) var particles: [SpriteParticle] = []
 
-    /// Render flags matching `RSF_*` bitmasks used by `SpriteParticle`.
+    /// Render flags matching `EffectPrimitiveState.RenderFlag` bitmasks used by `SpriteParticle`.
     private enum RenderFlag {
-        static let alpha: UInt32 = 0x1
-        static let depthSorted: UInt32 = 0x4
-        static let customBlend: UInt32 = 0x20
-        static let topmost: UInt32 = 0x40
+        static let alpha: UInt32 = EffectPrimitiveState.RenderFlag.alpha
+        static let customBlend: UInt32 = EffectPrimitiveState.RenderFlag.customBlend
+        static let topmost: UInt32 = EffectPrimitiveState.RenderFlag.topmost
+        static let depthSorted: UInt32 = EffectPrimitiveState.RenderFlag.depthSorted
     }
 
     nonisolated static let supportedEffectIDs: [EffectID] = [

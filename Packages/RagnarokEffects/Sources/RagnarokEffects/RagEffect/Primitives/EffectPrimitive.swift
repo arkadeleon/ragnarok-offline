@@ -134,6 +134,8 @@ final class EffectPrimitive {
                     isAlive = false
                     return
                 }
+            case .pp_3dshinelight:
+                break
             case .pp_3dcylinderhalf:
                 if !prim3DCylinderHalf() {
                     isAlive = false
@@ -159,50 +161,50 @@ final class EffectPrimitive {
                 prim3DCasting2()
             case .pp_3dcasting_3:
                 prim3DCasting3()
-            case 26:
+            case .pp_mapmagiczone:
                 primFloorSpin26()
             case .pp_mapparticle:
                 primMapParticle(context: context)
-            case 28:
+            case .pp_3daura:
                 primFloorPulse28()
-            case 29:
+            case .pp_3daura_2:
                 primFloatingMotes(context: context)
-            case 30:
+            case .pp_gi_1:
                 primCasting30()
-            case 31:
+            case .pp_gi_2:
                 primWaveSpin()
-            case 32:
+            case .pp_chookgi:
                 primDriftingOrbs(context: context)
-            case 33:
+            case .pp_cloud:
                 primFieldFireflies(context: context)
             case .pp_gi_3:
                 primGI3()
-            case 35:
+            case .pp_gumgang:
                 primFloatingBubbles(context: context)
-            case 36:
+            case .pp_gi_4:
                 primCasting36()
             case .pp_grandcross2:
                 primGrandCross2()
             case .pp_linelink:
                 primLineLink(context: context)
-            case 39:
+            case .pp_landprotector:
                 primFloorSpin39()
             case .pp_sakura:
                 if !primSakura(context: context) {
                     isAlive = false
                     return
                 }
-            case 41:
+            case .pp_mappillar:
                 primCasting41()
             case .pp_shieldboomerang:
                 primShieldBoomerang(context: context)
             case .pp_intimidate:
                 primIntimidate(context: context)
-            case 44:
+            case .pp_teihit1:
                 primExpandPulse(context: context)
             case .pp_teihit2:
                 primTeiHit2(context: context)
-            case 46:
+            case .pp_chimto:
                 primSpriteSlotFollow(context: context)
             case .pp_bottom:
                 primBottom(context: context)
@@ -210,9 +212,9 @@ final class EffectPrimitive {
                 primBottom2()
             case .pp_bottomout:
                 primBottomOut(context: context)
-            case 50:
+            case .pp_gi_5:
                 primCasting50()
-            case 51:
+            case .pp_bottomspr:
                 primSpriteSlotProcess(context: context)
             case .pp_pokjuk:
                 primPokJuk(context: context)
@@ -224,19 +226,19 @@ final class EffectPrimitive {
                 primChemical2(context: context)
             case .pp_chemical3:
                 primChemical3(context: context)
-            case 57:
+            case .pp_teleportation2:
                 primCasting57()
             case .pp_firstaid:
                 primFirstAid(context: context)
             case .pp_particle_up:
                 primParticleUp(context: context)
-            case 60:
+            case .pp_heal:
                 primPulsingColumns(context: context)
             case .pp_guard:
                 primGuard(context: context)
             case .pp_wind:
                 primWind()
-            case 63:
+            case .pp_portal:
                 primRippleRings()
             case .pp_rect_up:
                 primPulseRing()
@@ -244,21 +246,21 @@ final class EffectPrimitive {
                 prim3DCasting4()
             case .pp_forest:
                 primForest()
-            case 67:
+            case .pp_foot:
                 primFadeSquare67()
             case .pp_asuracasting:
                 primAsuraCasting(context: context)
-            case 69:
+            case .pp_tripleattack:
                 primPentaRing()
             case .pp_hitline:
                 primHitLine()
             case .pp_blind:
                 primFadeInFollow(context: context)
-            case 72:
+            case .pp_poison:
                 primPoison(context: context)
             case .pp_magnum2:
                 primMagnum2()
-            case 74:
+            case .pp_callzone:
                 primHalfSphere2()
             case .pp_slash1:
                 primSlash1()
@@ -268,13 +270,13 @@ final class EffectPrimitive {
                 primSphereWind()
             case .pp_colorpaper:
                 primColorPaper()
-            case 79:
+            case .pp_waterfall:
                 primScrollColumn()
-            case 80:
+            case .pp_falling_petals:
                 primFallingPetals(context: context)
-            case 81:
+            case .pp_lightsphere:
                 primBeam()
-            case 82:
+            case .pp_effecttexture:
                 primAuraGlow(context: context)
             case .pp_ghost:
                 if !primGhost(context: context) {
@@ -286,19 +288,19 @@ final class EffectPrimitive {
                     isAlive = false
                     return
                 }
-            case 86:
+            case .pp_soulbreaker:
                 primFloorSquare86()
-            case 87:
+            case .pp_pressure:
                 primBubbleSwirl(context: context)
-            case 88:
+            case .pp_groundshake:
                 primGrowFollow()
-            case 89:
+            case .pp_bash3d:
                 primFanBeam()
             case .pp_rect_up2:
                 primFadingColumns()
             case .pp_spherewind2:
                 primSphereWind2()
-            case 92:
+            case .pp_soulbreaker2:
                 primFloorSquare92()
             case .pp_rainbow:
                 primRainbow()
@@ -310,7 +312,7 @@ final class EffectPrimitive {
                 primPeongUp(context: context)
             case .pp_tanji2:
                 primTanji2(context: context)
-            case 98:
+            case .pp_airtexture:
                 primRing98()
             case .pp_doublegumgang:
                 primFloatingBubbles(context: context)
@@ -320,11 +322,11 @@ final class EffectPrimitive {
                 primElectric()
             case .pp_electric2:
                 primElectric2()
-            case 103:
+            case .pp_stormkick:
                 primSpinFade()
             case .pp_halfsphere:
                 primHalfSphere(context: context)
-            case 105:
+            case .pp_attackenergy:
                 primCone(context: context)
             case .pp_attackenergy2:
                 primAttackEnergy2(context: context)
@@ -338,13 +340,13 @@ final class EffectPrimitive {
                 primPulsingColumns(context: context)
             case .pp_soulparticle:
                 primSoulParticle(context: context)
-            case 112:
+            case .pp_groundsample:
                 primMagicTarget()
-            case 113:
+            case .pp_gi_explosion:
                 primCasting113()
             case .pp_hermode:
                 primHermode()
-            case 115:
+            case .pp_3daura_3:
                 primParticleSpread(context: context)
             case .pp_shieldboomerang3:
                 primShieldBoomerang3(context: context)
@@ -352,13 +354,13 @@ final class EffectPrimitive {
                 prim3DQuadHorn2()
             case .pp_aciddemon:
                 primAcidDemon()
-            case 119:
+            case .pp_stin:
                 primFloorSquare119()
             case .pp_sma:
                 primSMA(context: context)
             case .pp_sma2:
                 primSMA2()
-            case 122:
+            case .pp_stin2:
                 primSTIN3(context: context)
             case .pp_twilight:
                 primTwilight(context: context)
@@ -369,114 +371,114 @@ final class EffectPrimitive {
                 }
             case .pp_stin4:
                 primSTIN4(context: context)
-            case 126:
+            case .pp_stin5:
                 primRotatedRing()
             case .pp_bubble_drop:
                 primBubbleDrop(context: context)
             case .pp_effecttexture_ani:
                 primEffectTextureAni(context: context)
-            case 129:
+            case .pp_bobbing:
                 primBobbing()
-            case 130:
+            case .pp_drifting_squares:
                 primDriftingSquares(context: context)
-            case 131:
+            case .pp_rising_fan2:
                 primRisingFan2(context: context)
-            case 132:
+            case .pp_color_panel:
                 primColorPanel()
-            case 133:
+            case .pp_animated_flash:
                 primAnimatedFlash(context: context)
-            case 134:
+            case .pp_blade_trail:
                 primBladeTrail(context: context)
-            case 135:
+            case .pp_trail_shift:
                 primTrailShift()
-            case 136:
+            case .pp_random_spin:
                 primRandomSpin(context: context)
-            case 137:
+            case .pp_height_ramp:
                 primHeightRamp()
-            case 138:
+            case .pp_twin_facing_squares:
                 primChookgi(context: context)
-            case 139:
+            case .pp_breathing_wave:
                 primBreathingWave()
-            case 140:
+            case .pp_frame_fade:
                 primFrameFade(context: context)
-            case 141:
+            case .pp_rise_follow:
                 primRiseFollow(context: context)
-            case 142:
+            case .pp_waterfall_panels:
                 primWaterFall()
-            case 143:
+            case .pp_texture_spin:
                 primTextureSpin()
-            case 144:
+            case .pp_ground_arc_step:
                 primGI1()
-            case 145:
+            case .pp_drifting_sparks:
                 primDriftingSparks(context: context)
-            case 146:
+            case .pp_drifting_rings:
                 primDriftingRings(context: context)
-            case 147:
+            case .pp_rising_fan:
                 primRisingFan(context: context)
-            case 148:
+            case .pp_ground_square_blend:
                 followMasterAndTickSlots()
-            case 149:
+            case .pp_wave_heights:
                 primWaveHeights()
-            case 150:
+            case .pp_falling_petals2:
                 primFallingPetals2(context: context)
-            case 151:
+            case .pp_spiral_fade:
                 primSpiralFade(context: context)
-            case 152:
+            case .pp_wandering_slots:
                 if !primWanderingSlots(context: context) {
                     isAlive = false
                     return
                 }
-            case 153:
+            case .pp_segment_sprite_glow:
                 if !primFadeAlpha(context: context) {
                     isAlive = false
                     return
                 }
-            case 154:
+            case .pp_blade_fins:
                 primFlashFade(context: context)
-            case 155:
+            case .pp_wandering_flames:
                 primWanderingFlames(context: context)
-            case 156:
+            case .pp_hover_follow:
                 primHoverFollow(context: context)
-            case 157:
+            case .pp_orbit_fade:
                 primOrbitFade(context: context)
-            case 158:
+            case .pp_ground_arc:
                 primGI4()
-            case 159:
+            case .pp_spiral_collapse:
                 primSpiralCollapse()
-            case 160:
+            case .pp_glow_follow:
                 primGlowFollow(context: context)
-            case 161:
+            case .pp_twin_spin:
                 primTwinSpin()
-            case 162:
+            case .pp_fan_slice:
                 followMasterAndTickSlots()
-            case 163:
+            case .pp_fan_wedge:
                 primTextureFrames()
-            case 164:
+            case .pp_frame_scroll:
                 primFrameScroll()
-            case 165:
+            case .pp_curved_fan_trail:
                 primScrollTexture()
-            case 166:
+            case .pp_folding_ribbon:
                 primFramePhase()
-            case 167:
+            case .pp_3d_slot_particle:
                 if !prim3DSlotParticle(context: context) {
                     isAlive = false
                     return
                 }
-            case 168:
+            case .pp_ground_sprite:
                 syncSpriteFrameCount(assets: context.assets)
                 if !followMasterAndAdvance() {
                     isAlive = false
                     return
                 }
-            case 169:
+            case .pp_ground_ring:
                 primCasting169()
-            case 170:
+            case .pp_wandering_flames2:
                 primWanderingFlames2(context: context)
-            case 171:
+            case .pp_glow_disc:
                 primGlowDisc(context: context)
-            case 172:
+            case .pp_colored_flash:
                 primPoison(context: context)
-            case 173:
+            case .pp_wave_heights_slow:
                 primWaveHeightsSlow(context: context)
             default:
                 break
@@ -537,45 +539,45 @@ final class EffectPrimitive {
             render3DLine(into: &collector)
         case .pp_3dcasting, .pp_3dcasting_2, .pp_3dcasting_3:
             render3DCasting(into: &collector, assets: assets)
-        case 26:
+        case .pp_mapmagiczone:
             renderSizedSquare(into: &collector, assets: assets)
         case .pp_mapparticle:
             renderGroundBubbles(into: &collector, assets: assets)
-        case 28:
+        case .pp_3daura:
             renderSizedSquare(into: &collector, assets: assets)
-        case 29:
+        case .pp_3daura_2:
             renderGroundFog(into: &collector, assets: assets)
-        case 30, 31:
+        case .pp_gi_1, .pp_gi_2:
             render3DCasting(into: &collector, assets: assets)
-        case 32:
+        case .pp_chookgi:
             renderLayeredGlow(into: &collector, assets: assets)
-        case 33:
+        case .pp_cloud:
             renderFieldPanel(into: &collector, assets: assets)
         case .pp_gi_3:
             render3DCasting2(into: &collector, assets: assets)
-        case 35:
+        case .pp_gumgang:
             renderOrbitIcons(into: &collector, assets: assets, scale: 1.0, red: 100, green: 100, blue: 255)
-        case 36:
+        case .pp_gi_4:
             render3DCastingLowPolygon(into: &collector, assets: assets)
         case .pp_grandcross2:
             renderGrandCross2(into: &collector, assets: assets)
         case .pp_linelink:
             renderTube(into: &collector, assets: assets)
-        case 39:
+        case .pp_landprotector:
             renderSizedSquare(into: &collector, assets: assets)
         case .pp_sakura:
             renderSegmentSprites2(into: &collector, assets: assets)
-        case 41:
+        case .pp_mappillar:
             render3DCasting(into: &collector, assets: assets)
         case .pp_shieldboomerang:
             renderFieldPanel(into: &collector, assets: assets)
         case .pp_intimidate:
             renderOrbitSquare(into: &collector, assets: assets)
-        case 44:
+        case .pp_teihit1:
             renderRotatedPlate(into: &collector, assets: assets)
         case .pp_teihit2:
             renderFieldPanel(into: &collector, assets: assets)
-        case 46:
+        case .pp_chimto:
             renderSegmentSprites2(into: &collector, assets: assets)
         case .pp_bottom:
             renderFieldPanel(into: &collector, assets: assets)
@@ -583,9 +585,9 @@ final class EffectPrimitive {
             renderColorPlane(into: &collector, assets: assets)
         case .pp_bottomout:
             renderFieldPanel(into: &collector, assets: assets)
-        case 50:
+        case .pp_gi_5:
             render3DCasting(into: &collector, assets: assets)
-        case 51:
+        case .pp_bottomspr:
             renderSegmentSprites2(into: &collector, assets: assets)
         case .pp_pokjuk:
             renderTrailSquares(into: &collector, assets: assets)
@@ -597,19 +599,19 @@ final class EffectPrimitive {
             renderFloorRect(into: &collector, assets: assets)
         case .pp_chemical3:
             renderGroundBar(into: &collector, assets: assets)
-        case 57:
+        case .pp_teleportation2:
             render3DCasting(into: &collector, assets: assets)
         case .pp_firstaid:
             renderFieldPanel(into: &collector, assets: assets)
         case .pp_particle_up:
             renderFieldPanel(into: &collector, assets: assets)
-        case 60:
+        case .pp_heal:
             render3DCasting(into: &collector, assets: assets)
         case .pp_guard:
             renderSphereCage(into: &collector, assets: assets)
         case .pp_wind:
             renderRiseArc(into: &collector, assets: assets)
-        case 63:
+        case .pp_portal:
             render3DCasting(into: &collector, assets: assets)
         case .pp_rect_up:
             renderRectUp(into: &collector, assets: assets)
@@ -617,21 +619,21 @@ final class EffectPrimitive {
             render3DCasting(into: &collector, assets: assets)
         case .pp_forest:
             renderPentagon(into: &collector, assets: assets)
-        case 67:
+        case .pp_foot:
             renderSizedSquare(into: &collector, assets: assets)
         case .pp_asuracasting:
             renderHaloLayers(into: &collector, assets: assets)
-        case 69:
+        case .pp_tripleattack:
             renderPentaRing(into: &collector, assets: assets)
         case .pp_hitline:
             renderHitLine(into: &collector, assets: assets)
         case .pp_blind:
             renderBlind(into: &collector, assets: assets)
-        case 72:
+        case .pp_poison:
             renderGrid(into: &collector, assets: assets)
         case .pp_magnum2:
             renderMagnum2(into: &collector, assets: assets)
-        case 74:
+        case .pp_callzone:
             renderHalfSphere2(into: &collector, assets: assets)
         case .pp_slash1:
             renderSlash1(into: &collector, assets: assets)
@@ -641,29 +643,29 @@ final class EffectPrimitive {
             renderSphereWind(into: &collector, assets: assets)
         case .pp_colorpaper:
             renderColorPaper(into: &collector, assets: assets)
-        case 79:
+        case .pp_waterfall:
             renderScrollColumn(into: &collector, assets: assets)
-        case 80:
+        case .pp_falling_petals:
             renderGroundFog(into: &collector, assets: assets)
-        case 81:
+        case .pp_lightsphere:
             renderBeam(into: &collector, assets: assets)
-        case 82:
+        case .pp_effecttexture:
             renderTeiFacingSlots(into: &collector, assets: assets)
         case .pp_ghost, .pp_superangel:
             renderSegmentSprites2(into: &collector, assets: assets)
-        case 86:
+        case .pp_soulbreaker:
             renderFloorSquare(into: &collector, assets: assets)
-        case 87:
+        case .pp_pressure:
             renderFieldPanel(into: &collector, assets: assets)
-        case 88:
+        case .pp_groundshake:
             renderSizedSquare(into: &collector, assets: assets)
-        case 89:
+        case .pp_bash3d:
             renderFanBeam(into: &collector, assets: assets)
         case .pp_rect_up2:
             renderRectUp2(into: &collector, assets: assets)
         case .pp_spherewind2:
             renderSphereWind(into: &collector, assets: assets)
-        case 92:
+        case .pp_soulbreaker2:
             renderFloorSquare(into: &collector, assets: assets)
         case .pp_rainbow:
             renderRainbow(into: &collector, assets: assets)
@@ -675,7 +677,7 @@ final class EffectPrimitive {
             renderPeongUp(into: &collector, assets: assets)
         case .pp_tanji2:
             renderFieldPanel(into: &collector, assets: assets)
-        case 98:
+        case .pp_airtexture:
             renderRing(into: &collector, assets: assets)
         case .pp_doublegumgang:
             renderDoubleGumGang(into: &collector, assets: assets)
@@ -685,11 +687,11 @@ final class EffectPrimitive {
             renderLightningArc(into: &collector, assets: assets)
         case .pp_electric2:
             renderLightningTube(into: &collector, assets: assets)
-        case 103:
+        case .pp_stormkick:
             renderStackedRings(into: &collector, assets: assets)
         case .pp_halfsphere:
             renderHalfSphere(into: &collector, assets: assets)
-        case 105:
+        case .pp_attackenergy:
             renderCone(into: &collector, assets: assets)
         case .pp_attackenergy2:
             renderAttackEnergy2(into: &collector, assets: assets)
@@ -701,13 +703,13 @@ final class EffectPrimitive {
             render3DCastingLowPolygon(into: &collector, assets: assets)
         case .pp_soulparticle:
             renderSoulParticle(into: &collector, assets: assets)
-        case 112:
+        case .pp_groundsample:
             renderMagicTarget(into: &collector, world: world, assets: assets)
-        case 113:
+        case .pp_gi_explosion:
             render3DCasting(into: &collector, assets: assets)
         case .pp_hermode:
             renderHermode(into: &collector, assets: assets)
-        case 115:
+        case .pp_3daura_3:
             renderSoulParticle(into: &collector, assets: assets)
         case .pp_shieldboomerang3:
             renderFieldPanel(into: &collector, assets: assets)
@@ -715,13 +717,13 @@ final class EffectPrimitive {
             renderPyramid(into: &collector, assets: assets)
         case .pp_aciddemon:
             render3DCasting(into: &collector, assets: assets)
-        case 119:
+        case .pp_stin:
             renderFloorSquare2(into: &collector, assets: assets)
         case .pp_sma:
             break
         case .pp_sma2:
             renderSMA2(into: &collector, assets: assets)
-        case 122:
+        case .pp_stin2:
             renderFloorSquare2(into: &collector, assets: assets)
         case .pp_twilight:
             renderFieldPanel(into: &collector, assets: assets)
@@ -729,99 +731,99 @@ final class EffectPrimitive {
             renderSegmentSprites2(into: &collector, assets: assets)
         case .pp_stin4:
             renderFloorSquare2(into: &collector, assets: assets)
-        case 126:
+        case .pp_stin5:
             renderRotatedRing(into: &collector, assets: assets)
         case .pp_bubble_drop:
             renderFieldPanel(into: &collector, assets: assets)
         case .pp_effecttexture_ani:
             renderTeiFacingSlots(into: &collector, assets: assets)
-        case 129:
+        case .pp_bobbing:
             renderBobbingRing(into: &collector, assets: assets)
-        case 130:
+        case .pp_drifting_squares:
             renderFacingQuads(into: &collector, assets: assets)
-        case 131:
+        case .pp_rising_fan2:
             renderRipple(into: &collector, assets: assets)
-        case 132:
+        case .pp_color_panel:
             renderColorPanel(into: &collector, assets: assets)
-        case 133:
+        case .pp_animated_flash:
             renderSpiralBlades(into: &collector, assets: assets)
-        case 134:
+        case .pp_blade_trail:
             renderBladeTrail(into: &collector, assets: assets)
-        case 135:
+        case .pp_trail_shift:
             renderJitterSweeps(into: &collector, assets: assets)
-        case 136:
+        case .pp_random_spin:
             renderSpinSquares(into: &collector, assets: assets)
-        case 137:
+        case .pp_height_ramp:
             renderArcWalls(into: &collector, assets: assets)
-        case 138:
+        case .pp_twin_facing_squares:
             renderTwinFacingSquares(into: &collector, assets: assets)
-        case 139:
+        case .pp_breathing_wave:
             render3DCasting(into: &collector, assets: assets)
-        case 140:
+        case .pp_frame_fade:
             renderTeiFacingSlots(into: &collector, assets: assets)
-        case 141:
+        case .pp_rise_follow:
             renderTaperedQuad(into: &collector, assets: assets)
-        case 142:
+        case .pp_waterfall_panels:
             renderStandingPanels(into: &collector, assets: assets)
-        case 143:
+        case .pp_texture_spin:
             renderGroundSquare(into: &collector, assets: assets)
-        case 144:
+        case .pp_ground_arc_step:
             renderGroundArcStep(into: &collector, assets: assets)
-        case 145:
+        case .pp_drifting_sparks:
             renderPillarSquares(into: &collector, assets: assets)
-        case 146:
+        case .pp_drifting_rings:
             renderTrailingArc(into: &collector, assets: assets)
-        case 147:
+        case .pp_rising_fan:
             renderHaloLayers(into: &collector, assets: assets)
-        case 148:
+        case .pp_ground_square_blend:
             renderGroundSquareBlend(into: &collector, assets: assets)
-        case 149:
+        case .pp_wave_heights:
             renderGroundArcGlow(into: &collector, assets: assets, usesMinimalEffects: lastUsesMinimalEffects)
-        case 150:
+        case .pp_falling_petals2:
             renderHoverSquares(into: &collector, assets: assets)
-        case 152:
+        case .pp_wandering_slots:
             renderSegmentSpriteTrail(into: &collector, assets: assets)
-        case 153:
+        case .pp_segment_sprite_glow:
             renderSegmentSpriteGlow(into: &collector, assets: assets)
-        case 154:
+        case .pp_blade_fins:
             renderBladeFins(into: &collector, assets: assets)
-        case 155:
+        case .pp_wandering_flames:
             renderTwinGlowSquares(into: &collector, assets: assets)
-        case 156:
+        case .pp_hover_follow:
             renderJitterQuads(into: &collector, assets: assets)
-        case 157:
+        case .pp_orbit_fade:
             renderGlowSquare(into: &collector, assets: assets)
-        case 158:
+        case .pp_ground_arc:
             renderGroundArc(into: &collector, assets: assets)
-        case 159:
+        case .pp_spiral_collapse:
             renderBladeQuads(into: &collector, assets: assets)
-        case 160:
+        case .pp_glow_follow:
             renderPolygonFrames(into: &collector, assets: assets)
-        case 161:
+        case .pp_twin_spin:
             renderSizedSquare(into: &collector, assets: assets)
-        case 162:
+        case .pp_fan_slice:
             renderFanSlice(into: &collector, assets: assets)
-        case 163:
+        case .pp_fan_wedge:
             renderFanWedge(into: &collector, assets: assets)
-        case 164:
+        case .pp_frame_scroll:
             renderFanTrail(into: &collector, assets: assets)
-        case 165:
+        case .pp_curved_fan_trail:
             renderCurvedFanTrail(into: &collector, assets: assets)
-        case 166:
+        case .pp_folding_ribbon:
             renderFoldingRibbon(into: &collector, assets: assets)
-        case 167:
+        case .pp_3d_slot_particle:
             renderSegmentSprites(into: &collector, assets: assets)
-        case 168:
+        case .pp_ground_sprite:
             renderGroundSprite(into: &collector, world: world, assets: assets)
-        case 169:
+        case .pp_ground_ring:
             render3DCastingLowPolygon(into: &collector, assets: assets)
-        case 170:
+        case .pp_wandering_flames2:
             renderTwinGlowSquares(into: &collector, assets: assets)
-        case 171:
+        case .pp_glow_disc:
             renderGlowDisc(into: &collector, assets: assets)
-        case 172:
+        case .pp_colored_flash:
             renderTintOverlay172(into: &collector, assets: assets)
-        case 173:
+        case .pp_wave_heights_slow:
             renderGroundArc2(into: &collector, assets: assets)
         default:
             break
@@ -1156,8 +1158,38 @@ final class EffectPrimitive {
         if texture == nil && expectsTexture(at: textureIndex, assets: assets) {
             return
         }
-        let renderState = EffectPrimitiveRenderState(srcBlend: srcBlend, dstBlend: dstBlend, extra: extra)
+        let renderState = EffectPrimitiveRenderState(
+            srcBlend: srcBlend,
+            dstBlend: dstBlend,
+            extra: extra,
+            renderFlag: state.renderFlag
+        )
         let center = (p0 + p1 + p2 + p3) * 0.25
+
+        if extra == 3 {
+            let halfWidth = EffectSpace.toWorldDistance(simd_length(p0 - p1)) * 0.5
+            let halfHeight = EffectSpace.toWorldDistance(simd_length(p1 - p2)) * 0.5
+            let centerY = -EffectSpace.toWorldDistance(center.y - position.y) + (30.0 / 35.0)
+            let bottomSign: Float = ((p0.y + p1.y) >= (p2.y + p3.y)) ? -1.0 : 1.0
+            let edge0Y = centerY + bottomSign * halfHeight
+            let edge2Y = centerY - bottomSign * halfHeight
+
+            collector.appendBillboardQuad(
+                anchorEffectPosition: position,
+                offset0: [halfWidth, edge0Y],
+                offset1: [-halfWidth, edge0Y],
+                offset2: [-halfWidth, edge2Y],
+                offset3: [halfWidth, edge2Y],
+                uv0: [u1Coord, v2Coord],
+                uv1: [u2Coord, v2Coord],
+                uv2: [u2Coord, v1Coord],
+                uv3: [u1Coord, v1Coord],
+                color: color,
+                texture: texture,
+                renderState: renderState
+            )
+            return
+        }
 
         collector.appendEffectQuad(
             p0: p0,
@@ -1233,7 +1265,8 @@ final class EffectPrimitive {
         }
         let renderState = EffectPrimitiveRenderState(
             srcBlend: .sourceAlpha,
-            dstBlend: EffectBlendFactor(d3dBlend: resolvedDstBlend)
+            dstBlend: EffectBlendFactor(d3dBlend: resolvedDstBlend),
+            renderFlag: state.renderFlag
         )
         let center = (p0 + p1 + p2 + p3) * 0.25
 
@@ -1296,7 +1329,8 @@ final class EffectPrimitive {
         }
         let renderState = EffectPrimitiveRenderState(
             srcBlend: .sourceAlpha,
-            dstBlend: EffectBlendFactor(d3dBlend: resolvedDstBlend)
+            dstBlend: EffectBlendFactor(d3dBlend: resolvedDstBlend),
+            renderFlag: state.renderFlag
         )
         let center = (p0 + p1 + p2 + p3) * 0.25
 
@@ -1435,11 +1469,14 @@ extension EffectPrimitiveRenderState {
     init(
         srcBlend: EffectBlendFactor,
         dstBlend: EffectBlendFactor,
-        extra: Int8
+        extra: Int8 = 0,
+        renderFlag: UInt32 = EffectPrimitiveState.RenderFlag.alpha
     ) {
+        let isTopmost = (renderFlag & EffectPrimitiveState.RenderFlag.topmost) != 0
+        let isNoDepth = (renderFlag & EffectPrimitiveState.RenderFlag.noDepth) != 0
         let depthTest: Bool
         let depthBias: Float
-        if extra == 1 || extra == 3 {
+        if extra == 1 || extra == 3 || isTopmost || isNoDepth {
             depthTest = false
             depthBias = 0
         } else if extra == 2 {
@@ -1456,7 +1493,7 @@ extension EffectPrimitiveRenderState {
             depthTest: depthTest,
             depthWrite: false,
             cullMode: .none,
-            bucket: .translucent,
+            bucket: (isTopmost || extra == 3) ? .overlay : .translucent,
             depthBias: depthBias
         )
     }

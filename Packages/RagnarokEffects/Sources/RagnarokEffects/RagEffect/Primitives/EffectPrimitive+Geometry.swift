@@ -1634,7 +1634,8 @@ extension EffectPrimitive {
 extension EffectPrimitiveRenderState {
     init(renderFlag: UInt32) {
         let isAdditive = (renderFlag & EffectPrimitiveState.RenderFlag.additive) != 0
-        let depthTest = (renderFlag & EffectPrimitiveState.RenderFlag.noDepth) == 0
+        let isTopmost = (renderFlag & EffectPrimitiveState.RenderFlag.topmost) != 0
+        let depthTest = !isTopmost && (renderFlag & EffectPrimitiveState.RenderFlag.noDepth) == 0
 
         self.init(
             srcBlend: .sourceAlpha,
@@ -1642,7 +1643,7 @@ extension EffectPrimitiveRenderState {
             depthTest: depthTest,
             depthWrite: false,
             cullMode: .none,
-            bucket: .translucent
+            bucket: isTopmost ? .overlay : .translucent
         )
     }
 }
