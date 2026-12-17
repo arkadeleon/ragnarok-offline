@@ -191,6 +191,20 @@ extension MapSceneRenderResources: MapSceneObserver {
         )
     }
 
+    func mapSceneDidSpawnMandraAttack(
+        at targetWorldPosition: SIMD3<Float>,
+        targetObjectID: GameObjectID?,
+        sourceJobID: Int,
+        delay: TimeInterval
+    ) {
+        effectManager.spawnMandraAttack(
+            at: targetWorldPosition,
+            targetObjectID: targetObjectID,
+            sourceJobID: sourceJobID,
+            delay: delay
+        )
+    }
+
     func mapSceneDidSpawnStatusSprite(
         _ kind: StatusSpriteEffectKind,
         worldPosition: SIMD3<Float>,

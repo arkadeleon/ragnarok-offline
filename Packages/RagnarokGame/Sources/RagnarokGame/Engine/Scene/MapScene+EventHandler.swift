@@ -1040,20 +1040,29 @@ extension MapScene {
 
         guard isAttackAction,
               let sourceObject = world.objects[objectAction.sourceObjectID],
-              let targetObject = world.objects[objectAction.targetObjectID],
-              SpriteJob(rawValue: sourceObject.job).isPlayer,
-              sourceObject.weaponType == .w_bow else {
+              let targetObject = world.objects[objectAction.targetObjectID] else {
             return
         }
 
-        spawnArrowProjectile(
-            from: sourceObject.worldPosition,
-            to: targetObject.worldPosition,
-            targetObjectID: targetObject.objectID,
-            sourceObjectID: objectAction.sourceObjectID,
-            sourceJobID: sourceObject.job,
-            delay: TimeInterval(objectAction.sourceSpeed) / 1000
-        )
+        let delay = TimeInterval(objectAction.sourceSpeed) / 1000
+        if SpriteJob(rawValue: sourceObject.job).isPlayer,
+           sourceObject.weaponType == .w_bow {
+            spawnArrowProjectile(
+                from: sourceObject.worldPosition,
+                to: targetObject.worldPosition,
+                targetObjectID: targetObject.objectID,
+                sourceObjectID: objectAction.sourceObjectID,
+                sourceJobID: sourceObject.job,
+                delay: delay
+            )
+        } else if EffectManager.mandraAttackJobIDs.contains(sourceObject.job) {
+            spawnMandraAttack(
+                at: targetObject.worldPosition,
+                targetObjectID: targetObject.objectID,
+                sourceJobID: sourceObject.job,
+                delay: delay
+            )
+        }
     }
 
     private func addSkillCastEffects(

@@ -65,15 +65,18 @@ final class EffectSpriteAsset: @unchecked Sendable {
     }
 
     let actions: [[Frame]]
+    let actionSpeeds: [Float]
     let indexedSprites: [SpriteImage?]
     let rgbaSprites: [SpriteImage?]
 
     init(
         actions: [[Frame]],
+        actionSpeeds: [Float] = [],
         indexedSprites: [SpriteImage?],
         rgbaSprites: [SpriteImage?] = []
     ) {
         self.actions = actions
+        self.actionSpeeds = actionSpeeds
         self.indexedSprites = indexedSprites
         self.rgbaSprites = rgbaSprites
     }
@@ -88,7 +91,22 @@ final class EffectSpriteAsset: @unchecked Sendable {
                 Frame(cells: frame.layers.map(Cell.init(layer:)))
             }
         }
-        self.init(actions: actions, indexedSprites: indexedSprites, rgbaSprites: rgbaSprites)
+        let actionSpeeds = act.actions.map(\.animationSpeed)
+        self.init(
+            actions: actions,
+            actionSpeeds: actionSpeeds,
+            indexedSprites: indexedSprites,
+            rgbaSprites: rgbaSprites
+        )
+    }
+
+    func animationSpeed(forAction actionIndex: Int) -> Float {
+        guard !actionSpeeds.isEmpty else {
+            return 4.0
+        }
+        let resolvedAction = actionSpeeds.indices.contains(actionIndex) ? actionIndex : 0
+        let speed = actionSpeeds[resolvedAction]
+        return speed > 0 ? speed : 4.0
     }
 
     func frameCount(forAction actionIndex: Int) -> Int {

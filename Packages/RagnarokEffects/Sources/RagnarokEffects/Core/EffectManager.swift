@@ -319,3 +319,33 @@ public final class EffectManager {
         }
     }
 }
+
+extension EffectManager {
+    public nonisolated static var mandraAttackJobIDs: Set<Int> {
+        MandraAttackEffect.supportedJobIDs
+    }
+
+    @discardableResult
+    public func spawnMandraAttack(
+        at targetWorldPosition: SIMD3<Float>,
+        targetObjectID: EffectTargetID? = nil,
+        sourceJobID: Int = 0,
+        startFrame: Float = 0.0,
+        delay: TimeInterval = 0,
+        id: UUID = UUID()
+    ) -> UUID {
+        let request = EffectSpawnRequest(
+            effectID: .ef_none,
+            worldPosition: targetWorldPosition,
+            targetWorldPosition: targetWorldPosition,
+            targetObjectID: targetObjectID,
+            delay: delay
+        )
+        let effect = MandraAttackEffect(id: id, request: request)
+        effect.sourceJobID = sourceJobID
+        effect.startFrame = startFrame
+
+        enqueue([effect], id: id, delay: delay)
+        return id
+    }
+}

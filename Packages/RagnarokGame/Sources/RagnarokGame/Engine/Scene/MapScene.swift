@@ -36,6 +36,12 @@ protocol MapSceneObserver: AnyObject {
         sourceJobID: Int,
         delay: TimeInterval
     )
+    func mapSceneDidSpawnMandraAttack(
+        at targetWorldPosition: SIMD3<Float>,
+        targetObjectID: GameObjectID?,
+        sourceJobID: Int,
+        delay: TimeInterval
+    )
     func mapSceneDidSpawnStatusSprite(
         _ kind: StatusSpriteEffectKind,
         worldPosition: SIMD3<Float>,
@@ -429,6 +435,20 @@ extension MapScene {
             to: targetWorldPosition,
             targetObjectID: targetObjectID,
             sourceObjectID: sourceObjectID,
+            sourceJobID: sourceJobID,
+            delay: delay
+        )
+    }
+
+    func spawnMandraAttack(
+        at targetWorldPosition: SIMD3<Float>,
+        targetObjectID: GameObjectID? = nil,
+        sourceJobID: Int = 0,
+        delay: TimeInterval = 0
+    ) {
+        observer?.mapSceneDidSpawnMandraAttack(
+            at: targetWorldPosition,
+            targetObjectID: targetObjectID,
             sourceJobID: sourceJobID,
             delay: delay
         )
