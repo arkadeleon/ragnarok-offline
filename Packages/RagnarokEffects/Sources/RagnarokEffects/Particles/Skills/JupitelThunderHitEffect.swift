@@ -26,22 +26,34 @@ final class JupitelThunderHitEffect: ParticleEffect {
 
         if effectID != .ef_thunder_plazma_blast {
             let spark = Particle(position: position)
-            spark.setTexture("effect\\thunder_pang.bmp")
+            let sparkTexture = effectID == .ef_yufitel2 ? "effect\\pokjuk_d.bmp" : "effect\\thunder_pang.bmp"
+            spark.setTexture(sparkTexture)
             sparkParticle = spark
         }
 
-        textures = [
-            "effect\\thunder_plazma_blast_a.bmp",
-            "effect\\thunder_plazma_blast_b.bmp",
-            "effect\\thunder_ball_d.bmp",
-            "effect\\thunder_ball_e.bmp",
-            "effect\\thunder_ball_f.bmp",
-        ]
+        switch effectID {
+        case .ef_yufitel2:
+            textures = [
+                "effect\\twirl_soft.bmp",
+                "effect\\thunder_ball_b.bmp",
+                "effect\\twirl_soft.bmp",
+                "effect\\thunder_ball_c.bmp",
+                "effect\\twirl_soft.bmp",
+            ]
+        default:
+            textures = [
+                "effect\\thunder_plazma_blast_a.bmp",
+                "effect\\thunder_plazma_blast_b.bmp",
+                "effect\\thunder_ball_d.bmp",
+                "effect\\thunder_ball_e.bmp",
+                "effect\\thunder_ball_f.bmp",
+            ]
+        }
 
         let hit = Particle(position: position)
         hit.elapsedFrames = -10
         hit.scale = 7.5
-        hit.setTexture(textures[0])
+        hit.setTexture("effect\\thunder_plazma_blast_a.bmp")
         hitParticle = hit
     }
 
