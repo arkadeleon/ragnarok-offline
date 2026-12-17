@@ -9,26 +9,35 @@ import Foundation
 import RagnarokRendering
 import simd
 
-/// Drifting ambient map cloud billboard with breathing scale and fade cycle.
+/// Drifting ambient map cloud billboard with breathing scale and fade cycle (`ef_map_cloud`).
 final class CloudEffect: ParticleEffect {
-    private var particle: Particle?
-    private var driftX: Float = 0
-    private var driftZ: Float = 0
-    private var baseScale: Float = 40.0
-    private var scalePhase: Float = 0
-    private var scaleSpeed: Float = 0.02
-    private var scaleAmplitude: Float = 0.2
-    private var fadeInEnd: Int = 60
-    private var fadeOutStart: Int = 300
-    private var cycleDuration: Int = 360
-    private var driftOffset: SIMD3<Float> = .zero
+    var red: UInt8 = 255
+    var green: UInt8 = 255
+    var blue: UInt8 = 255
+    var scaleBase: Float = 0
+    var scaleRange: Float = 0
+    var scaleAmplitude: Float = 0
+    var fadeInStep: Float = 0
+    var fadeOutStep: Float = 0
+    var fadeInBase: Int = 0
+    var fadeInRange: Int = 0
+    var fadeOutBase: Int = 0
+    var fadeOutRange: Int = 0
+    var offsetRangeX: Float = 0
+    var offsetRangeY: Float = 0
+    var offsetRangeZ: Float = 0
+    var renderFlag: UInt8 = 1
 
-    private static let cloudTextures: [String] = [
-        "effect\\cloud1.tga",
-        "effect\\cloud2.tga",
-        "effect\\cloud3.tga",
-        "effect\\cloud4.tga",
-    ]
+    private var particle: Particle?
+    private var driftX: Int = 0
+    private var driftTargetX: Int = 0
+    private var driftZ: Int = 0
+    private var driftTargetZ: Int = 0
+    private var phase: Int = 0
+    private var baseScale: Float = 0
+    private var alpha: Float = 0
+    private var fadeInEnd: Int = 0
+    private var fadeOutStart: Int = 0
 
     override func open(context: EffectTickContext) {
         let particle = Particle(position: position)
@@ -38,9 +47,7 @@ final class CloudEffect: ParticleEffect {
         particle.groupIndex = 1
         particle.sourceBlend = EffectBlendFactor.sourceAlpha.rawValue
         particle.destinationBlend = EffectBlendFactor.oneMinusSourceAlpha.rawValue
-        particle.setColor(255, 255, 255)
         self.particle = particle
-        resetParticles()
     }
 
     override func close() {
@@ -48,22 +55,33 @@ final class CloudEffect: ParticleEffect {
     }
 
     override func resetParticles() {
+        driftX = random(360)
+        driftTargetX = random(360)
+        driftZ = random(360)
+        driftTargetZ = random(360)
+        phase = random(360)
+
+        let scaleOffset = random(Int(scaleRange))
+        alpha = 0.0
+        baseScale = Float(scaleOffset) + scaleBase
+        fadeInEnd = fadeInBase + random(fadeInRange)
+        fadeOutStart = fadeOutBase + random(fadeOutRange)
+
         guard let particle else {
             return
         }
-        particle.setTexture(Self.cloudTextures[Int.random(in: 0..<Self.cloudTextures.count)])
-        particle.alpha = 0
+
         particle.elapsedFrames = 0
-        driftOffset = .zero
-        driftX = Float.random(in: -1.0...1.0)
-        driftZ = Float.random(in: -1.0...1.0)
-        baseScale = Float.random(in: 30.0...55.0)
-        scalePhase = Float.random(in: 0..<(2.0 * EffectSpace.clientPi))
-        scaleSpeed = Float.random(in: 0.01...0.03)
-        scaleAmplitude = Float.random(in: 0.1...0.25)
-        fadeInEnd = Int.random(in: 45...90)
-        fadeOutStart = Int.random(in: 240...360)
-        cycleDuration = fadeOutStart + fadeInEnd
+        particle.offset = [
+            Float(random(Int(offsetRangeX))),
+            Float(random(Int(offsetRangeY))),
+            Float(random(Int(offsetRangeZ))),
+        ]
+        particle.setColor(red, green, blue)
+        particle.alpha = 0
+        particle.scale = baseScale
+        let textureIndex = random(4) + 1
+        particle.setTexture("effect\\cloud\(textureIndex).tga")
     }
 
     override func evaluateIsAlive() -> Bool {
@@ -75,36 +93,11 @@ final class CloudEffect: ParticleEffect {
             return
         }
 
-        let elapsed = particle.elapsedFrames
-        scalePhase += scaleSpeed
-        driftOffset.x += sinf(scalePhase) * driftX * 0.05
-        driftOffset.z += cosf(scalePhase) * driftZ * 0.05
-
-        let currentScale = baseScale * scaleAmplitude * sinf(scalePhase) + baseScale
-        particle.scale = max(1.0, currentScale)
-        particle.position = position + driftOffset
-
-        if elapsed < fadeInEnd {
-            let ratio = Float(elapsed) / Float(max(1, fadeInEnd))
-            particle.alpha = UInt8(clamping: Int(ratio * 200.0))
-        } else if elapsed >= fadeOutStart {
-            let remaining = max(0, cycleDuration - elapsed)
-            let fadeLength = max(1, cycleDuration - fadeOutStart)
-            let ratio = Float(remaining) / Float(fadeLength)
-            particle.alpha = UInt8(clamping: Int(ratio * 200.0))
-        } else {
-            particle.alpha = 200
-        }
-
-        let pitchRadians = context.world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
-        let rotX = EffectSpace.rotationX(radians: -pitchRadians)
-        let scale = EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
-        particle.transform = rotX * scale
-
+        updateAlpha(particle)
+        drift(particle)
+        updateScale(particle)
+        updateTransform(particle, cameraPitchDegrees: context.world.cameraPitchDegrees)
         particle.elapsedFrames += 1
-        if particle.elapsedFrames >= cycleDuration {
-            resetParticles()
-        }
     }
 
     override func collectParticles(into collector: inout EffectPrimitiveBatchCollector, context: EffectRenderContext) {
@@ -112,5 +105,58 @@ final class CloudEffect: ParticleEffect {
             return
         }
         particle.collect(into: &collector, context: context, usesTransformDirectly: false, depthTest: true)
+    }
+
+    private func updateAlpha(_ particle: Particle) {
+        let elapsed = particle.elapsedFrames
+        if elapsed < fadeInEnd {
+            alpha = min(fadeInStep + alpha, 255.0)
+        } else if elapsed > fadeOutStart {
+            alpha -= fadeOutStep
+            if alpha <= 0.0 {
+                resetParticles()
+                return
+            }
+        }
+        particle.alpha = UInt8(clamping: Int(alpha))
+    }
+
+    private func drift(_ particle: Particle) {
+        stepDrift(&driftX, target: &driftTargetX)
+        stepDrift(&driftZ, target: &driftTargetZ)
+
+        particle.offset.x += EffectSpace.sine(degrees: driftX) * 0.05
+        particle.offset.z += EffectSpace.sine(degrees: driftZ) * 0.05
+        particle.position = particle.offset + position
+    }
+
+    private func updateScale(_ particle: Particle) {
+        phase = (phase + 1) % 360
+        particle.scale = baseScale * scaleAmplitude * EffectSpace.sine(degrees: phase) + baseScale
+    }
+
+    private func updateTransform(_ particle: Particle, cameraPitchDegrees: Float) {
+        let pitchRadians = cameraPitchDegrees / 180.0 * EffectSpace.clientPi
+        let rotation = EffectSpace.rotationX(radians: pitchRadians)
+        let scaleMatrix = EffectSpace.makeScaleMatrix(particle.scale, particle.scale, 1.0)
+        particle.transform = rotation * scaleMatrix
+    }
+
+    private func stepDrift(_ angle: inout Int, target: inout Int) {
+        let goal = target
+        if goal > angle {
+            angle = min(360, angle + 1)
+            target = goal < angle ? random(angle) : goal
+        } else {
+            angle = max(0, angle - 1)
+            target = goal >= angle ? 360 - random(angle) : goal
+        }
+    }
+
+    private func random(_ range: Int) -> Int {
+        guard range > 0 else {
+            return 0
+        }
+        return Int.random(in: 0..<range)
     }
 }
