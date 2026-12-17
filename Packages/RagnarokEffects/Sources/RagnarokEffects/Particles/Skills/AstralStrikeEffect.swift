@@ -13,12 +13,10 @@ import simd
 final class AstralStrikeEffect: ParticleEffect {
     private var initialEmitters: [STRParticle] = []
     private var subEmitters: [STRParticle] = []
-    private var subTickCounter: Int = 0
 
     override func open(context: EffectTickContext) {
         initialEmitters.removeAll()
         subEmitters.removeAll()
-        subTickCounter = 0
 
         let bottom = STRParticle(position: position)
         bottom.load("astralstrike\\astralstrike_bottom\\astralstrike_bottom.str")
@@ -55,17 +53,17 @@ final class AstralStrikeEffect: ParticleEffect {
             let interval = intervals[clampedIndex]
             let span = ranges[clampedIndex] * EffectSpace.worldToEffectScale
 
-            if subTickCounter % interval == 0 {
+            if frame % interval == 0 {
                 let offsetX = Float.random(in: (-span * 0.5)...(span * 0.5))
                 let offsetZ = Float.random(in: (-span * 0.5)...(span * 0.5))
-                let strikePosition = SIMD3<Float>(
+                let strikePosition: SIMD3<Float> = [
                     position.x + offsetX,
                     position.y,
-                    position.z + offsetZ
-                )
+                    position.z + offsetZ,
+                ]
                 let variant = Int.random(in: 1...3)
-                let bottomPath = String(format: "astralstrike\\astralstrike_sub_%02d_bottom\\astralstrike_sub_%02d_bottom.str", variant, variant)
-                let mainPath = String(format: "astralstrike\\astralstrike_sub_%02d\\astralstrike_sub_%02d.str", variant, variant)
+                let bottomPath = "astralstrike\\astralstrike_sub_\(variant)_bottom\\astralstrike_sub_\(variant)_bottom.str"
+                let mainPath = "astralstrike\\astralstrike_sub_\(variant)\\astralstrike_sub_\(variant).str"
 
                 let subBottom = STRParticle(position: strikePosition)
                 subBottom.load(bottomPath)
@@ -78,13 +76,8 @@ final class AstralStrikeEffect: ParticleEffect {
                 subEmitters.append(subBottom)
                 subEmitters.append(subMain)
 
-                context.world.playSound(
-                    named: "effect\\AG_ASTRAL_STRIKE2.wav",
-                    atWorldPosition: EffectSpace.toWorldPosition(strikePosition),
-                    delay: 0
-                )
+                events.append(ParticleEffectEvent(kind: .sound, frame: frame + 1, text: "effect\\AG_ASTRAL_STRIKE2.wav"))
             }
-            subTickCounter += 1
         }
 
         for emitter in subEmitters {
