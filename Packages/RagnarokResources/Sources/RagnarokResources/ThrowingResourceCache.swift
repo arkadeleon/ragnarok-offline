@@ -49,7 +49,11 @@ actor ThrowingResourceCache<R: Resource> {
             resources[resourceIdentifier] = .success(resource)
             return resource
         } catch {
-            resources[resourceIdentifier] = .failure(error)
+            if case ResourceError.resourceNotFound = error {
+                resources[resourceIdentifier] = .failure(error)
+            } else {
+                resources[resourceIdentifier] = nil
+            }
             throw error
         }
     }

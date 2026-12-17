@@ -119,10 +119,26 @@ actor RemoteClientResourceProvider: ResourceProvider {
     let cacheURL: URL?
     let isEnabled: Bool
 
+    private let session: URLSession
+    private let downloadSemaphore: AsyncSemaphore
+
     init(url: URL?, cacheURL: URL? = nil, isEnabled: Bool) {
         self.url = url
         self.cacheURL = cacheURL
         self.isEnabled = isEnabled
+
+        let maxConcurrentDownloads = 12
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.httpMaximumConnectionsPerHost = maxConcurrentDownloads
+        configuration.timeoutIntervalForRequest = 30
+        configuration.timeoutIntervalForResource = 120
+        configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
+        self.session = URLSession(configuration: configuration)
+        self.downloadSemaphore = AsyncSemaphore(value: maxConcurrentDownloads)
+    }
+
+    deinit {
+        session.finishTasksAndInvalidate()
     }
 
     func contentsOfResource(at path: ResourcePath) async throws -> Data {
@@ -130,29 +146,55 @@ actor RemoteClientResourceProvider: ResourceProvider {
             throw ResourceError.resourceNotFound(path)
         }
 
-        if let cacheURL {
-            let cachedFileURL = cacheURL.absoluteURL.appending(path: path)
-            if FileManager.default.fileExists(atPath: cachedFileURL.path(percentEncoded: false)) {
-                return try Data(contentsOf: cachedFileURL)
+        if let data = cachedContentsOfResource(at: path) {
+            return data
+        }
+
+        return try await downloadSemaphore.withPermit {
+            try Task.checkCancellation()
+
+            if let data = cachedContentsOfResource(at: path) {
+                return data
             }
+
+            logger.info("Start downloading resource: \(path)")
+
+            let remoteResourceURL = url.appending(path: path)
+            let request = URLRequest(url: remoteResourceURL, cachePolicy: .reloadIgnoringLocalCacheData)
+            let (data, response) = try await session.data(for: request)
+
+            guard let response = response as? HTTPURLResponse else {
+                throw URLError(.badServerResponse)
+            }
+
+            if response.statusCode == 404 {
+                throw ResourceError.resourceNotFound(path)
+            }
+
+            guard response.statusCode == 200 else {
+                throw URLError(.badServerResponse)
+            }
+
+            if let cacheURL {
+                let cachedFileURL = cacheURL.appending(path: path)
+                try? FileManager.default.createDirectory(at: cachedFileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try? data.write(to: cachedFileURL)
+            }
+
+            return data
+        }
+    }
+
+    private func cachedContentsOfResource(at path: ResourcePath) -> Data? {
+        guard let cacheURL else {
+            return nil
         }
 
-        logger.info("Start downloading resource: \(path)")
-
-        let remoteResourceURL = url.appending(path: path)
-        let request = URLRequest(url: remoteResourceURL, cachePolicy: .reloadIgnoringLocalCacheData)
-        let (data, response) = try await URLSession.shared.data(for: request)
-
-        guard let response = response as? HTTPURLResponse, response.statusCode == 200 else {
-            throw ResourceError.resourceNotFound(path)
+        let cachedFileURL = cacheURL.absoluteURL.appending(path: path)
+        guard FileManager.default.fileExists(atPath: cachedFileURL.path(percentEncoded: false)) else {
+            return nil
         }
 
-        if let cacheURL {
-            let cachedFileURL = cacheURL.appending(path: path)
-            try? FileManager.default.createDirectory(at: cachedFileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-            try? data.write(to: cachedFileURL)
-        }
-
-        return data
+        return try? Data(contentsOf: cachedFileURL)
     }
 }
