@@ -1302,11 +1302,21 @@ extension EffectPrimitive {
 
         let segmentCount = min(max(0, state.numSegment), state.records.count)
         let alphaNorm = min(1.0, max(0.0, state.alpha / 255.0))
-        let baseState = EffectPrimitiveRenderState(renderFlag: state.renderFlag)
         let glowState = EffectPrimitiveRenderState(srcBlend: .sourceAlpha, dstBlend: .one, depthBias: 0.01)
 
+        func resolvedCellColor(_ cell: EffectSpriteAsset.Cell) -> SIMD4<Float> {
+            var red = UInt8(clamping: Int((cell.color.x * 255.0).rounded()))
+            var green = UInt8(clamping: Int((cell.color.y * 255.0).rounded()))
+            var blue = UInt8(clamping: Int((cell.color.z * 255.0).rounded()))
+            colorOverride(red: &red, green: &green, blue: &blue)
+            return [Float(red) / 255.0, Float(green) / 255.0, Float(blue) / 255.0, alphaNorm]
+        }
+
         for slot in state.slots where slot.life > 0 {
-            let glowColor = SIMD4<Float>(1.0, 1.0, 1.0, alphaNorm * 0.5)
+            let baseRenderFlag: UInt32 = slot.flag1[2] != 1
+                ? (EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.depthSorted)
+                : 5
+            let baseState = EffectPrimitiveRenderState(renderFlag: baseRenderFlag)
             for seg in 0..<segmentCount {
                 let record = state.records[seg]
                 emitSpriteCells(
@@ -1316,9 +1326,7 @@ extension EffectPrimitive {
                     recordScale: record.scale,
                     extraPixelOffset: .zero,
                     borderPixels: 0,
-                    colorResolver: { cell in
-                        SIMD4<Float>(cell.color.x, cell.color.y, cell.color.z, alphaNorm)
-                    },
+                    colorResolver: resolvedCellColor,
                     renderState: baseState,
                     into: &collector
                 )
@@ -1329,7 +1337,7 @@ extension EffectPrimitive {
                     recordScale: record.scale,
                     extraPixelOffset: .zero,
                     borderPixels: 1.0,
-                    colorResolver: { _ in glowColor },
+                    colorResolver: resolvedCellColor,
                     renderState: glowState,
                     into: &collector
                 )

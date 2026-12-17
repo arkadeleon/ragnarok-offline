@@ -811,6 +811,7 @@ extension EffectPrimitive {
 
         let outerRadius = (Float(slot.alphaB) / 255.0 * 0.2 + 1.0) * slot.distance + wobble
         let outerCorners = Self.facingSquareCorners(radius: outerRadius, rot0: rot0, rot1: rot1)
+        state.renderFlag = 5
         renderTeiRect(
             into: &collector,
             assets: assets,
@@ -830,6 +831,7 @@ extension EffectPrimitive {
 
         let innerRadius = slot.distance + wobble
         let innerCorners = Self.facingSquareCorners(radius: innerRadius, rot0: rot0, rot1: rot1)
+        state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.depthSorted
         renderTeiRect(
             into: &collector,
             assets: assets,
