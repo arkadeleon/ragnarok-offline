@@ -8,6 +8,7 @@
 import Foundation
 import RagnarokConstants
 import RagnarokCore
+import RagnarokRendering
 import simd
 
 extension RagEffect {
@@ -144,6 +145,7 @@ extension RagEffect {
         .ef_rg_coin_blue_2,
         .ef_cruel_bite_line,
         .ef_quill_spear_line,
+        .ef_kr_chop_chop_whirlwind,
     ]
 
     func process1000Plus(context: EffectTickContext) -> Bool {
@@ -1021,6 +1023,18 @@ extension RagEffect {
                 texturedSwirl(clockwise: true, texturePath: dir + "line_color.tga", context: context)
                 texturedSwirl(clockwise: false, texturePath: dir + "line_color.tga", context: context)
             }
+        case .ef_kr_chop_chop_whirlwind:
+            guard let targetID = ownerObjectID ?? targetObjectID else {
+                return false
+            }
+            let remainingTicks = max(duration - stateCnt, 0)
+            guard remainingTicks > 0 else {
+                return false
+            }
+            let cycleSeconds = param[0] > 0 ? Double(param[0]) : 0.25
+            let cycleTicks = max(1, Int((cycleSeconds * FrameTimer.defaultTickRate).rounded()))
+            let spinYaw = Float(((remainingTicks % cycleTicks) * 360 + cycleTicks / 2) / cycleTicks)
+            context.world.applyTargetModifier(.facingYaw(degrees: spinYaw, durationTicks: 2), to: targetID)
         default:
             return false
         }
