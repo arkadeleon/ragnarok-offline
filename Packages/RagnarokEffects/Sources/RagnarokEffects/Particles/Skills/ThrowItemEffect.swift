@@ -37,8 +37,10 @@ final class ThrowItemEffect: ParticleEffect {
     private var trailOffset: SIMD3<Float> = .zero
     private var trailRotation: Float = 0.0
     private var trailAlpha: Int = 255
+    private var actorYaw: Float?
 
     override func open(context: EffectTickContext) {
+        actorYaw = ownerObjectID.flatMap { context.world.targetState(for: $0)?.facingAngle }
         let (origin, destination) = directionalEndpoints()
         launchPosition = origin
         destinationPosition = destination
@@ -99,7 +101,7 @@ final class ThrowItemEffect: ParticleEffect {
     }
 
     override func onProcess(context: EffectTickContext) {
-        let pitchRadians = -context.world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
+        let pitchRadians = context.world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
         let rotX = EffectSpace.rotationX(radians: pitchRadians)
 
         for index in projectiles.indices {
@@ -152,6 +154,16 @@ final class ThrowItemEffect: ParticleEffect {
                     renderOffset.y -= height
                     let translation = EffectSpace.makeTranslationMatrix(renderOffset)
                     particle.transform = translation * rotY * rotX * scaling
+
+                    if effectID == .ef_throw_happokunai,
+                       particle.rowIndex == 0,
+                       particle.columnIndex == 0,
+                       let ownerObjectID,
+                       let state = context.world.targetState(for: ownerObjectID) {
+                        let nextYaw = Float(Int((actorYaw ?? state.facingAngle) + 45.0) % 360)
+                        actorYaw = nextYaw
+                        context.world.applyTargetModifier(.facingYaw(degrees: nextYaw, durationTicks: 2), to: ownerObjectID)
+                    }
                 }
             }
 
