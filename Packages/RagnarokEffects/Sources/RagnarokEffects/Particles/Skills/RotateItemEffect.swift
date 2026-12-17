@@ -13,9 +13,11 @@ import simd
 /// Orbiting kunai item trail (`ef_rotate_huumaranka`).
 final class RotateItemEffect: ParticleEffect {
     private var particles: [Particle] = []
+    private var actorYaw: Float?
 
     override func open(context: EffectTickContext) {
         particles.removeAll()
+        actorYaw = ownerObjectID.flatMap { context.world.targetState(for: $0)?.facingAngle }
         let texturePath = "유저인터페이스\\item\\쿠나이_독.bmp"
 
         for col in 0..<4 {
@@ -47,7 +49,15 @@ final class RotateItemEffect: ParticleEffect {
         }
 
         let lead = particles[0]
-        lead.angleY = Float((Int(lead.angleY) + 18) % 360)
+        let stepDegrees = lead.starState.speed * 45.0
+        lead.angleY = Float(Int(stepDegrees + lead.angleY) % 360)
+        if effectID != .ef_rotate_huumaranka,
+           let ownerObjectID,
+           let state = context.world.targetState(for: ownerObjectID) {
+            let nextYaw = Float(Int(stepDegrees + (actorYaw ?? state.facingAngle)) % 360)
+            actorYaw = nextYaw
+            context.world.applyTargetModifier(.facingYaw(degrees: nextYaw, durationTicks: 2), to: ownerObjectID)
+        }
 
         for index in 1..<particles.count {
             let current = particles[index]
@@ -57,7 +67,7 @@ final class RotateItemEffect: ParticleEffect {
             current.alpha = UInt8(max(Int(prev.alpha) - drop, 0))
         }
 
-        let pitchRadians = -(context.world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi)
+        let pitchRadians = context.world.cameraPitchDegrees / 180.0 * EffectSpace.clientPi
         let rotX = EffectSpace.rotationX(radians: pitchRadians)
 
         for particle in particles {
