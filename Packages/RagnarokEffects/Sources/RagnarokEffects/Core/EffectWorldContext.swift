@@ -32,6 +32,9 @@ public struct EffectTargetState: Sendable, Equatable {
     public var facingAngle: Float
     public var directionIndex: Int
     public var isValid: Bool
+    public var isDoram: Bool
+    public var actorExtent: SIMD2<Float>
+    public var actorHoverOffset: Float
 
     public var effectPosition: SIMD3<Float> {
         EffectSpace.toEffectPosition(worldPosition)
@@ -48,7 +51,10 @@ public struct EffectTargetState: Sendable, Equatable {
         headHeight: Float = 2.0,
         facingAngle: Float = 0,
         directionIndex: Int = 0,
-        isValid: Bool = true
+        isValid: Bool = true,
+        isDoram: Bool = false,
+        actorExtent: SIMD2<Float> = .zero,
+        actorHoverOffset: Float = 0
     ) {
         self.objectID = objectID
         self.worldPosition = worldPosition
@@ -56,6 +62,9 @@ public struct EffectTargetState: Sendable, Equatable {
         self.facingAngle = facingAngle
         self.directionIndex = directionIndex
         self.isValid = isValid
+        self.isDoram = isDoram
+        self.actorExtent = actorExtent
+        self.actorHoverOffset = actorHoverOffset
     }
 }
 

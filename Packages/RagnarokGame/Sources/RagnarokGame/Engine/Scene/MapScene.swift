@@ -992,7 +992,8 @@ extension MapScene: EffectWorldContext {
                 headHeight: 2.0,
                 facingAngle: facingAngle,
                 directionIndex: object.action.direction.rawValue,
-                isValid: !object.isDead
+                isValid: !object.isDead,
+                isDoram: SpriteJob(rawValue: object.job).isDoram
             )
         }
         if let unit = world.skillUnits[targetID] {

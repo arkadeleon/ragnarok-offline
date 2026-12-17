@@ -137,6 +137,20 @@ final class SpriteParticle {
         )
         let usesCellColor = (renderOptions & 0x200) != 0
 
+        var resolvedScreenOffsetX = screenOffsetX
+        var resolvedScreenOffsetY = screenOffsetY
+        if (applyActorExtent || applyActorLift),
+           let actorID,
+           let targetState = context.world.targetState(for: actorID) {
+            if applyActorExtent {
+                resolvedScreenOffsetX += targetState.actorExtent.x
+                resolvedScreenOffsetY += targetState.actorExtent.y
+            }
+            if applyActorLift {
+                resolvedScreenOffsetY -= targetState.actorHoverOffset
+            }
+        }
+
         for cell in actionFrame.cells {
             guard let spriteImage = spriteAsset.spriteImage(
                 spriteType: cell.spriteType,
@@ -147,8 +161,8 @@ final class SpriteParticle {
 
             let halfW = Float(spriteImage.width) * 0.5 * cell.scale.x * scale * pixelToWorld
             let halfH = Float(spriteImage.height) * 0.5 * cell.scale.y * scale * pixelToWorld
-            let centerX = (cell.offset.x * scale + screenOffsetX) * pixelToWorld
-            let centerY = -(cell.offset.y * scale + screenOffsetY) * pixelToWorld
+            let centerX = (cell.offset.x * scale + resolvedScreenOffsetX) * pixelToWorld
+            let centerY = -(cell.offset.y * scale + resolvedScreenOffsetY) * pixelToWorld
 
             let radians = -(cell.rotationDegrees + angle) * (.pi / 180.0)
             let c = cosf(radians)

@@ -132,7 +132,7 @@ final class SpriteEffect: ParticleEffect {
                 let height = Float(Int((nameOffset ?? 0) + 8.0))
                 particle.position = [position.x, position.y - height, position.z]
             case .ef_popcorn, .ef_random_opt_yellow:
-                particle.position = [position.x, position.y - 3.0, position.z]
+                particle.position = [position.x, position.y - 10.0, position.z]
             case .ef_immune_property_nothing,
                  .ef_immune_property_water,
                  .ef_immune_property_ground,
@@ -170,12 +170,13 @@ final class SpriteEffect: ParticleEffect {
                 }
             case .ef_atque_poenitentia:
                 if let nameOffset {
-                    let lift = nameOffset + 17.0
+                    let lift = nameOffset + (ownerState?.isDoram == true ? 13.7 : 17.0)
                     particle.position = [position.x, position.y - lift, position.z]
                 }
             case .ef_perm_frost_oblivion:
-                if ownerState != nil {
-                    particle.position = [position.x, position.y - 0.4, position.z]
+                if let ownerState {
+                    let lift: Float = ownerState.isDoram ? 2.2 : 0.4
+                    particle.position = [position.x, position.y - lift, position.z]
                 }
             case .ef_s_beelzebub_wing:
                 particle.applyActorExtent = true

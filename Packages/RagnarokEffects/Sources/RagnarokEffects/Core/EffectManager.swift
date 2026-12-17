@@ -270,6 +270,10 @@ public final class EffectManager {
                 footprintSTREffect.stepDistance = info.stride
                 footprintSTREffect.footGap = info.gap
                 footprintSTREffect.adjustAngle = info.adjustsAngle
+            } else if let clawMarksEffect = particleEffect as? ChopChopClawMarksEffect,
+                      let entry = ez2strEffectTable?.entry(named: "chop_chop") {
+                clawMarksEffect.offsetX = entry.offsetX
+                clawMarksEffect.offsetY = entry.offsetY
             }
             instances.append(particleEffect)
         } else if let entry = ez2strEffectTable?.entry(for: request.effectID) {

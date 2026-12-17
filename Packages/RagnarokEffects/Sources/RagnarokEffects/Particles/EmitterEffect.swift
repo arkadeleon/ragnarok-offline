@@ -48,8 +48,8 @@ class EmitterEffect: ParticleEffect {
     private var needsResetOnOpen: Bool = false
 
     override func evaluateIsAlive() -> Bool {
-        if duration > 0 && frame >= duration {
-            return particles.contains(where: \.active)
+        if duration > 0 && frame > duration {
+            return false
         }
         return actorExists
     }
@@ -119,10 +119,11 @@ class EmitterEffect: ParticleEffect {
     func initParticle(_ particle: Particle) {
         particle.active = true
         particle.elapsedFrames = 0
-        particle.position = [
-            position.x + ParticleMath.randomRange(-spread.x, spread.x),
-            position.y + ParticleMath.randomRange(-spread.y, spread.y) - 10.0,
-            position.z + ParticleMath.randomRange(-spread.z, spread.z)
+        particle.position = position
+        particle.offset = [
+            ParticleMath.randomRange(-spread.x, spread.x),
+            ParticleMath.randomRange(-spread.y, spread.y) - 10.0,
+            ParticleMath.randomRange(-spread.z, spread.z)
         ]
         particle.velocity = [
             ParticleMath.randomRange(velocityMin.x, velocityMax.x),
@@ -142,6 +143,9 @@ class EmitterEffect: ParticleEffect {
     }
 
     func updateParticle(_ particle: Particle, world: any EffectWorldContext) {
+        particle.position = position
+        particle.setColor(red, green, blue)
+
         if !fixedAlpha {
             let fade = timeScale * 255.0
             let currentAlpha = Float(particle.alpha)
@@ -152,8 +156,9 @@ class EmitterEffect: ParticleEffect {
             }
         }
 
-        particle.position += particle.velocity * (particleSpeed * timeScale)
-        particle.velocity += particle.acceleration * timeScale
+        particle.offset += particle.velocity * (particleSpeed * timeScale)
+        particle.position += particle.offset
+        particle.velocity += acceleration * timeScale
 
         let scaleMatrix = EffectSpace.makeScaleMatrix(
             particle.scale * particle.width,
@@ -175,8 +180,7 @@ class EmitterEffect: ParticleEffect {
     }
 
     override func onProcess(context: EffectTickContext) {
-        let canEmit = !emissionStopped && (duration <= 0 || frame < duration)
-        if canEmit {
+        if !emissionStopped {
             let sampledRate = Float(Int(ParticleMath.randomRange(rateMin, rateMax)))
             emitCarry += sampledRate * timeScale
             let emitCount = Int(emitCarry)

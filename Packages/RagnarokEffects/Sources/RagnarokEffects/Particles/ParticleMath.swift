@@ -18,14 +18,14 @@ enum ParticleMath {
         guard steps > 0 else {
             return low
         }
-        let sample = Int.random(in: 0..<steps)
+        let sample = Int.random(in: 0...steps)
         return low + Float(sample) * 0.1
     }
 
-    /// Generates a random point on a horizontal disc centered at `center` with the given `radius`.
+    /// Generates a random point uniformly distributed on a horizontal disc centered at `center`.
     static func randomDiscPoint(center: SIMD3<Float>, radius: Float) -> SIMD3<Float> {
         let angle = Float.random(in: 0..<(2.0 * EffectSpace.clientPi))
-        let distance = Float.random(in: 0...max(0, radius))
+        let distance = sqrtf(Float.random(in: 0...1)) * max(0, radius)
         return [
             center.x + cosf(angle) * distance,
             center.y,
