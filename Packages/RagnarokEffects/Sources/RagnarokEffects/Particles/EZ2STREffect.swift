@@ -80,6 +80,8 @@ final class EZ2STREffect: EffectInstance {
             particle.renderMode = strRenderMode
         } else if entry.isAboveUI {
             particle.renderMode = .screen
+        } else if entry.isFloor {
+            particle.renderMode = .ground
         } else {
             particle.renderMode = .billboard
         }
