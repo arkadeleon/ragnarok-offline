@@ -86,7 +86,6 @@ struct LoginView: View {
 
                 // login_interface/btn_exit.bmp
                 Button {
-                    gameSession.exitSession()
                     exitGame()
                 } label: {
                     Text("exit", bundle: #bundle)

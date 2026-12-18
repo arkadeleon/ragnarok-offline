@@ -8,13 +8,12 @@
 #if os(macOS)
 
 import RagnarokGame
+import RagnarokResources
 import StoreKit
 import SwiftUI
 
 @main
 struct macOSApp: App {
-    @Environment(\.dismissWindow) private var dismissWindow
-    @Environment(\.requestReview) private var requestReview
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     @State private var appModel = AppModel()
@@ -29,25 +28,11 @@ struct macOSApp: App {
         }
 
         WindowGroup("Game", id: GameSession.windowID, for: GameSession.Configuration.self) { configuration in
-            GameView(gameSession: appModel.gameSession)
-                .onAppear {
-                    if let configuration = configuration.wrappedValue {
-                        appModel.gameSession.start(configuration)
-                    } else {
-                        let configuration = GameSession.Configuration(
-                            serverAddress: appModel.settings.serverAddress,
-                            serverPort: UInt16(appModel.settings.serverPort)!
-                        )
-                        appModel.gameSession.start(configuration)
-                    }
-                }
-                .onDisappear {
-                    appModel.gameSession.stop()
-                }
-                .onExitGame {
-                    dismissWindow(id: GameSession.windowID)
-                    requestReview()
-                }
+            let configuration = configuration.wrappedValue ?? GameSession.Configuration(
+                serverAddress: appModel.settings.serverAddress,
+                serverPort: UInt16(appModel.settings.serverPort)!
+            )
+            GameWindowView(configuration: configuration, resourceManager: appModel.resourceManager)
         }
         .windowStyle(.hiddenTitleBar)
         .restorationBehavior(.disabled)
@@ -55,6 +40,22 @@ struct macOSApp: App {
 
     init() {
         configureTips()
+    }
+}
+
+private struct GameWindowView: View {
+    var configuration: GameSession.Configuration
+    var resourceManager: ResourceManager
+
+    @Environment(\.dismissWindow) private var dismissWindow
+    @Environment(\.requestReview) private var requestReview
+
+    var body: some View {
+        GameView(configuration: configuration, resourceManager: resourceManager)
+            .onExitGame {
+                dismissWindow()
+                requestReview()
+            }
     }
 }
 

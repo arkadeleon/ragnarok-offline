@@ -8,7 +8,9 @@
 import Foundation
 import Observation
 import RagnarokDatabase
+#if os(visionOS)
 import RagnarokGame
+#endif
 import RagnarokResources
 import rAthenaCommon
 
@@ -26,7 +28,9 @@ final class AppModel {
 
     let localClientDirectory = File(node: .directory(localClientURL), location: .localClient)
     let remoteClientCacheDirectory = File(node: .directory(remoteClientCacheURL), location: .remoteClientCache)
-    let gameSession: GameSession
+    #if os(visionOS)
+    var gameSession: GameSession?
+    #endif
     let chatSession: ChatSession
 
     let serverDirectory = File(node: .directory(serverWorkingDirectoryURL), location: .server)
@@ -46,7 +50,6 @@ final class AppModel {
         )
         resourceManager = ResourceManager(resourceProvider: resourceProvider)
 
-        gameSession = GameSession(resourceManager: resourceManager)
         chatSession = ChatSession(
             serverAddress: settings.serverAddress,
             serverPort: settings.serverPort

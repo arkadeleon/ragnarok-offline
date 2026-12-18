@@ -21,10 +21,13 @@ final public class GameSession {
     public static let windowID = "Game"
     public static let immersiveSpaceID = "Game"
 
+    let configuration: GameSession.Configuration
     let context: GameContext
     let audioPlayer: GameAudioPlayer
 
-    public struct Configuration: Codable, Hashable {
+    public struct Configuration: Codable, Hashable, Identifiable {
+        public var id = UUID()
+
         public var serverAddress: String
         public var serverPort: UInt16
 
@@ -33,14 +36,6 @@ final public class GameSession {
             self.serverPort = serverPort
         }
     }
-
-    public enum State {
-        case notStarted
-        case running(configuration: GameSession.Configuration)
-        case stopped
-    }
-
-    public private(set) var state: GameSession.State = .notStarted
 
     private(set) var stage: GameStage = .login(.login)
 
@@ -90,44 +85,28 @@ final public class GameSession {
         }
     }
 
-    public var mapScene: MapScene? {
-        mapRuntime?.scene
-    }
-
     var mapRuntime: MapSceneRuntime? {
         playSession?.mapRuntime
     }
 
-    public init(resourceManager: ResourceManager) {
+    init(configuration: GameSession.Configuration, resourceManager: ResourceManager) {
+        self.configuration = configuration
         self.context = GameContext(resourceManager: resourceManager)
         self.audioPlayer = GameAudioPlayer(resourceManager: resourceManager)
     }
 
-    // MARK: - Public
+    func stop() {
+        stopAllClients()
+        audioPlayer.stop()
 
-    public func start(_ configuration: GameSession.Configuration) {
-        state = .running(configuration: configuration)
+        isDisconnected = false
+        errorMessages.removeAll()
     }
-
-    public func stop() {
-        exitSession()
-        state = .stopped
-    }
-
-    // MARK: - Internal
 
     func removeErrorMessage(_ errorMessage: GameSession.ErrorMessage) {
         if let index = errorMessages.firstIndex(where: { $0.id == errorMessage.id }) {
             errorMessages.remove(at: index)
         }
-    }
-
-    func exitSession() {
-        stopAllClients()
-        resetLoginPhase()
-
-        isDisconnected = false
-        errorMessages.removeAll()
     }
 
     func stopAllClients() {
@@ -223,10 +202,6 @@ final public class GameSession {
     }
 
     private func startLoginClient() {
-        guard case .running(let configuration) = state else {
-            return
-        }
-
         let client = NetworkClient(
             name: "Login",
             address: configuration.serverAddress,

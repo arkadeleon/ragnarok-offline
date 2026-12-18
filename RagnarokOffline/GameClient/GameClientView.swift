@@ -7,20 +7,25 @@
 
 import Network
 import RagnarokGame
+import RagnarokResources
 import StoreKit
 import SwiftUI
 
 struct GameClientView: View {
+    var resourceManager: ResourceManager
     var isClientResourceAvailable: Bool
 
     @Environment(\.requestReview) private var requestReview
-    @Environment(GameSession.self) private var gameSession
     @Environment(SettingsModel.self) private var settings
 
     #if os(macOS)
     @Environment(\.openWindow) private var openWindow
     #else
-    @State private var isGameViewPresented = false
+    @State private var gameConfiguration: GameSession.Configuration?
+    #endif
+
+    #if os(visionOS)
+    @Environment(AppModel.self) private var appModel
     #endif
 
     @State private var serverAddress = ""
@@ -201,13 +206,17 @@ struct GameClientView: View {
             .environment(settings)
         }
         #if !os(macOS)
-        .fullScreenCover(isPresented: $isGameViewPresented) {
-            GameView(gameSession: gameSession)
+        .fullScreenCover(item: $gameConfiguration) { configuration in
+            GameView(configuration: configuration, resourceManager: resourceManager)
                 .onExitGame {
-                    isGameViewPresented = false
-                    gameSession.stop()
+                    gameConfiguration = nil
                     requestReview()
                 }
+                #if os(visionOS)
+                .onGameSessionChange { gameSession in
+                    appModel.gameSession = gameSession
+                }
+                #endif
         }
         #endif
     }
@@ -230,8 +239,7 @@ struct GameClientView: View {
         #if os(macOS)
         openWindow(id: GameSession.windowID, value: configuration)
         #else
-        gameSession.start(configuration)
-        isGameViewPresented = true
+        gameConfiguration = configuration
         #endif
     }
 
@@ -269,7 +277,12 @@ struct GameClientView: View {
 #Preview {
     let appModel = AppModel()
 
-    GameClientView(isClientResourceAvailable: appModel.clientResourceStatus.isAvailable)
-        .environment(appModel.gameSession)
-        .environment(appModel.settings)
+    GameClientView(
+        resourceManager: appModel.resourceManager,
+        isClientResourceAvailable: appModel.clientResourceStatus.isAvailable
+    )
+    .environment(appModel.settings)
+    #if os(visionOS)
+    .environment(appModel)
+    #endif
 }

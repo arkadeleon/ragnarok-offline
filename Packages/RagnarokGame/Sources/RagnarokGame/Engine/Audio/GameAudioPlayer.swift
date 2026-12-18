@@ -34,7 +34,21 @@ final class GameAudioPlayer {
             try session.setCategory(.playback, mode: .default)
             try session.setActive(true)
         } catch {
-            logger.warning("Failed to configure game audio playback: \(error, privacy: .public)")
+            logger.warning("Failed to activate game audio session: \(error, privacy: .public)")
+        }
+        #endif
+    }
+
+    func stop() {
+        stopBGM()
+        stopSoundEffects()
+
+        #if !os(macOS)
+        do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setActive(false, options: .notifyOthersOnDeactivation)
+        } catch {
+            logger.warning("Failed to deactivate game audio session: \(error, privacy: .public)")
         }
         #endif
     }

@@ -36,7 +36,9 @@ struct visionOSApp: App {
         }
 
         ImmersiveSpace(id: GameSession.immersiveSpaceID) {
-            GameImmersiveSpaceContent(gameSession: appModel.gameSession)
+            if let gameSession = appModel.gameSession {
+                GameImmersiveSpaceContent(gameSession: gameSession)
+            }
         }
         .immersionStyle(selection: $immersionStyle, in: .full)
         .defaultWindowPlacement { content, context in
