@@ -135,9 +135,8 @@ struct EffectManagerTests {
             EffectID.ef_kg_kagehumi.rawValue,
             EffectID.ef_fireball.rawValue,
         ])
-        let manager = EffectManager(forceRenderEffectTable: forceTable)
+        let manager = EffectManager(forceRenderEffectTable: forceTable, usesEffects: false)
         let world = RecordingWorldContext()
-        world.cameraWorldPosition = [1000, 0, 1000]
 
         manager.spawn(EffectSpawnRequest(effectID: .ef_kg_kagehumi, worldPosition: .zero))
         manager.spawn(EffectSpawnRequest(effectID: .ef_fireball, worldPosition: .zero))
@@ -148,11 +147,16 @@ struct EffectManagerTests {
         #expect(ragEffect?.forceRender == true)
 
         manager.tick(world: world)
-        #expect(particleEffect?.outsideRange == true)
+        #expect(particleEffect?.outsideRange == false)
         #expect(particleEffect?.frame == 1)
 
         let payloads = manager.collectPayloads(fog: Fog(), world: world)
         #expect(!payloads.isEmpty)
+
+        world.cameraWorldPosition = [1000, 0, 1000]
+        manager.tick(world: world)
+        #expect(particleEffect?.outsideRange == true)
+        #expect(particleEffect?.frame == 1)
     }
 
     @Test("EffectAttachmentKey isolates bodyState, healthState, and status slots on the same owner")
