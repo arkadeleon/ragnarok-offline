@@ -51,14 +51,14 @@ extension File {
                 referenceFiles.append(file)
             }
             return referenceFiles
-        case .grfArchiveNode(let grfArchive, _):
+        case .grfEntry(let grfArchive, _):
             var referenceFiles: [File] = []
             for textureName in gnd.textures {
                 let path = GRFPath(components: ["data", "texture", textureName])
-                guard let node = grfArchive.entryNode(at: path) else {
+                guard let entry = grfArchive.entry(at: path) else {
                     continue
                 }
-                let file = File(node: .grfArchiveNode(grfArchive, node), location: location)
+                let file = File(node: .grfEntry(grfArchive, entry), location: location)
                 referenceFiles.append(file)
             }
             return referenceFiles
@@ -88,14 +88,14 @@ extension File {
                 }
             }
             return referenceFiles
-        case .grfArchiveNode(let grfArchive, _):
+        case .grfEntry(let grfArchive, _):
             var referenceFiles: [File] = []
             for model in rsw.models {
                 let path = GRFPath(components: ["data", "model", model.modelName])
-                guard let node = grfArchive.entryNode(at: path) else {
+                guard let entry = grfArchive.entry(at: path) else {
                     continue
                 }
-                let file = File(node: .grfArchiveNode(grfArchive, node), location: location)
+                let file = File(node: .grfEntry(grfArchive, entry), location: location)
                 if !referenceFiles.contains(file) {
                     referenceFiles.append(file)
                 }

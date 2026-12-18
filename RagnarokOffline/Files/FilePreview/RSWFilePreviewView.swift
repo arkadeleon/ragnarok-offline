@@ -102,12 +102,12 @@ struct RSWFileWorldView: View {
 
             let gndURL = url.deletingPathExtension().appendingPathExtension("gnd")
             gndData = try Data(contentsOf: gndURL)
-        case .grfArchiveNode(let grfArchive, let node) where !node.isDirectory:
-            let gatPath = node.path.replacingExtension("gat")
-            gatData = try grfArchive.contentsOfEntryNode(at: gatPath)
+        case .grfEntry(let grfArchive, let entry):
+            let gatPath = entry.path.replacingExtension("gat")
+            gatData = try grfArchive.contentsOfEntry(at: gatPath)
 
-            let gndPath = node.path.replacingExtension("gnd")
-            gndData = try grfArchive.contentsOfEntryNode(at: gndPath)
+            let gndPath = entry.path.replacingExtension("gnd")
+            gndData = try grfArchive.contentsOfEntry(at: gndPath)
         default:
             throw FileError.fileIsDirectory
         }
@@ -192,12 +192,12 @@ struct RSWFileWorldView: View {
 
             let gndURL = url.deletingPathExtension().appendingPathExtension("gnd")
             gndData = try Data(contentsOf: gndURL)
-        case .grfArchiveNode(let grfArchive, let node) where !node.isDirectory:
-            let gatPath = node.path.replacingExtension("gat")
-            gatData = try grfArchive.contentsOfEntryNode(at: gatPath)
+        case .grfEntry(let grfArchive, let entry):
+            let gatPath = entry.path.replacingExtension("gat")
+            gatData = try grfArchive.contentsOfEntry(at: gatPath)
 
-            let gndPath = node.path.replacingExtension("gnd")
-            gndData = try grfArchive.contentsOfEntryNode(at: gndPath)
+            let gndPath = entry.path.replacingExtension("gnd")
+            gndData = try grfArchive.contentsOfEntry(at: gndPath)
         default:
             throw FileError.fileIsDirectory
         }

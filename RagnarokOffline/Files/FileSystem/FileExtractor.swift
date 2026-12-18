@@ -11,57 +11,61 @@ import RagnarokGRF
 
 actor FileExtractor {
     func extract(_ file: File) async throws {
-        guard case .client = file.location,
-              case .grfArchiveNode(let grfArchive, let node) = file.node,
-              let grfURL = grfArchive.url else {
+        guard case .client = file.location else {
             return
         }
 
-        if node.isDirectory {
-            let directoryURL = destinationURL(for: node, relativeTo: grfURL)
+        switch file.node {
+        case .grfDirectory(let grfArchive, let directory):
+            guard let grfURL = grfArchive.url else {
+                return
+            }
+            let directoryURL = destinationURL(for: directory.path, relativeTo: grfURL)
             try FileManager.default.createDirectory(at: directoryURL, withIntermediateDirectories: true)
-            try extractDirectoryNode(node, from: grfArchive)
-        } else {
-            try extractEntryNode(node, from: grfArchive)
+            try extractDirectory(directory, from: grfArchive)
+        case .grfEntry(let grfArchive, let entry):
+            try extractEntry(entry, from: grfArchive)
+        default:
+            return
         }
     }
 
-    private func extractDirectoryNode(_ node: GRFNode, from grfArchive: GRFArchive) throws {
+    private func extractDirectory(_ directory: GRFDirectory, from grfArchive: GRFArchive) throws {
         guard let grfURL = grfArchive.url else {
             return
         }
 
-        let children = grfArchive.childrenOfDirectoryNode(at: node.path)
-
-        for child in children {
+        for subdirectory in directory.subdirectories {
             try Task.checkCancellation()
 
-            if child.isDirectory {
-                let directoryURL = destinationURL(for: child, relativeTo: grfURL)
-                try FileManager.default.createDirectory(at: directoryURL, withIntermediateDirectories: true)
-                try extractDirectoryNode(child, from: grfArchive)
-            } else {
-                try extractEntryNode(child, from: grfArchive)
-            }
+            let directoryURL = destinationURL(for: subdirectory.path, relativeTo: grfURL)
+            try FileManager.default.createDirectory(at: directoryURL, withIntermediateDirectories: true)
+            try extractDirectory(subdirectory, from: grfArchive)
+        }
+
+        for entry in directory.entries {
+            try Task.checkCancellation()
+
+            try extractEntry(entry, from: grfArchive)
         }
     }
 
-    private func extractEntryNode(_ node: GRFNode, from grfArchive: GRFArchive) throws {
+    private func extractEntry(_ entry: GRFEntry, from grfArchive: GRFArchive) throws {
         guard let grfURL = grfArchive.url else {
             return
         }
 
-        let contents = try grfArchive.contentsOfEntryNode(at: node.path)
+        let contents = try grfArchive.contents(of: entry)
 
-        let url = destinationURL(for: node, relativeTo: grfURL)
+        let url = destinationURL(for: entry.path, relativeTo: grfURL)
         let directory = url.deletingLastPathComponent()
 
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         try contents.write(to: url)
     }
 
-    private func destinationURL(for node: GRFNode, relativeTo grfURL: URL) -> URL {
-        let path = node.path.components.joined(separator: "/")
-        return grfURL.deletingLastPathComponent().appending(path: path)
+    private func destinationURL(for path: GRFPath, relativeTo grfURL: URL) -> URL {
+        let relativePath = path.components.joined(separator: "/")
+        return grfURL.deletingLastPathComponent().appending(path: relativePath)
     }
 }

@@ -90,9 +90,9 @@ struct ACTFileActionView: View {
         case .regularFile(let url):
             let sprURL = url.deletingPathExtension().appendingPathExtension("spr")
             sprData = try Data(contentsOf: sprURL)
-        case .grfArchiveNode(let grfArchive, let node) where !node.isDirectory:
-            let sprPath = node.path.replacingExtension("spr")
-            sprData = try grfArchive.contentsOfEntryNode(at: sprPath)
+        case .grfEntry(let grfArchive, let entry):
+            let sprPath = entry.path.replacingExtension("spr")
+            sprData = try grfArchive.contentsOfEntry(at: sprPath)
         default:
             throw FileError.fileIsDirectory
         }

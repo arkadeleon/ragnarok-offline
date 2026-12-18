@@ -89,8 +89,8 @@ actor LocalClientResourceProvider: ResourceProvider {
 
         let grfPath = GRFPath(components: path.components)
         for grfArchive in loadedGRFArchives() {
-            if let entryNode = grfArchive.entryNode(at: grfPath) {
-                return try grfArchive.contentsOfEntryNode(at: entryNode.path)
+            if let entry = grfArchive.entry(at: grfPath) {
+                return try grfArchive.contents(of: entry)
             }
         }
 
@@ -105,8 +105,8 @@ actor LocalClientResourceProvider: ResourceProvider {
 
         let grfPath = GRFPath(components: path.components)
         for grfArchive in loadedGRFArchives() {
-            if let entryNode = grfArchive.entryNode(at: grfPath) {
-                return .grfArchiveNode(grfArchive, entryNode)
+            if let entry = grfArchive.entry(at: grfPath) {
+                return .grfEntry(grfArchive, entry)
             }
         }
 

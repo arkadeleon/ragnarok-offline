@@ -80,7 +80,7 @@ struct STRFileEffectView: View {
 
     @concurrent
     private func loadSTRResources(from file: File) async throws -> (str: STR, textureImages: [String : CGImage]) {
-        guard case .grfArchiveNode(let grfArchive, let node) = file.node, !node.isDirectory else {
+        guard case .grfEntry(let grfArchive, let entry) = file.node else {
             throw FileError.fileIsDirectory
         }
 
@@ -90,9 +90,9 @@ struct STRFileEffectView: View {
         var textureImages: [String : CGImage] = [:]
         let textureNames = Set(str.layers.flatMap(\.textures))
         for textureName in textureNames {
-            let texturePath = node.path.replacingLastComponent(textureName)
+            let texturePath = entry.path.replacingLastComponent(textureName)
             let fileExtension = (textureName as NSString).pathExtension
-            if let data = try? grfArchive.contentsOfEntryNode(at: texturePath),
+            if let data = try? grfArchive.contentsOfEntry(at: texturePath),
                let textureImage = CGImageCreateWithRagnarokImageData(data, fileExtension: fileExtension) {
                 textureImages[textureName] = textureImage
             }

@@ -17,22 +17,20 @@ extension File: Transferable {
 
     var canShare: Bool {
         switch node {
-        case .regularFile, .grfArchive:
+        case .regularFile, .grfArchive, .grfEntry:
             true
-        case .directory:
+        case .directory, .grfDirectory:
             false
-        case .grfArchiveNode(_, let node):
-            !node.isDirectory
         }
     }
 
     func shareURL() -> URL? {
         switch node {
-        case .directory:
+        case .directory, .grfDirectory:
             return nil
         case .regularFile, .grfArchive:
             return url
-        case .grfArchiveNode:
+        case .grfEntry:
             guard let data = try? contents() else {
                 return nil
             }

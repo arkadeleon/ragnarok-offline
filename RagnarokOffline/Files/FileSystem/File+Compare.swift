@@ -33,10 +33,9 @@ extension File {
     @inlinable
     var rank: Int {
         switch node {
-        case .directory: 0
+        case .directory, .grfDirectory: 0
         case .grfArchive: 1
-        case .regularFile: 2
-        case .grfArchiveNode(_, let node): node.isDirectory ? 0 : 2
+        case .regularFile, .grfEntry: 2
         }
     }
 }

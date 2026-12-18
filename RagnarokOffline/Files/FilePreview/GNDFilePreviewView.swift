@@ -121,9 +121,9 @@ struct GNDFileGroundView: View {
         case .regularFile(let url):
             let gatURL = url.deletingPathExtension().appendingPathExtension("gat")
             gatData = try Data(contentsOf: gatURL)
-        case .grfArchiveNode(let grfArchive, let node) where !node.isDirectory:
-            let gatPath = node.path.replacingExtension("gat")
-            gatData = try grfArchive.contentsOfEntryNode(at: gatPath)
+        case .grfEntry(let grfArchive, let entry):
+            let gatPath = entry.path.replacingExtension("gat")
+            gatData = try grfArchive.contentsOfEntry(at: gatPath)
         default:
             throw FileError.fileIsDirectory
         }
@@ -207,9 +207,9 @@ struct GNDFileGroundView: View {
         case .regularFile(let url):
             let gatURL = url.deletingPathExtension().appendingPathExtension("gat")
             gatData = try Data(contentsOf: gatURL)
-        case .grfArchiveNode(let grfArchive, let node) where !node.isDirectory:
-            let gatPath = node.path.replacingExtension("gat")
-            gatData = try grfArchive.contentsOfEntryNode(at: gatPath)
+        case .grfEntry(let grfArchive, let entry):
+            let gatPath = entry.path.replacingExtension("gat")
+            gatData = try grfArchive.contentsOfEntry(at: gatPath)
         default:
             throw FileError.fileIsDirectory
         }

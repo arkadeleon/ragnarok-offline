@@ -23,7 +23,8 @@ enum FileNode {
     case directory(URL)
     case regularFile(URL)
     case grfArchive(URL)
-    case grfArchiveNode(GRFArchive, GRFNode)
+    case grfDirectory(GRFArchive, GRFDirectory)
+    case grfEntry(GRFArchive, GRFEntry)
 }
 
 enum FileLocation {
@@ -34,7 +35,7 @@ enum FileLocation {
 
 enum FileLocator {
     case url(URL)
-    case grfArchiveNode(GRFArchive, GRFNode)
+    case grfEntry(GRFArchive, GRFEntry)
 }
 
 @Observable
@@ -48,12 +49,10 @@ final class File: Sendable {
 
     var isDirectory: Bool {
         switch node {
-        case .directory:
+        case .directory, .grfDirectory:
             true
-        case .regularFile, .grfArchive:
+        case .regularFile, .grfArchive, .grfEntry:
             false
-        case .grfArchiveNode(_, let node):
-            node.isDirectory
         }
     }
 
@@ -71,12 +70,10 @@ final class File: Sendable {
 
     var hasFiles: Bool {
         switch node {
-        case .directory, .grfArchive:
+        case .directory, .grfArchive, .grfDirectory:
             true
-        case .regularFile:
+        case .regularFile, .grfEntry:
             false
-        case .grfArchiveNode(_, let node):
-            node.isDirectory
         }
     }
 
@@ -86,8 +83,10 @@ final class File: Sendable {
             .folder
         case .regularFile, .grfArchive:
             UTType(filenameExtension: self.extension) ?? .data
-        case .grfArchiveNode(_, let node):
-            node.isDirectory ? .directory : UTType(filenameExtension: node.path.extension) ?? .data
+        case .grfDirectory:
+            .directory
+        case .grfEntry(_, let entry):
+            UTType(filenameExtension: entry.path.extension) ?? .data
         }
     }
 
@@ -102,9 +101,13 @@ final class File: Sendable {
             url
         case .grfArchive(let url):
             url
-        case .grfArchiveNode(let grfArchive, let node):
+        case .grfDirectory(let grfArchive, let directory):
             (grfArchive.url ?? URL(filePath: "")).appending(queryItems: [
-                URLQueryItem(name: "path", value: node.path.string)
+                URLQueryItem(name: "path", value: directory.path.string)
+            ])
+        case .grfEntry(let grfArchive, let entry):
+            (grfArchive.url ?? URL(filePath: "")).appending(queryItems: [
+                URLQueryItem(name: "path", value: entry.path.string)
             ])
         }
 
@@ -115,8 +118,10 @@ final class File: Sendable {
             url.lastPathComponent
         case .grfArchive(let url):
             url.lastPathComponent
-        case .grfArchiveNode(_, let node):
-            node.path.lastComponent
+        case .grfDirectory(_, let directory):
+            directory.path.lastComponent
+        case .grfEntry(_, let entry):
+            entry.path.lastComponent
         }
 
         self.extension = switch node {
@@ -126,8 +131,10 @@ final class File: Sendable {
             url.pathExtension
         case .grfArchive(let url):
             url.pathExtension
-        case .grfArchiveNode(_, let node):
-            node.path.extension
+        case .grfDirectory(_, let directory):
+            directory.path.extension
+        case .grfEntry(_, let entry):
+            entry.path.extension
         }
     }
 
@@ -135,8 +142,8 @@ final class File: Sendable {
         let node: FileNode = switch locator {
         case .url(let url):
             .regularFile(url)
-        case .grfArchiveNode(let grfArchive, let node):
-            .grfArchiveNode(grfArchive, node)
+        case .grfEntry(let grfArchive, let entry):
+            .grfEntry(grfArchive, entry)
         }
 
         self.init(node: node, location: .client)
@@ -144,7 +151,7 @@ final class File: Sendable {
 
     func size() -> Int {
         switch node {
-        case .directory:
+        case .directory, .grfDirectory:
             return 0
         case .regularFile(let url):
             let size = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
@@ -152,29 +159,19 @@ final class File: Sendable {
         case .grfArchive(let url):
             let size = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
             return size
-        case .grfArchiveNode(let grfArchive, let node):
-            if node.isDirectory {
-                return 0
-            } else {
-                return grfArchive.sizeOfEntryNode(at: node.path) ?? 0
-            }
+        case .grfEntry(_, let entry):
+            return Int(entry.originalSize)
         }
     }
 
     func contents() throws -> Data {
         switch node {
-        case .directory:
+        case .directory, .grfArchive, .grfDirectory:
             throw FileError.fileIsDirectory
         case .regularFile(let url):
             try Data(contentsOf: url)
-        case .grfArchive:
-            throw FileError.fileIsDirectory
-        case .grfArchiveNode(let grfArchive, let node):
-            if node.isDirectory {
-                throw FileError.fileIsDirectory
-            } else {
-                try grfArchive.contentsOfEntryNode(at: node.path)
-            }
+        case .grfEntry(let grfArchive, let entry):
+            try grfArchive.contents(of: entry)
         }
     }
 
@@ -196,25 +193,26 @@ final class File: Sendable {
                 }
             }
             return files.sorted()
-        case .regularFile:
+        case .regularFile, .grfEntry:
             return []
         case .grfArchive(let url):
             guard let grfArchive = try? GRFArchive(url: url) else {
                 return []
             }
-            let path = GRFPath(components: ["data"])
-            guard let directoryNode = grfArchive.directoryNode(at: path) else {
+            let root = GRFDirectory(entries: grfArchive.entries)
+            guard let dataDirectory = root.subdirectory(named: "data") else {
                 return []
             }
-            let file = File(node: .grfArchiveNode(grfArchive, directoryNode), location: location)
+            let file = File(node: .grfDirectory(grfArchive, dataDirectory), location: location)
             return file.files()
-        case .grfArchiveNode(let grfArchive, let node):
-            guard node.isDirectory else {
-                return []
+        case .grfDirectory(let grfArchive, let directory):
+            var files: [File] = []
+            files.reserveCapacity(directory.subdirectories.count + directory.entries.count)
+            for subdirectory in directory.subdirectories {
+                files.append(File(node: .grfDirectory(grfArchive, subdirectory), location: location))
             }
-            let children = grfArchive.childrenOfDirectoryNode(at: node.path)
-            let files = children.map { child in
-                File(node: .grfArchiveNode(grfArchive, child), location: location)
+            for entry in directory.entries {
+                files.append(File(node: .grfEntry(grfArchive, entry), location: location))
             }
             return files.sorted()
         }
@@ -225,17 +223,10 @@ final class File: Sendable {
         case .directory(let url):
             let urls = (try? FileManager.default.contentsOfDirectory(at: url, includingPropertiesForKeys: nil, options: [])) ?? []
             return urls.count
-        case .regularFile:
+        case .regularFile, .grfArchive, .grfEntry:
             return 0
-        case .grfArchive:
-            return 0
-        case .grfArchiveNode(let grfArchive, let node):
-            if node.isDirectory {
-                let childCount = grfArchive.childCountOfDirectoryNode(at: node.path)
-                return childCount
-            } else {
-                return 0
-            }
+        case .grfDirectory(_, let directory):
+            return directory.subdirectories.count + directory.entries.count
         }
     }
 }

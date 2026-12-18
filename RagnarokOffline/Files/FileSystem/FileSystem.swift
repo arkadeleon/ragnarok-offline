@@ -16,7 +16,7 @@ final class FileSystem: Sendable {
         }
 
         switch file.node {
-        case .grfArchiveNode:
+        case .grfDirectory, .grfEntry:
             return true
         default:
             return false
