@@ -49,6 +49,7 @@ extension RagEffect {
         .ef_joblvup50_2,
         .ef_chemical2dash2,
         .ef_chemical2dash3,
+        .ef_rollingcast,
         .ef_water_below,
         .ef_water_fade,
         .ef_beginspell_n3,
@@ -364,6 +365,24 @@ extension RagEffect {
                 lineStreakTextured(kind: 10, texturePath: "effect\\throw.bmp", context: context)
                 lineStreakTextured(kind: 11, texturePath: "effect\\throw.bmp", context: context)
             }
+        case .ef_rollingcast:
+            guard let targetID = targetObjectID ?? ownerObjectID,
+                  let targetState = context.world.targetState(for: targetID),
+                  targetState.isValid else {
+                return false
+            }
+            if stateCnt == 0 {
+                context.world.playSound(
+                    named: "effect\\EF_BeginSpell.wav",
+                    atWorldPosition: EffectSpace.toWorldPosition(position),
+                    delay: 0
+                )
+            }
+            var spinYaw = (longitude + Float((stateCnt + 1) * 12)).truncatingRemainder(dividingBy: 360.0)
+            if spinYaw < 0 {
+                spinYaw += 360.0
+            }
+            context.world.applyTargetModifier(.facingYaw(degrees: spinYaw, durationTicks: 2), to: targetID)
         case .ef_water_below:
             torchDustRing(kind: 2, angle: 0, context: context)
         case .ef_water_fade:
