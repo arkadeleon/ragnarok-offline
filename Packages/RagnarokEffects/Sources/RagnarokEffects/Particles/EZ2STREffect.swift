@@ -2,28 +2,27 @@
 //  EZ2STREffect.swift
 //  RagnarokEffects
 //
-//  Created by Leon Li on 2026/11/22.
+//  Created by Leon Li on 2026/11/23.
 //
 
 import Foundation
 import RagnarokConstants
 import RagnarokRendering
-import RagnarokResources
 import simd
 
-/// Data-driven STR effect (`ID >= 10000`).
+/// STR particle effect runtime driven by `STRParticle` and `EZ2STREffectDefinition`.
 final class EZ2STREffect: EffectInstance {
     let id: UUID
-    let entry: EZ2STREffectTable.Entry
-    let particle: STRParticle
+    let effectID: EffectID
 
-    var effectID: EffectID {
-        entry.effectID
-    }
+    let definition: EZ2STREffectDefinition
+    let particle: STRParticle
 
     let ownerObjectID: EffectTargetID?
     let targetObjectID: EffectTargetID?
+    let sourceObjectID: EffectTargetID?
     let attachmentKey: EffectAttachmentKey
+    let level: Int
 
     private(set) var worldPosition: SIMD3<Float>
     private(set) var elapsedTicks: Int = 0
@@ -31,64 +30,101 @@ final class EZ2STREffect: EffectInstance {
     private(set) var isFinished: Bool = false
     var forceRender: Bool = false
 
-    var isFadingOut: Bool = false
-    var lifetimeTicks: Int = 0
+    var lifetimeTicks: Int
 
-    private var delayTicks: Int
-    private var eventTick: Int = 0
-    private var soundTriggered: Bool = false
-    private var quakeTriggered: Bool = false
+    var fadePulse: Bool = false
+    var fadePulseScale: Float = 1.0
+    var followCamera: Bool
+    private(set) var overlayColor: UInt32 = 0
+
+    var overlayAlpha: Float {
+        Float((overlayColor >> 24) & 0xFF) / 255.0
+    }
+
+    private(set) var windowOffset: SIMD3<Float> = .zero
+    private(set) var isAttachedToWindow: Bool = false
+    private(set) var windowID: Int = -1
+    var isVisible: Bool = true
+
+    private var lastCameraYaw: Float?
+    private var baseOffset: SIMD2<Float> = .zero
 
     init(
         id: UUID = UUID(),
         request: EffectSpawnRequest,
-        entry: EZ2STREffectTable.Entry
+        definition: EZ2STREffectDefinition,
+        usesMinimalEffects: Bool = false
     ) {
         self.id = id
-        self.entry = entry
+        self.effectID = definition.effectID
+        self.definition = definition
+
         self.ownerObjectID = request.ownerObjectID
         self.targetObjectID = request.targetObjectID
+        self.sourceObjectID = request.sourceObjectID
         self.attachmentKey = request.attachmentKey
+        self.level = request.level
         self.worldPosition = request.worldPosition
-        self.delayTicks = entry.startDelayTime / 16
+
+        self.fadePulse = definition.adjustsPositionWhenShrinkState
+        self.followCamera = request.followCamera ?? definition.followCamera
+
+        let initialScale = definition.levelScales[request.level] ?? definition.defaultScale
+        var initialAngle: Float = 0
+        if definition.aimMode != .none, let sourceWorldPosition = request.sourceWorldPosition {
+            let targetWorldPosition = request.targetWorldPosition ?? request.worldPosition
+            initialAngle = definition.aimMode.angle(from: sourceWorldPosition, to: targetWorldPosition)
+        }
 
         let particle = STRParticle()
-        particle.load(entry.filePath)
-        particle.isLooping = entry.isInfinite
-        particle.delayMilliseconds = entry.startDelayTime
-
-        let effectUnitToPixels: Float = EffectSpace.effectToWorldScale * 35.0
-        var transform = STREffectTransform(
-            offset: [entry.offsetX * effectUnitToPixels, -entry.offsetY * effectUnitToPixels]
-        )
-        if let strTransform = request.strTransform {
-            transform.scale = strTransform.scale
-            transform.alpha = strTransform.alpha
-            transform.angle = strTransform.angle
-            transform.pitch = strTransform.pitch
-            transform.yaw = strTransform.yaw
-            transform.flipX = strTransform.flipX
-            transform.flipY = strTransform.flipY
-            transform.lift = strTransform.lift
-            if strTransform.offset != .zero {
-                transform.offset = strTransform.offset
+        if !(usesMinimalEffects && definition.hidesInMinimalEffects) {
+            let path = definition.expandedSTRPath()
+            if !path.isEmpty {
+                particle.load(path)
             }
         }
-        particle.transform = transform
-
-        if let strRenderMode = request.strRenderMode {
-            particle.renderMode = strRenderMode
-        } else if entry.isAboveUI {
-            particle.renderMode = .screen
-        } else if entry.isFloor {
-            particle.renderMode = .ground
+        particle.renderMode = request.strRenderMode ?? definition.renderMode
+        particle.isLooping = definition.isLooping || definition.isHeadEffect
+        particle.repeatCount = definition.defaultRepeatCount
+        if var strTransform = request.strTransform {
+            if strTransform.scale == 1 && initialScale != 1 {
+                strTransform.scale = initialScale
+            }
+            if strTransform.angle == 0 && initialAngle != 0 {
+                strTransform.angle = initialAngle
+            }
+            particle.transform = strTransform
         } else {
-            particle.renderMode = .billboard
+            particle.transform = STREffectTransform(scale: initialScale, angle: initialAngle)
         }
         self.particle = particle
 
         if let duration = request.duration, duration > 0 {
             self.lifetimeTicks = max(1, Int((duration * FrameTimer.defaultTickRate).rounded()))
+        } else {
+            self.lifetimeTicks = definition.defaultLifetimeTicks ?? 0
+        }
+    }
+
+    func setScale(_ scale: Float) {
+        particle.transform.scale = scale
+    }
+
+    func setAlpha(_ alpha: Float) {
+        particle.transform.alpha = alpha
+    }
+
+    func setResourcePath(_ path: String) {
+        particle.load(path)
+    }
+
+    func setRenderFlags(_ flags: UInt32) {
+        if (flags & 0x200) != 0 {
+            particle.renderMode = .screen
+        } else if (flags & 0x8) != 0 {
+            particle.renderMode = .ground
+        } else {
+            particle.renderMode = .billboard
         }
     }
 
@@ -103,36 +139,26 @@ final class EZ2STREffect: EffectInstance {
             return
         }
 
-        if isFadingOut {
-            particle.transform.alpha -= 0.05
-            if particle.transform.alpha <= 0 {
-                stop()
-                return
-            }
+        if followCamera {
+            updateCameraAngle(world: context.world)
         }
 
-        updateWorldPosition(world: context.world)
+        updateWorldPositionAndHeadOffset(world: context.world)
         guard isAlive else {
             return
         }
 
         triggerTimedEvents(world: context.world)
 
+        if definition.overlayColorStep > 0 {
+            let nextColor = UInt64(overlayColor) + UInt64(definition.overlayColorStep)
+            overlayColor = UInt32(min(UInt64(0xAA00_0000), nextColor))
+        }
+
         switch particle.process(assets: context.assets, usesMinimalEffects: context.usesMinimalEffects) {
-        case .delayed, .pending:
+        case .delayed, .pending, .playing:
             break
-        case .playing:
-            if entry.isSoundLoop && particle.playbackState.frameCounter == 1 {
-                soundTriggered = false
-                eventTick = delayTicks
-            }
-        case .restartedLoop:
-            isFinished = true
-            if entry.isSoundLoop {
-                soundTriggered = false
-                eventTick = delayTicks
-            }
-        case .restartedRepeat, .holdingFinalFrame:
+        case .restartedLoop, .restartedRepeat, .holdingFinalFrame:
             isFinished = true
         case .completed:
             isFinished = true
@@ -143,7 +169,6 @@ final class EZ2STREffect: EffectInstance {
             return
         }
 
-        eventTick += 1
         elapsedTicks += 1
     }
 
@@ -153,10 +178,10 @@ final class EZ2STREffect: EffectInstance {
     }
 
     func collect(into collector: inout EffectRenderCollector, context: EffectRenderContext) {
-        guard isAlive, context.usesEffects || forceRender else {
+        guard isAlive, isVisible, context.usesEffects || forceRender else {
             return
         }
-        if let ownerObjectID, !context.world.isEffectVisible(for: ownerObjectID, restricted: false) {
+        if let ownerObjectID, !context.world.isEffectVisible(for: ownerObjectID, restricted: definition.isHeadEffect || definition.isAttachedToHead) {
             return
         }
         guard let payload = particle.makeRenderPayload(worldPosition: worldPosition, context: context) else {
@@ -165,28 +190,68 @@ final class EZ2STREffect: EffectInstance {
         collector.append(payload)
     }
 
-    private func updateWorldPosition(world: any EffectWorldContext) {
-        if let trackedID = ownerObjectID ?? targetObjectID,
-           let targetState = world.targetState(for: trackedID) {
-            worldPosition = targetState.worldPosition
-        } else if particle.isLooping, let ownerObjectID, world.targetState(for: ownerObjectID) == nil {
+    private func updateCameraAngle(world: any EffectWorldContext) {
+        let yaw = world.cameraYawDegrees
+        guard let previousYaw = lastCameraYaw else {
+            lastCameraYaw = yaw
+            return
+        }
+        guard yaw != previousYaw else {
+            return
+        }
+
+        var angle = previousYaw - yaw + particle.transform.angle
+        if angle < 0 {
+            angle += 360
+        } else if angle > 360 {
+            angle -= 360
+        }
+        particle.transform.angle = angle
+        lastCameraYaw = yaw
+    }
+
+    private func updateWorldPositionAndHeadOffset(world: any EffectWorldContext) {
+        let trackedID = ownerObjectID ?? targetObjectID
+        let targetState = trackedID.flatMap { world.targetState(for: $0) }
+
+        if (definition.isHeadEffect || definition.isRetained),
+           ownerObjectID != nil,
+           targetState == nil {
             stop()
             return
         }
 
-        if entry.isToGround {
-            worldPosition.y = world.worldTerrainHeight(atWorldX: worldPosition.x, worldZ: worldPosition.z)
+        guard let targetState else {
+            return
+        }
+
+        worldPosition = targetState.worldPosition
+
+        if definition.isHeadEffect || definition.isAttachedToHead {
+            let baseHeight = definition.ignoresRidingHeight
+                ? 18.0
+                : (targetState.headHeight * EffectSpace.worldToEffectScale)
+            let effectOffsetY = baseHeight + definition.headOffsetYDelta - 7.0
+            let factor: Float = fadePulse ? fadePulseScale : 1.0
+            worldPosition.y += EffectSpace.toWorldHeight(-effectOffsetY * factor)
+            particle.transform.offset.x = baseOffset.x + definition.headOffsetX * factor
+            particle.transform.offset.y = baseOffset.y
         }
     }
 
     private func triggerTimedEvents(world: any EffectWorldContext) {
-        if !entry.soundPath.isEmpty && !soundTriggered && eventTick >= delayTicks + 1 {
-            soundTriggered = true
-            world.playSound(named: entry.soundPath, atWorldPosition: worldPosition, delay: 0)
+        for sound in definition.sounds {
+            sound.playIfMatching(tick: elapsedTicks, atWorldPosition: worldPosition, world: world)
         }
 
-        if entry.quakeDelay >= 0 && !quakeTriggered && eventTick >= entry.quakeDelay {
-            quakeTriggered = true
+        if let periodic = definition.periodicSound {
+            let delta = elapsedTicks - periodic.startTick
+            if delta >= 0 && delta % periodic.intervalTicks == 0 {
+                world.playSound(named: periodic.name, atWorldPosition: worldPosition, delay: 0)
+            }
+        }
+
+        if definition.cameraShakeTicks.contains(elapsedTicks) {
             world.shakeCamera(amplitude: 0.4, duration: 0.3, frequency: 30)
         }
     }

@@ -291,7 +291,7 @@ struct EffectManagerTests {
         )
 
         let id = manager.spawn(request)
-        let screenEffect = manager.activeEffects.first { $0.id == id } as? EZ2STRScreenEffect
+        let screenEffect = manager.activeEffects.first { $0.id == id } as? EZ2STREffect
         #expect(screenEffect != nil)
         #expect(screenEffect?.followCamera == true)
         #expect(screenEffect?.particle.transform.angle == 90)

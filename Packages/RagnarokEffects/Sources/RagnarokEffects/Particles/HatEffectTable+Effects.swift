@@ -27,8 +27,8 @@ extension HatEffectTable.Entry {
         EffectID(rawValue: EffectID.ef_hat_effect_base.rawValue + hatEffectID)
     }
 
-    var definition: EZ2STRScreenEffectDefinition {
-        EZ2STRScreenEffectDefinition(
+    var definition: EZ2STREffectDefinition {
+        EZ2STREffectDefinition(
             effectID: effectID,
             strPath: resourceName,
             isLooping: true,

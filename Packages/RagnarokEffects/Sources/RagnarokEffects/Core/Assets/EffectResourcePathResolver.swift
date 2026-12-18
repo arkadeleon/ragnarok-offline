@@ -10,7 +10,7 @@
 /// `CEZ2STRParticle::ResolvePath()` in `Particle.cpp`.
 struct EffectResourcePathResolver: Sendable {
     /// Explicit STR path replacements gated on `TT_MIN_EFFECT_ON_OFF`
-    /// (108 from `CEZ2STRScreenEffect::InitParticle` and 4 from `Skills/*.cpp`).
+    /// (108 from `CEZ2STREffect::InitParticle` and 4 from `Skills/*.cpp`).
     static let explicitMinimalSTRPaths: [String : String] = [
         // EZ2STREffect.cpp (108)
         "new_counter_slash\\new_counter_slash\\new_counter_slash.str": "mineffect\\new_counter_slash\\new_counter_slash\\new_counter_slash.str",

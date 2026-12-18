@@ -22,14 +22,14 @@ public final class EffectManager {
 
     public nonisolated static var builtInEffectIDs: [EffectID] {
         let particleEffectIDs = ParticleEffectRegistry.supportedEffectIDs
-        let screenEffectIDs = EZ2STRScreenEffectDefinition.definitions.map(\.effectID)
+        let ez2strEffectIDs = EZ2STREffectDefinition.definitions.map(\.effectID)
         let ragEffectIDs = RagEffect.supportedEffectIDs
-        return Array(Set(particleEffectIDs).union(screenEffectIDs).union(ragEffectIDs)).sorted()
+        return Array(Set(particleEffectIDs).union(ez2strEffectIDs).union(ragEffectIDs)).sorted()
     }
 
     public nonisolated static func hasBuiltInDefinition(for effectID: EffectID) -> Bool {
         ParticleEffectRegistry.supports(effectID)
-            || EZ2STRScreenEffectDefinition.definition(for: effectID) != nil
+            || EZ2STREffectDefinition.definition(for: effectID) != nil
             || RagEffect.supports(effectID)
     }
 
@@ -281,11 +281,11 @@ public final class EffectManager {
             }
             instances.append(particleEffect)
         } else if let entry = ez2strEffectTable?.entry(for: request.effectID) {
-            instances.append(EZ2STREffect(id: id, request: request, entry: entry))
+            instances.append(EZ2STREffectEx(id: id, request: request, entry: entry))
         } else if let entry = hatEffectTable?.entry(for: request.effectID) {
-            instances.append(EZ2STRScreenEffect(id: id, request: request, definition: entry.definition, usesMinimalEffects: usesMinimalEffects))
-        } else if let definition = EZ2STRScreenEffectDefinition.definition(for: request.effectID) {
-            instances.append(EZ2STRScreenEffect(id: id, request: request, definition: definition, usesMinimalEffects: usesMinimalEffects))
+            instances.append(EZ2STREffect(id: id, request: request, definition: entry.definition, usesMinimalEffects: usesMinimalEffects))
+        } else if let definition = EZ2STREffectDefinition.definition(for: request.effectID) {
+            instances.append(EZ2STREffect(id: id, request: request, definition: definition, usesMinimalEffects: usesMinimalEffects))
             if let ragEffect = RagEffect.makeProcedural(id: id, request: request) {
                 instances.append(ragEffect)
             }

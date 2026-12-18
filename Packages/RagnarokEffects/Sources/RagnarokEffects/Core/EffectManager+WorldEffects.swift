@@ -69,7 +69,7 @@ extension EffectManager {
     private func spawnsDirectWorldEffect(_ effectID: EffectID) -> Bool {
         ParticleEffectRegistry.supports(effectID)
             || ez2strEffectTable?.entry(for: effectID) != nil
-            || EZ2STRScreenEffectDefinition.definition(for: effectID) != nil
+            || EZ2STREffectDefinition.definition(for: effectID) != nil
     }
 
     private func usesWorldEffectMaker(_ effectID: EffectID) -> Bool {
@@ -159,7 +159,7 @@ extension EffectManager {
         if let ez2strs = indexedEffects[.ef_new_rangedattack] {
             for info in script.ez2strs {
                 guard ez2strs.indices.contains(info.index),
-                      let effect = ez2strs[info.index] as? EZ2STRScreenEffect else {
+                      let effect = ez2strs[info.index] as? EZ2STREffect else {
                     continue
                 }
                 if let strPath = info.strPath, !strPath.isEmpty {
