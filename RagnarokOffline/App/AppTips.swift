@@ -8,6 +8,10 @@
 import TipKit
 
 func configureTips() {
+    #if DEBUG
+    Tips.showAllTipsForTesting()
+    #endif
+
     do {
         try Tips.configure([
             .displayFrequency(.immediate),

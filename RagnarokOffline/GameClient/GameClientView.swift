@@ -11,6 +11,8 @@ import StoreKit
 import SwiftUI
 
 struct GameClientView: View {
+    var isClientResourceAvailable: Bool
+
     @Environment(\.requestReview) private var requestReview
     @Environment(GameSession.self) private var gameSession
     @Environment(SettingsModel.self) private var settings
@@ -23,6 +25,8 @@ struct GameClientView: View {
 
     @State private var serverAddress = ""
     @State private var serverPort = ""
+    @State private var isLocalClientSettingsPresented = false
+    @State private var isRemoteClientSettingsPresented = false
 
     private enum Field: Hashable {
         case serverAddress
@@ -34,14 +38,11 @@ struct GameClientView: View {
     private enum StartState: Equatable {
         case idle
         case started
-        case missingClientResources
         case testingServerConnection
         case serverConnectionUnavailable(NWError)
 
         var failureMessage: String? {
             switch self {
-            case .missingClientResources:
-                String(localized: "Set up local client files with data.grf and the BGM folder, or configure your own remote client URL and turn on Use Remote Client in Settings before starting the game. You must have the rights or permission to use these files.")
             case .serverConnectionUnavailable(let error):
                 error.localizedDescription
             default:
@@ -60,7 +61,6 @@ struct GameClientView: View {
                 VStack(spacing: 16) {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("* This **Game Client** is still in beta. Some windows and buttons may not work yet.")
-                        Text("* Before you start, set up your local client files, including data.grf and the BGM folder. To use **Remote Client** instead, turn on **Use Remote Client** in **Settings** and enter your own URL. You must have the rights or permission to use these files.")
                         Text("* Start the **Login Server**, **Char Server**, and **Map Server** first. The **Game Client** cannot log in before these servers are running.")
                         Text("* To create a new account, enter a username that ends with **_M** or **_F**, such as **ragnarok_M**, in the login window.")
                     }
@@ -99,28 +99,62 @@ struct GameClientView: View {
                     .background(.background.secondary)
                     .cornerRadius(12)
 
-                    Button {
-                        focusedField = nil
+                    if isClientResourceAvailable {
+                        Button {
+                            focusedField = nil
 
-                        Task {
-                            await startGameSession()
+                            Task {
+                                await startGameSession()
+                            }
+                        } label: {
+                            Text("Start Game")
+                                .font(.title3)
+                                .fontWeight(.medium)
+                                .frame(maxWidth: .infinity)
                         }
-                    } label: {
-                        Text("Start Game")
-                            .font(.title3)
-                            .fontWeight(.medium)
-                            .frame(maxWidth: .infinity)
-                    }
-                    .adaptiveGlassButtonStyle(prominent: true)
-                    .disabled(startState == .testingServerConnection)
+                        .adaptiveGlassButtonStyle(prominent: true)
+                        .disabled(startState == .testingServerConnection)
 
-                    if startState == .testingServerConnection {
-                        ProgressView()
-                    }
+                        if startState == .testingServerConnection {
+                            ProgressView()
+                        }
 
-                    if let failureMessage = startState.failureMessage {
-                        Text(failureMessage)
-                            .foregroundStyle(.red)
+                        if let failureMessage = startState.failureMessage {
+                            Text(failureMessage)
+                                .foregroundStyle(.red)
+                        }
+                    } else {
+                        VStack(alignment: .leading, spacing: 12) {
+                            Label("Client Resources Required", systemImage: "folder.badge.questionmark")
+                                .font(.headline)
+
+                            Text("Set up a local or remote client to use this feature.")
+                                .foregroundStyle(.secondary)
+
+                            HStack(spacing: 8) {
+                                Button {
+                                    isLocalClientSettingsPresented = true
+                                } label: {
+                                    Text("Set Up Local Client")
+                                        .padding(.vertical, 4)
+                                        .frame(maxWidth: .infinity)
+                                }
+                                .adaptiveGlassButtonStyle(prominent: true, size: .regular)
+
+                                Button {
+                                    isRemoteClientSettingsPresented = true
+                                } label: {
+                                    Text("Set Up Remote Client")
+                                        .padding(.vertical, 4)
+                                        .frame(maxWidth: .infinity)
+                                }
+                                .adaptiveGlassButtonStyle(prominent: false, size: .regular)
+                            }
+                        }
+                        .padding()
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(.background.secondary)
+                        .cornerRadius(12)
                     }
                 }
                 .padding()
@@ -153,6 +187,19 @@ struct GameClientView: View {
                 }
             }
         }
+        .sheet(isPresented: $isLocalClientSettingsPresented) {
+            NavigationStack {
+                LocalClientSettingsView(showsCloseButton: true)
+            }
+            .adaptiveSheetSizing()
+        }
+        .sheet(isPresented: $isRemoteClientSettingsPresented) {
+            NavigationStack {
+                RemoteClientSettingsView(showsCloseButton: true)
+            }
+            .adaptiveSheetSizing()
+            .environment(settings)
+        }
         #if !os(macOS)
         .fullScreenCover(isPresented: $isGameViewPresented) {
             GameView(gameSession: gameSession)
@@ -166,11 +213,6 @@ struct GameClientView: View {
     }
 
     private func startGameSession() async {
-        if !hasClientResources() {
-            startState = .missingClientResources
-            return
-        }
-
         startState = .testingServerConnection
 
         let configuration = GameSession.Configuration(
@@ -191,19 +233,6 @@ struct GameClientView: View {
         gameSession.start(configuration)
         isGameViewPresented = true
         #endif
-    }
-
-    private func hasClientResources() -> Bool {
-        let dataGRFURL = localClientURL.appending(path: "data.grf")
-        if FileManager.default.fileExists(atPath: dataGRFURL.path(percentEncoded: false)) {
-            return true
-        }
-
-        if settings.isRemoteClientEnabled && settings.remoteClientURL != nil {
-            return true
-        }
-
-        return false
     }
 
     private func testConnection(_ configuration: GameSession.Configuration) async -> NWError? {
@@ -240,7 +269,7 @@ struct GameClientView: View {
 #Preview {
     let appModel = AppModel()
 
-    GameClientView()
+    GameClientView(isClientResourceAvailable: appModel.clientResourceStatus.isAvailable)
         .environment(appModel.gameSession)
         .environment(appModel.settings)
 }

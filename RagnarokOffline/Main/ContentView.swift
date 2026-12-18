@@ -124,7 +124,7 @@ struct ContentView: View {
             RemoteClientFilesView(directory: appModel.remoteClientCacheDirectory)
                 .environment(appModel.settings)
         case .gameClient:
-            GameClientView()
+            GameClientView(isClientResourceAvailable: appModel.clientResourceStatus.isAvailable)
                 .environment(appModel.gameSession)
                 .environment(appModel.settings)
         case .chatClient:

@@ -8,31 +8,31 @@
 import SwiftUI
 
 extension View {
-    @ViewBuilder func adaptiveGlassButtonStyle(prominent: Bool) -> some View {
+    @ViewBuilder func adaptiveGlassButtonStyle(prominent: Bool, size: ControlSize = .extraLarge) -> some View {
         #if os(visionOS)
         if prominent {
             self.buttonStyle(.borderedProminent)
-                .controlSize(.extraLarge)
+                .controlSize(size)
         } else {
             self.buttonStyle(.bordered)
-                .controlSize(.extraLarge)
+                .controlSize(size)
         }
         #else
         if #available(iOS 26.0, macOS 26.0, *) {
             if prominent {
                 self.buttonStyle(.glassProminent)
-                    .controlSize(.extraLarge)
+                    .controlSize(size)
             } else {
                 self.buttonStyle(.glass)
-                    .controlSize(.extraLarge)
+                    .controlSize(size)
             }
         } else {
             if prominent {
                 self.buttonStyle(.borderedProminent)
-                    .controlSize(.extraLarge)
+                    .controlSize(size)
             } else {
                 self.buttonStyle(.bordered)
-                    .controlSize(.extraLarge)
+                    .controlSize(size)
             }
         }
         #endif
