@@ -976,6 +976,7 @@ extension RagEffect {
                 )
             }
         case .ef_force_anim_27:
+            // TODO: Force target actor action to jump-kick frame sequence once EffectTargetModifier supports animation overrides.
             break
         case .ef_heal_blue_2:
             healRingSparkle(texturePath: "effect\\ring_blue.tga", type: 2, context: context)

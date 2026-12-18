@@ -153,6 +153,7 @@ extension EffectPrimitive {
         let flag = state.useRenderFlag[0] != 0 ? state.renderFlag : EffectPrimitiveState.RenderFlag.alpha
         let renderState = make2DRenderState(renderFlag: flag)
 
+        // TODO: Render radial skill cooldown overlay when state.slots[0].life == 98 or cooldownSkillID is set.
         collector.appendScreen2DQuad(
             anchorEffectPosition: anchor,
             offset0: v0,

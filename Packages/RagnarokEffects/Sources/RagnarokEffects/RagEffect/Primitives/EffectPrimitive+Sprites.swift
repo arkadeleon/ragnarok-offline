@@ -1458,6 +1458,7 @@ extension EffectPrimitive {
         let liftPixels = Float(state.spriteLift)
         let renderState = EffectPrimitiveRenderState(renderFlag: state.renderFlag)
 
+        // TODO: Apply horizontal sprite offset and EF_SOUL_REAPER_COLLECT fade-pulse scaling.
         emitSpriteCells(
             frame: frame,
             spriteAsset: spriteAsset,
