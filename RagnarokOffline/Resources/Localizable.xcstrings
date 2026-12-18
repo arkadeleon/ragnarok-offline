@@ -1293,82 +1293,6 @@
         }
       }
     },
-    "Configure your own remote client URL and turn on **Use Remote Client** in **Settings** to browse cached files" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Konfiguriere deine eigene Remote-Client-URL und aktiviere **Remote-Client verwenden** in den **Einstellungen**, um zwischengespeicherte Dateien anzuzeigen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Configura la URL de tu cliente remoto y activa **Usar cliente remoto** en **Configuración** para explorar los archivos en caché."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Configurez votre propre URL de client distant et activez **Utiliser le client distant** dans les **Paramètres** pour parcourir les fichiers en cache."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Atur URL klien jarak jauh Anda sendiri dan aktifkan **Gunakan klien jarak jauh** di **Pengaturan** untuk menelusuri file dalam cache"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "独自のリモートクライアントURLを設定し、**設定**で**リモートクライアントを使用**をオンにすると、キャッシュされたファイルを参照できます"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "직접 구축한 원격 클라이언트의 URL을 설정하고 **설정**에서 **원격 클라이언트 사용**을 켜면 캐시된 파일을 탐색할 수 있습니다."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Configure a URL do seu próprio cliente remoto e ative **Usar cliente remoto** em **Configurações** para navegar pelos arquivos em cache."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Настройте собственный URL удалённого клиента и включите **Использовать удалённый клиент** в разделе **Настройки**, чтобы просматривать кэшированные файлы"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ตั้งค่า URL ไคลเอนต์ระยะไกลของคุณเอง แล้วเปิด **ใช้ไคลเอนต์ระยะไกล** ใน **การตั้งค่า** เพื่อเรียกดูไฟล์ที่แคชไว้"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Önbelleğe alınmış dosyalara göz atmak için uzak istemcinizin URL’sini yapılandırın ve **Ayarlar** bölümünde **Uzak istemciyi kullan** seçeneğini açın."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在**设置**中配置自己的远程客户端 URL 并打开**使用远程客户端**，即可浏览缓存文件"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在**設定**中設定自己的遠端用戶端 URL，並開啟**使用遠端用戶端**，即可瀏覽快取檔案。"
-          }
-        }
-      }
-    },
     "Continue" : {
       "localizations" : {
         "de" : {
@@ -3873,6 +3797,82 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請先設定本機或遠端用戶端以使用此功能。"
+          }
+        }
+      }
+    },
+    "Set up a remote client to browse cached files." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richte einen Remote-Client ein, um zwischengespeicherte Dateien zu durchsuchen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configura un cliente remoto para explorar los archivos en caché."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurez un client distant pour parcourir les fichiers mis en cache."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atur klien jarak jauh untuk menelusuri file yang di-cache."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャッシュされたファイルを閲覧するには、リモートクライアントを設定してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "캐시된 파일을 탐색하려면 원격 클라이언트를 설정하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configure um cliente remoto para navegar pelos arquivos em cache."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройте удалённый клиент, чтобы просматривать кэшированные файлы."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตั้งค่าไคลเอนต์ระยะไกลเพื่อเรียกดูไฟล์แคช"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önbelleğe alınan dosyaları görüntülemek için uzak bir istemci ayarlayın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先设置远程客户端以浏览缓存文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先設定遠端用戶端以瀏覽快取檔案。"
           }
         }
       }

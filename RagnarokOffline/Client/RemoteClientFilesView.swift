@@ -12,16 +12,37 @@ struct RemoteClientFilesView: View {
 
     @Environment(SettingsModel.self) private var settings
 
+    @State private var isRemoteClientSettingsPresented = false
+
     var body: some View {
-        if settings.isRemoteClientEnabled {
-            FilesView("Remote Client Files", directory: directory)
-        } else {
-            ContentUnavailableView {
-                Label("Remote Client Not in Use", systemImage: "folder.fill")
-            } description: {
-                Text("Configure your own remote client URL and turn on **Use Remote Client** in **Settings** to browse cached files")
+        Group {
+            if settings.isRemoteClientEnabled {
+                FilesView("Remote Client Files", directory: directory)
+            } else {
+                ContentUnavailableView {
+                    Label("Remote Client Not in Use", systemImage: "folder.fill")
+                } description: {
+                    Text("Set up a remote client to browse cached files.")
+                } actions: {
+                    Button {
+                        isRemoteClientSettingsPresented = true
+                    } label: {
+                        Label("Set Up Remote Client", systemImage: "cloud")
+                            .font(.title3)
+                            .fontWeight(.medium)
+                            .padding(.horizontal)
+                    }
+                    .adaptiveGlassButtonStyle(prominent: true)
+                }
+                .navigationTitle("Remote Client Files")
             }
-            .navigationTitle("Remote Client Files")
+        }
+        .sheet(isPresented: $isRemoteClientSettingsPresented) {
+            NavigationStack {
+                RemoteClientSettingsView(showsCloseButton: true)
+            }
+            .adaptiveSheetSizing()
+            .environment(settings)
         }
     }
 }
