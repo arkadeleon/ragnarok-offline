@@ -893,7 +893,7 @@ extension RagEffect {
 
         _ = context.assets?.texture(atPath: texturePath)
 
-        let primitive = launchPrimitive(30)
+        let primitive = launchPrimitive(.pp_gi_1)
         primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
         primitive.state.duration = duration
         primitive.state.texturePaths = [texturePath]

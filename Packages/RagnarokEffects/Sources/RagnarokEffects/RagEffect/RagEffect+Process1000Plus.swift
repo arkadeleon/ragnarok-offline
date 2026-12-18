@@ -199,7 +199,7 @@ extension RagEffect {
                 let texturePath = "effect\\lg_kings_grace.tga"
                 _ = context.assets?.texture(atPath: texturePath)
                 for angle in stride(from: 0, to: 1440, by: 360) {
-                    let primitive = launchPrimitive(171)
+                    let primitive = launchPrimitive(.pp_glow_disc)
                     primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
                     primitive.state.duration = duration
                     primitive.state.totalTexture = 1
@@ -1050,7 +1050,7 @@ extension RagEffect {
             let texturePath = "effect\\cloud11.tga"
             _ = context.assets?.texture(atPath: texturePath)
 
-            let primitive = launchPrimitive(69)
+            let primitive = launchPrimitive(.pp_tripleattack)
             primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
             primitive.state.duration = duration
             primitive.state.totalTexture = 1
@@ -1145,7 +1145,7 @@ extension RagEffect {
             let actionPath = "이팩트\\digital_space\\digital_space.act"
             _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
-            let primitive = launchPrimitive(168)
+            let primitive = launchPrimitive(.pp_ground_sprite)
             primitive.state.duration = duration
             primitive.state.spritePath = spritePath
             primitive.state.actionPath = actionPath
@@ -1194,7 +1194,7 @@ extension RagEffect {
             _ = context.assets?.texture(atPath: path)
         }
 
-        let primitive = launchPrimitive(173)
+        let primitive = launchPrimitive(.pp_wave_heights_slow)
         primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
         primitive.state.duration = duration
         primitive.state.totalTexture = paths.count
@@ -1273,7 +1273,7 @@ extension RagEffect {
         let texturePath = "effect\\ring_white.tga"
         _ = context.assets?.texture(atPath: texturePath)
 
-        let primitive = launchPrimitive(63)
+        let primitive = launchPrimitive(.pp_portal)
         primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
         primitive.state.duration = duration
         primitive.state.totalTexture = 1
@@ -1314,7 +1314,7 @@ extension RagEffect {
 
         _ = context.assets?.texture(atPath: texturePath)
 
-        let primitive = launchPrimitive(146)
+        let primitive = launchPrimitive(.pp_drifting_rings)
         primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
         primitive.state.duration = duration
         primitive.state.totalTexture = 1
@@ -1430,7 +1430,7 @@ extension RagEffect {
 
         _ = context.assets?.texture(atPath: texturePath)
 
-        let primitive = launchPrimitive(31)
+        let primitive = launchPrimitive(.pp_gi_2)
         primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
         primitive.state.duration = duration
         primitive.state.totalTexture = 1

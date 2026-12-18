@@ -712,7 +712,7 @@ extension RagEffect {
         let texturePath = "effect\\purpleslash.tga"
         _ = context.assets?.texture(atPath: texturePath)
 
-        let primitive = launchPrimitive(92)
+        let primitive = launchPrimitive(.pp_soulbreaker2)
         primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
         primitive.state.duration = duration
         primitive.state.totalTexture = 1
@@ -932,7 +932,7 @@ extension RagEffect {
 
         _ = context.assets?.texture(atPath: texturePath)
 
-        let primitive = launchPrimitive(98)
+        let primitive = launchPrimitive(.pp_airtexture)
         primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
         primitive.state.duration = duration
         primitive.state.texturePaths = [texturePath]
@@ -1247,7 +1247,7 @@ extension RagEffect {
 
         _ = context.assets?.texture(atPath: texturePath)
 
-        let primitive = launchPrimitive(103)
+        let primitive = launchPrimitive(.pp_stormkick)
         primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
         primitive.state.duration = duration
         primitive.state.totalTexture = 1
@@ -1318,7 +1318,7 @@ extension RagEffect {
 
         _ = context.assets?.texture(atPath: texturePath)
 
-        let primitive = launchPrimitive(105)
+        let primitive = launchPrimitive(.pp_attackenergy)
         primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.noDepth
         primitive.state.duration = duration
         primitive.state.totalTexture = 1
@@ -1473,7 +1473,7 @@ extension RagEffect {
             return
         }
 
-        let primitive = launchPrimitive(51)
+        let primitive = launchPrimitive(.pp_bottomspr)
         primitive.state.renderFlag |= EffectPrimitiveState.RenderFlag.noDepth
         primitive.state.duration = duration
         primitive.state.slots[0].life = 1
@@ -1621,7 +1621,7 @@ extension RagEffect {
 
         _ = context.assets?.texture(atPath: texturePath)
 
-        let primitive = launchPrimitive(107)
+        let primitive = launchPrimitive(.pp_3dcasting_5)
         primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
         primitive.state.duration = duration
         primitive.state.texturePaths = [texturePath]

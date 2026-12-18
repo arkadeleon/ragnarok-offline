@@ -208,8 +208,7 @@ extension RagEffect {
         let texturePath = "effect\\white02.bmp"
         _ = context.assets?.texture(atPath: texturePath)
 
-        let primitiveID = EffectPrimitiveID(rawValue: 172)
-        let primitive = launchPrimitive(primitiveID)
+        let primitive = launchPrimitive(.pp_colored_flash)
         primitive.state.renderFlag |= EffectPrimitiveState.RenderFlag.noDepth
         primitive.state.duration = duration
         primitive.state.totalTexture = 1

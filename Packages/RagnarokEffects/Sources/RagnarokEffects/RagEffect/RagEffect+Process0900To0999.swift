@@ -356,7 +356,7 @@ extension RagEffect {
         ]
 
         for layer in layers {
-            let primitive = launchPrimitive(166)
+            let primitive = launchPrimitive(.pp_folding_ribbon)
             primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
             primitive.state.duration = duration
             primitive.state.totalTexture = 1
@@ -391,7 +391,7 @@ extension RagEffect {
         let actionPath = "이팩트\\\(spriteBase).act"
         _ = context.assets?.spriteAsset(spritePath: spritePath, actionPath: actionPath)
 
-        let primitive = launchPrimitive(167)
+        let primitive = launchPrimitive(.pp_3d_slot_particle)
         primitive.state.duration = duration
         primitive.state.deltaPos2.y = 0
         primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
@@ -581,7 +581,7 @@ extension RagEffect {
 
         _ = context.assets?.texture(atPath: texturePath)
 
-        let primitive = launchPrimitive(169)
+        let primitive = launchPrimitive(.pp_ground_ring)
         primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
         primitive.state.duration = duration
         primitive.state.totalTexture = 1
@@ -678,7 +678,7 @@ extension RagEffect {
 
         _ = context.assets?.texture(atPath: texturePath)
 
-        let primitive = launchPrimitive(170)
+        let primitive = launchPrimitive(.pp_wandering_flames2)
         primitive.state.renderFlag = EffectPrimitiveState.RenderFlag.alpha | EffectPrimitiveState.RenderFlag.customBlend
         primitive.state.duration = duration
         primitive.state.totalTexture = 1
