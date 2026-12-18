@@ -65,6 +65,7 @@ struct EZ2STRScreenEffectDefinition: Sendable {
     let effectID: EffectID
     let strPath: String
     let randomPathRange: ClosedRange<Int>?
+    let hidesInMinimalEffects: Bool
     let renderMode: STREffectRenderMode
     let isLooping: Bool
     let isRetained: Bool
@@ -90,6 +91,7 @@ struct EZ2STRScreenEffectDefinition: Sendable {
         effectID: EffectID,
         strPath: String,
         randomPathRange: ClosedRange<Int>? = nil,
+        hidesInMinimalEffects: Bool = false,
         renderMode: STREffectRenderMode = .billboard,
         isLooping: Bool = false,
         isRetained: Bool = false,
@@ -114,6 +116,7 @@ struct EZ2STRScreenEffectDefinition: Sendable {
         self.effectID = effectID
         self.strPath = strPath
         self.randomPathRange = randomPathRange
+        self.hidesInMinimalEffects = hidesInMinimalEffects
         self.renderMode = renderMode
         self.isLooping = isLooping
         self.isRetained = isRetained
@@ -145,14 +148,20 @@ struct EZ2STRScreenEffectDefinition: Sendable {
     }
 
     func candidateSTRPaths(usesMinimalEffects: Bool = false, randomValue: ((ClosedRange<Int>) -> Int)? = nil) -> [String] {
+        if usesMinimalEffects && hidesInMinimalEffects {
+            return []
+        }
         let expandedPath = expandedSTRPath(randomValue: randomValue)
+        guard !expandedPath.isEmpty else {
+            return []
+        }
         let resolver = EffectResourcePathResolver(usesMinimalEffects: usesMinimalEffects)
         return resolver.candidateSTRPaths(forPath: expandedPath)
     }
 }
 
 extension EZ2STRScreenEffectDefinition {
-    /// All 1047 screen/world STR particle effect definitions (sorted by `EffectID.rawValue`).
+    /// All 1048 screen/world STR particle effect definitions (sorted by `EffectID.rawValue`).
     static let definitions: [EZ2STRScreenEffectDefinition] = [
         EZ2STRScreenEffectDefinition(
             effectID: .ef_pneuma,
@@ -387,6 +396,11 @@ extension EZ2STRScreenEffectDefinition {
         EZ2STRScreenEffectDefinition(
             effectID: .ef_mermaid_longing,
             strPath: "efst_mermaid_loging\\bubblebubble.str",
+            isHeadEffect: true
+        ),
+        EZ2STRScreenEffectDefinition(
+            effectID: .ef_gift_of_snow,
+            strPath: "",
             isHeadEffect: true
         ),
         EZ2STRScreenEffectDefinition(
@@ -3973,6 +3987,7 @@ extension EZ2STRScreenEffectDefinition {
         EZ2STRScreenEffectDefinition(
             effectID: .ef_sincere_faith_bottom,
             strPath: "sincerefaith\\sincerefaith_bottom\\sincerefaith_bottom.str",
+            hidesInMinimalEffects: true,
             isAttachedToHead: true,
             headOffsetYDelta: -1
         ),
@@ -4063,6 +4078,7 @@ extension EZ2STRScreenEffectDefinition {
         EZ2STRScreenEffectDefinition(
             effectID: .ef_judge_aura,
             strPath: "4ig_judge\\judge_aura\\judge_aura.str",
+            hidesInMinimalEffects: true,
             renderMode: .ground,
             isLooping: true,
             isRetained: true,
@@ -4528,6 +4544,7 @@ extension EZ2STRScreenEffectDefinition {
         EZ2STRScreenEffectDefinition(
             effectID: .ef_first_brand_aura,
             strPath: "4ig_firstbrand\\firstbrand_aura\\firstbrand_aura.str",
+            hidesInMinimalEffects: true,
             renderMode: .ground,
             isLooping: true,
             isRetained: true,

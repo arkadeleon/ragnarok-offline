@@ -283,9 +283,9 @@ public final class EffectManager {
         } else if let entry = ez2strEffectTable?.entry(for: request.effectID) {
             instances.append(EZ2STREffect(id: id, request: request, entry: entry))
         } else if let entry = hatEffectTable?.entry(for: request.effectID) {
-            instances.append(EZ2STRScreenEffect(id: id, request: request, definition: entry.definition))
+            instances.append(EZ2STRScreenEffect(id: id, request: request, definition: entry.definition, usesMinimalEffects: usesMinimalEffects))
         } else if let definition = EZ2STRScreenEffectDefinition.definition(for: request.effectID) {
-            instances.append(EZ2STRScreenEffect(id: id, request: request, definition: definition))
+            instances.append(EZ2STRScreenEffect(id: id, request: request, definition: definition, usesMinimalEffects: usesMinimalEffects))
             if let ragEffect = RagEffect.makeProcedural(id: id, request: request) {
                 instances.append(ragEffect)
             }

@@ -52,7 +52,8 @@ final class EZ2STRScreenEffect: EffectInstance {
     init(
         id: UUID = UUID(),
         request: EffectSpawnRequest,
-        definition: EZ2STRScreenEffectDefinition
+        definition: EZ2STRScreenEffectDefinition,
+        usesMinimalEffects: Bool = false
     ) {
         self.id = id
         self.effectID = definition.effectID
@@ -76,7 +77,12 @@ final class EZ2STRScreenEffect: EffectInstance {
         }
 
         let particle = STRParticle()
-        particle.load(definition.expandedSTRPath())
+        if !(usesMinimalEffects && definition.hidesInMinimalEffects) {
+            let path = definition.expandedSTRPath()
+            if !path.isEmpty {
+                particle.load(path)
+            }
+        }
         particle.renderMode = request.strRenderMode ?? definition.renderMode
         particle.isLooping = definition.isLooping || definition.isHeadEffect
         particle.repeatCount = definition.defaultRepeatCount
