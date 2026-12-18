@@ -24,8 +24,8 @@ final class AppModel {
 
     private(set) var clientResourceStatus: ClientResourceStatus = .missing
 
-    let localClientDirectory = File(node: .directory(localClientURL), location: .client)
-    let remoteClientCacheDirectory = File(node: .directory(remoteClientCacheURL), location: .client)
+    let localClientDirectory = File(node: .directory(localClientURL), location: .localClient)
+    let remoteClientCacheDirectory = File(node: .directory(remoteClientCacheURL), location: .remoteClientCache)
     let gameSession: GameSession
     let chatSession: ChatSession
 

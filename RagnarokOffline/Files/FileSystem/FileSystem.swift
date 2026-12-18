@@ -11,7 +11,7 @@ final class FileSystem: Sendable {
     private let fileExtractor = FileExtractor()
 
     func canExtractFile(_ file: File) -> Bool {
-        guard file.location == .client else {
+        guard file.location == .localClient else {
             return false
         }
 
@@ -28,7 +28,7 @@ final class FileSystem: Sendable {
     }
 
     func canDeleteFile(_ file: File) -> Bool {
-        guard file.location == .client else {
+        guard file.location == .localClient || file.location == .remoteClientCache else {
             return false
         }
 
@@ -41,7 +41,7 @@ final class FileSystem: Sendable {
     }
 
     func deleteFile(_ file: File) throws {
-        guard file.location == .client else {
+        guard file.location == .localClient || file.location == .remoteClientCache else {
             return
         }
 

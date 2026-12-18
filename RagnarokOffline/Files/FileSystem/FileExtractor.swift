@@ -11,7 +11,7 @@ import RagnarokGRF
 
 actor FileExtractor {
     func extract(_ file: File) async throws {
-        guard case .client = file.location else {
+        guard file.location == .localClient else {
             return
         }
 

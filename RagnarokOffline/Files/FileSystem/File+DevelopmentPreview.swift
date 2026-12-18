@@ -20,13 +20,13 @@ extension LocalClientResourceProvider {
 extension File {
     static func previewFolder() -> File {
         let url = localClientURL.appending(path: "data")
-        let file = File(node: .directory(url), location: .client)
+        let file = File(node: .directory(url), location: .localClient)
         return file
     }
 
     static func previewGRF() -> File {
         let url = localClientURL.appending(path: "data.grf")
-        let file = File(node: .grfArchive(url), location: .client)
+        let file = File(node: .grfArchive(url), location: .localClient)
         return file
     }
 

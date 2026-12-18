@@ -28,7 +28,8 @@ enum FileNode {
 }
 
 enum FileLocation {
-    case client
+    case localClient
+    case remoteClientCache
     case server
     case external
 }
@@ -146,7 +147,7 @@ final class File: Sendable {
             .grfEntry(grfArchive, entry)
         }
 
-        self.init(node: node, location: .client)
+        self.init(node: node, location: .localClient)
     }
 
     func size() -> Int {

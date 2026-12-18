@@ -90,7 +90,7 @@ struct FilesView: View {
     }
 
     @ToolbarContentBuilder private func toolbarContent() -> some ToolbarContent {
-        if directory.location == .client, directory.utType == .folder {
+        if directory.location == .localClient, directory.utType == .folder {
             ToolbarItem {
                 Button {
                     isFileImporterPresented = true
