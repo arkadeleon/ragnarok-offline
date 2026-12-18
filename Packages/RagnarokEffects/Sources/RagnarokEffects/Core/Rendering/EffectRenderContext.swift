@@ -12,14 +12,17 @@ struct EffectRenderContext {
     let fog: Fog
     let world: any EffectWorldContext
     let assets: EffectAssetStore?
+    let usesEffects: Bool
 
     init(
         fog: Fog,
         world: any EffectWorldContext,
-        assets: EffectAssetStore? = nil
+        assets: EffectAssetStore? = nil,
+        usesEffects: Bool = true
     ) {
         self.fog = fog
         self.world = world
         self.assets = assets
+        self.usesEffects = usesEffects
     }
 }

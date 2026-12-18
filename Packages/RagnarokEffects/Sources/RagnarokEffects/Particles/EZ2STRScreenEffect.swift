@@ -28,6 +28,7 @@ final class EZ2STRScreenEffect: EffectInstance {
     private(set) var elapsedTicks: Int = 0
     private(set) var isAlive: Bool = true
     private(set) var isFinished: Bool = false
+    var forceRender: Bool = false
 
     var lifetimeTicks: Int
 
@@ -171,8 +172,13 @@ final class EZ2STRScreenEffect: EffectInstance {
     }
 
     func collect(into collector: inout EffectRenderCollector, context: EffectRenderContext) {
-        guard isAlive, isVisible,
-              let payload = particle.makeRenderPayload(worldPosition: worldPosition, context: context) else {
+        guard isAlive, isVisible, context.usesEffects || forceRender else {
+            return
+        }
+        if let ownerObjectID, !context.world.isEffectVisible(for: ownerObjectID, restricted: definition.isHeadEffect || definition.isAttachedToHead) {
+            return
+        }
+        guard let payload = particle.makeRenderPayload(worldPosition: worldPosition, context: context) else {
             return
         }
         collector.append(payload)

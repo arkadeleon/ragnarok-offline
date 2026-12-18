@@ -334,6 +334,10 @@ final class RagEffect: EffectInstance {
     }
 
     func collect(into collector: inout EffectRenderCollector, context: EffectRenderContext) {
+        guard isPartyEffectVisible(context: context) else {
+            return
+        }
+
         for primitive in primitives where primitive.isAlive {
             primitive.collectBatches(into: &collector.primitiveCollector, context: context)
         }
@@ -352,6 +356,26 @@ final class RagEffect: EffectInstance {
             )
             collector.append(payload)
         }
+    }
+
+    func isPartyEffectVisible(context: EffectRenderContext) -> Bool {
+        guard context.usesEffects || forceRender else {
+            return false
+        }
+        if effectID == .ef_linelink,
+           let linkedTargetID = sourceObjectID ?? targetObjectID ?? primitives.first?.state.slots[0].targetObjectID {
+            if context.world.targetState(for: linkedTargetID) == nil ||
+                !context.world.isEffectVisible(for: linkedTargetID, restricted: false) {
+                return false
+            }
+        }
+        if let ownerObjectID {
+            guard context.world.targetState(for: ownerObjectID) != nil else {
+                return false
+            }
+            return context.world.isEffectVisible(for: ownerObjectID, restricted: visibilityFlags != 0)
+        }
+        return true
     }
 
     func directionalEndpoints() -> (origin: SIMD3<Float>, destination: SIMD3<Float>) {

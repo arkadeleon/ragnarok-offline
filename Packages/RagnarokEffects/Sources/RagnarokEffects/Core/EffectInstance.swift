@@ -15,6 +15,7 @@ protocol EffectInstance: AnyObject {
     var ownerObjectID: EffectTargetID? { get }
     var attachmentKey: EffectAttachmentKey { get }
     var isAlive: Bool { get }
+    var forceRender: Bool { get set }
 
     func tick(context: EffectTickContext)
     func collect(into collector: inout EffectRenderCollector, context: EffectRenderContext)

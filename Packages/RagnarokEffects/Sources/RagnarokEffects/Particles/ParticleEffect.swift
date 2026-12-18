@@ -139,7 +139,7 @@ class ParticleEffect: EffectInstance {
         }
 
         checkRange(world: context.world)
-        guard !outsideRange || forceRender else {
+        guard !outsideRange else {
             return
         }
 
@@ -157,7 +157,10 @@ class ParticleEffect: EffectInstance {
     }
 
     func collect(into collector: inout EffectRenderCollector, context: EffectRenderContext) {
-        guard isAlive, !outsideRange || forceRender else {
+        guard isAlive, !outsideRange, context.usesEffects || forceRender else {
+            return
+        }
+        if let ownerObjectID, !context.world.isEffectVisible(for: ownerObjectID, restricted: headAttached) {
             return
         }
         collectParticles(into: &collector.primitiveCollector, context: context)

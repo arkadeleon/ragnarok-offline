@@ -137,6 +137,7 @@ final class StatusSpriteEffect: EffectInstance {
     }
 
     private(set) var isAlive: Bool = true
+    var forceRender: Bool = false
     let particle: SpriteParticle
 
     init(

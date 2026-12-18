@@ -37,6 +37,7 @@ public final class EffectManager {
     public var ez2strEffectTable: EZ2STREffectTable?
     public var hatEffectTable: HatEffectTable?
     public var forceRenderEffectTable: ForceRenderEffectTable?
+    public var usesEffects: Bool
     public var usesMinimalEffects: Bool
 
     public private(set) var currentTick: Int = 0
@@ -50,12 +51,14 @@ public final class EffectManager {
         ez2strEffectTable: EZ2STREffectTable? = nil,
         hatEffectTable: HatEffectTable? = nil,
         forceRenderEffectTable: ForceRenderEffectTable? = nil,
+        usesEffects: Bool = true,
         usesMinimalEffects: Bool = false
     ) {
         self.assetStore = assetStore
         self.ez2strEffectTable = ez2strEffectTable
         self.hatEffectTable = hatEffectTable
         self.forceRenderEffectTable = forceRenderEffectTable
+        self.usesEffects = usesEffects
         self.usesMinimalEffects = usesMinimalEffects
     }
 
@@ -228,7 +231,8 @@ public final class EffectManager {
         let context = EffectRenderContext(
             fog: fog,
             world: world,
-            assets: assetStore
+            assets: assetStore,
+            usesEffects: usesEffects
         )
         var payloads: [EffectRenderer.RenderPayload] = []
         for effect in activeEffects {
@@ -291,11 +295,7 @@ public final class EffectManager {
 
         if forceRenderEffectTable?.isForceRenderEffect(request.effectID.rawValue) == true {
             for instance in instances {
-                if let particleEffect = instance as? ParticleEffect {
-                    particleEffect.forceRender = true
-                } else if let ragEffect = instance as? RagEffect {
-                    ragEffect.forceRender = true
-                }
+                instance.forceRender = true
             }
         }
 

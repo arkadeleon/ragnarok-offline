@@ -29,6 +29,7 @@ final class EZ2STREffect: EffectInstance {
     private(set) var elapsedTicks: Int = 0
     private(set) var isAlive: Bool = true
     private(set) var isFinished: Bool = false
+    var forceRender: Bool = false
 
     var isFadingOut: Bool = false
     var lifetimeTicks: Int = 0
@@ -150,8 +151,13 @@ final class EZ2STREffect: EffectInstance {
     }
 
     func collect(into collector: inout EffectRenderCollector, context: EffectRenderContext) {
-        guard isAlive,
-              let payload = particle.makeRenderPayload(worldPosition: worldPosition, context: context) else {
+        guard isAlive, context.usesEffects || forceRender else {
+            return
+        }
+        if let ownerObjectID, !context.world.isEffectVisible(for: ownerObjectID, restricted: false) {
+            return
+        }
+        guard let payload = particle.makeRenderPayload(worldPosition: worldPosition, context: context) else {
             return
         }
         collector.append(payload)

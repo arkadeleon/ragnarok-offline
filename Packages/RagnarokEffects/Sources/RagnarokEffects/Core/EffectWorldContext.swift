@@ -123,6 +123,9 @@ public protocol EffectWorldContext: AnyObject {
     /// Current camera pitch (elevation) in degrees.
     var cameraPitchDegrees: Float { get }
 
+    /// Checks whether effects attached to the specified target should be rendered.
+    func isEffectVisible(for targetID: EffectTargetID, restricted: Bool) -> Bool
+
     /// Checks whether an effect-space position is within the specified effect-space distance of the camera.
     func isWithinRange(ofEffectPosition position: SIMD3<Float>, maxDistance: Float) -> Bool
 
@@ -141,6 +144,10 @@ extension EffectWorldContext {
         let effectPosition = EffectSpace.toEffectPosition([x, 0, z])
         let effectHeight = terrainHeight(atEffectX: effectPosition.x, effectZ: effectPosition.z)
         return EffectSpace.toWorldHeight(effectHeight)
+    }
+
+    public func isEffectVisible(for targetID: EffectTargetID, restricted: Bool) -> Bool {
+        true
     }
 
     public func isWithinRange(ofEffectPosition position: SIMD3<Float>, maxDistance: Float) -> Bool {
