@@ -7,113 +7,113 @@
 
 import SwiftUI
 
-public struct RagnarokMetrics: Sendable, Hashable {
-    public static let regular = RagnarokMetrics(controlSize: .regular)
-    public static let large = RagnarokMetrics(controlSize: .large)
+struct RagnarokMetrics: Sendable, Hashable {
+    static let regular = RagnarokMetrics(controlSize: .regular)
+    static let large = RagnarokMetrics(controlSize: .large)
 
     // MARK: - Invariant RO Visual Geometry
 
-    public static let borderWidth: CGFloat = 1
-    public static let windowCornerRadius: CGFloat = 3
-    public static let controlCornerRadius: CGFloat = 3
-    public static let insetCornerRadius: CGFloat = 2
-    public static let pinstripeStep: CGFloat = 2
-    public static let scrollbarThickness: CGFloat = 13
-    public static let tooltipOffset: CGFloat = 26
+    static let borderWidth: CGFloat = 1
+    static let windowCornerRadius: CGFloat = 3
+    static let controlCornerRadius: CGFloat = 3
+    static let insetCornerRadius: CGFloat = 2
+    static let pinstripeStep: CGFloat = 2
+    static let scrollbarThickness: CGFloat = 13
+    static let tooltipOffset: CGFloat = 26
 
     // MARK: - Control-Size Metrics
 
-    public let isLarge: Bool
+    let isLarge: Bool
 
-    public var font: RagnarokFont {
+    var font: RagnarokFont {
         isLarge ? .large : .regular
     }
 
-    public var titleBarHeight: CGFloat {
+    var titleBarHeight: CGFloat {
         isLarge ? 28 : 17
     }
 
-    public var titleBarOrbSize: CGFloat {
+    var titleBarOrbSize: CGFloat {
         isLarge ? 16 : 11
     }
 
-    public var bottomBarHeight: CGFloat {
+    var bottomBarHeight: CGFloat {
         isLarge ? 36 : 21
     }
 
-    public var bottomBarWideHeight: CGFloat {
+    var bottomBarWideHeight: CGFloat {
         isLarge ? 48 : 29
     }
 
-    public var buttonHeight: CGFloat {
+    var buttonHeight: CGFloat {
         isLarge ? 34 : 20
     }
 
-    public var buttonMinWidth: CGFloat {
+    var buttonMinWidth: CGFloat {
         isLarge ? 64 : 42
     }
 
-    public var largeButtonHeight: CGFloat {
+    var largeButtonHeight: CGFloat {
         isLarge ? 44 : 24
     }
 
-    public var largeButtonMinWidth: CGFloat {
+    var largeButtonMinWidth: CGFloat {
         isLarge ? 120 : 96
     }
 
-    public var textFieldHeight: CGFloat {
+    var textFieldHeight: CGFloat {
         isLarge ? 36 : 20
     }
 
-    public var checkboxSize: CGFloat {
+    var checkboxSize: CGFloat {
         isLarge ? 16 : 10
     }
 
-    public var radioSize: CGFloat {
+    var radioSize: CGFloat {
         isLarge ? 18 : 12
     }
 
-    public var tabHeight: CGFloat {
+    var tabHeight: CGFloat {
         isLarge ? 32 : 21
     }
 
-    public var verticalTabWidth: CGFloat {
+    var verticalTabWidth: CGFloat {
         isLarge ? 28 : 20
     }
 
-    public var verticalTabMinHeight: CGFloat {
+    var verticalTabMinHeight: CGFloat {
         isLarge ? 48 : 34
     }
 
-    public var gaugeHeight: CGFloat {
+    var gaugeHeight: CGFloat {
         isLarge ? 14 : 9
     }
 
-    public var expGaugeHeight: CGFloat {
+    var expGaugeHeight: CGFloat {
         isLarge ? 8 : 6
     }
 
-    public var sliderTrackHeight: CGFloat {
+    var sliderTrackHeight: CGFloat {
         isLarge ? 6 : 4
     }
 
-    public var sliderThumbWidth: CGFloat {
+    var sliderThumbWidth: CGFloat {
         isLarge ? 20 : 12
     }
 
-    public var sliderThumbHeight: CGFloat {
+    var sliderThumbHeight: CGFloat {
         isLarge ? 14 : 8
     }
 
-    public var slotSize: CGFloat {
+    var slotSize: CGFloat {
         isLarge ? 44 : 32
     }
 
-    public var minTouchTarget: CGFloat {
+    var minTouchTarget: CGFloat {
         isLarge ? 44 : 0
     }
 
-    public init(controlSize: ControlSize) {
+    init(controlSize: ControlSize) {
         switch controlSize {
         case .large, .extraLarge:
             self.isLarge = true
@@ -123,7 +123,7 @@ public struct RagnarokMetrics: Sendable, Hashable {
     }
 }
 
-private struct RagnarokTouchTargetModifier: ViewModifier {
+private struct TouchTargetModifier: ViewModifier {
     @Environment(\.controlSize) private var controlSize
 
     func body(content: Content) -> some View {
@@ -139,9 +139,9 @@ private struct RagnarokTouchTargetModifier: ViewModifier {
     }
 }
 
-public extension View {
+extension View {
     /// Expands the interactive hit area to 44x44pt when running under `.controlSize(.large)`.
     func ragnarokTouchTarget() -> some View {
-        modifier(RagnarokTouchTargetModifier())
+        modifier(TouchTargetModifier())
     }
 }

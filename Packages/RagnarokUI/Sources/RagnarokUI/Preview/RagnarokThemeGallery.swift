@@ -1,0 +1,254 @@
+//
+//  RagnarokThemeGallery.swift
+//  RagnarokUI
+//
+//  Created by Leon Li on 2026/12/18.
+//
+
+import SwiftUI
+
+struct RagnarokThemeGallery: View {
+    @Environment(\.controlSize) private var controlSize
+
+    private var metrics: RagnarokMetrics {
+        RagnarokMetrics(controlSize: controlSize)
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                colorSection
+                RagnarokDivider()
+                gelSection
+                RagnarokDivider()
+                surfacePrimitivesSection
+                RagnarokDivider()
+                typographySection
+            }
+            .padding(16)
+        }
+        .background(.ragnarokSurface)
+    }
+
+    private var colorSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Semantic Colors")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: 8)], spacing: 8) {
+                swatch("surface", color: .ragnarokSurface)
+                swatch("surfaceSubtle", color: .ragnarokSurfaceSubtle)
+                swatch("surfaceTranslucent", color: .ragnarokSurfaceTranslucent)
+                swatch("border", color: .ragnarokBorder)
+                swatch("borderAccent", color: .ragnarokBorderAccent)
+                swatch("textPrimary", color: .ragnarokTextPrimary)
+                swatch("textAccent", color: .ragnarokTextAccent)
+                swatch("textSecondary", color: .ragnarokTextSecondary)
+                swatch("textDisabled", color: .ragnarokTextDisabled)
+                swatch("accent", color: .ragnarokAccent)
+                swatch("selection", color: .ragnarokSelection)
+                swatch("positive", color: .ragnarokPositive)
+                swatch("danger", color: .ragnarokDanger)
+            }
+        }
+    }
+
+    private var gelSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("GelSurface (45° Chamfer + 25% Crease)")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            HStack(spacing: 8) {
+                ForEach(GelSurface.Tone.allCases, id: \.self) { tone in
+                    ZStack {
+                        GelSurface(tone: tone)
+                        Text(tone.rawValue)
+                            .font(metrics.font.body)
+                            .foregroundStyle(tone == .disabled ? .ragnarokTextDisabled : .ragnarokTextPrimary)
+                    }
+                    .frame(height: metrics.buttonHeight)
+                }
+            }
+
+            HStack(spacing: 8) {
+                ForEach([("OK", GelSurface.Tone.silver), ("Cancel", .iceBlue), ("Close", .disabled)], id: \.0) { label, tone in
+                    Text(label)
+                        .font(metrics.font.body)
+                        .foregroundStyle(tone == .disabled ? .ragnarokTextDisabled : .ragnarokTextPrimary)
+                        .padding(.horizontal, 10)
+                        .frame(minWidth: metrics.buttonMinWidth)
+                        .frame(height: metrics.buttonHeight)
+                        .background {
+                            GelSurface(tone: tone)
+                        }
+                }
+                Spacer(minLength: 0)
+            }
+        }
+    }
+
+    private var surfacePrimitivesSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Surface Primitives")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            HStack(spacing: 12) {
+                ForEach(OrbSurface.Tone.allCases, id: \.self) { tone in
+                    VStack(spacing: 4) {
+                        HStack(spacing: 6) {
+                            OrbSurface(tone: tone)
+                                .frame(width: metrics.titleBarOrbSize, height: metrics.titleBarOrbSize)
+                            OrbSurface(tone: tone, isPressed: true)
+                                .frame(width: metrics.titleBarOrbSize, height: metrics.titleBarOrbSize)
+                        }
+                        Text(tone.rawValue)
+                            .font(metrics.font.caption)
+                            .foregroundStyle(.ragnarokTextSecondary)
+                    }
+                }
+
+                Spacer()
+
+                VStack(spacing: 4) {
+                    ZStack(alignment: .bottomTrailing) {
+                        PinstripeSurface()
+                            .frame(width: 48, height: 28)
+                            .overlay {
+                                Rectangle().strokeBorder(.ragnarokBorder, lineWidth: RagnarokMetrics.borderWidth)
+                            }
+                        ResizeGrip()
+                            .padding(3)
+                    }
+                    Text("resizeGrip")
+                        .font(metrics.font.caption)
+                        .foregroundStyle(.ragnarokTextSecondary)
+                }
+            }
+
+            HStack(spacing: 10) {
+                PinstripeSurface(axis: .horizontal)
+                    .frame(height: metrics.bottomBarHeight)
+                    .overlay {
+                        Rectangle().strokeBorder(.ragnarokBorder, lineWidth: RagnarokMetrics.borderWidth)
+                    }
+                    .overlay {
+                        Text("Horizontal Pinstripe")
+                            .font(metrics.font.caption)
+                            .foregroundStyle(.ragnarokTextPrimary)
+                    }
+
+                PinstripeSurface(axis: .vertical)
+                    .frame(height: metrics.bottomBarHeight)
+                    .overlay {
+                        Rectangle().strokeBorder(.ragnarokBorder, lineWidth: RagnarokMetrics.borderWidth)
+                    }
+                    .overlay {
+                        Text("Vertical Pinstripe")
+                            .font(metrics.font.caption)
+                            .foregroundStyle(.ragnarokTextPrimary)
+                    }
+            }
+
+            HStack(spacing: 10) {
+                ZStack(alignment: .leading) {
+                    InsetSurface(isFocused: false)
+                    Text("Inset (Normal)")
+                        .font(metrics.font.body)
+                        .foregroundStyle(.ragnarokTextSecondary)
+                        .padding(.horizontal, 6)
+                }
+                .frame(height: metrics.textFieldHeight)
+
+                ZStack(alignment: .leading) {
+                    InsetSurface(isFocused: true)
+                    Text("Inset (Focused)")
+                        .font(metrics.font.body)
+                        .foregroundStyle(.ragnarokTextPrimary)
+                        .padding(.horizontal, 6)
+                }
+                .frame(height: metrics.textFieldHeight)
+            }
+
+            HStack(spacing: 10) {
+                ZStack(alignment: .leading) {
+                    SelectionHighlight(prominence: .subtle, cornerRadius: 2)
+                    Text("Selection (.subtle)")
+                        .font(metrics.font.body)
+                        .foregroundStyle(.ragnarokTextPrimary)
+                        .padding(.horizontal, 6)
+                }
+                .frame(height: metrics.buttonHeight)
+
+                ZStack(alignment: .leading) {
+                    SelectionHighlight(prominence: .prominent, cornerRadius: 2)
+                    Text("Selection (.prominent)")
+                        .font(metrics.font.body)
+                        .foregroundStyle(.ragnarokTextPrimary)
+                        .padding(.horizontal, 6)
+                }
+                .frame(height: metrics.buttonHeight)
+            }
+        }
+    }
+
+    private var typographySection: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Typography (\(metrics.isLarge ? ".large" : ".regular"))")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            Text("Window Title — Prontera Field")
+                .font(metrics.font.windowTitle)
+                .foregroundStyle(.ragnarokTextPrimary)
+            Text("Section Header — Character Status")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+            Text("Body — Red Potion restores 45 HP.")
+                .font(metrics.font.body)
+                .foregroundStyle(.ragnarokTextPrimary)
+            Text("Caption — Weight 7 / 2000")
+                .font(metrics.font.caption)
+                .foregroundStyle(.ragnarokTextSecondary)
+            Text("Numeric — 12,345 / 99,999 Zeny")
+                .font(metrics.font.numeric)
+                .foregroundStyle(.ragnarokTextPrimary)
+            Text("Badge — NEW 99+")
+                .font(metrics.font.badge)
+                .foregroundStyle(.ragnarokTextAccent)
+        }
+    }
+
+    private func swatch(_ name: String, color: Color) -> some View {
+        HStack(spacing: 6) {
+            RoundedRectangle(cornerRadius: 2, style: .continuous)
+                .fill(color)
+                .frame(width: 22, height: 22)
+                .overlay {
+                    RoundedRectangle(cornerRadius: 2, style: .continuous)
+                        .strokeBorder(.ragnarokBorder, lineWidth: RagnarokMetrics.borderWidth)
+                }
+            Text(name)
+                .font(metrics.font.caption)
+                .foregroundStyle(.ragnarokTextPrimary)
+                .lineLimit(1)
+            Spacer(minLength: 0)
+        }
+        .padding(4)
+        .background(.ragnarokSurfaceSubtle, in: RoundedRectangle(cornerRadius: 2, style: .continuous))
+    }
+}
+
+#Preview("Regular Size") {
+    RagnarokThemeGallery()
+        .controlSize(.regular)
+        .frame(width: 420, height: 640)
+}
+
+#Preview("Large Size") {
+    RagnarokThemeGallery()
+        .controlSize(.large)
+        .frame(width: 420, height: 640)
+}
