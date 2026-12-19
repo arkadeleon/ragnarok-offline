@@ -23,6 +23,10 @@ struct RagnarokThemeGallery: View {
                 RagnarokDivider()
                 surfacePrimitivesSection
                 RagnarokDivider()
+                cooldownSection
+                RagnarokDivider()
+                richTextSection
+                RagnarokDivider()
                 typographySection
             }
             .padding(16)
@@ -190,6 +194,91 @@ struct RagnarokThemeGallery: View {
                         .padding(.horizontal, 6)
                 }
                 .frame(height: metrics.buttonHeight)
+            }
+        }
+    }
+
+    private var cooldownSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("CooldownOverlay (8-Segment Sweep)")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            HStack(spacing: 10) {
+                ForEach([0.0, 0.2, 0.45, 0.72, 0.92], id: \.self) { progress in
+                    VStack(spacing: 3) {
+                        ZStack {
+                            GelSurface(tone: .iceBlue)
+                            Text("LV5")
+                                .font(metrics.font.badge)
+                                .foregroundStyle(.ragnarokTextAccent)
+                            RagnarokCooldownOverlay(progress: progress)
+                        }
+                        .frame(width: metrics.slotSize, height: metrics.slotSize)
+                        .clipShape(ChamferedRectangle())
+
+                        Text("\(Int(progress * 100))%")
+                            .font(metrics.font.caption)
+                            .foregroundStyle(.ragnarokTextSecondary)
+                    }
+                }
+
+                Spacer(minLength: 0)
+
+                VStack(spacing: 3) {
+                    ZStack {
+                        GelSurface(tone: .silver)
+                        Text("BUF")
+                            .font(metrics.font.badge)
+                            .foregroundStyle(.ragnarokTextPrimary)
+                        RagnarokCooldownOverlay(progress: 0.65, direction: .clockwiseFill)
+                    }
+                    .frame(width: metrics.slotSize, height: metrics.slotSize)
+                    .clipShape(ChamferedRectangle())
+
+                    Text("Reverse")
+                        .font(metrics.font.caption)
+                        .foregroundStyle(.ragnarokTextSecondary)
+                }
+            }
+        }
+    }
+
+    private var richTextSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("RichText & Text Outline")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            RagnarokRichText(
+                "^0000FFRed Potion^000000 restores ^228B2245 HP^000000. Talk to <NAVI>Kafra Employee<INFO>prontera,152,326</INFO></NAVI> or inspect <ITEM>Apple<INFO>512</INFO></ITEM>. (^777777Weight: ^0000007)"
+            )
+            .font(metrics.font.body)
+            .padding(8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.ragnarokSurfaceSubtle, in: RoundedRectangle(cornerRadius: RagnarokMetrics.insetCornerRadius))
+            .overlay {
+                RoundedRectangle(cornerRadius: RagnarokMetrics.insetCornerRadius)
+                    .strokeBorder(.ragnarokBorder, lineWidth: RagnarokMetrics.borderWidth)
+            }
+
+            HStack(spacing: 12) {
+                RagnarokRichText("^FFFFFFHP 1,240^000000 / ^88CCFFSP 320", defaultColor: .white)
+                    .font(metrics.font.numeric)
+                    .ragnarokTextOutline()
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(.ragnarokSurfaceTranslucent, in: RoundedRectangle(cornerRadius: RagnarokMetrics.insetCornerRadius))
+
+                Text("Prontera Castle")
+                    .font(metrics.font.windowTitle)
+                    .foregroundStyle(.ragnarokTextPrimary)
+                    .ragnarokTextShadow(color: .white)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background {
+                        GelSurface(tone: .iceBlue)
+                    }
             }
         }
     }
