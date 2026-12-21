@@ -895,8 +895,7 @@ extension MapScene {
                 continue
             }
             let candidate = origin &+ gridOffset(for: direction) &* distance
-            guard world.mapGrid.contains(candidate),
-                  world.mapGrid[candidate].isWalkable else {
+            guard let cell = world.mapGrid.cellAt(candidate), cell.isWalkable else {
                 continue
             }
             return candidate

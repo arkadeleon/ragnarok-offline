@@ -32,8 +32,7 @@ final class PathFinder {
     }
 
     private func searchPath(from start: SIMD2<Int>, to end: SIMD2<Int>, range: Int) -> [SIMD2<Int>] {
-        guard (0..<mapGrid.width).contains(start.x),
-              (0..<mapGrid.height).contains(start.y) else {
+        guard mapGrid.contains(start) else {
             return []
         }
 
@@ -152,11 +151,10 @@ final class PathFinder {
     }
 
     private func isPassable(_ x: Int, _ y: Int) -> Bool {
-        guard x >= 0 && x < mapGrid.width && y >= 0 && y < mapGrid.height else {
+        guard let cell = mapGrid.cellAt(column: x, row: y) else {
             return false
         }
-
-        return mapGrid[[x, y]].isWalkable
+        return cell.isWalkable
     }
 
     private func heuristic(_ x: Int, _ y: Int, _ end: SIMD2<Int>) -> Int {

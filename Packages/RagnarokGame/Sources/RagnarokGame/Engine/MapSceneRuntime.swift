@@ -173,14 +173,13 @@ final class MapSceneRuntime {
     }
 
     private func collectTileSelectorPayload(fog: Fog) -> TileSelectorRenderer.RenderPayload? {
-        guard let tileSelector = scene.tileSelector,
-              !tileSelector.isExpired,
-              scene.world.mapGrid.contains(tileSelector.position) else {
+        guard let tileSelector = scene.tileSelector, !tileSelector.isExpired,
+              let cell = scene.world.mapGrid.cellAt(tileSelector.position) else {
             return nil
         }
         return TileSelectorRenderer.RenderPayload(
             position: tileSelector.position,
-            cell: scene.world.mapGrid[tileSelector.position],
+            cell: cell,
             fog: fog
         )
     }

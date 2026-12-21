@@ -10,9 +10,6 @@ import RagnarokRendering
 import simd
 
 struct MapGrid {
-    var width: Int
-    var height: Int
-
     struct Cell {
         var bottomLeftAltitude: Float
         var bottomRightAltitude: Float
@@ -36,41 +33,45 @@ struct MapGrid {
         }
     }
 
+    var columns: Int
+    var rows: Int
+
     private var cells: [MapGrid.Cell] = []
 
     init(gat: GAT) {
-        width = Int(gat.columns)
-        height = Int(gat.rows)
-
-        for row in 0..<height {
-            for column in 0..<width {
-                guard let gatCell = gat.cellAt(column: column, row: row) else {
-                    continue
-                }
-                let cell = MapGrid.Cell(
-                    bottomLeftAltitude: -gatCell.bottomLeftAltitude / 5,
-                    bottomRightAltitude: -gatCell.bottomRightAltitude / 5,
-                    topLeftAltitude: -gatCell.topLeftAltitude / 5,
-                    topRightAltitude: -gatCell.topRightAltitude / 5,
-                    averageAltitude: -gatCell.averageAltitude / 5,
-                    isWalkable: gatCell.isWalkable
-                )
-                cells.append(cell)
-            }
+        columns = Int(gat.columns)
+        rows = Int(gat.rows)
+        cells = gat.cells.map { cell in
+            MapGrid.Cell(
+                bottomLeftAltitude: -cell.bottomLeftAltitude / 5,
+                bottomRightAltitude: -cell.bottomRightAltitude / 5,
+                topLeftAltitude: -cell.topLeftAltitude / 5,
+                topRightAltitude: -cell.topRightAltitude / 5,
+                averageAltitude: -cell.averageAltitude / 5,
+                isWalkable: cell.isWalkable
+            )
         }
     }
 
-    subscript(position: SIMD2<Int>) -> MapGrid.Cell {
-        let index = position.x + position.y * width
+    func cellAt(column: Int, row: Int) -> MapGrid.Cell? {
+        guard column >= 0, column < columns, row >= 0, row < rows else {
+            return nil
+        }
+
+        let index = column + row * columns
         return cells[index]
     }
 
+    func cellAt(_ position: SIMD2<Int>) -> MapGrid.Cell? {
+        cellAt(column: position.x, row: position.y)
+    }
+
     func contains(_ position: SIMD2<Int>) -> Bool {
-        (0..<width).contains(position.x) && (0..<height).contains(position.y)
+        position.x >= 0 && position.x < columns && position.y >= 0 && position.y < rows
     }
 
     func worldPosition(for gridPosition: SIMD2<Int>) -> SIMD3<Float> {
-        let altitude = self[gridPosition].altitude(u: 0.5, v: 0.5)
+        let altitude = cellAt(column: gridPosition.x, row: gridPosition.y)?.altitude(u: 0.5, v: 0.5) ?? 0
         return [
             Float(gridPosition.x) + 0.5,
             altitude,
@@ -98,24 +99,28 @@ struct MapGrid {
 
     /// Returns the terrain height (`+Y` up) at a Y-up world XZ coordinate using the cell's two-triangle surface.
     func height(atWorldX worldX: Float, worldZ: Float) -> Float {
-        guard width > 0, height > 0 else {
+        guard columns > 0, rows > 0 else {
             return 0
         }
 
         let gridX = worldX
         let gridY = -worldZ
 
-        let column = min(max(Int(floor(gridX)), 0), width - 1)
-        let row = min(max(Int(floor(gridY)), 0), height - 1)
+        let column = min(max(Int(floor(gridX)), 0), columns - 1)
+        let row = min(max(Int(floor(gridY)), 0), rows - 1)
         let u = simd_clamp(gridX - Float(column), 0, 1)
         let v = simd_clamp(gridY - Float(row), 0, 1)
 
-        return self[[column, row]].altitude(u: u, v: v)
+        guard let cell = cellAt(column: column, row: row) else {
+            return 0
+        }
+
+        return cell.altitude(u: u, v: v)
     }
 
     /// Intersects a Y-up world-space ray with the terrain grid using 2D DDA traversal and Möller–Trumbore triangle tests.
     func rayHit(_ ray: Ray, maxDistance: Float = 500) -> SIMD2<Int>? {
-        guard width > 0, height > 0 else {
+        guard columns > 0, rows > 0 else {
             return nil
         }
 
@@ -124,12 +129,12 @@ struct MapGrid {
         let directionX = ray.direction.x
         let directionY = -ray.direction.z
 
-        // Clip the ray against the map's 2D XZ bounds [0, width] x [0, height].
+        // Clip the ray against the map's 2D XZ bounds [0, columns] x [0, rows].
         var startDistance: Float = 0
         var endDistance: Float = maxDistance
 
-        guard let (minimumDistanceX, maximumDistanceX) = slabInterval(origin: originX, direction: directionX, minimumBound: 0, maximumBound: Float(width)),
-              let (minimumDistanceY, maximumDistanceY) = slabInterval(origin: originY, direction: directionY, minimumBound: 0, maximumBound: Float(height)) else {
+        guard let (minimumDistanceX, maximumDistanceX) = slabInterval(origin: originX, direction: directionX, minimumBound: 0, maximumBound: Float(columns)),
+              let (minimumDistanceY, maximumDistanceY) = slabInterval(origin: originY, direction: directionY, minimumBound: 0, maximumBound: Float(rows)) else {
             return nil
         }
 
@@ -143,8 +148,8 @@ struct MapGrid {
         let startX = originX + directionX * startDistance
         let startY = originY + directionY * startDistance
 
-        var column = min(max(Int(floor(startX)), 0), width - 1)
-        var row = min(max(Int(floor(startY)), 0), height - 1)
+        var column = min(max(Int(floor(startX)), 0), columns - 1)
+        var row = min(max(Int(floor(startY)), 0), rows - 1)
 
         let stepX = directionX > 0 ? 1 : (directionX < 0 ? -1 : 0)
         let stepY = directionY > 0 ? 1 : (directionY < 0 ? -1 : 0)
@@ -168,8 +173,7 @@ struct MapGrid {
             .infinity
         }
 
-        while (0..<width).contains(column) && (0..<height).contains(row) {
-            let cell = self[[column, row]]
+        while let cell = cellAt(column: column, row: row) {
             let x0 = Float(column)
             let x1 = Float(column + 1)
             let z0 = -Float(row)
