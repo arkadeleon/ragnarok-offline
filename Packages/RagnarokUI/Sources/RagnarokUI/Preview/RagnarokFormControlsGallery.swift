@@ -16,6 +16,8 @@ struct RagnarokFormControlsGallery: View {
     @State private var searchQuery = "Poring"
     @State private var liveFilterQuery = ""
     @State private var lastSearch = "Idle"
+    @State private var zenyAmount = 1_250_000
+    @State private var quantity = 50
 
     var body: some View {
         ScrollView {
@@ -23,6 +25,8 @@ struct RagnarokFormControlsGallery: View {
                 textInputsSection
                 RagnarokDivider()
                 searchFieldSection
+                RagnarokDivider()
+                numberFieldSection
             }
             .padding(16)
         }
@@ -76,6 +80,51 @@ struct RagnarokFormControlsGallery: View {
 
                 RagnarokSearchField("Disabled", text: .constant("Locked")) {}
                     .disabled(true)
+            }
+        }
+    }
+
+    private var numberFieldSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("NumberField (Zeny Coloring)")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            HStack(spacing: 8) {
+                RagnarokNumberField(
+                    value: $zenyAmount,
+                    in: 0...999_999_999,
+                    step: 100_000,
+                    currencyColoring: true
+                )
+                .frame(width: metrics.isLarge ? 180 : 136)
+
+                Text("Zeny")
+                    .font(metrics.font.body)
+                    .foregroundStyle(.ragnarokTextSecondary)
+
+                Spacer(minLength: 0)
+
+                RagnarokNumberField(
+                    value: $quantity,
+                    in: 1...999,
+                    step: 1,
+                    usesGroupingSeparator: false
+                )
+                .frame(width: metrics.isLarge ? 110 : 84)
+            }
+
+            HStack(spacing: 8) {
+                RagnarokNumberField(
+                    value: .constant(50_000),
+                    currencyColoring: true
+                )
+                .frame(width: metrics.isLarge ? 180 : 136)
+                .disabled(true)
+
+                Text("Disabled")
+                    .font(metrics.font.caption)
+                    .foregroundStyle(.ragnarokTextSecondary)
             }
         }
     }
