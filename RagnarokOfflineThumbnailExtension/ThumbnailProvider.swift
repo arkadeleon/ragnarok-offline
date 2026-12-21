@@ -60,7 +60,8 @@ class ThumbnailProvider: QLThumbnailProvider {
             }
 
             let spr = try decoder.decode(SPR.self)
-            if let thumbnail = spr.imageForSprite(at: 0) {
+            if let sprite = spr.indexedSprites.first ?? spr.rgbaSprites.first,
+               let thumbnail = spr.image(for: sprite) {
                 return thumbnail
             } else {
                 throw ThumbnailProviderError.generationFailed

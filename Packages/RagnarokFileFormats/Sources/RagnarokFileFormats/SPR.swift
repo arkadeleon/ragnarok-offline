@@ -11,9 +11,8 @@ import Foundation
 public struct SPR: FileFormat {
     public var header: String
     public var version: FileFormatVersion
-    public var indexedSpriteCount: UInt16
-    public var rgbaSpriteCount: UInt16
-    public var sprites: [SPR.Sprite] = []
+    public var indexedSprites: [SPR.Sprite] = []
+    public var rgbaSprites: [SPR.Sprite] = []
     public var palette: PAL?
 
     public init(from decoder: BinaryDecoder) throws {
@@ -29,8 +28,9 @@ public struct SPR: FileFormat {
             throw FileFormatError.unsupportedVersion(version.description)
         }
 
-        indexedSpriteCount = try decoder.decode(UInt16.self)
+        let indexedSpriteCount = try decoder.decode(UInt16.self)
 
+        let rgbaSpriteCount: UInt16
         if version >= "2.0" {
             rgbaSpriteCount = try decoder.decode(UInt16.self)
         } else {
@@ -40,18 +40,18 @@ public struct SPR: FileFormat {
         if version < "2.1" {
             for _ in 0..<indexedSpriteCount {
                 let sprite = try decoder.decode(SPR.Sprite.self, configuration: .indexed)
-                sprites.append(sprite)
+                indexedSprites.append(sprite)
             }
         } else {
             for _ in 0..<indexedSpriteCount {
                 let sprite = try decoder.decode(SPR.Sprite.self, configuration: .indexedRLE)
-                sprites.append(sprite)
+                indexedSprites.append(sprite)
             }
         }
 
         for _ in 0..<rgbaSpriteCount {
             let sprite = try decoder.decode(SPR.Sprite.self, configuration: .rgba)
-            sprites.append(sprite)
+            rgbaSprites.append(sprite)
         }
 
         if version >= "1.1", decoder.bytesRemaining >= 1024 {

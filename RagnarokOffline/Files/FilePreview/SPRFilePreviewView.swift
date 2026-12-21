@@ -82,8 +82,8 @@ struct SPRFileSpritesView: View {
         let data = try file.contents()
         let spr = try SPR(data: data)
 
-        let images = (0..<spr.sprites.count).compactMap { index in
-            spr.imageForSprite(at: index)
+        let images = (spr.indexedSprites + spr.rgbaSprites).compactMap { sprite in
+            spr.image(for: sprite)
         }
 
         let minimumSize = CGSize(width: 80, height: 80)

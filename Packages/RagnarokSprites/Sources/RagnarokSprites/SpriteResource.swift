@@ -25,10 +25,10 @@ final public class SpriteResource: Sendable {
         self.pal = pal
 
         indexedSpriteImages = OSAllocatedUnfairLock(
-            initialState: Array(repeating: nil, count: Int(spr.indexedSpriteCount))
+            initialState: Array(repeating: nil, count: spr.indexedSprites.count)
         )
         rgbaSpriteImages = OSAllocatedUnfairLock(
-            initialState: Array(repeating: nil, count: Int(spr.rgbaSpriteCount))
+            initialState: Array(repeating: nil, count: spr.rgbaSprites.count)
         )
     }
 
@@ -38,17 +38,14 @@ final public class SpriteResource: Sendable {
         }
 
         let spriteIndex = Int(layer.spriteIndex)
-        let image = image(with: spriteType, at: spriteIndex)
+        let image = image(for: spriteType, spriteIndex: spriteIndex)
         return image
     }
 
-    private func image(with spriteType: SPR.SpriteType, at spriteIndex: Int) -> CGImage? {
-        let indexedSpriteCount = Int(spr.indexedSpriteCount)
-        let rgbaSpriteCount = Int(spr.rgbaSpriteCount)
-
+    private func image(for spriteType: SPR.SpriteType, spriteIndex: Int) -> CGImage? {
         switch spriteType {
         case .indexed:
-            guard (0..<indexedSpriteCount).contains(spriteIndex) else {
+            guard spr.indexedSprites.indices.contains(spriteIndex) else {
                 return nil
             }
 
@@ -56,8 +53,7 @@ final public class SpriteResource: Sendable {
                 return image
             }
 
-            let index = spriteIndex
-            let image = spr.imageForSprite(at: index, palette: pal)
+            let image = spr.image(for: .indexed, spriteIndex: spriteIndex, palette: pal)
 
             return indexedSpriteImages.withLock { storage in
                 if let cachedImage = storage[spriteIndex] {
@@ -68,7 +64,7 @@ final public class SpriteResource: Sendable {
                 return image
             }
         case .rgba:
-            guard (0..<rgbaSpriteCount).contains(spriteIndex) else {
+            guard spr.rgbaSprites.indices.contains(spriteIndex) else {
                 return nil
             }
 
@@ -76,8 +72,7 @@ final public class SpriteResource: Sendable {
                 return image
             }
 
-            let index = indexedSpriteCount + spriteIndex
-            let image = spr.imageForSprite(at: index, palette: pal)
+            let image = spr.image(for: .rgba, spriteIndex: spriteIndex, palette: pal)
 
             return rgbaSpriteImages.withLock { storage in
                 if let cachedImage = storage[spriteIndex] {

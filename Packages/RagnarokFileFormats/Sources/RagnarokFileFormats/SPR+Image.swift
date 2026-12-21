@@ -11,32 +11,26 @@ import RagnarokCore
 
 extension SPR {
     public func imagesBySpriteType(palette: PAL? = nil) -> [SPR.SpriteType : [CGImage?]] {
-        var indexedImages = [CGImage?]()
-        var rgbaImages = [CGImage?]()
-
-        for (index, sprite) in sprites.enumerated() {
-            let image = imageForSprite(at: index, palette: palette)
-            switch sprite.type {
-            case .indexed:
-                indexedImages.append(image)
-            case .rgba:
-                rgbaImages.append(image)
-            }
-        }
-
         var imagesBySpriteType = [SPR.SpriteType : [CGImage?]]()
-        imagesBySpriteType[.indexed] = indexedImages
-        imagesBySpriteType[.rgba] = rgbaImages
-
+        imagesBySpriteType[.indexed] = indexedSprites.map({ image(for: $0, palette: palette) })
+        imagesBySpriteType[.rgba] = rgbaSprites.map({ image(for: $0, palette: palette) })
         return imagesBySpriteType
     }
 
-    public func imageForSprite(at index: Int, palette: PAL? = nil) -> CGImage? {
-        guard sprites.indices.contains(index) else {
+    public func image(for spriteType: SPR.SpriteType, spriteIndex: Int, palette: PAL? = nil) -> CGImage? {
+        let sprites = switch spriteType {
+        case .indexed: indexedSprites
+        case .rgba: rgbaSprites
+        }
+
+        guard sprites.indices.contains(spriteIndex) else {
             return nil
         }
 
-        let sprite = sprites[index]
+        return image(for: sprites[spriteIndex], palette: palette)
+    }
+
+    public func image(for sprite: SPR.Sprite, palette: PAL? = nil) -> CGImage? {
         let width = Int(sprite.width)
         let height = Int(sprite.height)
         let colorSpace = CGColorSpace(name: CGColorSpace.sRGB)!

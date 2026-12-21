@@ -9,14 +9,16 @@ extension SPR: Encodable {
     enum CodingKeys: String, CodingKey {
         case header
         case version
-        case sprites
+        case indexedSprites
+        case rgbaSprites
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(header, forKey: .header)
         try container.encode(version.description, forKey: .version)
-        try container.encode(sprites, forKey: .sprites)
+        try container.encode(indexedSprites, forKey: .indexedSprites)
+        try container.encode(rgbaSprites, forKey: .rgbaSprites)
     }
 }
 

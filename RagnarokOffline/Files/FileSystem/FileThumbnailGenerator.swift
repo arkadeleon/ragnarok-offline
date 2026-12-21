@@ -76,7 +76,8 @@ final class FileThumbnailGenerator: Sendable {
             let data = try request.file.contents()
             let spr = try SPR(data: data)
 
-            guard let image = spr.imageForSprite(at: 0) else {
+            guard let sprite = spr.indexedSprites.first ?? spr.rgbaSprites.first,
+                  let image = spr.image(for: sprite) else {
                 throw FileThumbnailError.cannotCreateImage
             }
 
