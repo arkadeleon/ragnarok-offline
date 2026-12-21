@@ -37,7 +37,6 @@ extension IMF {
 
         public init(from decoder: BinaryDecoder) throws {
             let actionCount = try decoder.decode(Int32.self)
-
             for _ in 0..<actionCount {
                 let action = try decoder.decode(IMF.Action.self)
                 actions.append(action)
@@ -52,7 +51,6 @@ extension IMF {
 
         public init(from decoder: BinaryDecoder) throws {
             let motionCount = try decoder.decode(Int32.self)
-
             for _ in 0..<motionCount {
                 let motion = try decoder.decode(IMF.Motion.self)
                 motions.append(motion)

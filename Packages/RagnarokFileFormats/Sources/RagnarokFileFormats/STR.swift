@@ -11,9 +11,9 @@ import RagnarokCore
 
 public struct STR: FileFormat {
     public var header: String
-    public var version: FileFormatVersion
+    public var version: Int32
     public var fps: Int32
-    public var maxKeyframeIndex: Int32
+    public var maxFrame: Int32
     public var layers: [STR.Layer] = []
 
     public init(from decoder: BinaryDecoder) throws {
@@ -22,14 +22,13 @@ public struct STR: FileFormat {
             throw FileFormatError.invalidHeader(header, expected: "STRM")
         }
 
-        let major = try decoder.decode(UInt8.self)
-        let minor = try decoder.decode(UInt8.self)
-        version = FileFormatVersion(major: major, minor: minor)
-
-        _ = try decoder.decode([UInt8].self, count: 2)
+        version = try decoder.decode(Int32.self)
+        guard version == 148 else {
+            throw FileFormatError.unsupportedVersion("\(version)")
+        }
 
         fps = try decoder.decode(Int32.self)
-        maxKeyframeIndex = try decoder.decode(Int32.self)
+        maxFrame = try decoder.decode(Int32.self)
 
         let layerCount = try decoder.decode(Int32.self)
 
@@ -66,22 +65,22 @@ extension STR {
 extension STR {
     public struct Keyframe: BinaryDecodable, Sendable {
         public var frameIndex: Int32
-        public var type: Int32
+        public var type: UInt32
         public var position: SIMD2<Float>
         public var uv: SIMD8<Float>
         public var xy: SIMD8<Float>
         public var textureIndex: Float
-        public var animationType: Int32
-        public var delay: Float
+        public var animationType: UInt32
+        public var animationDelta: Float
         public var angle: Float
         public var color: SIMD4<Float>
-        public var sourceAlpha: Int32
-        public var destinationAlpha: Int32
-        public var multiTexturePreset: Int32
+        public var sourceAlpha: UInt32
+        public var destinationAlpha: UInt32
+        public var multiTexturePreset: UInt32
 
         public init(from decoder: BinaryDecoder) throws {
             frameIndex = try decoder.decode(Int32.self)
-            type = try decoder.decode(Int32.self)
+            type = try decoder.decode(UInt32.self)
             position = try [
                 decoder.decode(Float.self),
                 decoder.decode(Float.self),
@@ -107,18 +106,18 @@ extension STR {
                 decoder.decode(Float.self),
             ]
             textureIndex = try decoder.decode(Float.self)
-            animationType = try decoder.decode(Int32.self)
-            delay = try decoder.decode(Float.self)
-            angle = try decoder.decode(Float.self) / (1024 / 360)
+            animationType = try decoder.decode(UInt32.self)
+            animationDelta = try decoder.decode(Float.self)
+            angle = try decoder.decode(Float.self)
             color = try [
-                decoder.decode(Float.self) / 255,
-                decoder.decode(Float.self) / 255,
-                decoder.decode(Float.self) / 255,
-                decoder.decode(Float.self) / 255,
+                decoder.decode(Float.self),
+                decoder.decode(Float.self),
+                decoder.decode(Float.self),
+                decoder.decode(Float.self),
             ]
-            sourceAlpha = try decoder.decode(Int32.self)
-            destinationAlpha = try decoder.decode(Int32.self)
-            multiTexturePreset = try decoder.decode(Int32.self)
+            sourceAlpha = try decoder.decode(UInt32.self)
+            destinationAlpha = try decoder.decode(UInt32.self)
+            multiTexturePreset = try decoder.decode(UInt32.self)
         }
     }
 }

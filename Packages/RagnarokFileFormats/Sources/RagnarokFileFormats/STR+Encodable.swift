@@ -10,16 +10,16 @@ extension STR: Encodable {
         case header
         case version
         case fps
-        case maxKeyframeIndex
+        case maxFrame
         case layers
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(header, forKey: .header)
-        try container.encode(version.description, forKey: .version)
+        try container.encode(version, forKey: .version)
         try container.encode(fps, forKey: .fps)
-        try container.encode(maxKeyframeIndex, forKey: .maxKeyframeIndex)
+        try container.encode(maxFrame, forKey: .maxFrame)
         try container.encode(layers, forKey: .layers)
     }
 }
@@ -46,7 +46,7 @@ extension STR.Keyframe: Encodable {
         case xy
         case textureIndex
         case animationType
-        case delay
+        case animationDelta
         case angle
         case color
         case sourceAlpha
@@ -63,7 +63,7 @@ extension STR.Keyframe: Encodable {
         try container.encode(xy, forKey: .xy)
         try container.encode(textureIndex, forKey: .textureIndex)
         try container.encode(animationType, forKey: .animationType)
-        try container.encode(delay, forKey: .delay)
+        try container.encode(animationDelta, forKey: .animationDelta)
         try container.encode(angle, forKey: .angle)
         try container.encode(color, forKey: .color)
         try container.encode(sourceAlpha, forKey: .sourceAlpha)

@@ -17,13 +17,13 @@ struct STREffectPlaybackState: Sendable {
         var uv: SIMD8<Float> = .zero
         var xy: SIMD8<Float> = .zero
         var textureIndex: Float = 0
-        var animationType: Int32 = 0
-        var delay: Float = 0
+        var animationType: UInt32 = 0
+        var animationDelta: Float = 0
         var angle: Float = 0
         var color: SIMD4<Float> = .zero
-        var sourceAlpha: Int32 = 5
-        var destinationAlpha: Int32 = 6
-        var multiTexturePreset: Int32 = 0
+        var sourceAlpha: UInt32 = 5
+        var destinationAlpha: UInt32 = 6
+        var multiTexturePreset: UInt32 = 0
 
         init() {}
 
@@ -33,7 +33,7 @@ struct STREffectPlaybackState: Sendable {
             self.xy = keyframe.xy
             self.textureIndex = keyframe.textureIndex
             self.animationType = keyframe.animationType
-            self.delay = keyframe.delay
+            self.animationDelta = keyframe.animationDelta
             self.angle = keyframe.angle
             self.color = keyframe.color
             self.sourceAlpha = keyframe.sourceAlpha
@@ -159,19 +159,19 @@ struct STREffectPlaybackState: Sendable {
                 case 1:
                     current.textureIndex += key.textureIndex
                 case 2:
-                    current.textureIndex += key.delay
+                    current.textureIndex += key.animationDelta
                     if current.textureIndex >= textureCountFloat {
                         current.textureIndex = textureCountFloat - 1
                     }
                 case 3:
-                    let nextFrame = current.textureIndex + key.delay
+                    let nextFrame = current.textureIndex + key.animationDelta
                     current.textureIndex = nextFrame
                     if nextFrame >= textureCountFloat {
                         lastWrapRatio = Float(Int(nextFrame / textureCountFloat))
                         current.textureIndex = nextFrame - lastWrapRatio * textureCountFloat
                     }
                 case 4:
-                    var nextFrame = current.textureIndex - key.delay
+                    var nextFrame = current.textureIndex - key.animationDelta
                     if nextFrame < 0 {
                         nextFrame -= lastWrapRatio * textureCountFloat
                         lastWrapRatio = Float(Int(nextFrame / textureCountFloat))
@@ -183,7 +183,7 @@ struct STREffectPlaybackState: Sendable {
                 case 5:
                     if textureCount > 1 {
                         let span = textureCount - 1
-                        let frame = Int(Float(elapsed) * key.delay + current.textureIndex)
+                        let frame = Int(Float(elapsed) * key.animationDelta + current.textureIndex)
                         let turns = frame / span
                         if (turns & 1) != 0 {
                             current.textureIndex = Float(span - (frame - turns * span))
@@ -236,11 +236,11 @@ struct STREffectPlaybackState: Sendable {
                     xy: transform.xy,
                     textureName: textureName,
                     position: transform.position,
-                    angle: transform.angle,
-                    color: transform.color,
-                    sourceAlpha: transform.sourceAlpha,
-                    destinationAlpha: transform.destinationAlpha,
-                    multiTexturePreset: transform.multiTexturePreset
+                    angle: transform.angle / (1024 / 360),
+                    color: transform.color / 255,
+                    sourceAlpha: Int32(transform.sourceAlpha),
+                    destinationAlpha: Int32(transform.destinationAlpha),
+                    multiTexturePreset: Int32(transform.multiTexturePreset)
                 )
             )
         }
