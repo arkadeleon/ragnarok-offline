@@ -16,14 +16,14 @@ public struct RagnarokButtonStyle: ButtonStyle {
         case compact
     }
 
-    let variant: Variant
-
-    public func makeBody(configuration: Configuration) -> some View {
-        RagnarokButtonBody(configuration: configuration, variant: variant)
-    }
+    var variant: Variant
 
     public init(variant: Variant = .standard) {
         self.variant = variant
+    }
+
+    public func makeBody(configuration: Configuration) -> some View {
+        RagnarokButtonBody(configuration: configuration, variant: variant)
     }
 }
 

@@ -7,20 +7,35 @@
 
 import SwiftUI
 
-/// Classic Ragnarok Online `ON` / `OFF` chamfered badge toggle style (`grp_online.bmp` / `grp_offline.bmp`).
+/// Classic Ragnarok Online toggle style supporting both `ON`/`OFF` chamfered badges (`grp_online/offline`) and sharp checkboxes (`checkbox_0/1`).
 public struct RagnarokToggleStyle: ToggleStyle {
-    public init() {
+    public enum Variant: Sendable, Hashable {
+        /// Classic `ON` (mint green) / `OFF` (silver white) chamfered badge (`grp_online.bmp` / `grp_offline.bmp`).
+        case badge
+        /// Classic sharp square checkbox with bold overflowing checkmark (`checkbox_0.bmp` / `checkbox_1.bmp`).
+        case checkbox
+    }
+
+    var variant: Variant
+
+    public init(variant: Variant = .badge) {
+        self.variant = variant
     }
 
     public func makeBody(configuration: Configuration) -> some View {
-        RagnarokToggleBody(configuration: configuration)
+        RagnarokToggleBody(configuration: configuration, variant: variant)
     }
 }
 
 extension ToggleStyle where Self == RagnarokToggleStyle {
     /// Classic Ragnarok Online `ON` / `OFF` chamfered badge toggle style.
     public static var ragnarok: RagnarokToggleStyle {
-        RagnarokToggleStyle()
+        RagnarokToggleStyle(variant: .badge)
+    }
+
+    /// Classic Ragnarok Online sharp checkbox toggle style (`checkbox_0` / `checkbox_1`).
+    public static var ragnarokCheckbox: RagnarokToggleStyle {
+        RagnarokToggleStyle(variant: .checkbox)
     }
 }
 
@@ -28,6 +43,7 @@ extension ToggleStyle where Self == RagnarokToggleStyle {
 
 private struct RagnarokToggleBody: View {
     var configuration: ToggleStyleConfiguration
+    var variant: RagnarokToggleStyle.Variant
 
     @Environment(\.controlSize) private var controlSize
     @Environment(\.isEnabled) private var isEnabled
@@ -39,11 +55,21 @@ private struct RagnarokToggleBody: View {
             configuration.isOn.toggle()
         } label: {
             HStack(spacing: spacing) {
-                RagnarokToggleOnOffBadge(
-                    isOn: configuration.isOn,
-                    isEnabled: isEnabled,
-                    size: badgeSize
-                )
+                switch variant {
+                case .badge:
+                    RagnarokToggleOnOffBadge(
+                        isOn: configuration.isOn,
+                        isEnabled: isEnabled,
+                        size: badgeSize
+                    )
+                case .checkbox:
+                    RagnarokCheckboxMark(
+                        isChecked: configuration.isOn,
+                        isEnabled: isEnabled,
+                        isHovered: isHovering,
+                        size: metrics.checkboxSize
+                    )
+                }
 
                 configuration.label
                     .font(metrics.font.body)
@@ -51,9 +77,10 @@ private struct RagnarokToggleBody: View {
                     .lineLimit(1)
             }
             .padding(.horizontal, metrics.isLarge ? 6 : 4)
-            .frame(height: metrics.isLarge ? 28 : 20)
+            .padding(.vertical, variant == .badge ? 0 : (metrics.isLarge ? 4 : 2))
+            .frame(height: variant == .badge ? (metrics.isLarge ? 28 : 20) : nil)
             .overlay {
-                if isHovering && isEnabled {
+                if variant == .badge && isHovering && isEnabled {
                     RoundedRectangle(cornerRadius: 2, style: .continuous)
                         .strokeBorder(
                             Color(#colorLiteral(red: 0.768627451, green: 0.8588235294, blue: 0.9882352941, alpha: 1)),
@@ -169,5 +196,65 @@ private struct RagnarokToggleOnOffBadge: View {
 
     private var fontSize: CGFloat {
         isOn ? size * 0.44 : size * 0.38
+    }
+}
+
+/// Classic sharp checkbox (`checkbox_0.bmp` / `checkbox_1.bmp`) with bold checkmark slightly overflowing the top-right corner.
+private struct RagnarokCheckboxMark: View {
+    var isChecked: Bool
+    var isEnabled: Bool
+    var isHovered: Bool
+    var size: CGFloat
+
+    var body: some View {
+        Rectangle()
+            .fill(fillColor)
+            .overlay {
+                Rectangle()
+                    .strokeBorder(borderColor, lineWidth: RagnarokMetrics.borderWidth)
+            }
+            .frame(width: size, height: size)
+            .overlay {
+                if isChecked {
+                    CheckboxTickShape()
+                        .stroke(
+                            isEnabled ? .ragnarokTextPrimary : .ragnarokTextDisabled,
+                            style: StrokeStyle(
+                                lineWidth: size * 0.18,
+                                lineCap: .square,
+                                lineJoin: .miter
+                            )
+                        )
+                        .frame(width: size * 1.18, height: size * 1.18)
+                        .offset(x: size * 0.08, y: -size * 0.08)
+                }
+            }
+    }
+
+    private var borderColor: Color {
+        if !isEnabled {
+            return Color(#colorLiteral(red: 0.65, green: 0.65, blue: 0.65, alpha: 1))
+        }
+        if isHovered {
+            return .ragnarokBorderAccent
+        }
+        return Color(#colorLiteral(red: 0.4274509804, green: 0.4274509804, blue: 0.4274509804, alpha: 1))
+    }
+
+    private var fillColor: Color {
+        if !isEnabled {
+            return Color(#colorLiteral(red: 0.9019607843, green: 0.9019607843, blue: 0.9019607843, alpha: 1))
+        }
+        return Color(#colorLiteral(red: 0.9607843137, green: 0.9607843137, blue: 0.9607843137, alpha: 1))
+    }
+}
+
+private struct CheckboxTickShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        path.move(to: CGPoint(x: rect.minX + rect.width * 0.14, y: rect.minY + rect.height * 0.50))
+        path.addLine(to: CGPoint(x: rect.minX + rect.width * 0.42, y: rect.maxY - rect.height * 0.18))
+        path.addLine(to: CGPoint(x: rect.maxX - rect.width * 0.06, y: rect.minY + rect.height * 0.10))
+        return path
     }
 }

@@ -18,6 +18,9 @@ struct RagnarokFormControlsGallery: View {
     @State private var lastSearch = "Idle"
     @State private var zenyAmount = 1_250_000
     @State private var quantity = 50
+    @State private var saveAccount = true
+    @State private var autoLogin = false
+    @State private var partyDistribution = "Even Share"
 
     var body: some View {
         ScrollView {
@@ -27,6 +30,8 @@ struct RagnarokFormControlsGallery: View {
                 searchFieldSection
                 RagnarokDivider()
                 numberFieldSection
+                RagnarokDivider()
+                checkboxAndRadioSection
             }
             .padding(16)
         }
@@ -125,6 +130,37 @@ struct RagnarokFormControlsGallery: View {
                 Text("Disabled")
                     .font(metrics.font.caption)
                     .foregroundStyle(.ragnarokTextSecondary)
+            }
+        }
+    }
+
+    private var checkboxAndRadioSection: some View {
+        HStack(alignment: .top, spacing: 24) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Checkbox (.ragnarokCheckbox)")
+                    .font(metrics.font.sectionHeader)
+                    .foregroundStyle(.ragnarokTextAccent)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Toggle("Save Account ID", isOn: $saveAccount)
+                    Toggle("Auto Login", isOn: $autoLogin)
+                    Toggle("Disabled Checked", isOn: .constant(true))
+                        .disabled(true)
+                }
+                .toggleStyle(.ragnarokCheckbox)
+            }
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Radio Button")
+                    .font(metrics.font.sectionHeader)
+                    .foregroundStyle(.ragnarokTextAccent)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    RagnarokRadioButton("Each Take", value: "Each Take", selection: $partyDistribution)
+                    RagnarokRadioButton("Even Share", value: "Even Share", selection: $partyDistribution)
+                    RagnarokRadioButton("Locked Option", value: "Locked", selection: $partyDistribution)
+                        .disabled(true)
+                }
             }
         }
     }
