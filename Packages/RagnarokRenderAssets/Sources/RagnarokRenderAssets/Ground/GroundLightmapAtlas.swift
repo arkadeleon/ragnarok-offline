@@ -10,16 +10,16 @@ import Foundation
 import RagnarokFileFormats
 
 public struct GroundLightmapAtlas {
-    let lightmap: GND.Lightmap
+    let lightmaps: [GND.Lightmap]
 
     private let data: [UInt8]
     private let width: Int
     private let height: Int
 
-    public init(lightmap: GND.Lightmap) {
-        self.lightmap = lightmap
+    public init(lightmaps: [GND.Lightmap]) {
+        self.lightmaps = lightmaps
 
-        let count = Int(lightmap.sliceCount)
+        let count = lightmaps.count
 
         let width = Int(roundf(sqrtf(Float(count))))
         let height = Int(ceilf(sqrtf(Float(count))))
@@ -30,19 +30,20 @@ public struct GroundLightmapAtlas {
         var out: [UInt8] = Array(repeating: 0, count: potWidth * potHeight * 4)
 
         for i in 0..<count {
+            let lightmap = lightmaps[i]
             let x = (i % width) * 8
             let y = (i / width) * 8
 
             for _x in 0..<8 {
                 for _y in 0..<8 {
-                    let pixelIndex = lightmap.pixelIndex(inSlice: i, x: _x, y: _y)
-                    let lightmapPixel = lightmap.lightmapPixels[pixelIndex]
+                    let pixelIndex = _x + _y * 8
+                    let color = lightmap.specular[pixelIndex]
 
                     let idx = ((x + _x) + (y + _y) * potWidth) * 4
-                    out[idx + 0] = (lightmapPixel.red >> 4) << 4    // Posterisation
-                    out[idx + 1] = (lightmapPixel.green >> 4) << 4  // Posterisation
-                    out[idx + 2] = (lightmapPixel.blue >> 4) << 4   // Posterisation
-                    out[idx + 3] = lightmap.shadowmapPixels[pixelIndex]
+                    out[idx + 0] = (color.red >> 4) << 4    // Posterisation
+                    out[idx + 1] = (color.green >> 4) << 4  // Posterisation
+                    out[idx + 2] = (color.blue >> 4) << 4   // Posterisation
+                    out[idx + 3] = lightmap.intensity[pixelIndex]
                 }
             }
         }
@@ -80,9 +81,9 @@ public struct GroundLightmapAtlas {
         return image
     }
 
-    func uv(forLightmapSliceIndex i: Int) -> (u1: Float, u2: Float, v1: Float, v2: Float) {
-        let l_count_w = roundf(sqrtf(Float(lightmap.sliceCount)))
-        let l_count_h = ceilf(sqrtf(Float(lightmap.sliceCount)))
+    func uv(forLightmapIndex i: Int) -> (u1: Float, u2: Float, v1: Float, v2: Float) {
+        let l_count_w = roundf(sqrtf(Float(lightmaps.count)))
+        let l_count_h = ceilf(sqrtf(Float(lightmaps.count)))
         let l_width = powf(2, ceilf(logf(l_count_w * 8) / logf(2)))
         let l_height = powf(2, ceilf(logf(l_count_h * 8) / logf(2)))
 

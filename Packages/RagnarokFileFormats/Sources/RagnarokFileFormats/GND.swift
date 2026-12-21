@@ -16,7 +16,9 @@ public struct GND: FileFormat {
     public var height: Int32
     public var zoom: Float
     public var textures: [String] = []
-    public var lightmap: GND.Lightmap
+    public var lightmapWidth: UInt32
+    public var lightmapHeight: UInt32
+    public var lightmaps: [GND.Lightmap] = []
     public var surfaces: [GND.Surface] = []
     public var cubes: [GND.Cube] = []
     public var water: GND.Water?
@@ -46,7 +48,18 @@ public struct GND: FileFormat {
             textures.append(texture)
         }
 
-        lightmap = try decoder.decode(GND.Lightmap.self)
+        let lightmapCount = try decoder.decode(Int32.self)
+        lightmapWidth = try decoder.decode(UInt32.self)
+        lightmapHeight = try decoder.decode(UInt32.self)
+
+        // lightmapCells: number of map cells covered per lightmap (always 1 in official maps).
+        _ = try decoder.decode(UInt32.self)
+
+        let pixelsPerLightmap = Int(lightmapWidth * lightmapHeight)
+        for _ in 0..<lightmapCount {
+            let lightmap = try decoder.decode(GND.Lightmap.self, configuration: pixelsPerLightmap)
+            lightmaps.append(lightmap)
+        }
 
         let surfaceCount = try decoder.decode(Int32.self)
         for _ in 0..<surfaceCount {
@@ -67,8 +80,8 @@ public struct GND: FileFormat {
 }
 
 extension GND {
-    public struct Lightmap: BinaryDecodable, Sendable {
-        public struct LightmapPixel: BinaryDecodable, Sendable {
+    public struct Lightmap: BinaryDecodableWithConfiguration, Sendable {
+        public struct SpecularColor: BinaryDecodable, Sendable {
             public var red: UInt8
             public var green: UInt8
             public var blue: UInt8
@@ -80,36 +93,12 @@ extension GND {
             }
         }
 
-        public var sliceCount: Int32
-        public var sliceWidth: UInt32
-        public var sliceHeight: UInt32
-        public var pixelFormat: UInt32
-        public var shadowmapPixels: [UInt8] = []
-        public var lightmapPixels: [LightmapPixel] = []
+        public var intensity: [UInt8]
+        public var specular: [GND.Lightmap.SpecularColor]
 
-        public init(from decoder: BinaryDecoder) throws {
-            sliceCount = try decoder.decode(Int32.self)
-            sliceWidth = try decoder.decode(UInt32.self)
-            sliceHeight = try decoder.decode(UInt32.self)
-
-            // Usually 1.
-            pixelFormat = try decoder.decode(UInt32.self)
-
-            let pixelsPerSlice = Int(sliceWidth * sliceHeight)
-
-            for _ in 0..<sliceCount {
-                let shadowmapPerSlice = try decoder.decode([UInt8].self, count: pixelsPerSlice)
-                shadowmapPixels.append(contentsOf: shadowmapPerSlice)
-
-                let lightmapPerSlice = try decoder.decode([LightmapPixel].self, count: pixelsPerSlice)
-                lightmapPixels.append(contentsOf: lightmapPerSlice)
-            }
-        }
-
-        /// Where the pixel at `x`, `y` of a slice sits in `shadowmapPixels` and `lightmapPixels`.
-        public func pixelIndex(inSlice slice: Int, x: Int, y: Int) -> Int {
-            let pixelsPerSlice = Int(sliceWidth * sliceHeight)
-            return slice * pixelsPerSlice + x + y * Int(sliceWidth)
+        public init(from decoder: BinaryDecoder, configuration pixelCount: Int) throws {
+            intensity = try decoder.decode([UInt8].self, count: pixelCount)
+            specular = try decoder.decode([GND.Lightmap.SpecularColor].self, count: pixelCount)
         }
     }
 }

@@ -35,31 +35,29 @@ public struct GroundLighting: Sendable {
             return
         }
 
-        let lightmap = gnd.lightmap
-        let sliceWidth = Int(lightmap.sliceWidth)
-        let sliceHeight = Int(lightmap.sliceHeight)
-        let sliceCount = Int(lightmap.sliceCount)
+        let lightmapWidth = Int(gnd.lightmapWidth)
+        let lightmapHeight = Int(gnd.lightmapHeight)
 
-        // Matches the 4 quadrant sample coordinates (9, 13, 41, 45) in an 8x8 lightmap slice.
+        // Matches the 4 quadrant sample coordinates (9, 13, 41, 45) in an 8x8 lightmap.
         let sampleCoords: [(Int, Int)] = [
-            (min(1, max(sliceWidth - 1, 0)), min(1, max(sliceHeight - 1, 0))),
-            (min(5, max(sliceWidth - 1, 0)), min(1, max(sliceHeight - 1, 0))),
-            (min(1, max(sliceWidth - 1, 0)), min(5, max(sliceHeight - 1, 0))),
-            (min(5, max(sliceWidth - 1, 0)), min(5, max(sliceHeight - 1, 0))),
+            (min(1, max(lightmapWidth - 1, 0)), min(1, max(lightmapHeight - 1, 0))),
+            (min(5, max(lightmapWidth - 1, 0)), min(1, max(lightmapHeight - 1, 0))),
+            (min(1, max(lightmapWidth - 1, 0)), min(5, max(lightmapHeight - 1, 0))),
+            (min(5, max(lightmapWidth - 1, 0)), min(5, max(lightmapHeight - 1, 0))),
         ]
 
-        var sliceCorners: [[CornerSample]] = []
-        sliceCorners.reserveCapacity(sliceCount)
-        for slice in 0..<sliceCount {
+        var lightmapCorners: [[CornerSample]] = []
+        lightmapCorners.reserveCapacity(gnd.lightmaps.count)
+        for lightmap in gnd.lightmaps {
             var corners: [CornerSample] = []
             corners.reserveCapacity(4)
             for (sx, sy) in sampleCoords {
-                let idx = lightmap.pixelIndex(inSlice: slice, x: sx, y: sy)
-                let alpha = lightmap.shadowmapPixels[idx]
-                let color = lightmap.lightmapPixels[idx]
+                let idx = sx + sy * lightmapWidth
+                let alpha = lightmap.intensity[idx]
+                let color = lightmap.specular[idx]
                 corners.append(CornerSample(alpha: alpha, red: color.red, green: color.green, blue: color.blue))
             }
-            sliceCorners.append(corners)
+            lightmapCorners.append(corners)
         }
 
         func lightmapSample(column: Int, row: Int) -> CornerSample {
@@ -74,13 +72,13 @@ public struct GroundLighting: Sendable {
                 return CornerSample(alpha: 255, red: 255, green: 255, blue: 255)
             }
 
-            let slice = Int(gnd.surfaces[Int(cube.topSurfaceIndex)].lightmapIndex)
-            guard slice >= 0, slice < sliceCorners.count else {
+            let lightmapIndex = Int(gnd.surfaces[Int(cube.topSurfaceIndex)].lightmapIndex)
+            guard lightmapCorners.indices.contains(lightmapIndex) else {
                 return CornerSample(alpha: 255, red: 255, green: 255, blue: 255)
             }
 
             let cornerIndex = (column & 1) + ((row & 1) << 1)
-            return sliceCorners[slice][cornerIndex]
+            return lightmapCorners[lightmapIndex][cornerIndex]
         }
 
         let offsets: [(Int, Int)] = [(0, 0), (0, -1), (0, 1), (1, 0), (-1, 0)]

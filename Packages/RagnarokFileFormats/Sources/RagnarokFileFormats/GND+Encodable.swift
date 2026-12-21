@@ -13,7 +13,9 @@ extension GND: Encodable {
         case height
         case zoom
         case textures
-        case lightmap
+        case lightmapWidth
+        case lightmapHeight
+        case lightmaps
         case surfaces
         case cubes
         case water
@@ -27,7 +29,9 @@ extension GND: Encodable {
         try container.encode(height, forKey: .height)
         try container.encode(zoom, forKey: .zoom)
         try container.encode(textures, forKey: .textures)
-        try container.encode(lightmap, forKey: .lightmap)
+        try container.encode(lightmapWidth, forKey: .lightmapWidth)
+        try container.encode(lightmapHeight, forKey: .lightmapHeight)
+        try container.encode(lightmaps, forKey: .lightmaps)
         try container.encode(surfaces, forKey: .surfaces)
         try container.encode(cubes, forKey: .cubes)
         try container.encodeIfPresent(water, forKey: .water)
@@ -36,26 +40,18 @@ extension GND: Encodable {
 
 extension GND.Lightmap: Encodable {
     enum CodingKeys: String, CodingKey {
-        case sliceCount
-        case sliceWidth
-        case sliceHeight
-        case pixelFormat
-        case shadowmapPixels
-        case lightmapPixels
+        case intensity
+        case specular
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(sliceCount, forKey: .sliceCount)
-        try container.encode(sliceWidth, forKey: .sliceWidth)
-        try container.encode(sliceHeight, forKey: .sliceHeight)
-        try container.encode(pixelFormat, forKey: .pixelFormat)
-        try container.encode(shadowmapPixels, forKey: .shadowmapPixels)
-        try container.encode(lightmapPixels, forKey: .lightmapPixels)
+        try container.encode(intensity, forKey: .intensity)
+        try container.encode(specular, forKey: .specular)
     }
 }
 
-extension GND.Lightmap.LightmapPixel: Encodable {
+extension GND.Lightmap.SpecularColor: Encodable {
     enum CodingKeys: String, CodingKey {
         case red
         case green

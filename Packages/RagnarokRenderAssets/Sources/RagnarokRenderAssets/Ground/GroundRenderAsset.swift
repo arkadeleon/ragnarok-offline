@@ -56,7 +56,7 @@ public struct GroundRenderAsset {
         meshes = []
         self.textureImages = textureImages
 
-        lightmapAtlas = GroundLightmapAtlas(lightmap: gnd.lightmap)
+        lightmapAtlas = GroundLightmapAtlas(lightmaps: gnd.lightmaps)
         lightmapTextureImage = lightmapAtlas.makeCGImage()
 
         let width = Int(gnd.width)
@@ -77,7 +77,7 @@ public struct GroundRenderAsset {
 
                     if textureIndex > -1 {
                         let n = normals[x + y * width]
-                        let l = lightmapAtlas.uv(forLightmapSliceIndex: Int(surface.lightmapIndex))
+                        let l = lightmapAtlas.uv(forLightmapIndex: Int(surface.lightmapIndex))
 
                         let v0 = GroundVertex(
                             position: [(Float(x) + 0) * 2, -cube.bottomLeftAltitude / 5, -(Float(y) + 0) * 2],
@@ -118,7 +118,7 @@ public struct GroundRenderAsset {
 
                     if textureIndex > -1 {
                         let frontCube = gnd.cubes[x + (y + 1) * width]
-                        let l = lightmapAtlas.uv(forLightmapSliceIndex: Int(surface.lightmapIndex))
+                        let l = lightmapAtlas.uv(forLightmapIndex: Int(surface.lightmapIndex))
 
                         let normal: SIMD3<Float> = cube.topLeftAltitude < frontCube.bottomLeftAltitude ? [0, 0, -1] : [0, 0, 1]
 
@@ -161,7 +161,7 @@ public struct GroundRenderAsset {
 
                     if textureIndex > -1 {
                         let rightCube = gnd.cubes[(x + 1) + y * width]
-                        let l = lightmapAtlas.uv(forLightmapSliceIndex: Int(surface.lightmapIndex))
+                        let l = lightmapAtlas.uv(forLightmapIndex: Int(surface.lightmapIndex))
 
                         let normal: SIMD3<Float> = cube.topLeftAltitude < rightCube.bottomLeftAltitude ? [1, 0, 0] : [-1, 0, 0]
 
