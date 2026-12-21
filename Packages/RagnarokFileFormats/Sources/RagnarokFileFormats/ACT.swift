@@ -23,8 +23,11 @@ public struct ACT: FileFormat {
         let minor = try decoder.decode(UInt8.self)
         let major = try decoder.decode(UInt8.self)
         version = FileFormatVersion(major: major, minor: minor)
+        guard version >= "1.0" else {
+            throw FileFormatError.unsupportedVersion(version.description)
+        }
 
-        let actionCount = try decoder.decode(Int16.self)
+        let actionCount = try decoder.decode(UInt16.self)
 
         // Reserved, unused bytes.
         _ = try decoder.decode([UInt8].self, count: 10)
@@ -53,7 +56,7 @@ public struct ACT: FileFormat {
 extension ACT {
     public struct Action: BinaryDecodableWithConfiguration, Sendable {
         public var frames: [ACT.Frame] = []
-        public var animationSpeed: Float = 6
+        public var animationSpeed: Float = 4
 
         public var frameInterval: Float {
             animationSpeed * 25 / 1000
@@ -87,6 +90,9 @@ extension ACT {
 
             if version >= "2.0" {
                 soundIndex = try decoder.decode(Int32.self)
+                if version == "2.0" {
+                    soundIndex = -1
+                }
             }
 
             if version >= "2.3" {
@@ -147,6 +153,7 @@ extension ACT {
     public struct AnchorPoint: BinaryDecodable, Sendable {
         public var x: Int32
         public var y: Int32
+        public var attachmentID: Int32
 
         public init(from decoder: BinaryDecoder) throws {
             // Unknown bytes.
@@ -154,9 +161,7 @@ extension ACT {
 
             x = try decoder.decode(Int32.self)
             y = try decoder.decode(Int32.self)
-
-            // Unknown bytes.
-            _ = try decoder.decode([UInt8].self, count: 4)
+            attachmentID = try decoder.decode(Int32.self)
         }
     }
 }

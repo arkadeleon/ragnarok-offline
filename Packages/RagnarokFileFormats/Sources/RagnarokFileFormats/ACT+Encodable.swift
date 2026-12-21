@@ -81,11 +81,13 @@ extension ACT.AnchorPoint: Encodable {
     enum CodingKeys: String, CodingKey {
         case x
         case y
+        case attachmentID
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(x, forKey: .x)
         try container.encode(y, forKey: .y)
+        try container.encode(attachmentID, forKey: .attachmentID)
     }
 }
