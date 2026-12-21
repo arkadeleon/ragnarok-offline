@@ -1,0 +1,90 @@
+//
+//  RagnarokIndicatorsGallery.swift
+//  RagnarokUI
+//
+//  Created by Leon Li on 2026/12/21.
+//
+
+import SwiftUI
+
+struct RagnarokIndicatorsGallery: View {
+    @Environment(\.controlSize) private var controlSize
+
+    @State private var hpRatio = 0.78
+    @State private var lowHPRatio = 0.18
+    @State private var spRatio = 0.62
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                gaugesSection
+            }
+            .padding(16)
+        }
+        .background(.ragnarokSurface)
+    }
+
+    private var gaugesSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Gauges (.ragnarok / .ragnarok(tone:))")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            VStack(alignment: .leading, spacing: 8) {
+                Gauge(value: hpRatio) {
+                    Text("HP")
+                } currentValueLabel: {
+                    Text("\(Int(hpRatio * 4820)) / 4820")
+                }
+                .gaugeStyle(.ragnarok)
+
+                Gauge(value: lowHPRatio) {
+                    Text("HP (Low)")
+                } currentValueLabel: {
+                    Text("\(Int(lowHPRatio * 4820)) / 4820")
+                }
+                .gaugeStyle(.ragnarok(tone: .red))
+
+                Gauge(value: spRatio) {
+                    Text("SP")
+                } currentValueLabel: {
+                    Text("\(Int(spRatio * 1240)) / 1240")
+                }
+                .gaugeStyle(.ragnarok(tone: .blue))
+            }
+
+            HStack(spacing: 12) {
+                Gauge(value: 0.65) {
+                    Text("Green")
+                } currentValueLabel: {
+                    Text("65%")
+                }
+                .gaugeStyle(.ragnarok(tone: .green))
+
+                Gauge(value: 0.5) {
+                    Text("Disabled")
+                } currentValueLabel: {
+                    Text("50%")
+                }
+                .gaugeStyle(.ragnarok)
+                .disabled(true)
+            }
+        }
+    }
+
+    private var metrics: RagnarokMetrics {
+        RagnarokMetrics(controlSize: controlSize)
+    }
+}
+
+#Preview("Indicators — Regular") {
+    RagnarokIndicatorsGallery()
+        .controlSize(.regular)
+        .frame(width: 460, height: 560)
+}
+
+#Preview("Indicators — Large") {
+    RagnarokIndicatorsGallery()
+        .controlSize(.large)
+        .frame(width: 460, height: 560)
+}
