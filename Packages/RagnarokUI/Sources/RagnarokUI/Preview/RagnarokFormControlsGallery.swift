@@ -21,6 +21,9 @@ struct RagnarokFormControlsGallery: View {
     @State private var saveAccount = true
     @State private var autoLogin = false
     @State private var partyDistribution = "Even Share"
+    @State private var selectedServer = "Chaos"
+
+    private let servers = ["Chaos", "Loki", "Iris", "Sakray", "Thor"]
 
     var body: some View {
         ScrollView {
@@ -32,6 +35,8 @@ struct RagnarokFormControlsGallery: View {
                 numberFieldSection
                 RagnarokDivider()
                 checkboxAndRadioSection
+                RagnarokDivider()
+                comboBoxSection
             }
             .padding(16)
         }
@@ -163,6 +168,34 @@ struct RagnarokFormControlsGallery: View {
                 }
             }
         }
+    }
+
+    private var comboBoxSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("ComboBox")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            HStack(spacing: 8) {
+                RagnarokComboBox(
+                    selection: $selectedServer,
+                    options: servers,
+                    menuEdge: .top,
+                    title: { $0 }
+                )
+                .frame(width: metrics.isLarge ? 180 : 136)
+
+                RagnarokComboBox(
+                    selection: .constant("Locked"),
+                    options: ["Locked"],
+                    menuEdge: .top,
+                    title: { $0 }
+                )
+                .frame(width: metrics.isLarge ? 140 : 108)
+                .disabled(true)
+            }
+        }
+        .zIndex(10)
     }
 
     private var metrics: RagnarokMetrics {
