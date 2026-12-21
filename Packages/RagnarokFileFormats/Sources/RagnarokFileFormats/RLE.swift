@@ -19,15 +19,13 @@ struct RLE {
 
             decompressedData.append(c)
 
-            if c == 0 {
+            if c == 0, index < data.count {
                 let count = data[index]
                 index += 1
 
-                if count == 0 {
-                    decompressedData.append(count)
-                } else {
+                if count > 1 {
                     for _ in 1..<count {
-                        decompressedData.append(c)
+                        decompressedData.append(0)
                     }
                 }
             }

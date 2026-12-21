@@ -11,8 +11,8 @@ import Foundation
 public struct SPR: FileFormat {
     public var header: String
     public var version: FileFormatVersion
-    public var indexedSpriteCount: Int16
-    public var rgbaSpriteCount: Int16
+    public var indexedSpriteCount: UInt16
+    public var rgbaSpriteCount: UInt16
     public var sprites: [SPR.Sprite] = []
     public var palette: PAL?
 
@@ -25,11 +25,14 @@ public struct SPR: FileFormat {
         let minor = try decoder.decode(UInt8.self)
         let major = try decoder.decode(UInt8.self)
         version = FileFormatVersion(major: major, minor: minor)
+        guard version >= "1.0" else {
+            throw FileFormatError.unsupportedVersion(version.description)
+        }
 
-        indexedSpriteCount = try decoder.decode(Int16.self)
+        indexedSpriteCount = try decoder.decode(UInt16.self)
 
-        if version > "1.1" {
-            rgbaSpriteCount = try decoder.decode(Int16.self)
+        if version >= "2.0" {
+            rgbaSpriteCount = try decoder.decode(UInt16.self)
         } else {
             rgbaSpriteCount = 0
         }
@@ -51,7 +54,7 @@ public struct SPR: FileFormat {
             sprites.append(sprite)
         }
 
-        if version > "1.0", decoder.bytesRemaining >= 1024 {
+        if version >= "1.1", decoder.bytesRemaining >= 1024 {
             _ = try decoder.decode([UInt8].self, count: decoder.bytesRemaining - 1024)
             palette = try decoder.decode(PAL.self)
         }
@@ -72,13 +75,13 @@ extension SPR {
         }
 
         public var type: SPR.SpriteType
-        public var width: Int16
-        public var height: Int16
+        public var width: UInt16
+        public var height: UInt16
         public var data: Data
 
         public init(from decoder: BinaryDecoder, configuration: BinaryDecodingConfiguration) throws {
-            width = try decoder.decode(Int16.self)
-            height = try decoder.decode(Int16.self)
+            width = try decoder.decode(UInt16.self)
+            height = try decoder.decode(UInt16.self)
 
             switch configuration {
             case .indexed:

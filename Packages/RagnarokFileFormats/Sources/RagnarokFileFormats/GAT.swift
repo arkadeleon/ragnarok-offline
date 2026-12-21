@@ -24,7 +24,6 @@ public struct GAT: FileFormat {
         let major = try decoder.decode(UInt8.self)
         let minor = try decoder.decode(UInt8.self)
         version = FileFormatVersion(major: major, minor: minor)
-
         guard version >= "1.0" else {
             throw FileFormatError.unsupportedVersion(version.description)
         }
