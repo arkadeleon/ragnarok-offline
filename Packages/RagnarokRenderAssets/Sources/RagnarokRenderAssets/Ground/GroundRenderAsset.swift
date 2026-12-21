@@ -71,127 +71,127 @@ public struct GroundRenderAsset {
             for x in 0..<width {
                 let cube = gnd.cubes[x + y * width]
 
-                if cube.topSurfaceIndex > -1 {
-                    let surface = gnd.surfaces[Int(cube.topSurfaceIndex)]
-                    let textureIndex = Int(surface.textureIndex)
+                if cube.topTileIndex > -1 {
+                    let tile = gnd.tiles[Int(cube.topTileIndex)]
+                    let textureIndex = Int(tile.textureIndex)
 
                     if textureIndex > -1 {
                         let n = normals[x + y * width]
-                        let l = lightmapAtlas.uv(forLightmapIndex: Int(surface.lightmapIndex))
+                        let l = lightmapAtlas.uv(forLightmapIndex: Int(tile.lightmapIndex))
 
                         let v0 = GroundVertex(
                             position: [(Float(x) + 0) * 2, -cube.bottomLeftAltitude / 5, -(Float(y) + 0) * 2],
                             normal: n[0],
-                            textureCoordinate: [surface.u[0], surface.v[0]],
+                            textureCoordinate: [tile.u[0], tile.v[0]],
                             lightmapCoordinate: [l.u1, l.v1],
-                            color: topSurfaceColor(in: gnd, x: x, y: y) ?? .zero
+                            color: topTileColor(in: gnd, x: x, y: y) ?? .zero
                         )
                         let v1 = GroundVertex(
                             position: [(Float(x) + 1) * 2, -cube.bottomRightAltitude / 5, -(Float(y) + 0) * 2],
                             normal: n[1],
-                            textureCoordinate: [surface.u[1], surface.v[1]],
+                            textureCoordinate: [tile.u[1], tile.v[1]],
                             lightmapCoordinate: [l.u2, l.v1],
-                            color: topSurfaceColor(in: gnd, x: x + 1, y: y) ?? .zero
+                            color: topTileColor(in: gnd, x: x + 1, y: y) ?? .zero
                         )
                         let v2 = GroundVertex(
                             position: [(Float(x) + 1) * 2, -cube.topRightAltitude / 5, -(Float(y) + 1) * 2],
                             normal: n[2],
-                            textureCoordinate: [surface.u[3], surface.v[3]],
+                            textureCoordinate: [tile.u[3], tile.v[3]],
                             lightmapCoordinate: [l.u2, l.v2],
-                            color: topSurfaceColor(in: gnd, x: x + 1, y: y + 1) ?? .zero
+                            color: topTileColor(in: gnd, x: x + 1, y: y + 1) ?? .zero
                         )
                         let v3 = GroundVertex(
                             position: [(Float(x) + 0) * 2, -cube.topLeftAltitude / 5, -(Float(y) + 1) * 2],
                             normal: n[3],
-                            textureCoordinate: [surface.u[2], surface.v[2]],
+                            textureCoordinate: [tile.u[2], tile.v[2]],
                             lightmapCoordinate: [l.u1, l.v2],
-                            color: topSurfaceColor(in: gnd, x: x, y: y + 1) ?? .zero
+                            color: topTileColor(in: gnd, x: x, y: y + 1) ?? .zero
                         )
 
                         verticesByTextureIndex[textureIndex, default: []] += [v0, v1, v2, v2, v3, v0]
                     }
                 }
 
-                if cube.frontSurfaceIndex > -1 && y + 1 < height {
-                    let surface = gnd.surfaces[Int(cube.frontSurfaceIndex)]
-                    let textureIndex = Int(surface.textureIndex)
+                if cube.frontTileIndex > -1 && y + 1 < height {
+                    let tile = gnd.tiles[Int(cube.frontTileIndex)]
+                    let textureIndex = Int(tile.textureIndex)
 
                     if textureIndex > -1 {
                         let frontCube = gnd.cubes[x + (y + 1) * width]
-                        let l = lightmapAtlas.uv(forLightmapIndex: Int(surface.lightmapIndex))
+                        let l = lightmapAtlas.uv(forLightmapIndex: Int(tile.lightmapIndex))
 
                         let normal: SIMD3<Float> = cube.topLeftAltitude < frontCube.bottomLeftAltitude ? [0, 0, -1] : [0, 0, 1]
 
                         let v0 = GroundVertex(
                             position: [(Float(x) + 0) * 2, -cube.topLeftAltitude / 5, -(Float(y) + 1) * 2],
                             normal: normal,
-                            textureCoordinate: [surface.u[0], surface.v[0]],
+                            textureCoordinate: [tile.u[0], tile.v[0]],
                             lightmapCoordinate: [l.u1, l.v1],
-                            color: topSurfaceColor(in: gnd, x: x, y: y + 1) ?? .one
+                            color: topTileColor(in: gnd, x: x, y: y + 1) ?? .one
                         )
                         let v1 = GroundVertex(
                             position: [(Float(x) + 1) * 2, -cube.topRightAltitude / 5, -(Float(y) + 1) * 2],
                             normal: normal,
-                            textureCoordinate: [surface.u[1], surface.v[1]],
+                            textureCoordinate: [tile.u[1], tile.v[1]],
                             lightmapCoordinate: [l.u2, l.v1],
-                            color: topSurfaceColor(in: gnd, x: x + 1, y: y + 1) ?? .one
+                            color: topTileColor(in: gnd, x: x + 1, y: y + 1) ?? .one
                         )
                         let v2 = GroundVertex(
                             position: [(Float(x) + 1) * 2, -frontCube.bottomRightAltitude / 5, -(Float(y) + 1) * 2],
                             normal: normal,
-                            textureCoordinate: [surface.u[3], surface.v[3]],
+                            textureCoordinate: [tile.u[3], tile.v[3]],
                             lightmapCoordinate: [l.u2, l.v2],
-                            color: topSurfaceColor(in: gnd, x: x + 1, y: y + 1) ?? .one
+                            color: topTileColor(in: gnd, x: x + 1, y: y + 1) ?? .one
                         )
                         let v3 = GroundVertex(
                             position: [(Float(x) + 0) * 2, -frontCube.bottomLeftAltitude / 5, -(Float(y) + 1) * 2],
                             normal: normal,
-                            textureCoordinate: [surface.u[2], surface.v[2]],
+                            textureCoordinate: [tile.u[2], tile.v[2]],
                             lightmapCoordinate: [l.u1, l.v2],
-                            color: topSurfaceColor(in: gnd, x: x, y: y + 1) ?? .one
+                            color: topTileColor(in: gnd, x: x, y: y + 1) ?? .one
                         )
 
                         verticesByTextureIndex[textureIndex, default: []] += [v0, v1, v2, v2, v3, v0]
                     }
                 }
 
-                if cube.rightSurfaceIndex > -1 && x + 1 < width {
-                    let surface = gnd.surfaces[Int(cube.rightSurfaceIndex)]
-                    let textureIndex = Int(surface.textureIndex)
+                if cube.rightTileIndex > -1 && x + 1 < width {
+                    let tile = gnd.tiles[Int(cube.rightTileIndex)]
+                    let textureIndex = Int(tile.textureIndex)
 
                     if textureIndex > -1 {
                         let rightCube = gnd.cubes[(x + 1) + y * width]
-                        let l = lightmapAtlas.uv(forLightmapIndex: Int(surface.lightmapIndex))
+                        let l = lightmapAtlas.uv(forLightmapIndex: Int(tile.lightmapIndex))
 
                         let normal: SIMD3<Float> = cube.topLeftAltitude < rightCube.bottomLeftAltitude ? [1, 0, 0] : [-1, 0, 0]
 
                         let v0 = GroundVertex(
                             position: [(Float(x) + 1) * 2, -cube.topRightAltitude / 5, -(Float(y) + 1) * 2],
                             normal: normal,
-                            textureCoordinate: [surface.u[0], surface.v[0]],
+                            textureCoordinate: [tile.u[0], tile.v[0]],
                             lightmapCoordinate: [l.u1, l.v1],
-                            color: topSurfaceColor(in: gnd, x: x + 1, y: y + 1) ?? .one
+                            color: topTileColor(in: gnd, x: x + 1, y: y + 1) ?? .one
                         )
                         let v1 = GroundVertex(
                             position: [(Float(x) + 1) * 2, -cube.bottomRightAltitude / 5, -(Float(y) + 0) * 2],
                             normal: normal,
-                            textureCoordinate: [surface.u[1], surface.v[1]],
+                            textureCoordinate: [tile.u[1], tile.v[1]],
                             lightmapCoordinate: [l.u2, l.v1],
-                            color: topSurfaceColor(in: gnd, x: x + 1, y: y) ?? .one
+                            color: topTileColor(in: gnd, x: x + 1, y: y) ?? .one
                         )
                         let v2 = GroundVertex(
                             position: [(Float(x) + 1) * 2, -rightCube.bottomLeftAltitude / 5, -(Float(y) + 0) * 2],
                             normal: normal,
-                            textureCoordinate: [surface.u[3], surface.v[3]],
+                            textureCoordinate: [tile.u[3], tile.v[3]],
                             lightmapCoordinate: [l.u2, l.v2],
-                            color: topSurfaceColor(in: gnd, x: x + 1, y: y) ?? .one
+                            color: topTileColor(in: gnd, x: x + 1, y: y) ?? .one
                         )
                         let v3 = GroundVertex(
                             position: [(Float(x) + 1) * 2, -rightCube.topLeftAltitude / 5, -(Float(y) + 1) * 2],
                             normal: normal,
-                            textureCoordinate: [surface.u[2], surface.v[2]],
+                            textureCoordinate: [tile.u[2], tile.v[2]],
                             lightmapCoordinate: [l.u1, l.v2],
-                            color: topSurfaceColor(in: gnd, x: x + 1, y: y + 1) ?? .one
+                            color: topTileColor(in: gnd, x: x + 1, y: y + 1) ?? .one
                         )
 
                         verticesByTextureIndex[textureIndex, default: []] += [v0, v1, v2, v2, v3, v0]
@@ -205,7 +205,7 @@ public struct GroundRenderAsset {
         }
     }
 
-    private func topSurfaceColor(in gnd: GND, x: Int, y: Int) -> SIMD3<Float>? {
+    private func topTileColor(in gnd: GND, x: Int, y: Int) -> SIMD3<Float>? {
         let width = Int(gnd.width)
         let height = Int(gnd.height)
 
@@ -214,11 +214,11 @@ public struct GroundRenderAsset {
         }
 
         let cube = gnd.cubes[x + y * width]
-        guard cube.topSurfaceIndex > -1 else {
+        guard cube.topTileIndex > -1 else {
             return nil
         }
 
-        let color = gnd.surfaces[Int(cube.topSurfaceIndex)].color
+        let color = gnd.tiles[Int(cube.topTileIndex)].color
         return [Float(color.red), Float(color.green), Float(color.blue)] / 255
     }
 

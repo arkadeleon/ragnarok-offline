@@ -82,10 +82,10 @@ public struct WaterRenderAsset {
             for x in 0..<width {
                 let cube = gnd.cubes[x + y * width]
 
-                if cube.topSurfaceIndex > -1 {
-                    let surface = gnd.surfaces[Int(cube.topSurfaceIndex)]
+                if cube.topTileIndex > -1 {
+                    let tile = gnd.tiles[Int(cube.topTileIndex)]
 
-                    if surface.textureIndex > -1, cube.lowestAltitude > parameters.level - parameters.waveHeight {
+                    if tile.textureIndex > -1, cube.lowestAltitude > parameters.level - parameters.waveHeight {
                         let u0 = Float(x & 3) * 0.25
                         let v0Coord = Float(y & 3) * 0.25
                         let u1 = Float((x & 3) + 1) * 0.25

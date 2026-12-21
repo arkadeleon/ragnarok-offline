@@ -16,7 +16,7 @@ extension GND: Encodable {
         case lightmapWidth
         case lightmapHeight
         case lightmaps
-        case surfaces
+        case tiles
         case cubes
         case water
     }
@@ -32,7 +32,7 @@ extension GND: Encodable {
         try container.encode(lightmapWidth, forKey: .lightmapWidth)
         try container.encode(lightmapHeight, forKey: .lightmapHeight)
         try container.encode(lightmaps, forKey: .lightmaps)
-        try container.encode(surfaces, forKey: .surfaces)
+        try container.encode(tiles, forKey: .tiles)
         try container.encode(cubes, forKey: .cubes)
         try container.encodeIfPresent(water, forKey: .water)
     }
@@ -66,7 +66,7 @@ extension GND.Lightmap.SpecularColor: Encodable {
     }
 }
 
-extension GND.Surface: Encodable {
+extension GND.Tile: Encodable {
     enum CodingKeys: String, CodingKey {
         case u
         case v
@@ -91,9 +91,9 @@ extension GND.Cube: Encodable {
         case bottomRightAltitude
         case topLeftAltitude
         case topRightAltitude
-        case topSurfaceIndex
-        case frontSurfaceIndex
-        case rightSurfaceIndex
+        case topTileIndex
+        case frontTileIndex
+        case rightTileIndex
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -102,9 +102,9 @@ extension GND.Cube: Encodable {
         try container.encode(bottomRightAltitude, forKey: .bottomRightAltitude)
         try container.encode(topLeftAltitude, forKey: .topLeftAltitude)
         try container.encode(topRightAltitude, forKey: .topRightAltitude)
-        try container.encode(topSurfaceIndex, forKey: .topSurfaceIndex)
-        try container.encode(frontSurfaceIndex, forKey: .frontSurfaceIndex)
-        try container.encode(rightSurfaceIndex, forKey: .rightSurfaceIndex)
+        try container.encode(topTileIndex, forKey: .topTileIndex)
+        try container.encode(frontTileIndex, forKey: .frontTileIndex)
+        try container.encode(rightTileIndex, forKey: .rightTileIndex)
     }
 }
 

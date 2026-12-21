@@ -68,11 +68,12 @@ public struct GroundLighting: Sendable {
             }
 
             let cube = gnd.cubes[gndX + gndY * gndWidth]
-            guard cube.topSurfaceIndex > -1 else {
+            guard cube.topTileIndex > -1 else {
                 return CornerSample(alpha: 255, red: 255, green: 255, blue: 255)
             }
 
-            let lightmapIndex = Int(gnd.surfaces[Int(cube.topSurfaceIndex)].lightmapIndex)
+            let tile = gnd.tiles[Int(cube.topTileIndex)]
+            let lightmapIndex = Int(tile.lightmapIndex)
             guard lightmapCorners.indices.contains(lightmapIndex) else {
                 return CornerSample(alpha: 255, red: 255, green: 255, blue: 255)
             }

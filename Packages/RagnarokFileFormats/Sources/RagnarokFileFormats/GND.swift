@@ -19,7 +19,7 @@ public struct GND: FileFormat {
     public var lightmapWidth: UInt32
     public var lightmapHeight: UInt32
     public var lightmaps: [GND.Lightmap] = []
-    public var surfaces: [GND.Surface] = []
+    public var tiles: [GND.Tile] = []
     public var cubes: [GND.Cube] = []
     public var water: GND.Water?
 
@@ -61,10 +61,10 @@ public struct GND: FileFormat {
             lightmaps.append(lightmap)
         }
 
-        let surfaceCount = try decoder.decode(Int32.self)
-        for _ in 0..<surfaceCount {
-            let surface = try decoder.decode(GND.Surface.self)
-            surfaces.append(surface)
+        let tileCount = try decoder.decode(Int32.self)
+        for _ in 0..<tileCount {
+            let tile = try decoder.decode(GND.Tile.self)
+            tiles.append(tile)
         }
 
         let cubeCount = width * height
@@ -104,7 +104,7 @@ extension GND {
 }
 
 extension GND {
-    public struct Surface: BinaryDecodable, Sendable {
+    public struct Tile: BinaryDecodable, Sendable {
         public var u: SIMD4<Float>
         public var v: SIMD4<Float>
         public var textureIndex: Int16
@@ -144,9 +144,9 @@ extension GND {
         public var topLeftAltitude: Float
         public var topRightAltitude: Float
 
-        public var topSurfaceIndex: Int32
-        public var frontSurfaceIndex: Int32
-        public var rightSurfaceIndex: Int32
+        public var topTileIndex: Int32
+        public var frontTileIndex: Int32
+        public var rightTileIndex: Int32
 
         public var lowestAltitude: Float {
             [bottomLeftAltitude, bottomRightAltitude, topLeftAltitude, topRightAltitude].max()!
@@ -158,9 +158,9 @@ extension GND {
             topLeftAltitude = try decoder.decode(Float.self)
             topRightAltitude = try decoder.decode(Float.self)
 
-            topSurfaceIndex = try decoder.decode(Int32.self)
-            frontSurfaceIndex = try decoder.decode(Int32.self)
-            rightSurfaceIndex = try decoder.decode(Int32.self)
+            topTileIndex = try decoder.decode(Int32.self)
+            frontTileIndex = try decoder.decode(Int32.self)
+            rightTileIndex = try decoder.decode(Int32.self)
         }
     }
 }
