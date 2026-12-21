@@ -24,6 +24,8 @@ struct RagnarokFormControlsGallery: View {
     @State private var selectedServer = "Chaos"
     @State private var statSTR = 12
     @State private var buyCount = 10
+    @State private var bgmVolume = 0.72
+    @State private var sfxVolume = 0.40
 
     private let servers = ["Chaos", "Loki", "Iris", "Sakray", "Thor"]
 
@@ -41,6 +43,8 @@ struct RagnarokFormControlsGallery: View {
                 comboBoxSection
                 RagnarokDivider()
                 stepperSection
+                RagnarokDivider()
+                sliderSection
             }
             .padding(16)
         }
@@ -213,6 +217,57 @@ struct RagnarokFormControlsGallery: View {
                 RagnarokStepper(value: $buyCount, in: 0...100, step: 5) { "\($0)x" }
                 RagnarokStepper(value: .constant(99), in: 1...99)
                     .disabled(true)
+            }
+        }
+    }
+
+    private var sliderSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Slider")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            HStack(spacing: 10) {
+                Text("BGM")
+                    .font(metrics.font.body)
+                    .foregroundStyle(.ragnarokTextPrimary)
+                    .frame(width: 44, alignment: .leading)
+
+                RagnarokSlider(value: $bgmVolume, in: 0...1)
+
+                Text("\(Int((bgmVolume * 100).rounded()))%")
+                    .font(metrics.font.numeric)
+                    .foregroundStyle(.ragnarokTextSecondary)
+                    .frame(width: 38, alignment: .trailing)
+            }
+
+            HStack(spacing: 10) {
+                Text("SFX")
+                    .font(metrics.font.body)
+                    .foregroundStyle(.ragnarokTextPrimary)
+                    .frame(width: 44, alignment: .leading)
+
+                RagnarokSlider(value: $sfxVolume, in: 0...1, step: 0.1)
+
+                Text("\(Int((sfxVolume * 100).rounded()))%")
+                    .font(metrics.font.numeric)
+                    .foregroundStyle(.ragnarokTextSecondary)
+                    .frame(width: 38, alignment: .trailing)
+            }
+
+            HStack(spacing: 10) {
+                Text("Muted")
+                    .font(metrics.font.body)
+                    .foregroundStyle(.ragnarokTextDisabled)
+                    .frame(width: 44, alignment: .leading)
+
+                RagnarokSlider(value: .constant(0.35), in: 0...1)
+                    .disabled(true)
+
+                Text("35%")
+                    .font(metrics.font.numeric)
+                    .foregroundStyle(.ragnarokTextDisabled)
+                    .frame(width: 38, alignment: .trailing)
             }
         }
     }
