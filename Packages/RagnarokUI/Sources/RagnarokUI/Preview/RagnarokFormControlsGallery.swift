@@ -22,6 +22,8 @@ struct RagnarokFormControlsGallery: View {
     @State private var autoLogin = false
     @State private var partyDistribution = "Even Share"
     @State private var selectedServer = "Chaos"
+    @State private var statSTR = 12
+    @State private var buyCount = 10
 
     private let servers = ["Chaos", "Loki", "Iris", "Sakray", "Thor"]
 
@@ -37,6 +39,8 @@ struct RagnarokFormControlsGallery: View {
                 checkboxAndRadioSection
                 RagnarokDivider()
                 comboBoxSection
+                RagnarokDivider()
+                stepperSection
             }
             .padding(16)
         }
@@ -196,6 +200,21 @@ struct RagnarokFormControlsGallery: View {
             }
         }
         .zIndex(10)
+    }
+
+    private var stepperSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Stepper")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            HStack(spacing: 16) {
+                RagnarokStepper("STR", value: $statSTR, in: 1...99)
+                RagnarokStepper(value: $buyCount, in: 0...100, step: 5) { "\($0)x" }
+                RagnarokStepper(value: .constant(99), in: 1...99)
+                    .disabled(true)
+            }
+        }
     }
 
     private var metrics: RagnarokMetrics {
