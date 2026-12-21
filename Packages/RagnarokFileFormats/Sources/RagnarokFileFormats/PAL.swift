@@ -13,7 +13,17 @@ public struct PAL: FileFormat {
 
     public init(from decoder: BinaryDecoder) throws {
         for _ in 0..<256 {
-            let color = try decoder.decode(RGBAColor.self)
+            let red = try decoder.decode(UInt8.self)
+            let green = try decoder.decode(UInt8.self)
+            let blue = try decoder.decode(UInt8.self)
+            _ = try decoder.decode(UInt8.self)
+
+            let color: RGBAColor
+            if red >= 0xFE && green < 0x04 && blue >= 0xFE {
+                color = RGBAColor(red: 8, green: 8, blue: 8, alpha: 0)
+            } else {
+                color = RGBAColor(red: red, green: green, blue: blue, alpha: 255)
+            }
             colors.append(color)
         }
     }

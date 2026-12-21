@@ -62,7 +62,10 @@ extension SPR {
                         return [0, 0, 0, 0]
                     } else {
                         let color = palette.colors[Int(colorIndex)]
-                        return [color.red, color.green, color.blue, 255]
+                        if color.alpha == 0 {
+                            return [0, 0, 0, 0]
+                        }
+                        return [color.red, color.green, color.blue, color.alpha]
                     }
                 }
                 .flatMap(\.self)

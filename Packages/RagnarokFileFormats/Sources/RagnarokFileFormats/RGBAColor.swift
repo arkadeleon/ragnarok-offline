@@ -14,6 +14,15 @@ public struct RGBAColor: BinaryDecodable, Hashable, Sendable {
     public var blue: UInt8
     public var alpha: UInt8
 
+    public var cgColor: CGColor {
+        CGColor(
+            red: CGFloat(red) / 255,
+            green: CGFloat(green) / 255,
+            blue: CGFloat(blue) / 255,
+            alpha: CGFloat(alpha) / 255
+        )
+    }
+
     public init(red: UInt8, green: UInt8, blue: UInt8, alpha: UInt8) {
         self.red = red
         self.green = green
