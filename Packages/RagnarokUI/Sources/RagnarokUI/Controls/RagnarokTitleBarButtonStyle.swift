@@ -106,9 +106,8 @@ private struct RagnarokTitleBarButtonBody: View {
                     isPressed: configuration.isPressed && isEnabled
                 )
             }
-            .padding(metrics.isLarge ? 0 : 2)
+            .padding(2)
             .contentShape(Rectangle())
-            .ragnarokTouchTarget()
             .onHover { hovering in
                 isHovering = hovering
             }

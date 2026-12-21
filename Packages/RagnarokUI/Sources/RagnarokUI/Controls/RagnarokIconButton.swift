@@ -24,13 +24,18 @@ public struct RagnarokIconButton: View {
     }
 
     var icon: Icon
+    var chamferedCorners: ChamferedCorners
     var action: () -> Void
 
     public var body: some View {
         Button(action: action) {
             RagnarokIconButtonIconView(icon: icon)
         }
-        .buttonStyle(RagnarokIconButtonStyle())
+        .buttonStyle(
+            RagnarokIconButtonStyle(
+                chamferedCorners: chamferedCorners
+            )
+        )
         .accessibilityLabel(accessibilityTitle)
     }
 
@@ -52,6 +57,13 @@ public struct RagnarokIconButton: View {
 
     public init(_ icon: Icon, action: @escaping () -> Void) {
         self.icon = icon
+        self.chamferedCorners = .all
+        self.action = action
+    }
+
+    init(_ icon: Icon, chamferedCorners: ChamferedCorners, action: @escaping () -> Void) {
+        self.icon = icon
+        self.chamferedCorners = chamferedCorners
         self.action = action
     }
 }
@@ -59,13 +71,19 @@ public struct RagnarokIconButton: View {
 // MARK: - Internal Style & Vector Icons
 
 private struct RagnarokIconButtonStyle: ButtonStyle {
+    var chamferedCorners: ChamferedCorners
+
     func makeBody(configuration: Configuration) -> some View {
-        RagnarokIconButtonBody(configuration: configuration)
+        RagnarokIconButtonBody(
+            configuration: configuration,
+            chamferedCorners: chamferedCorners
+        )
     }
 }
 
 private struct RagnarokIconButtonBody: View {
     var configuration: ButtonStyle.Configuration
+    var chamferedCorners: ChamferedCorners
 
     @Environment(\.controlSize) private var controlSize
     @Environment(\.isEnabled) private var isEnabled
@@ -73,6 +91,7 @@ private struct RagnarokIconButtonBody: View {
     @State private var isHovering = false
 
     var body: some View {
+        let chamfer: CGFloat = metrics.isLarge ? 3 : 2
         configuration.label
             .foregroundStyle(iconColor)
             .frame(width: sideLength * 0.56, height: sideLength * 0.56)
@@ -84,11 +103,11 @@ private struct RagnarokIconButtonBody: View {
             .background {
                 GelSurface(
                     tone: surfaceTone,
-                    chamfer: metrics.isLarge ? 3 : 2
+                    chamfer: chamfer,
+                    corners: chamferedCorners
                 )
             }
-            .contentShape(ChamferedRectangle(chamfer: metrics.isLarge ? 3 : 2))
-            .ragnarokTouchTarget()
+            .contentShape(ChamferedRectangle(chamfer: chamfer, corners: chamferedCorners))
             .onHover { hovering in
                 isHovering = hovering
             }

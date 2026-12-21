@@ -53,16 +53,8 @@ struct RagnarokMetrics: Sendable, Hashable {
         isLarge ? 64 : 42
     }
 
-    var largeButtonHeight: CGFloat {
-        isLarge ? 44 : 24
-    }
-
-    var largeButtonMinWidth: CGFloat {
-        isLarge ? 120 : 96
-    }
-
     var textFieldHeight: CGFloat {
-        isLarge ? 36 : 20
+        isLarge ? 34 : 20
     }
 
     var checkboxSize: CGFloat {
@@ -93,8 +85,12 @@ struct RagnarokMetrics: Sendable, Hashable {
         isLarge ? 8 : 6
     }
 
+    var sliderArrowSize: CGFloat {
+        isLarge ? 20 : 13
+    }
+
     var sliderTrackHeight: CGFloat {
-        isLarge ? 6 : 4
+        isLarge ? 14 : 9
     }
 
     var sliderThumbWidth: CGFloat {
@@ -102,15 +98,11 @@ struct RagnarokMetrics: Sendable, Hashable {
     }
 
     var sliderThumbHeight: CGFloat {
-        isLarge ? 14 : 8
+        isLarge ? 14 : 9
     }
 
     var slotSize: CGFloat {
         isLarge ? 44 : 32
-    }
-
-    var minTouchTarget: CGFloat {
-        isLarge ? 44 : 0
     }
 
     init(controlSize: ControlSize) {
@@ -120,28 +112,5 @@ struct RagnarokMetrics: Sendable, Hashable {
         default:
             self.isLarge = false
         }
-    }
-}
-
-private struct TouchTargetModifier: ViewModifier {
-    @Environment(\.controlSize) private var controlSize
-
-    func body(content: Content) -> some View {
-        let target = RagnarokMetrics(controlSize: controlSize).minTouchTarget
-        if target > 0 {
-            content
-                .frame(minWidth: target, minHeight: target)
-                .contentShape(Rectangle())
-        } else {
-            content
-                .contentShape(Rectangle())
-        }
-    }
-}
-
-extension View {
-    /// Expands the interactive hit area to 44x44pt when running under `.controlSize(.large)`.
-    func ragnarokTouchTarget() -> some View {
-        modifier(TouchTargetModifier())
     }
 }

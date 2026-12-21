@@ -46,7 +46,6 @@ public struct RagnarokMenu<Label: View, MenuContent: View>: View {
         .onHover { hovering in
             isHovering = hovering
         }
-        .ragnarokTouchTarget()
         .background {
             if isPresented {
                 Color.clear
@@ -104,10 +103,7 @@ public struct RagnarokMenu<Label: View, MenuContent: View>: View {
     }
 
     private var popupVerticalOffset: CGFloat {
-        let gap: CGFloat = 2
-        let anchorHeight = max(metrics.buttonHeight, metrics.minTouchTarget)
-        let touchInset = (anchorHeight - metrics.buttonHeight) / 2
-        let distance = metrics.buttonHeight + touchInset + gap
+        let distance = metrics.buttonHeight + 2
         return menuEdge == .top ? -distance : distance
     }
 
@@ -142,35 +138,23 @@ private struct RagnarokMenuPanel<Content: View>: View {
     @Environment(\.controlSize) private var controlSize
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-
         RagnarokMenuLayout(minWidth: minWidth) {
             content()
         }
         .buttonStyle(RagnarokMenuItemButtonStyle(dismiss: dismiss))
         .padding(.vertical, metrics.isLarge ? 4 : 3)
         .background {
-            shape
+            Rectangle()
                 .fill(.ragnarokSurface)
         }
         .overlay {
-            shape
+            Rectangle()
                 .strokeBorder(.ragnarokBorder, lineWidth: RagnarokMetrics.borderWidth)
         }
-        .shadow(
-            color: Color(#colorLiteral(red: 0, green: 0, blue: 0, alpha: 0.16)),
-            radius: 2,
-            x: 1,
-            y: 2
-        )
     }
 
     private var metrics: RagnarokMetrics {
         RagnarokMetrics(controlSize: controlSize)
-    }
-
-    private var cornerRadius: CGFloat {
-        4
     }
 
     private var minWidth: CGFloat {

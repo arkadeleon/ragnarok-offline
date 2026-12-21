@@ -13,8 +13,8 @@ struct SelectionHighlight: View {
         case prominent
     }
 
-    var prominence: Prominence
-    var cornerRadius: CGFloat
+    var prominence: Prominence = .subtle
+    var cornerRadius: CGFloat = 0
 
     var body: some View {
         let color = prominence == .prominent ? RagnarokColor.accent : RagnarokColor.selection
@@ -25,13 +25,5 @@ struct SelectionHighlight: View {
             Rectangle()
                 .fill(color)
         }
-    }
-
-    init(
-        prominence: Prominence = .subtle,
-        cornerRadius: CGFloat = 0
-    ) {
-        self.prominence = prominence
-        self.cornerRadius = cornerRadius
     }
 }

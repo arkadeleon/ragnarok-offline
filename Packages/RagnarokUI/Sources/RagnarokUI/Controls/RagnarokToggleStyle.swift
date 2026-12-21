@@ -51,7 +51,7 @@ private struct RagnarokToggleBody: View {
                     .lineLimit(1)
             }
             .padding(.horizontal, metrics.isLarge ? 6 : 4)
-            .padding(.vertical, metrics.isLarge ? 4 : 2)
+            .frame(height: metrics.isLarge ? 28 : 20)
             .overlay {
                 if isHovering && isEnabled {
                     RoundedRectangle(cornerRadius: 2, style: .continuous)
@@ -64,7 +64,6 @@ private struct RagnarokToggleBody: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .ragnarokTouchTarget()
         .onHover { hovering in
             isHovering = hovering
         }

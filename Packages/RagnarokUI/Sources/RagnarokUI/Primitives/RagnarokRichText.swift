@@ -128,8 +128,8 @@ extension View {
 // MARK: - Internal Modifiers
 
 struct TextOutlineModifier: ViewModifier {
-    let color: Color
-    let width: CGFloat
+    var color: Color
+    var width: CGFloat
 
     func body(content: Content) -> some View {
         content
@@ -150,8 +150,8 @@ struct TextOutlineModifier: ViewModifier {
 }
 
 struct TextShadowModifier: ViewModifier {
-    let color: Color
-    let offset: CGSize
+    var color: Color
+    var offset: CGSize
 
     func body(content: Content) -> some View {
         content

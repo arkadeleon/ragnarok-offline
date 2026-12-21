@@ -8,10 +8,10 @@
 import SwiftUI
 
 struct PinstripeSurface: View {
-    var axis: Axis
-    var primaryColor: Color
-    var stripeColor: Color
-    var step: CGFloat
+    var axis: Axis = .horizontal
+    var primaryColor: Color = RagnarokColor.surface
+    var stripeColor: Color = RagnarokColor.surfaceSubtle
+    var step: CGFloat = RagnarokMetrics.pinstripeStep
 
     var body: some View {
         Canvas { context, size in
@@ -40,17 +40,5 @@ struct PinstripeSurface: View {
 
             context.fill(stripes, with: .color(stripeColor))
         }
-    }
-
-    init(
-        axis: Axis = .horizontal,
-        primaryColor: Color = RagnarokColor.surface,
-        stripeColor: Color = RagnarokColor.surfaceSubtle,
-        step: CGFloat = RagnarokMetrics.pinstripeStep
-    ) {
-        self.axis = axis
-        self.primaryColor = primaryColor
-        self.stripeColor = stripeColor
-        self.step = max(1, step)
     }
 }

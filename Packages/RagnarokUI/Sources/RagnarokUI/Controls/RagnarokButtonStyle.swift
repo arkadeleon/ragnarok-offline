@@ -14,8 +14,6 @@ public struct RagnarokButtonStyle: ButtonStyle {
         case standard
         /// Compact dialog/toolbar button constrained only by `minWidth` to prevent label truncation.
         case compact
-        /// Wide primary action button (`btn_big_ok` / `btn_big_cancel`).
-        case large
     }
 
     let variant: Variant
@@ -38,11 +36,6 @@ extension ButtonStyle where Self == RagnarokButtonStyle {
     /// Compact Ragnarok Online gel button style (`minWidth` only, never truncates labels).
     public static var ragnarokCompact: RagnarokButtonStyle {
         RagnarokButtonStyle(variant: .compact)
-    }
-
-    /// Wide primary Ragnarok Online gel button style.
-    public static var ragnarokLarge: RagnarokButtonStyle {
-        RagnarokButtonStyle(variant: .large)
     }
 }
 
@@ -73,13 +66,12 @@ private struct RagnarokButtonBody: View {
                 y: configuration.isPressed && isEnabled ? 0.5 : 0
             )
             .padding(.horizontal, horizontalPadding)
-            .frame(minWidth: minWidth)
-            .frame(height: height)
+            .frame(minWidth: metrics.buttonMinWidth)
+            .frame(height: metrics.buttonHeight)
             .background {
                 GelSurface(tone: surfaceTone)
             }
             .contentShape(ChamferedRectangle())
-            .ragnarokTouchTarget()
             .onHover { hovering in
                 isHovering = hovering
             }
@@ -105,26 +97,6 @@ private struct RagnarokButtonBody: View {
             metrics.isLarge ? 14 : 10
         case .compact:
             metrics.isLarge ? 10 : 7
-        case .large:
-            metrics.isLarge ? 18 : 14
-        }
-    }
-
-    private var minWidth: CGFloat {
-        switch variant {
-        case .standard, .compact:
-            metrics.buttonMinWidth
-        case .large:
-            metrics.largeButtonMinWidth
-        }
-    }
-
-    private var height: CGFloat {
-        switch variant {
-        case .standard, .compact:
-            metrics.buttonHeight
-        case .large:
-            metrics.largeButtonHeight
         }
     }
 }

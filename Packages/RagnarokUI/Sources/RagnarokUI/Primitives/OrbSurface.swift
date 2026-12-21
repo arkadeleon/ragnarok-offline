@@ -14,9 +14,9 @@ struct OrbSurface: View {
         case disabled
     }
 
-    var tone: Tone
-    var isPressed: Bool
-    var showsBorder: Bool
+    var tone: Tone = .iceBlue
+    var isPressed: Bool = false
+    var showsBorder: Bool = true
 
     var body: some View {
         GeometryReader { proxy in
@@ -141,15 +141,5 @@ struct OrbSurface: View {
         case .disabled:
             Color(#colorLiteral(red: 0.6980392157, green: 0.6980392157, blue: 0.6980392157, alpha: 1))
         }
-    }
-
-    init(
-        tone: Tone = .iceBlue,
-        isPressed: Bool = false,
-        showsBorder: Bool = true
-    ) {
-        self.tone = tone
-        self.isPressed = isPressed
-        self.showsBorder = showsBorder
     }
 }

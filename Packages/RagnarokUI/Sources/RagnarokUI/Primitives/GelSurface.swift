@@ -14,12 +14,16 @@ struct GelSurface: View {
         case disabled
     }
 
-    var tone: Tone
-    var chamfer: CGFloat
-    var showsBorder: Bool
+    var tone: Tone = .silver
+    var chamfer: CGFloat = RagnarokMetrics.controlCornerRadius
+    var corners: ChamferedCorners = .all
+    var showsBorder: Bool = true
 
     var body: some View {
-        let shape = ChamferedRectangle(chamfer: chamfer)
+        let shape = ChamferedRectangle(chamfer: chamfer, corners: corners)
+        let showsLeadingSide = corners.contains(.topLeading) || corners.contains(.bottomLeading)
+        let showsTrailingSide = corners.contains(.topTrailing) || corners.contains(.bottomTrailing)
+
         GeometryReader { proxy in
             let sideWidth = min(5, max(3, proxy.size.width * 0.08))
             ZStack {
@@ -32,23 +36,27 @@ struct GelSurface: View {
                         )
                     )
 
-                // Soft 3D pillow side-wall shading along left and right edges (btn_out_left / btn_over_left)
+                // Soft 3D pillow side-wall shading along outer edges (btn_out_left / btn_over_left)
                 HStack(spacing: 0) {
-                    LinearGradient(
-                        colors: [sideShadowColor, .clear],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                    .frame(width: sideWidth)
+                    if showsLeadingSide {
+                        LinearGradient(
+                            colors: [sideShadowColor, .clear],
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        )
+                        .frame(width: sideWidth)
+                    }
 
                     Spacer(minLength: 0)
 
-                    LinearGradient(
-                        colors: [.clear, sideShadowColor],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                    .frame(width: sideWidth)
+                    if showsTrailingSide {
+                        LinearGradient(
+                            colors: [.clear, sideShadowColor],
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        )
+                        .frame(width: sideWidth)
+                    }
                 }
                 .clipShape(shape)
 
@@ -112,15 +120,5 @@ struct GelSurface: View {
         case .disabled:
             Color(#colorLiteral(red: 0.6274509804, green: 0.6274509804, blue: 0.6274509804, alpha: 0.45))
         }
-    }
-
-    init(
-        tone: Tone = .silver,
-        chamfer: CGFloat = RagnarokMetrics.controlCornerRadius,
-        showsBorder: Bool = true
-    ) {
-        self.tone = tone
-        self.chamfer = chamfer
-        self.showsBorder = showsBorder
     }
 }

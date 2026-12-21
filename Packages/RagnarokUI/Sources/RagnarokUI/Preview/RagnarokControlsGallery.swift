@@ -39,7 +39,7 @@ struct RagnarokControlsGallery: View {
 
     private var buttonsSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Buttons (.ragnarok / .ragnarokCompact / .ragnarokLarge)")
+            Text("Buttons (.ragnarok / .ragnarokCompact)")
                 .font(metrics.font.sectionHeader)
                 .foregroundStyle(.ragnarokTextAccent)
 
@@ -52,14 +52,6 @@ struct RagnarokControlsGallery: View {
                     .buttonStyle(.ragnarok)
                 Button("Disabled") {}
                     .buttonStyle(.ragnarokCompact)
-                    .disabled(true)
-            }
-
-            HStack(spacing: 8) {
-                Button("Enter Game") { lastAction = "Enter Game" }
-                    .buttonStyle(.ragnarokLarge)
-                Button("Exit") { lastAction = "Exit" }
-                    .buttonStyle(.ragnarokLarge)
                     .disabled(true)
             }
         }
@@ -165,14 +157,14 @@ struct RagnarokControlsGallery: View {
     }
 }
 
-#Preview("Regular Size") {
+#Preview("Buttons & Menus — Regular") {
     RagnarokControlsGallery()
         .controlSize(.regular)
         .frame(width: 460, height: 560)
 }
 
-#Preview("Large Size") {
+#Preview("Buttons & Menus — Large") {
     RagnarokControlsGallery()
         .controlSize(.large)
-        .frame(width: 640, height: 560)
+        .frame(width: 460, height: 560)
 }

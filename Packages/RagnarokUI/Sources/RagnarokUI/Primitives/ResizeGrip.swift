@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ResizeGrip: View {
-    var size: CGFloat
+    var size: CGFloat = 11
 
     var body: some View {
         ZStack {
@@ -23,10 +23,6 @@ struct ResizeGrip: View {
         }
         .frame(width: size, height: size)
         .accessibilityHidden(true)
-    }
-
-    init(size: CGFloat = 11) {
-        self.size = size
     }
 }
 
