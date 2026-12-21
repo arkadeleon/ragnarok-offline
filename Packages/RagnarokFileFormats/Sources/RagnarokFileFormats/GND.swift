@@ -30,13 +30,16 @@ public struct GND: FileFormat {
         let major = try decoder.decode(UInt8.self)
         let minor = try decoder.decode(UInt8.self)
         version = FileFormatVersion(major: major, minor: minor)
+        guard version >= "1.7" else {
+            throw FileFormatError.unsupportedVersion(version.description)
+        }
 
         width = try decoder.decode(Int32.self)
         height = try decoder.decode(Int32.self)
         zoom = try decoder.decode(Float.self)
 
         let textureCount = try decoder.decode(Int32.self)
-        let textureNameLength = try decoder.decode(Int32.self)
+        let textureNameLength = try decoder.decode(UInt32.self)
 
         for _ in 0..<textureCount {
             let texture = try decoder.decode(String.self, lengthOfBytes: Int(textureNameLength), encoding: .dosKorean, fallbackEncoding: .isoLatin1)
@@ -78,19 +81,19 @@ extension GND {
         }
 
         public var sliceCount: Int32
-        public var sliceWidth: Int32
-        public var sliceHeight: Int32
-        public var pixelFormat: Int32
+        public var sliceWidth: UInt32
+        public var sliceHeight: UInt32
+        public var pixelFormat: UInt32
         public var shadowmapPixels: [UInt8] = []
         public var lightmapPixels: [LightmapPixel] = []
 
         public init(from decoder: BinaryDecoder) throws {
             sliceCount = try decoder.decode(Int32.self)
-            sliceWidth = try decoder.decode(Int32.self)
-            sliceHeight = try decoder.decode(Int32.self)
+            sliceWidth = try decoder.decode(UInt32.self)
+            sliceHeight = try decoder.decode(UInt32.self)
 
             // Usually 1.
-            pixelFormat = try decoder.decode(Int32.self)
+            pixelFormat = try decoder.decode(UInt32.self)
 
             let pixelsPerSlice = Int(sliceWidth * sliceHeight)
 
@@ -116,7 +119,7 @@ extension GND {
         public var u: SIMD4<Float>
         public var v: SIMD4<Float>
         public var textureIndex: Int16
-        public var lightmapIndex: Int16
+        public var lightmapIndex: UInt16
         public var color: RGBAColor
 
         public init(from decoder: BinaryDecoder) throws {
@@ -134,7 +137,7 @@ extension GND {
             ]
 
             textureIndex = try decoder.decode(Int16.self)
-            lightmapIndex = try decoder.decode(Int16.self)
+            lightmapIndex = try decoder.decode(UInt16.self)
 
             let blue = try decoder.decode(UInt8.self)
             let green = try decoder.decode(UInt8.self)
@@ -183,6 +186,22 @@ extension GND {
             public var wavePitch: Float
             public var animationSpeed: Int32
 
+            public init(
+                level: Float,
+                type: Int32,
+                waveHeight: Float,
+                waveSpeed: Float,
+                wavePitch: Float,
+                animationSpeed: Int32
+            ) {
+                self.level = level
+                self.type = type
+                self.waveHeight = waveHeight
+                self.waveSpeed = waveSpeed
+                self.wavePitch = wavePitch
+                self.animationSpeed = animationSpeed
+            }
+
             public init(from decoder: BinaryDecoder) throws {
                 level = try decoder.decode(Float.self)
                 type = try decoder.decode(Int32.self)
@@ -213,8 +232,21 @@ extension GND {
             splitWidth = try decoder.decode(Int32.self)
             splitHeight = try decoder.decode(Int32.self)
 
-            if version >= "1.9" {
-                let zoneCount = splitWidth * splitHeight
+            let zoneCount = splitWidth * splitHeight
+            if version == "1.8" {
+                for _ in 0..<zoneCount {
+                    let level = try decoder.decode(Float.self)
+                    let zone = GND.Water.Zone(
+                        level: level,
+                        type: type,
+                        waveHeight: waveHeight,
+                        waveSpeed: waveSpeed,
+                        wavePitch: wavePitch,
+                        animationSpeed: animationSpeed
+                    )
+                    zones.append(zone)
+                }
+            } else if version >= "1.9" {
                 for _ in 0..<zoneCount {
                     let zone = try decoder.decode(GND.Water.Zone.self)
                     zones.append(zone)
