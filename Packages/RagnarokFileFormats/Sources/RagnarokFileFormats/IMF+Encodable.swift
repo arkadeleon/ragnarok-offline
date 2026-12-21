@@ -33,16 +33,16 @@ extension IMF.Layer: Encodable {
 
 extension IMF.Action: Encodable {
     enum CodingKeys: String, CodingKey {
-        case frames
+        case motions
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(frames, forKey: .frames)
+        try container.encode(motions, forKey: .motions)
     }
 }
 
-extension IMF.Frame: Encodable {
+extension IMF.Motion: Encodable {
     enum CodingKeys: String, CodingKey {
         case priority
         case cx

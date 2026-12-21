@@ -20,6 +20,7 @@ extension FileFormat {
 
 public enum FileFormatError: Error {
     case invalidHeader(String, expected: String)
+    case unsupportedVersion(String)
 }
 
 public struct FileFormatVersion: Sendable {

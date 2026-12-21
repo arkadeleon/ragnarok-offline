@@ -15,14 +15,18 @@ public struct IMF: FileFormat {
 
     public init(from decoder: BinaryDecoder) throws {
         version = try decoder.decode(Float.self)
+        guard version >= 1.01 else {
+            throw FileFormatError.unsupportedVersion("\(version)")
+        }
 
         checksum = try decoder.decode(Int32.self)
 
-        let layerCount = try decoder.decode(Int32.self) + 1
-
-        for _ in 0..<layerCount {
-            let layer = try decoder.decode(IMF.Layer.self)
-            layers.append(layer)
+        let maxLayer = try decoder.decode(Int32.self)
+        if maxLayer >= 0 {
+            for _ in 0...maxLayer {
+                let layer = try decoder.decode(IMF.Layer.self)
+                layers.append(layer)
+            }
         }
     }
 }
@@ -44,21 +48,21 @@ extension IMF {
 
 extension IMF {
     public struct Action: BinaryDecodable, Sendable {
-        public var frames: [IMF.Frame] = []
+        public var motions: [IMF.Motion] = []
 
         public init(from decoder: BinaryDecoder) throws {
-            let frameCount = try decoder.decode(Int32.self)
+            let motionCount = try decoder.decode(Int32.self)
 
-            for _ in 0..<frameCount {
-                let frame = try decoder.decode(IMF.Frame.self)
-                frames.append(frame)
+            for _ in 0..<motionCount {
+                let motion = try decoder.decode(IMF.Motion.self)
+                motions.append(motion)
             }
         }
     }
 }
 
 extension IMF {
-    public struct Frame: BinaryDecodable, Sendable {
+    public struct Motion: BinaryDecodable, Sendable {
         public var priority: Int32
         public var cx: Int32
         public var cy: Int32
@@ -75,7 +79,7 @@ extension IMF {
     public func priority(at indexPath: IndexPath) -> Int32? {
         let layerIndex = indexPath[0]
         let actionIndex = indexPath[1]
-        let frameIndex = indexPath[2]
+        let motionIndex = indexPath[2]
 
         guard layers.indices.contains(layerIndex) else {
             return nil
@@ -87,11 +91,11 @@ extension IMF {
         }
 
         let action = layer.actions[actionIndex]
-        guard action.frames.indices.contains(frameIndex) else {
+        guard action.motions.indices.contains(motionIndex) else {
             return nil
         }
 
-        let frame = action.frames[frameIndex]
-        return frame.priority
+        let motion = action.motions[motionIndex]
+        return motion.priority
     }
 }
