@@ -9,22 +9,22 @@ extension GAT: Encodable {
     enum CodingKeys: String, CodingKey {
         case header
         case version
-        case width
-        case height
-        case tiles
+        case columns
+        case rows
+        case cells
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(header, forKey: .header)
         try container.encode(version.description, forKey: .version)
-        try container.encode(width, forKey: .width)
-        try container.encode(height, forKey: .height)
-        try container.encode(tiles, forKey: .tiles)
+        try container.encode(columns, forKey: .columns)
+        try container.encode(rows, forKey: .rows)
+        try container.encode(cells, forKey: .cells)
     }
 }
 
-extension GAT.Tile: Encodable {
+extension GAT.Cell: Encodable {
     enum CodingKeys: String, CodingKey {
         case bottomLeftAltitude
         case bottomRightAltitude

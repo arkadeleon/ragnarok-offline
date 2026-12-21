@@ -10,8 +10,8 @@ import Foundation
 
 extension GAT {
     public func image() -> CGImage? {
-        let width = Int(width)
-        let height = Int(height)
+        let columns = Int(columns)
+        let rows = Int(rows)
 
         let colorSpace = CGColorSpace(name: CGColorSpace.genericGrayGamma2_2)!
 
@@ -19,26 +19,26 @@ extension GAT {
         let alphaInfo = CGImageAlphaInfo.none
         let bitmapInfo = CGBitmapInfo(rawValue: byteOrder.rawValue | alphaInfo.rawValue)
 
-        var data = Data(count: width * height)
+        var data = Data(count: columns * rows)
 
-        for y in 0..<height {
-            for x in 0..<width {
-                let tileIndex = x + y * width
-                let pixelIndex = x + (height - 1 - y) * width
+        for row in 0..<rows {
+            for column in 0..<columns {
+                let cellIndex = column + row * columns
+                let pixelIndex = column + (rows - 1 - row) * columns
 
-                if x < 2 || x > width - 3 || y < 2 || y > height - 3 {
+                if column < 2 || column > columns - 3 || row < 2 || row > rows - 3 {
                     data[pixelIndex] = 153
                     continue
                 }
 
-                let tile = tiles[tileIndex]
-                switch tile.type {
-                case .walkable, .walkable2, .walkableWater, .walkable4, .walkable6:
-                    data[pixelIndex] = 25
-                case .noWalkable:
+                let cell = cells[cellIndex]
+                switch cell.type {
+                case .blocked:
                     data[pixelIndex] = 153
-                case .noWalkableSnipable:
+                case .cliff:
                     data[pixelIndex] = 70
+                default:
+                    data[pixelIndex] = 25
                 }
             }
         }
@@ -48,11 +48,11 @@ extension GAT {
         }
 
         let image = CGImage(
-            width: width,
-            height: height,
+            width: columns,
+            height: rows,
             bitsPerComponent: 8,
             bitsPerPixel: 8,
-            bytesPerRow: width,
+            bytesPerRow: columns,
             space: colorSpace,
             bitmapInfo: bitmapInfo,
             provider: provider,

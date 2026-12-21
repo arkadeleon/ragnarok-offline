@@ -39,19 +39,21 @@ struct MapGrid {
     private var cells: [MapGrid.Cell] = []
 
     init(gat: GAT) {
-        width = Int(gat.width)
-        height = Int(gat.height)
+        width = Int(gat.columns)
+        height = Int(gat.rows)
 
-        for y in 0..<height {
-            for x in 0..<width {
-                let tile = gat.tileAt(x: x, y: y)
+        for row in 0..<height {
+            for column in 0..<width {
+                guard let gatCell = gat.cellAt(column: column, row: row) else {
+                    continue
+                }
                 let cell = MapGrid.Cell(
-                    bottomLeftAltitude: -tile.bottomLeftAltitude / 5,
-                    bottomRightAltitude: -tile.bottomRightAltitude / 5,
-                    topLeftAltitude: -tile.topLeftAltitude / 5,
-                    topRightAltitude: -tile.topRightAltitude / 5,
-                    averageAltitude: -tile.averageAltitude / 5,
-                    isWalkable: tile.isWalkable
+                    bottomLeftAltitude: -gatCell.bottomLeftAltitude / 5,
+                    bottomRightAltitude: -gatCell.bottomRightAltitude / 5,
+                    topLeftAltitude: -gatCell.topLeftAltitude / 5,
+                    topRightAltitude: -gatCell.topRightAltitude / 5,
+                    averageAltitude: -gatCell.averageAltitude / 5,
+                    isWalkable: gatCell.isWalkable
                 )
                 cells.append(cell)
             }

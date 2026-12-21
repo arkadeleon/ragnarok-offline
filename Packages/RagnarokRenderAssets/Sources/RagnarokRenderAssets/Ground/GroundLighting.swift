@@ -86,9 +86,6 @@ public struct GroundLighting: Sendable {
         let offsets: [(Int, Int)] = [(0, 0), (0, -1), (0, 1), (1, 0), (-1, 0)]
         var lighting = [SIMD3<Float>](repeating: .one, count: lightingWidth * lightingHeight)
 
-        let gatWidth = Int(gat.width)
-        let gatHeight = Int(gat.height)
-
         for row in 0..<lightingHeight {
             for column in 0..<lightingWidth {
                 let gndX = column >> 1
@@ -101,12 +98,7 @@ public struct GroundLighting: Sendable {
                     cube.topRightAltitude
                 )
 
-                let averageAltitude: Float
-                if column < gatWidth, row < gatHeight {
-                    averageAltitude = gat.tileAt(x: column, y: row).averageAltitude
-                } else {
-                    averageAltitude = 0
-                }
+                let averageAltitude = gat.cellAt(column: column, row: row)?.averageAltitude ?? 0
 
                 guard averageAltitude >= minimumAltitude - 2.5 else {
                     continue

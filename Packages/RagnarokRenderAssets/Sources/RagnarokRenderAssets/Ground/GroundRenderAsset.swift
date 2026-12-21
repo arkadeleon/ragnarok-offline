@@ -49,9 +49,9 @@ public struct GroundRenderAsset {
     public var lightmapTextureImage: CGImage?
 
     public init(gat: GAT, gnd: GND, textureImages: [String : CGImage]) {
-        width = Int(gat.width)
-        height = Int(gat.height)
-        altitude = gat.tileAt(x: width / 2, y: height / 2).averageAltitude
+        width = Int(gat.columns)
+        height = Int(gat.rows)
+        altitude = gat.cellAt(column: width / 2, row: height / 2)?.averageAltitude ?? 0
 
         meshes = []
         self.textureImages = textureImages
