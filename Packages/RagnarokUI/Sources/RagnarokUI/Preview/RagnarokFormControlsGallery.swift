@@ -13,11 +13,16 @@ struct RagnarokFormControlsGallery: View {
     @State private var characterName = "Leon"
     @State private var emptyInput = ""
     @State private var password = "secret"
+    @State private var searchQuery = "Poring"
+    @State private var liveFilterQuery = ""
+    @State private var lastSearch = "Idle"
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 textInputsSection
+                RagnarokDivider()
+                searchFieldSection
             }
             .padding(16)
         }
@@ -43,6 +48,33 @@ struct RagnarokFormControlsGallery: View {
 
                 TextField("Disabled", text: .constant("Read only"))
                     .textFieldStyle(.ragnarok)
+                    .disabled(true)
+            }
+        }
+    }
+
+    private var searchFieldSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("SearchField")
+                    .font(metrics.font.sectionHeader)
+                    .foregroundStyle(.ragnarokTextAccent)
+
+                Spacer(minLength: 0)
+
+                Text(lastSearch)
+                    .font(metrics.font.caption)
+                    .foregroundStyle(.ragnarokTextSecondary)
+            }
+
+            RagnarokSearchField("Search item or monster...", text: $searchQuery) {
+                lastSearch = "Searched: \(searchQuery)"
+            }
+
+            HStack(spacing: 8) {
+                RagnarokSearchField("Filter live...", text: $liveFilterQuery)
+
+                RagnarokSearchField("Disabled", text: .constant("Locked")) {}
                     .disabled(true)
             }
         }
