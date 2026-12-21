@@ -39,14 +39,14 @@ extension ACT.Frame: Encodable {
     enum CodingKeys: String, CodingKey {
         case layers
         case soundIndex
-        case anchorPoints
+        case anchors
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(layers, forKey: .layers)
         try container.encode(soundIndex, forKey: .soundIndex)
-        try container.encode(anchorPoints, forKey: .anchorPoints)
+        try container.encode(anchors, forKey: .anchors)
     }
 }
 
@@ -77,17 +77,15 @@ extension ACT.Layer: Encodable {
     }
 }
 
-extension ACT.AnchorPoint: Encodable {
+extension ACT.Anchor: Encodable {
     enum CodingKeys: String, CodingKey {
-        case x
-        case y
+        case position
         case attachmentID
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(x, forKey: .x)
-        try container.encode(y, forKey: .y)
+        try container.encode(position, forKey: .position)
         try container.encode(attachmentID, forKey: .attachmentID)
     }
 }

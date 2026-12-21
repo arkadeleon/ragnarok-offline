@@ -76,7 +76,7 @@ extension ACT {
     public struct Frame: BinaryDecodableWithConfiguration, Sendable {
         public var layers: [ACT.Layer] = []
         public var soundIndex: Int32 = -1
-        public var anchorPoints: [ACT.AnchorPoint] = []
+        public var anchors: [ACT.Anchor] = []
 
         public init(from decoder: BinaryDecoder, configuration version: FileFormatVersion) throws {
             // Range1 and Range2, seems to be unused.
@@ -96,10 +96,10 @@ extension ACT {
             }
 
             if version >= "2.3" {
-                let anchorPointCount = try decoder.decode(Int32.self)
-                for _ in 0..<anchorPointCount {
-                    let anchorPoint = try decoder.decode(ACT.AnchorPoint.self)
-                    anchorPoints.append(anchorPoint)
+                let anchorCount = try decoder.decode(Int32.self)
+                for _ in 0..<anchorCount {
+                    let anchor = try decoder.decode(ACT.Anchor.self)
+                    anchors.append(anchor)
                 }
             }
         }
@@ -150,17 +150,18 @@ extension ACT {
 }
 
 extension ACT {
-    public struct AnchorPoint: BinaryDecodable, Sendable {
-        public var x: Int32
-        public var y: Int32
+    public struct Anchor: BinaryDecodable, Sendable {
+        public var position: SIMD2<Int32>
         public var attachmentID: Int32
 
         public init(from decoder: BinaryDecoder) throws {
             // Unknown bytes.
             _ = try decoder.decode([UInt8].self, count: 4)
 
-            x = try decoder.decode(Int32.self)
-            y = try decoder.decode(Int32.self)
+            position = try [
+                decoder.decode(Int32.self),
+                decoder.decode(Int32.self),
+            ]
             attachmentID = try decoder.decode(Int32.self)
         }
     }

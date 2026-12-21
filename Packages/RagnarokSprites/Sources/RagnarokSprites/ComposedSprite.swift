@@ -136,12 +136,12 @@ extension ComposedSprite {
             }
 
             if let parentFrame = parent.act.frame(at: [actionIndex, parentFrameIndex]),
-               let parentAnchorPoint = parentFrame.anchorPoints.first {
-                offset = [parentAnchorPoint.x, parentAnchorPoint.y]
+               let parentAnchor = parentFrame.anchors.first {
+                offset = parentAnchor.position
             }
 
-            if let anchorPoint = frame.anchorPoints.first {
-                offset &-= [anchorPoint.x, anchorPoint.y]
+            if let anchor = frame.anchors.first {
+                offset &-= anchor.position
             }
 
             return offset
