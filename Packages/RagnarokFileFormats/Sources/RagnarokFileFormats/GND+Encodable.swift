@@ -11,13 +11,13 @@ extension GND: Encodable {
         case version
         case width
         case height
-        case zoom
+        case cellSize
         case textures
         case lightmapWidth
         case lightmapHeight
         case lightmaps
         case tiles
-        case cubes
+        case cells
         case water
     }
 
@@ -27,13 +27,13 @@ extension GND: Encodable {
         try container.encode(version.description, forKey: .version)
         try container.encode(width, forKey: .width)
         try container.encode(height, forKey: .height)
-        try container.encode(zoom, forKey: .zoom)
+        try container.encode(cellSize, forKey: .cellSize)
         try container.encode(textures, forKey: .textures)
         try container.encode(lightmapWidth, forKey: .lightmapWidth)
         try container.encode(lightmapHeight, forKey: .lightmapHeight)
         try container.encode(lightmaps, forKey: .lightmaps)
         try container.encode(tiles, forKey: .tiles)
-        try container.encode(cubes, forKey: .cubes)
+        try container.encode(cells, forKey: .cells)
         try container.encodeIfPresent(water, forKey: .water)
     }
 }
@@ -85,7 +85,7 @@ extension GND.Tile: Encodable {
     }
 }
 
-extension GND.Cube: Encodable {
+extension GND.Cell: Encodable {
     enum CodingKeys: String, CodingKey {
         case bottomLeftAltitude
         case bottomRightAltitude
@@ -116,8 +116,8 @@ extension GND.Water: Encodable {
         case waveSpeed
         case wavePitch
         case animationSpeed
-        case splitWidth
-        case splitHeight
+        case columns
+        case rows
         case zones
     }
 
@@ -129,8 +129,8 @@ extension GND.Water: Encodable {
         try container.encode(waveSpeed, forKey: .waveSpeed)
         try container.encode(wavePitch, forKey: .wavePitch)
         try container.encode(animationSpeed, forKey: .animationSpeed)
-        try container.encode(splitWidth, forKey: .splitWidth)
-        try container.encode(splitHeight, forKey: .splitHeight)
+        try container.encode(columns, forKey: .columns)
+        try container.encode(rows, forKey: .rows)
         try container.encode(zones, forKey: .zones)
     }
 }

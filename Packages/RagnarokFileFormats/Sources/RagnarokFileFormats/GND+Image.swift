@@ -23,12 +23,12 @@ extension GND {
 
         for y in 0..<Int(self.height) {
             for x in 0..<Int(self.width) {
-                let cube = cubes[x + y * Int(self.width)]
-                guard cube.topTileIndex > -1 else {
+                let cell = cells[x + y * Int(self.width)]
+                guard cell.topTileIndex > -1 else {
                     continue
                 }
 
-                let tile = tiles[Int(cube.topTileIndex)]
+                let tile = tiles[Int(cell.topTileIndex)]
                 let lightmapIndex = Int(tile.lightmapIndex)
                 guard lightmaps.indices.contains(lightmapIndex) else {
                     continue
@@ -90,12 +90,12 @@ extension GND {
 
         for y in 0..<Int(self.height) {
             for x in 0..<Int(self.width) {
-                let cube = cubes[x + y * Int(self.width)]
-                guard cube.topTileIndex > -1 else {
+                let cell = cells[x + y * Int(self.width)]
+                guard cell.topTileIndex > -1 else {
                     continue
                 }
 
-                let tile = tiles[Int(cube.topTileIndex)]
+                let tile = tiles[Int(cell.topTileIndex)]
                 let lightmapIndex = Int(tile.lightmapIndex)
                 guard lightmaps.indices.contains(lightmapIndex) else {
                     continue

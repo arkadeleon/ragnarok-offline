@@ -14,13 +14,13 @@ public struct GND: FileFormat {
     public var version: FileFormatVersion
     public var width: Int32
     public var height: Int32
-    public var zoom: Float
+    public var cellSize: Float
     public var textures: [String] = []
     public var lightmapWidth: UInt32
     public var lightmapHeight: UInt32
     public var lightmaps: [GND.Lightmap] = []
     public var tiles: [GND.Tile] = []
-    public var cubes: [GND.Cube] = []
+    public var cells: [GND.Cell] = []
     public var water: GND.Water?
 
     public init(from decoder: BinaryDecoder) throws {
@@ -38,7 +38,7 @@ public struct GND: FileFormat {
 
         width = try decoder.decode(Int32.self)
         height = try decoder.decode(Int32.self)
-        zoom = try decoder.decode(Float.self)
+        cellSize = try decoder.decode(Float.self)
 
         let textureCount = try decoder.decode(Int32.self)
         let textureNameLength = try decoder.decode(UInt32.self)
@@ -67,10 +67,10 @@ public struct GND: FileFormat {
             tiles.append(tile)
         }
 
-        let cubeCount = width * height
-        for _ in 0..<cubeCount {
-            let cube = try decoder.decode(GND.Cube.self)
-            cubes.append(cube)
+        let cellCount = width * height
+        for _ in 0..<cellCount {
+            let cell = try decoder.decode(GND.Cell.self)
+            cells.append(cell)
         }
 
         if version >= "1.8" {
@@ -138,7 +138,7 @@ extension GND {
 }
 
 extension GND {
-    public struct Cube: BinaryDecodable, Sendable {
+    public struct Cell: BinaryDecodable, Sendable {
         public var bottomLeftAltitude: Float
         public var bottomRightAltitude: Float
         public var topLeftAltitude: Float
@@ -207,8 +207,8 @@ extension GND {
         public var waveSpeed: Float
         public var wavePitch: Float
         public var animationSpeed: Int32
-        public var splitWidth: Int32
-        public var splitHeight: Int32
+        public var columns: Int32
+        public var rows: Int32
         public var zones: [GND.Water.Zone] = []
 
         public init(from decoder: BinaryDecoder, configuration version: FileFormatVersion) throws {
@@ -218,10 +218,10 @@ extension GND {
             waveSpeed = try decoder.decode(Float.self)
             wavePitch = try decoder.decode(Float.self)
             animationSpeed = try decoder.decode(Int32.self)
-            splitWidth = try decoder.decode(Int32.self)
-            splitHeight = try decoder.decode(Int32.self)
+            columns = try decoder.decode(Int32.self)
+            rows = try decoder.decode(Int32.self)
 
-            let zoneCount = splitWidth * splitHeight
+            let zoneCount = columns * rows
             if version == "1.8" {
                 for _ in 0..<zoneCount {
                     let level = try decoder.decode(Float.self)

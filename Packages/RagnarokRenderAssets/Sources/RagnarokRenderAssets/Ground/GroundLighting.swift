@@ -67,12 +67,12 @@ public struct GroundLighting: Sendable {
                 return CornerSample(alpha: 255, red: 255, green: 255, blue: 255)
             }
 
-            let cube = gnd.cubes[gndX + gndY * gndWidth]
-            guard cube.topTileIndex > -1 else {
+            let cell = gnd.cells[gndX + gndY * gndWidth]
+            guard cell.topTileIndex > -1 else {
                 return CornerSample(alpha: 255, red: 255, green: 255, blue: 255)
             }
 
-            let tile = gnd.tiles[Int(cube.topTileIndex)]
+            let tile = gnd.tiles[Int(cell.topTileIndex)]
             let lightmapIndex = Int(tile.lightmapIndex)
             guard lightmapCorners.indices.contains(lightmapIndex) else {
                 return CornerSample(alpha: 255, red: 255, green: 255, blue: 255)
@@ -89,12 +89,12 @@ public struct GroundLighting: Sendable {
             for column in 0..<lightingWidth {
                 let gndX = column >> 1
                 let gndY = row >> 1
-                let cube = gnd.cubes[gndX + gndY * gndWidth]
+                let cell = gnd.cells[gndX + gndY * gndWidth]
                 let minimumAltitude = min(
-                    cube.bottomLeftAltitude,
-                    cube.bottomRightAltitude,
-                    cube.topLeftAltitude,
-                    cube.topRightAltitude
+                    cell.bottomLeftAltitude,
+                    cell.bottomRightAltitude,
+                    cell.topLeftAltitude,
+                    cell.topRightAltitude
                 )
 
                 let averageAltitude = gat.cellAt(column: column, row: row)?.averageAltitude ?? 0
