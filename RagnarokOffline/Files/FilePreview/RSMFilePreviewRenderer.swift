@@ -25,12 +25,17 @@ public class RSMFilePreviewRenderer: Renderer {
 
     public let camera: Camera
 
-    public init(device: any MTLDevice, configuration: RenderConfiguration, asset: RSMModelRenderAsset) throws {
+    public init(
+        device: any MTLDevice,
+        configuration: RenderConfiguration,
+        asset: RSMModelRenderAsset,
+        instance: RSMModelInstance
+    ) throws {
         self.device = device
         self.configuration = configuration
 
         modelRenderer = try RSMModelRenderer(device: device, configuration: configuration)
-        modelResource = RSMModelRenderResource(device: device, asset: asset, light: .preview)
+        modelResource = RSMModelRenderResource(device: device, asset: asset, instance: instance, light: .preview)
         modelBoundingBox = asset.boundingBox
         fog = Fog()
 

@@ -157,13 +157,8 @@ final class SkillUnitModelStore {
                 guard !Task.isCancelled else {
                     return
                 }
-                let asset = RSMModelRenderAsset(
-                    name: modelName,
-                    rsm: modelResource.rsm,
-                    instance: .identity,
-                    textureImages: textureImages
-                )
-                self?.prototypes[modelName] = .loaded(asset)
+                let modelAsset = RSMModelRenderAsset(name: modelName, rsm: modelResource.rsm, textureImages: textureImages)
+                self?.prototypes[modelName] = .loaded(modelAsset)
                 self?.cachedSignatures.removeValue(forKey: modelName)
                 self?.cachedResources.removeValue(forKey: modelName)
             } catch {

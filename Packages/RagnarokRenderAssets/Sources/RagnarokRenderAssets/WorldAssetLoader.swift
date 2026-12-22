@@ -82,8 +82,7 @@ public struct WorldAssetLoader: Sendable {
             prototypeModelAssetsByName[modelName] = RSMModelRenderAsset(
                 name: modelName,
                 rsm: modelResource.rsm,
-                instance: .identity,
-                textureImages: textureImages,
+                textureImages: textureImages
             )
         }
 
@@ -104,7 +103,9 @@ public struct WorldAssetLoader: Sendable {
                 ],
                 rotation: model.rotation,
                 scale: model.scale / 5,
-                worldTransform: worldTransform
+                worldTransform: worldTransform,
+                playbackMode: RSMModelPlaybackMode(rawValue: model.animation) ?? .none,
+                animationSpeed: model.animationSpeed
             )
             modelInstancesByName[model.modelName, default: []].append(instance)
         }

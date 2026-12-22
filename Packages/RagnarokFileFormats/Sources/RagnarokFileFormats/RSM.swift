@@ -108,7 +108,7 @@ public struct RSM: FileFormat {
 }
 
 extension RSM {
-    public enum ShadingType: Int32 {
+    public enum ShadingType: Int32, Sendable {
         case none = 0
         case flat = 1
         case smooth = 2

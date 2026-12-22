@@ -40,13 +40,24 @@ extension Entity {
         let scale = 2 / modelAsset.boundingBox.range.max()
         transform.scale = [scale, scale, scale]
 
-        let rootNodes = modelAsset.nodes.filter { $0.parent == nil }
-        if !rootNodes.isEmpty {
+        var childrenByParentIndex: [Int : [RSMModelNode]] = [:]
+        for node in modelAsset.nodes {
+            if let parentIndex = node.parentIndex {
+                childrenByParentIndex[parentIndex, default: []].append(node)
+            }
+        }
+
+        if !modelAsset.rootNodeIndices.isEmpty {
             let assetTransformEntity = Entity()
             assetTransformEntity.transform = Transform(matrix: modelAsset.assetTransformMatrix)
 
-            for rootNode in rootNodes {
-                let rootEntity = try await Entity(from: rootNode, textures: textures)
+            for rootNodeIndex in modelAsset.rootNodeIndices {
+                let rootNode = modelAsset.nodes[rootNodeIndex]
+                let rootEntity = try await Entity(
+                    from: rootNode,
+                    childrenByParentIndex: childrenByParentIndex,
+                    textures: textures
+                )
                 assetTransformEntity.addChild(rootEntity)
             }
 
@@ -54,34 +65,26 @@ extension Entity {
         }
     }
 
-    private convenience init(from node: RSMModelNode, textures: [String : TextureResource]) async throws {
+    private convenience init(
+        from node: RSMModelNode,
+        childrenByParentIndex: [Int : [RSMModelNode]],
+        textures: [String : TextureResource]
+    ) async throws {
         self.init()
         name = node.name
-
-        // Frozen at the rest pose for now. Per-frame animation would replace this with
-        // `RSMModelAnimator.localTransform(for:atFrame:)` driven by a RealityKit `System`.
-        transform = Transform(matrix: node.restPoseLocalMatrix)
+        transform = Transform(matrix: node.restMatrix)
 
         let nodeMeshes = node.meshes.filter { !$0.vertices.isEmpty }
         if !nodeMeshes.isEmpty {
-            let meshPositionTransform = matrix_translate(matrix_identity_float4x4, node.offset)
-                * simd_float4x4(node.transformMatrix)
-            let meshNormalTransform = node.transformMatrix
-
             var descriptors: [MeshDescriptor] = []
             descriptors.reserveCapacity(nodeMeshes.count)
             for (index, nodeMesh) in nodeMeshes.enumerated() {
                 var descriptor = MeshDescriptor(name: nodeMesh.textureName)
-                descriptor.positions = MeshBuffer(nodeMesh.vertices.map({ vertex in
-                    let position = meshPositionTransform * SIMD4<Float>(vertex.position, 1)
-                    return [position.x, position.y, position.z]
-                }))
-                descriptor.normals = MeshBuffer(nodeMesh.vertices.map({ vertex in
-                    meshNormalTransform * vertex.normal
-                }))
-                descriptor.textureCoordinates = MeshBuffer(nodeMesh.vertices.map({
+                descriptor.positions = MeshBuffer(nodeMesh.vertices.map(\.position))
+                descriptor.normals = MeshBuffer(nodeMesh.vertices.map(\.normal))
+                descriptor.textureCoordinates = MeshBuffer(nodeMesh.vertices.map {
                     [$0.textureCoordinate.x, 1 - $0.textureCoordinate.y]
-                }))
+                })
 
                 let indices = (0..<descriptor.positions.count).map(UInt32.init)
                 descriptor.primitives = .triangles(indices + indices.reversed())
@@ -109,25 +112,13 @@ extension Entity {
             components.set(ModelComponent(mesh: mesh, materials: materials))
         }
 
-        for child in node.children {
-            let childEntity = try await Entity(from: child, textures: textures)
+        for child in childrenByParentIndex[node.index] ?? [] {
+            let childEntity = try await Entity(
+                from: child,
+                childrenByParentIndex: childrenByParentIndex,
+                textures: textures
+            )
             addChild(childEntity)
         }
-    }
-}
-
-extension RSMModelNode {
-    fileprivate var restPoseLocalMatrix: simd_float4x4 {
-        var m = matrix_identity_float4x4
-        m = matrix_translate(m, position)
-        let quaternion: simd_quatf
-        if rotationKeyframes.isEmpty {
-            quaternion = simd_quatf(angle: rotationAngle, axis: rotationAxis)
-        } else {
-            quaternion = rotationKeyframes[0].quaternion
-        }
-        m *= simd_float4x4(quaternion)
-        m = matrix_scale(m, scale)
-        return m
     }
 }

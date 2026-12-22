@@ -73,13 +73,6 @@ struct RSMFileModelView: View {
     private func loadModelEntity() async throws -> Entity {
         let rsm = try await loadRSM(from: file)
 
-        let instance = RSMModelInstance(
-            position: .zero,
-            rotation: .zero,
-            scale: [0.25, 0.25, 0.25] / 5,
-            worldTransform: matrix_rotate(matrix_identity_float4x4, radians(-180), [1, 0, 0])
-        )
-
         var textureNames: Set<String> = []
         for node in rsm.nodes {
             textureNames.formUnion(node.textures)
@@ -92,15 +85,10 @@ struct RSMFileModelView: View {
             progress.completedUnitCount += 1
         }
 
-        let modelAsset = RSMModelRenderAsset(
-            name: file.name,
-            rsm: rsm,
-            instance: instance,
-            textureImages: textureImages
-        )
+        let modelAsset = RSMModelRenderAsset(name: file.name, rsm: rsm, textureImages: textureImages)
         let modelEntity = try await Entity(from: modelAsset)
         modelEntity.orientation = simd_quatf(angle: radians(-180), axis: [1, 0, 0])
-        modelEntity.scale *= instance.scale
+        modelEntity.scale *= [0.25, 0.25, 0.25] / 5
         return modelEntity
     }
 
@@ -146,13 +134,6 @@ struct RSMFileModelView: View {
     private func loadRSMRenderer() async throws -> RSMFilePreviewRenderer {
         let rsm = try await loadRSM(from: file)
 
-        let instance = RSMModelInstance(
-            position: .zero,
-            rotation: .zero,
-            scale: [0.25, 0.25, 0.25],
-            worldTransform: matrix_rotate(matrix_identity_float4x4, radians(-180), [1, 0, 0])
-        )
-
         var textureNames: Set<String> = []
         for node in rsm.nodes {
             textureNames.formUnion(node.textures)
@@ -165,15 +146,20 @@ struct RSMFileModelView: View {
             progress.completedUnitCount += 1
         }
 
-        let modelAsset = RSMModelRenderAsset(
-            name: file.name,
-            rsm: rsm,
-            instance: instance,
-            textureImages: textureImages
-        )
-
         let device = MTLCreateSystemDefaultDevice()!
-        let renderer = try RSMFilePreviewRenderer(device: device, configuration: .default, asset: modelAsset)
+        let modelAsset = RSMModelRenderAsset(name: file.name, rsm: rsm, textureImages: textureImages)
+        let instance = RSMModelInstance(
+            position: .zero,
+            rotation: .zero,
+            scale: [0.25, 0.25, 0.25],
+            worldTransform: matrix_rotate(matrix_identity_float4x4, radians(-180), [1, 0, 0])
+        )
+        let renderer = try RSMFilePreviewRenderer(
+            device: device,
+            configuration: .default,
+            asset: modelAsset,
+            instance: instance
+        )
         return renderer
     }
 

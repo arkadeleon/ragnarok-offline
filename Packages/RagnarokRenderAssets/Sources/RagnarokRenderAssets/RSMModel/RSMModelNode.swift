@@ -5,83 +5,8 @@
 //  Created by Leon Li on 2026/6/3.
 //
 
-import RagnarokFileFormats
+import RagnarokCore
 import simd
-
-public final class RSMModelNode: @unchecked Sendable {
-    public let index: Int
-    public let name: String
-    public internal(set) weak var parent: RSMModelNode?
-    public let children: [RSMModelNode]
-
-    public let vertices: [SIMD3<Float>]
-    public let textureVertices: [RSM.Node.TextureVertex]
-    public let faces: [RSM.Face]
-    public let textures: [String]
-
-    public let position: SIMD3<Float>
-    public let rotationAngle: Float
-    public let rotationAxis: SIMD3<Float>
-    public let scale: SIMD3<Float>
-    public let offset: SIMD3<Float>
-    public let transformMatrix: simd_float3x3
-
-    public let positionKeyframes: [RSMModelPositionKeyframe]
-    public let rotationKeyframes: [RSM.Node.RotationKeyframe]
-    public let scaleKeyframes: [RSM.Node.ScaleKeyframe]
-
-    public let meshes: [RSMModelNodeMesh]
-
-    init(
-        index: Int,
-        name: String,
-        children: [RSMModelNode],
-        vertices: [SIMD3<Float>],
-        textureVertices: [RSM.Node.TextureVertex],
-        faces: [RSM.Face],
-        textures: [String],
-        position: SIMD3<Float>,
-        rotationAngle: Float,
-        rotationAxis: SIMD3<Float>,
-        scale: SIMD3<Float>,
-        offset: SIMD3<Float>,
-        transformMatrix: simd_float3x3,
-        positionKeyframes: [RSMModelPositionKeyframe],
-        rotationKeyframes: [RSM.Node.RotationKeyframe],
-        scaleKeyframes: [RSM.Node.ScaleKeyframe],
-        meshes: [RSMModelNodeMesh]
-    ) {
-        self.index = index
-        self.name = name
-        self.children = children
-        self.vertices = vertices
-        self.textureVertices = textureVertices
-        self.faces = faces
-        self.textures = textures
-        self.position = position
-        self.rotationAngle = rotationAngle
-        self.rotationAxis = rotationAxis
-        self.scale = scale
-        self.offset = offset
-        self.transformMatrix = transformMatrix
-        self.positionKeyframes = positionKeyframes
-        self.rotationKeyframes = rotationKeyframes
-        self.scaleKeyframes = scaleKeyframes
-        self.meshes = meshes
-    }
-}
-
-public struct RSMModelPositionKeyframe: Sendable {
-    public var frame: Int32
-    public var position: SIMD3<Float>
-    public var data: Float
-
-    init(from keyframe: RSM.Node.PositionKeyframe) {
-        frame = keyframe.frame
-        position = keyframe.position
-        data = keyframe.data
-    }
-}
 
 public struct RSMModelVertex: Sendable {
     public var position: SIMD3<Float>
@@ -89,23 +14,44 @@ public struct RSMModelVertex: Sendable {
     public var textureCoordinate: SIMD2<Float>
     public var alpha: Float
     public var shadeFactor: Float
+}
 
-    public init(
-        position: SIMD3<Float>,
-        normal: SIMD3<Float>,
-        textureCoordinate: SIMD2<Float>,
-        alpha: Float,
-        shadeFactor: Float = 1
-    ) {
-        self.position = position
-        self.normal = normal
-        self.textureCoordinate = textureCoordinate
-        self.alpha = alpha
-        self.shadeFactor = shadeFactor
+public struct RSMModelMesh: Sendable {
+    public var textureIndex: Int
+    public var textureName: String
+    public var isTwoSided: Bool
+    public var vertices: [RSMModelVertex]
+}
+
+public struct RSMModelNodeTransform: Sendable {
+    public static let identity = RSMModelNodeTransform(
+        position: .zero,
+        rotation: simd_quatf(ix: 0, iy: 0, iz: 0, r: 1),
+        scale: .one
+    )
+
+    public var position: SIMD3<Float>
+    public var rotation: simd_quatf
+    public var scale: SIMD3<Float>
+
+    public var matrix: simd_float4x4 {
+        var transform = matrix_identity_float4x4
+        transform = matrix_translate(transform, position)
+        transform *= simd_float4x4(rotation)
+        transform = matrix_scale(transform, scale)
+        return transform
     }
 }
 
-public struct RSMModelNodeMesh: Sendable {
-    public let textureName: String
-    public let vertices: [RSMModelVertex]
+public struct RSMModelNode: Sendable {
+    public var index: Int
+    public var parentIndex: Int?
+    public var name: String
+
+    /// Rest-pose local transform relative to parent (or model root).
+    public var restMatrix: simd_float4x4
+    /// Decomposed rest-pose TRS used as the fallback/start keyframe for animation tracks.
+    public var restTransform: RSMModelNodeTransform
+
+    public var meshes: [RSMModelMesh]
 }
