@@ -31,7 +31,7 @@ public struct RSMModelRenderAsset {
         self.name = name
         self.instance = instance
         self.textureImages = textureImages
-        self.fps = rsm.fps
+        self.fps = rsm.framesPerSecond
         self.animationLength = rsm.animationLength
         self.shadeType = rsm.shadeType
 

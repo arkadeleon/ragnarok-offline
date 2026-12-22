@@ -13,29 +13,28 @@ import simd
 public struct RSM: FileFormat {
     public var header: String
     public var version: FileFormatVersion
-    public var fps: Float
+    public var framesPerSecond: Float
     public var animationLength: Int32
     public var shadeType: Int32
     public var alpha: UInt8
-
-    public var rootNodes: [String] = []
+    public var rootNodeNames: [String] = []
     public var nodes: [RSM.Node] = []
-
-    public var positionKeyframes: [RSM.PositionKeyframe] = []
-
-    public var volumeBoxes: [RSM.VolumeBox] = []
+    public var volumes: [RSM.Volume] = []
 
     public init(from decoder: BinaryDecoder) throws {
         header = try decoder.decode(String.self, lengthOfBytes: 4, encoding: .ascii)
-        guard header == "GRSM" || header == "GRSX" else {
-            throw FileFormatError.invalidHeader(header, expected: "GRSM or GRSX")
+        guard header == "GRSM" else {
+            throw FileFormatError.invalidHeader(header, expected: "GRSM")
         }
 
         let major = try decoder.decode(UInt8.self)
         let minor = try decoder.decode(UInt8.self)
         version = FileFormatVersion(major: major, minor: minor)
+        guard version >= "1.1" else {
+            throw FileFormatError.unsupportedVersion(version.description)
+        }
 
-        fps = 1000
+        framesPerSecond = 1000
         animationLength = try decoder.decode(Int32.self)
 
         shadeType = try decoder.decode(Int32.self)
@@ -49,18 +48,16 @@ public struct RSM: FileFormat {
         var textures: [String] = []
 
         if version >= "2.3" {
-            fps = try decoder.decode(Float.self)
-            animationLength = Int32(ceilf(Float(animationLength) * fps))
+            framesPerSecond = try decoder.decode(Float.self)
 
             let rootNodeCount = try decoder.decode(Int32.self)
             for _ in 0..<rootNodeCount {
                 let nodeNameLength = try decoder.decode(Int32.self)
-                let rootNodeName = try decoder.decode(String.self, lengthOfBytes: Int(nodeNameLength), encoding: .ascii)
-                rootNodes.append(rootNodeName)
+                let rootNodeName = try decoder.decode(String.self, lengthOfBytes: Int(nodeNameLength), encoding: .dosKorean, fallbackEncoding: .isoLatin1)
+                rootNodeNames.append(rootNodeName)
             }
-        } else if version >= "2.2" {
-            fps = try decoder.decode(Float.self)
-            animationLength = Int32(ceilf(Float(animationLength) * fps))
+        } else if version >= "2.1" {
+            framesPerSecond = try decoder.decode(Float.self)
 
             let textureCount = try decoder.decode(Int32.self)
             for _ in 0..<textureCount {
@@ -72,8 +69,8 @@ public struct RSM: FileFormat {
             let rootNodeCount = try decoder.decode(Int32.self)
             for _ in 0..<rootNodeCount {
                 let nodeNameLength = try decoder.decode(Int32.self)
-                let rootNodeName = try decoder.decode(String.self, lengthOfBytes: Int(nodeNameLength), encoding: .ascii)
-                rootNodes.append(rootNodeName)
+                let rootNodeName = try decoder.decode(String.self, lengthOfBytes: Int(nodeNameLength), encoding: .dosKorean, fallbackEncoding: .isoLatin1)
+                rootNodeNames.append(rootNodeName)
             }
         } else {
             // Reserved
@@ -85,8 +82,8 @@ public struct RSM: FileFormat {
                 textures.append(textureName)
             }
 
-            let rootNodeName = try decoder.decode(String.self, lengthOfBytes: 40, encoding: .ascii)
-            rootNodes.append(rootNodeName)
+            let rootNodeName = try decoder.decode(String.self, lengthOfBytes: 40, encoding: .dosKorean, fallbackEncoding: .isoLatin1)
+            rootNodeNames.append(rootNodeName)
         }
 
         let nodeCount = try decoder.decode(Int32.self)
@@ -96,30 +93,22 @@ public struct RSM: FileFormat {
             nodes.append(node)
         }
 
-        if rootNodes.isEmpty, let firstNode = nodes.first {
-            rootNodes.append(firstNode.name)
+        if rootNodeNames.isEmpty, let firstNode = nodes.first {
+            rootNodeNames.append(firstNode.name)
         }
 
-        if version < "1.6" {
-            let positionKeyframeCount = try decoder.decode(Int32.self)
-            for _ in 0..<positionKeyframeCount {
-                let keyframe = try decoder.decode(RSM.PositionKeyframe.self)
-                positionKeyframes.append(keyframe)
-            }
-        }
-
-        if decoder.bytesRemaining > 0 {
-            let volumeBoxCount = try decoder.decode(Int32.self)
-            for _ in 0..<volumeBoxCount {
-                let volumeBox = try decoder.decode(RSM.VolumeBox.self, configuration: version)
-                volumeBoxes.append(volumeBox)
+        if version >= "1.2", decoder.bytesRemaining > 0 {
+            let volumeCount = try decoder.decode(Int32.self)
+            for _ in 0..<volumeCount {
+                let volume = try decoder.decode(RSM.Volume.self, configuration: version)
+                volumes.append(volume)
             }
         }
     }
 }
 
 extension RSM {
-    public enum RSMShadingType: Int32 {
+    public enum ShadingType: Int32 {
         case none = 0
         case flat = 1
         case smooth = 2
@@ -134,7 +123,7 @@ extension RSM {
         }
 
         public struct TextureVertex: Sendable {
-            public var color: UInt32
+            public var shaded: UInt32
             public var u: Float
             public var v: Float
         }
@@ -152,27 +141,27 @@ extension RSM {
         public var scale: SIMD3<Float>
 
         public var vertices: [SIMD3<Float>] = []
-        public var tvertices: [RSM.Node.TextureVertex] = []
+        public var textureVertices: [RSM.Node.TextureVertex] = []
 
         public var faces: [RSM.Face] = []
 
         public var scaleKeyframes: [RSM.Node.ScaleKeyframe] = []
         public var rotationKeyframes: [RSM.Node.RotationKeyframe] = []
         public var positionKeyframes: [RSM.Node.PositionKeyframe] = []
-        public var textureKeyframeGroups: [RSM.Node.TextureKeyframeGroup] = []
+        public var textureAnimations: [RSM.Node.TextureAnimation] = []
 
         public init(from decoder: BinaryDecoder, configuration: BinaryDecodingConfiguration) throws {
             let version = configuration.version
 
-            if version >= "2.2" {
+            if version >= "2.1" {
                 let nameLength = try decoder.decode(Int32.self)
-                name = try decoder.decode(String.self, lengthOfBytes: Int(nameLength), encoding: .ascii)
+                name = try decoder.decode(String.self, lengthOfBytes: Int(nameLength), encoding: .dosKorean, fallbackEncoding: .isoLatin1)
 
                 let parentNameLength = try decoder.decode(Int32.self)
-                parentName = try decoder.decode(String.self, lengthOfBytes: Int(parentNameLength), encoding: .ascii)
+                parentName = try decoder.decode(String.self, lengthOfBytes: Int(parentNameLength), encoding: .dosKorean, fallbackEncoding: .isoLatin1)
             } else {
-                name = try decoder.decode(String.self, lengthOfBytes: 40, encoding: .ascii)
-                parentName = try decoder.decode(String.self, lengthOfBytes: 40, encoding: .ascii)
+                name = try decoder.decode(String.self, lengthOfBytes: 40, encoding: .dosKorean, fallbackEncoding: .isoLatin1)
+                parentName = try decoder.decode(String.self, lengthOfBytes: 40, encoding: .dosKorean, fallbackEncoding: .isoLatin1)
             }
 
             if version >= "2.3" {
@@ -214,7 +203,7 @@ extension RSM {
                 decoder.decode(Float.self),
             ]
 
-            if version >= "2.2" {
+            if version >= "2.1" {
                 position = [0, 0, 0]
                 rotationAngle = 0
                 rotationAxis = [0, 0, 0]
@@ -248,18 +237,18 @@ extension RSM {
                 vertices.append(vertex)
             }
 
-            let tvertexCount = try decoder.decode(Int32.self)
-            for _ in 0..<tvertexCount {
-                let color: UInt32
+            let textureVertexCount = try decoder.decode(Int32.self)
+            for _ in 0..<textureVertexCount {
+                let shaded: UInt32
                 if version >= "1.2" {
-                    color = try decoder.decode(UInt32.self)
+                    shaded = try decoder.decode(UInt32.self)
                 } else {
-                    color = 0xffffffff
+                    shaded = 0xffffffff
                 }
                 let u = try decoder.decode(Float.self)
                 let v = try decoder.decode(Float.self)
-                let textureVertex = RSM.Node.TextureVertex(color: color, u: u, v: v)
-                tvertices.append(textureVertex)
+                let textureVertex = RSM.Node.TextureVertex(shaded: shaded, u: u, v: v)
+                textureVertices.append(textureVertex)
             }
 
             let faceCount = try decoder.decode(Int32.self)
@@ -268,7 +257,7 @@ extension RSM {
                 faces.append(face)
             }
 
-            if version >= "1.6" {
+            if version >= "2.1" {
                 let scaleKeyframeCount = try decoder.decode(Int32.self)
                 for _ in 0..<scaleKeyframeCount {
                     let keyframe = try decoder.decode(RSM.Node.ScaleKeyframe.self)
@@ -282,7 +271,7 @@ extension RSM {
                 rotationKeyframes.append(keyframe)
             }
 
-            if version >= "2.2" {
+            if version >= "2.1" {
                 let positionKeyframeCount = try decoder.decode(Int32.self)
                 for _ in 0..<positionKeyframeCount {
                     let keyframe = try decoder.decode(RSM.Node.PositionKeyframe.self)
@@ -291,10 +280,10 @@ extension RSM {
             }
 
             if version >= "2.3" {
-                let textureKeyframeGroupCount = try decoder.decode(Int32.self)
-                for _ in 0..<textureKeyframeGroupCount {
-                    let textureKeyframeGroup = try decoder.decode(RSM.Node.TextureKeyframeGroup.self)
-                    textureKeyframeGroups.append(textureKeyframeGroup)
+                let textureAnimationCount = try decoder.decode(Int32.self)
+                for _ in 0..<textureAnimationCount {
+                    let textureAnimation = try decoder.decode(RSM.Node.TextureAnimation.self)
+                    textureAnimations.append(textureAnimation)
                 }
             }
         }
@@ -303,50 +292,51 @@ extension RSM {
 
 extension RSM {
     public struct Face: BinaryDecodableWithConfiguration, Sendable {
-        public var vertexIndices: SIMD3<Int16>
-        public var tvertexIndices: SIMD3<Int16>
-        public var textureIndex: Int16
-        public var padding: Int16
-        public var twoSided: Int32
-        public var smoothGroup: SIMD3<Int32>
+        public var vertexIndices: SIMD3<UInt16>
+        public var textureVertexIndices: SIMD3<UInt16>
+        public var textureIndex: UInt16
+        public var padding: UInt16
+        public var twoSided: UInt32
+        public var smoothing: [Int32] = []
 
         public init(from decoder: BinaryDecoder, configuration version: FileFormatVersion) throws {
-            var length: Int32 = -1
+            var length: UInt32 = 0
             if version >= "2.2" {
-                length = try decoder.decode(Int32.self)
+                length = try decoder.decode(UInt32.self)
             }
 
             vertexIndices = try [
-                decoder.decode(Int16.self),
-                decoder.decode(Int16.self),
-                decoder.decode(Int16.self),
+                decoder.decode(UInt16.self),
+                decoder.decode(UInt16.self),
+                decoder.decode(UInt16.self),
             ]
-            tvertexIndices = try [
-                decoder.decode(Int16.self),
-                decoder.decode(Int16.self),
-                decoder.decode(Int16.self),
+            textureVertexIndices = try [
+                decoder.decode(UInt16.self),
+                decoder.decode(UInt16.self),
+                decoder.decode(UInt16.self),
             ]
-            textureIndex = try decoder.decode(Int16.self)
-            padding = try decoder.decode(Int16.self)
-            twoSided = try decoder.decode(Int32.self)
+            textureIndex = try decoder.decode(UInt16.self)
+            padding = try decoder.decode(UInt16.self)
+            twoSided = try decoder.decode(UInt32.self)
 
-            if version >= "1.2" {
+            if version >= "2.2" {
+                let remainingBytes = Int(length) - 20
+                if remainingBytes > 0 {
+                    let smoothingCount = remainingBytes / 4
+                    for _ in 0..<smoothingCount {
+                        let smooth = try decoder.decode(Int32.self)
+                        smoothing.append(smooth)
+                    }
+                    let trailingBytes = remainingBytes % 4
+                    if trailingBytes > 0 {
+                        _ = try decoder.decode([UInt8].self, count: trailingBytes)
+                    }
+                }
+            } else if version >= "1.2" {
                 let smooth = try decoder.decode(Int32.self)
-                smoothGroup = [smooth, smooth, smooth]
-
-                if length > 24 {
-                    smoothGroup[1] = try decoder.decode(Int32.self)
-                }
-
-                if length > 28 {
-                    smoothGroup[2] = try decoder.decode(Int32.self)
-                }
-
-                if length > 32 {
-                    _ = try decoder.decode([UInt8].self, count: Int(length) - 32)
-                }
+                smoothing = [smooth]
             } else {
-                smoothGroup = [0, 0, 0]
+                smoothing = [0]
             }
         }
     }
@@ -387,64 +377,6 @@ extension RSM.Node {
     public struct PositionKeyframe: BinaryDecodable, Sendable {
         public var frame: Int32
         public var position: SIMD3<Float>
-        public var data: Int32
-
-        public init(from decoder: BinaryDecoder) throws {
-            frame = try decoder.decode(Int32.self)
-            position = try [
-                decoder.decode(Float.self),
-                decoder.decode(Float.self),
-                decoder.decode(Float.self),
-            ]
-            data = try decoder.decode(Int32.self)
-        }
-    }
-
-    public struct TextureKeyframeGroup: BinaryDecodable, Sendable {
-        public var textureIndex: Int32
-        public var textureAnimations: [RSM.Node.TextureAnimation] = []
-
-        public init(from decoder: BinaryDecoder) throws {
-            textureIndex = try decoder.decode(Int32.self)
-
-            let textureAnimationCount = try decoder.decode(Int32.self)
-            for _ in 0..<textureAnimationCount {
-                let textureAnimation = try decoder.decode(RSM.Node.TextureAnimation.self)
-                textureAnimations.append(textureAnimation)
-            }
-        }
-    }
-
-    public struct TextureAnimation: BinaryDecodable, Sendable {
-        public var type: Int32
-        public var keyframes: [RSM.Node.TextureAnimationKeyframe] = []
-
-        public init(from decoder: BinaryDecoder) throws {
-            type = try decoder.decode(Int32.self)
-
-            let keyframeCount = try decoder.decode(Int32.self)
-            for _ in 0..<keyframeCount {
-                let keyframe = try decoder.decode(RSM.Node.TextureAnimationKeyframe.self)
-                keyframes.append(keyframe)
-            }
-        }
-    }
-
-    public struct TextureAnimationKeyframe: BinaryDecodable, Sendable {
-        public var frame: Int32
-        public var offset: Float
-
-        public init(from decoder: BinaryDecoder) throws {
-            frame = try decoder.decode(Int32.self)
-            offset = try decoder.decode(Float.self)
-        }
-    }
-}
-
-extension RSM {
-    public struct PositionKeyframe: BinaryDecodable, Sendable {
-        public var frame: Int32
-        public var position: SIMD3<Float>
         public var data: Float
 
         public init(from decoder: BinaryDecoder) throws {
@@ -457,10 +389,70 @@ extension RSM {
             data = try decoder.decode(Float.self)
         }
     }
+
+    public struct TextureAnimation: BinaryDecodable, Sendable {
+        public var textureIndex: Int32
+        public var channels: [RSM.Node.TextureChannel] = []
+
+        public init(from decoder: BinaryDecoder) throws {
+            textureIndex = try decoder.decode(Int32.self)
+
+            let channelCount = try decoder.decode(Int32.self)
+            for _ in 0..<channelCount {
+                let channel = try decoder.decode(RSM.Node.TextureChannel.self)
+                channels.append(channel)
+            }
+        }
+    }
+
+    public struct TextureChannel: BinaryDecodable, Sendable {
+        public struct ID: RawRepresentable, Hashable, Sendable {
+            /// U offset (default `0`).
+            public static let uOffset = ID(rawValue: 0)
+            /// V offset (default `0`).
+            public static let vOffset = ID(rawValue: 1)
+            /// U scale (default `1`).
+            public static let uScale = ID(rawValue: 2)
+            /// V scale (default `1`).
+            public static let vScale = ID(rawValue: 3)
+            /// Rotation angle in radians around UV center `(0.5, 0.5)` (default `0`).
+            public static let rotation = ID(rawValue: 4)
+
+            public var rawValue: Int32
+
+            public init(rawValue: Int32) {
+                self.rawValue = rawValue
+            }
+        }
+
+        public var id: ID
+        public var keyframes: [RSM.Node.TextureKeyframe] = []
+
+        public init(from decoder: BinaryDecoder) throws {
+            let rawID = try decoder.decode(Int32.self)
+            id = ID(rawValue: rawID)
+
+            let keyframeCount = try decoder.decode(Int32.self)
+            for _ in 0..<keyframeCount {
+                let keyframe = try decoder.decode(RSM.Node.TextureKeyframe.self)
+                keyframes.append(keyframe)
+            }
+        }
+    }
+
+    public struct TextureKeyframe: BinaryDecodable, Sendable {
+        public var frame: Int32
+        public var value: Float
+
+        public init(from decoder: BinaryDecoder) throws {
+            frame = try decoder.decode(Int32.self)
+            value = try decoder.decode(Float.self)
+        }
+    }
 }
 
 extension RSM {
-    public struct VolumeBox: BinaryDecodableWithConfiguration, Sendable {
+    public struct Volume: BinaryDecodableWithConfiguration, Sendable {
         public var size: SIMD3<Float>
         public var position: SIMD3<Float>
         public var rotation: SIMD3<Float>
@@ -483,7 +475,11 @@ extension RSM {
                 decoder.decode(Float.self),
             ]
 
-            if version >= "1.3" {
+            if version >= "2.1" {
+                // Skip runtime-cached corners (8 * 12), transform (48), and inverseTransform (48)
+                _ = try decoder.decode([UInt8].self, count: 192)
+                flag = try decoder.decode(Int32.self)
+            } else if version >= "1.3" {
                 flag = try decoder.decode(Int32.self)
             } else {
                 flag = 0

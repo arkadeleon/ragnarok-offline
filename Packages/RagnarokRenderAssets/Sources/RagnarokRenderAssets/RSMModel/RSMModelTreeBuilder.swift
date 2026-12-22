@@ -26,15 +26,10 @@ final class RSMModelTreeBuilder {
 
     func build() -> Result {
         // Step 1: Create builders, one per RSM node, in file order.
-        let rootName = rsm.rootNodes.first ?? rsm.nodes.first?.name
-        let legacyPositionKeyframes = rsm.positionKeyframes.map(RSMModelPositionKeyframe.init(from:))
+        let rootName = rsm.rootNodeNames.first ?? rsm.nodes.first?.name
 
         let builders: [RSMModelNodeBuilder] = rsm.nodes.map { rsmNode in
-            var positionKeyframes = rsmNode.positionKeyframes.map(RSMModelPositionKeyframe.init(from:))
-            if rsmNode.name == rootName, !legacyPositionKeyframes.isEmpty {
-                positionKeyframes.append(contentsOf: legacyPositionKeyframes)
-                positionKeyframes.sort { $0.frame < $1.frame }
-            }
+            let positionKeyframes = rsmNode.positionKeyframes.map(RSMModelPositionKeyframe.init(from:))
             return RSMModelNodeBuilder(
                 rsmNode: rsmNode,
                 positionKeyframes: positionKeyframes
@@ -153,7 +148,7 @@ final class RSMModelTreeBuilder {
                 name: builder.rsmNode.name,
                 children: childNodes,
                 vertices: builder.rsmNode.vertices,
-                tvertices: builder.rsmNode.tvertices,
+                textureVertices: builder.rsmNode.textureVertices,
                 faces: builder.rsmNode.faces,
                 textures: builder.rsmNode.textures,
                 position: builder.rsmNode.position,
@@ -248,7 +243,7 @@ private func compileNodeMeshes(
     }
 
     switch shadeType {
-    case RSM.RSMShadingType.none.rawValue:
+    case RSM.ShadingType.none.rawValue:
         calcNormal_NONE(out: &faceNormals)
         generate_mesh_FLAT(
             rsmNode: rsmNode,
@@ -257,7 +252,7 @@ private func compileNodeMeshes(
             alpha: alpha,
             mesh: &verticesByTexture
         )
-    case RSM.RSMShadingType.flat.rawValue:
+    case RSM.ShadingType.flat.rawValue:
         calcNormal_FLAT(
             rsmNode: rsmNode,
             out: &faceNormals,
@@ -271,7 +266,7 @@ private func compileNodeMeshes(
             alpha: alpha,
             mesh: &verticesByTexture
         )
-    case RSM.RSMShadingType.smooth.rawValue:
+    case RSM.ShadingType.smooth.rawValue:
         calcNormal_FLAT(
             rsmNode: rsmNode,
             out: &faceNormals,
@@ -325,7 +320,12 @@ private func calcNormal_FLAT(
         let transformedNormal = normalMat * SIMD4<Float>(faceNormal, 1)
         out[faceIndex] = [transformedNormal.x, transformedNormal.y, transformedNormal.z]
 
-        groupUsed[Int(face.smoothGroup[0])] = true
+        if let firstSmoothGroup = face.smoothing.first {
+            let smoothGroupIndex = Int(firstSmoothGroup)
+            if smoothGroupIndex >= 0 && smoothGroupIndex < 32 {
+                groupUsed[smoothGroupIndex] = true
+            }
+        }
     }
 }
 
@@ -340,7 +340,10 @@ private func calcNormal_SMOOTH(
     }
 
     for (faceIndex, face) in rsmNode.faces.enumerated() {
-        let smoothGroupIndex = Int(face.smoothGroup[0])
+        guard let firstSmoothGroup = face.smoothing.first else {
+            continue
+        }
+        let smoothGroupIndex = Int(firstSmoothGroup)
         guard smoothGroupIndex >= 0 && smoothGroupIndex < 32 && groupUsed[smoothGroupIndex] else {
             continue
         }
@@ -385,18 +388,18 @@ private func generate_mesh_FLAT(
         let textureIndex = face.textureIndex
         for vertexIndex in 0..<3 {
             let positionIndex = Int(face.vertexIndices[vertexIndex])
-            let textureVertexIndex = Int(face.tvertexIndices[vertexIndex])
-            let tvertex = rsmNode.tvertices[textureVertexIndex]
+            let textureVertexIndex = Int(face.textureVertexIndices[vertexIndex])
+            let textureVertex = rsmNode.textureVertices[textureVertexIndex]
 
             let vertex = RSMModelVertex(
                 position: vert[positionIndex],
                 normal: norm[faceIndex],
                 textureCoordinate: [
-                    tvertex.u * 0.98 + 0.01,
-                    tvertex.v * 0.98 + 0.01,
+                    textureVertex.u * 0.98 + 0.01,
+                    textureVertex.v * 0.98 + 0.01,
                 ],
                 alpha: Float(alpha) / 255,
-                shadeFactor: tvertex.color != 0 ? 0.5 : 1
+                shadeFactor: textureVertex.shaded != 0 ? 0.5 : 1
             )
             mesh[Int32(textureIndex), default: []].append(vertex)
         }
@@ -411,22 +414,28 @@ private func generate_mesh_SMOOTH(
     mesh: inout [Int32 : [RSMModelVertex]]
 ) {
     for face in rsmNode.faces {
-        let normals = shadeGroup[Int(face.smoothGroup[0])]
+        let smoothGroupIndex = face.smoothing.first.map(Int.init)
+        let normals: [SIMD3<Float>]?
+        if let smoothGroupIndex, smoothGroupIndex >= 0 && smoothGroupIndex < 32 && !shadeGroup[smoothGroupIndex].isEmpty {
+            normals = shadeGroup[smoothGroupIndex]
+        } else {
+            normals = nil
+        }
         let textureIndex = face.textureIndex
         for vertexIndex in 0..<3 {
             let positionIndex = Int(face.vertexIndices[vertexIndex])
-            let textureVertexIndex = Int(face.tvertexIndices[vertexIndex])
-            let tvertex = rsmNode.tvertices[textureVertexIndex]
+            let textureVertexIndex = Int(face.textureVertexIndices[vertexIndex])
+            let textureVertex = rsmNode.textureVertices[textureVertexIndex]
 
             let vertex = RSMModelVertex(
                 position: vert[positionIndex],
-                normal: normals[positionIndex],
+                normal: normals?[positionIndex] ?? [0, -1, 0],
                 textureCoordinate: [
-                    tvertex.u * 0.98 + 0.01,
-                    tvertex.v * 0.98 + 0.01,
+                    textureVertex.u * 0.98 + 0.01,
+                    textureVertex.v * 0.98 + 0.01,
                 ],
                 alpha: Float(alpha) / 255,
-                shadeFactor: tvertex.color != 0 ? 0.5 : 1
+                shadeFactor: textureVertex.shaded != 0 ? 0.5 : 1
             )
             mesh[Int32(textureIndex), default: []].append(vertex)
         }

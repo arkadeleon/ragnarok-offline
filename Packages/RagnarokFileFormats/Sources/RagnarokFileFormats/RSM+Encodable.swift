@@ -10,13 +10,12 @@ extension RSM: Encodable {
         case header
         case version
         case animationLength
-        case fps
+        case framesPerSecond
         case shadeType
         case alpha
-        case rootNodes
+        case rootNodeNames
         case nodes
-        case positionKeyframes
-        case volumeBoxes
+        case volumes
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -24,13 +23,12 @@ extension RSM: Encodable {
         try container.encode(header, forKey: .header)
         try container.encode(version.description, forKey: .version)
         try container.encode(animationLength, forKey: .animationLength)
-        try container.encode(fps, forKey: .fps)
+        try container.encode(framesPerSecond, forKey: .framesPerSecond)
         try container.encode(shadeType, forKey: .shadeType)
         try container.encode(alpha, forKey: .alpha)
-        try container.encode(rootNodes, forKey: .rootNodes)
+        try container.encode(rootNodeNames, forKey: .rootNodeNames)
         try container.encode(nodes, forKey: .nodes)
-        try container.encode(positionKeyframes, forKey: .positionKeyframes)
-        try container.encode(volumeBoxes, forKey: .volumeBoxes)
+        try container.encode(volumes, forKey: .volumes)
     }
 }
 
@@ -46,12 +44,12 @@ extension RSM.Node: Encodable {
         case rotationAxis
         case scale
         case vertices
-        case tvertices
+        case textureVertices
         case faces
         case scaleKeyframes
         case rotationKeyframes
         case positionKeyframes
-        case textureKeyframeGroups
+        case textureAnimations
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -66,25 +64,25 @@ extension RSM.Node: Encodable {
         try container.encode(rotationAxis, forKey: .rotationAxis)
         try container.encode(scale, forKey: .scale)
         try container.encode(vertices, forKey: .vertices)
-        try container.encode(tvertices, forKey: .tvertices)
+        try container.encode(textureVertices, forKey: .textureVertices)
         try container.encode(faces, forKey: .faces)
         try container.encode(scaleKeyframes, forKey: .scaleKeyframes)
         try container.encode(rotationKeyframes, forKey: .rotationKeyframes)
         try container.encode(positionKeyframes, forKey: .positionKeyframes)
-        try container.encode(textureKeyframeGroups, forKey: .textureKeyframeGroups)
+        try container.encode(textureAnimations, forKey: .textureAnimations)
     }
 }
 
 extension RSM.Node.TextureVertex: Encodable {
     enum CodingKeys: String, CodingKey {
-        case color
+        case shaded
         case u
         case v
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(color, forKey: .color)
+        try container.encode(shaded, forKey: .shaded)
         try container.encode(u, forKey: .u)
         try container.encode(v, forKey: .v)
     }
@@ -133,82 +131,67 @@ extension RSM.Node.PositionKeyframe: Encodable {
     }
 }
 
-extension RSM.Node.TextureKeyframeGroup: Encodable {
+extension RSM.Node.TextureAnimation: Encodable {
     enum CodingKeys: String, CodingKey {
         case textureIndex
-        case textureAnimations
+        case channels
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(textureIndex, forKey: .textureIndex)
-        try container.encode(textureAnimations, forKey: .textureAnimations)
+        try container.encode(channels, forKey: .channels)
     }
 }
 
-extension RSM.Node.TextureAnimation: Encodable {
+extension RSM.Node.TextureChannel: Encodable {
     enum CodingKeys: String, CodingKey {
-        case type
+        case id
         case keyframes
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(type, forKey: .type)
+        try container.encode(id.rawValue, forKey: .id)
         try container.encode(keyframes, forKey: .keyframes)
     }
 }
 
-extension RSM.Node.TextureAnimationKeyframe: Encodable {
+extension RSM.Node.TextureKeyframe: Encodable {
     enum CodingKeys: String, CodingKey {
         case frame
-        case offset
+        case value
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(frame, forKey: .frame)
-        try container.encode(offset, forKey: .offset)
+        try container.encode(value, forKey: .value)
     }
 }
 
 extension RSM.Face: Encodable {
     enum CodingKeys: String, CodingKey {
         case vertexIndices
-        case tvertexIndices
+        case textureVertexIndices
         case textureIndex
         case padding
         case twoSided
-        case smoothGroup
+        case smoothing
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(vertexIndices, forKey: .vertexIndices)
-        try container.encode(tvertexIndices, forKey: .tvertexIndices)
+        try container.encode(textureVertexIndices, forKey: .textureVertexIndices)
         try container.encode(textureIndex, forKey: .textureIndex)
         try container.encode(padding, forKey: .padding)
         try container.encode(twoSided, forKey: .twoSided)
-        try container.encode(smoothGroup, forKey: .smoothGroup)
+        try container.encode(smoothing, forKey: .smoothing)
     }
 }
 
-extension RSM.PositionKeyframe: Encodable {
-    enum CodingKeys: String, CodingKey {
-        case frame
-        case position
-        case data
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(frame, forKey: .frame)
-        try container.encode(position, forKey: .position)
-        try container.encode(data, forKey: .data)
-    }
-}
-
-extension RSM.VolumeBox: Encodable {
+extension RSM.Volume: Encodable {
     enum CodingKeys: String, CodingKey {
         case size
         case position

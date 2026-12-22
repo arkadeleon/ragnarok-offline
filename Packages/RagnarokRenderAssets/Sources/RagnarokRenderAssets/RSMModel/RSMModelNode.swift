@@ -15,7 +15,7 @@ public final class RSMModelNode: @unchecked Sendable {
     public let children: [RSMModelNode]
 
     public let vertices: [SIMD3<Float>]
-    public let tvertices: [RSM.Node.TextureVertex]
+    public let textureVertices: [RSM.Node.TextureVertex]
     public let faces: [RSM.Face]
     public let textures: [String]
 
@@ -37,7 +37,7 @@ public final class RSMModelNode: @unchecked Sendable {
         name: String,
         children: [RSMModelNode],
         vertices: [SIMD3<Float>],
-        tvertices: [RSM.Node.TextureVertex],
+        textureVertices: [RSM.Node.TextureVertex],
         faces: [RSM.Face],
         textures: [String],
         position: SIMD3<Float>,
@@ -55,7 +55,7 @@ public final class RSMModelNode: @unchecked Sendable {
         self.name = name
         self.children = children
         self.vertices = vertices
-        self.tvertices = tvertices
+        self.textureVertices = textureVertices
         self.faces = faces
         self.textures = textures
         self.position = position
@@ -74,13 +74,7 @@ public final class RSMModelNode: @unchecked Sendable {
 public struct RSMModelPositionKeyframe: Sendable {
     public var frame: Int32
     public var position: SIMD3<Float>
-    public var data: Int32
-
-    init(from keyframe: RSM.PositionKeyframe) {
-        frame = keyframe.frame
-        position = keyframe.position
-        data = Int32(keyframe.data)
-    }
+    public var data: Float
 
     init(from keyframe: RSM.Node.PositionKeyframe) {
         frame = keyframe.frame
