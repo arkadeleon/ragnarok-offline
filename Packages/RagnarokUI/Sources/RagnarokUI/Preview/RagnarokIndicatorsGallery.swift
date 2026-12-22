@@ -13,11 +13,13 @@ struct RagnarokIndicatorsGallery: View {
     @State private var hpRatio = 0.78
     @State private var lowHPRatio = 0.18
     @State private var spRatio = 0.62
+    @State private var loadingProgress = 0.68
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 gaugesSection
+                progressSection
             }
             .padding(16)
         }
@@ -67,6 +69,50 @@ struct RagnarokIndicatorsGallery: View {
                     Text("50%")
                 }
                 .gaugeStyle(.ragnarok)
+                .disabled(true)
+            }
+        }
+    }
+
+    private var progressSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Progress (.ragnarok)")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            VStack(alignment: .leading, spacing: 8) {
+                ProgressView(value: loadingProgress) {
+                    Text("Loading Map")
+                } currentValueLabel: {
+                    Text("\(Int(loadingProgress * 100))%")
+                }
+                .progressViewStyle(.ragnarok)
+
+                ProgressView(value: 0.32) {
+                    Text("Downloading Patch")
+                } currentValueLabel: {
+                    Text("32%")
+                }
+                .progressViewStyle(.ragnarok)
+
+                ProgressView(value: 1.0) {
+                    Text("Complete")
+                } currentValueLabel: {
+                    Text("100%")
+                }
+                .progressViewStyle(.ragnarok)
+
+                ProgressView {
+                    Text("Connecting...")
+                }
+                .progressViewStyle(.ragnarok)
+
+                ProgressView(value: 0.5) {
+                    Text("Disabled")
+                } currentValueLabel: {
+                    Text("50%")
+                }
+                .progressViewStyle(.ragnarok)
                 .disabled(true)
             }
         }

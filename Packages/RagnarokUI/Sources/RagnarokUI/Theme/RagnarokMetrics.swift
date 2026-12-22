@@ -81,6 +81,10 @@ struct RagnarokMetrics: Sendable, Hashable {
         isLarge ? 14 : 9
     }
 
+    var progressHeight: CGFloat {
+        isLarge ? 14 : 9
+    }
+
     var sliderArrowSize: CGFloat {
         isLarge ? 20 : 13
     }
