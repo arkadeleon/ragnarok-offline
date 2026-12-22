@@ -31,11 +31,11 @@ extension ResourceManager {
         let rswData = try await contentsOfResource(at: rswPath)
         let rsw = try RSW(data: rswData)
 
-        let gatResourceName = resourceNameTable.resourceName(forAlias: rsw.files.gat) ?? rsw.files.gat
+        let gatResourceName = resourceNameTable.resourceName(forAlias: rsw.terrainName) ?? rsw.terrainName
         let gatPath = ResourcePath(components: ["data", gatResourceName])
         async let gatData = contentsOfResource(at: gatPath)
 
-        let gndResourceName = resourceNameTable.resourceName(forAlias: rsw.files.gnd) ?? rsw.files.gnd
+        let gndResourceName = resourceNameTable.resourceName(forAlias: rsw.groundName) ?? rsw.groundName
         let gndPath = ResourcePath(components: ["data", gndResourceName])
         async let gndData = contentsOfResource(at: gndPath)
 

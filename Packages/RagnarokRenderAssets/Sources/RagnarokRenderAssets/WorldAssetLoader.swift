@@ -98,12 +98,12 @@ public struct WorldAssetLoader: Sendable {
 
             let instance = RSMModelInstance(
                 position: [
-                    model.position.x + Float(gnd.width),
-                    model.position.y,
-                    model.position.z + Float(gnd.height),
+                    model.position.x / 5 + Float(gnd.width),
+                    model.position.y / 5,
+                    model.position.z / 5 + Float(gnd.height),
                 ],
                 rotation: model.rotation,
-                scale: model.scale,
+                scale: model.scale / 5,
                 worldTransform: worldTransform
             )
             modelInstancesByName[model.modelName, default: []].append(instance)
@@ -119,9 +119,9 @@ public struct WorldAssetLoader: Sendable {
 
         let effects = rsw.effects.map { effect in
             let position: SIMD3<Float> = [
-                effect.position.x + Float(gnd.width),
-                -effect.position.y,
-                -(effect.position.z + Float(gnd.height)),
+                effect.position.x / 5 + Float(gnd.width),
+                -effect.position.y / 5,
+                -(effect.position.z / 5 + Float(gnd.height)),
             ]
 
             return WorldEffect(

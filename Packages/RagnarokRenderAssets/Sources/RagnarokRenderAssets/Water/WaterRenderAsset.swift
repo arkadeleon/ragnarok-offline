@@ -52,13 +52,20 @@ public struct WaterParameters {
             waveSpeed = water.waveSpeed
             wavePitch = water.wavePitch
             animationSpeed = water.animationSpeed
+        } else if let water = rsw.water {
+            level = water.level
+            type = water.type
+            waveHeight = water.waveHeight
+            waveSpeed = water.waveSpeed
+            wavePitch = water.wavePitch
+            animationSpeed = water.animationSpeed
         } else {
-            level = rsw.water.level
-            type = rsw.water.type
-            waveHeight = rsw.water.waveHeight
-            waveSpeed = rsw.water.waveSpeed
-            wavePitch = rsw.water.wavePitch
-            animationSpeed = rsw.water.animationSpeed
+            level = 0
+            type = 0
+            waveHeight = 0
+            waveSpeed = 0
+            wavePitch = 0
+            animationSpeed = 0
         }
         opacity = (type == 4 || type == 6) ? 1.0 : 144.0 / 255.0
     }

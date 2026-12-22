@@ -13,14 +13,18 @@ public struct RSW: FileFormat {
     public var header: String
     public var version: FileFormatVersion
     public var buildNumber: UInt32?
-    public var files: RSW.Files
-    public var water: RSW.Water
+    public var flag: UInt8
+    public var groundName: String
+    public var terrainName: String
+    public var sourceName: String
+    public var water: RSW.Water?
     public var light: RSW.Light
-    public var boundingBox: RSW.BoundingBox
+    public var bounds: RSW.Bounds
     public var models: [RSW.Objects.Model] = []
     public var lights: [RSW.Objects.Light] = []
     public var sounds: [RSW.Objects.Sound] = []
     public var effects: [RSW.Objects.Effect] = []
+    public var spatialTree: RSW.SpatialTree?
 
     public init(from decoder: BinaryDecoder) throws {
         header = try decoder.decode(String.self, lengthOfBytes: 4, encoding: .ascii)
@@ -39,19 +43,32 @@ public struct RSW: FileFormat {
         }
 
         if version >= "2.2" {
-            // Unknown data
-            _ = try decoder.decode(UInt8.self)
+            flag = try decoder.decode(UInt8.self)
+        } else {
+            flag = 0
         }
 
-        files = try decoder.decode(RSW.Files.self, configuration: version)
+        // Unused legacy INI filename.
+        _ = try decoder.decode(String.self, lengthOfBytes: 40, encoding: .ascii)
+        groundName = try decoder.decode(String.self, lengthOfBytes: 40, encoding: .ascii)
+        if version >= "1.4" {
+            terrainName = try decoder.decode(String.self, lengthOfBytes: 40, encoding: .ascii)
+        } else {
+            terrainName = ""
+        }
+        sourceName = try decoder.decode(String.self, lengthOfBytes: 40, encoding: .ascii)
 
-        water = try decoder.decode(RSW.Water.self, configuration: version)
+        if version < "2.6" {
+            water = try decoder.decode(RSW.Water.self, configuration: version)
+        } else {
+            water = nil
+        }
 
         light = try decoder.decode(RSW.Light.self, configuration: version)
 
-        boundingBox = try decoder.decode(RSW.BoundingBox.self, configuration: version)
+        bounds = try decoder.decode(RSW.Bounds.self, configuration: version)
 
-        if version >= "2.7" {
+        if version >= "2.7", let buildNumber, buildNumber >= 221 {
             let count = try decoder.decode(Int32.self)
             for _ in 0..<count {
                 // Unknown data
@@ -84,25 +101,11 @@ public struct RSW: FileFormat {
                 break
             }
         }
-    }
-}
 
-extension RSW {
-    public struct Files: BinaryDecodableWithConfiguration, Sendable {
-        public var ini: String
-        public var gnd: String
-        public var gat: String
-        public var src: String
-
-        public init(from decoder: BinaryDecoder, configuration version: FileFormatVersion) throws {
-            ini = try decoder.decode(String.self, lengthOfBytes: 40, encoding: .ascii)
-            gnd = try decoder.decode(String.self, lengthOfBytes: 40, encoding: .ascii)
-            gat = try decoder.decode(String.self, lengthOfBytes: 40, encoding: .ascii)
-            if version >= "1.4" {
-                src = try decoder.decode(String.self, lengthOfBytes: 40, encoding: .ascii)
-            } else {
-                src = ""
-            }
+        if version >= "2.1" {
+            spatialTree = try decoder.decode(RSW.SpatialTree.self, configuration: 0)
+        } else {
+            spatialTree = nil
         }
     }
 }
@@ -117,16 +120,6 @@ extension RSW {
         public var animationSpeed: Int32
 
         public init(from decoder: BinaryDecoder, configuration version: FileFormatVersion) throws {
-            if version >= "2.6" {
-                level = 0
-                type = 0
-                waveHeight = 0
-                waveSpeed = 0
-                wavePitch = 0
-                animationSpeed = 0
-                return
-            }
-
             if version >= "1.3" {
                 level = try decoder.decode(Float.self)
             } else {
@@ -140,7 +133,7 @@ extension RSW {
                 wavePitch = try decoder.decode(Float.self)
             } else {
                 type = 0
-                waveHeight = 5
+                waveHeight = 1
                 waveSpeed = 2
                 wavePitch = 50
             }
@@ -156,35 +149,59 @@ extension RSW {
 
 extension RSW {
     public struct Light: BinaryDecodableWithConfiguration, Sendable {
+        public struct DiffuseColor: BinaryDecodable, Sendable {
+            public var red: Float
+            public var green: Float
+            public var blue: Float
+
+            public init(red: Float, green: Float, blue: Float) {
+                self.red = red
+                self.green = green
+                self.blue = blue
+            }
+
+            public init(from decoder: BinaryDecoder) throws {
+                red = try decoder.decode(Float.self)
+                green = try decoder.decode(Float.self)
+                blue = try decoder.decode(Float.self)
+            }
+        }
+
+        public struct AmbientColor: BinaryDecodable, Sendable {
+            public var red: Float
+            public var green: Float
+            public var blue: Float
+
+            public init(red: Float, green: Float, blue: Float) {
+                self.red = red
+                self.green = green
+                self.blue = blue
+            }
+
+            public init(from decoder: BinaryDecoder) throws {
+                red = try decoder.decode(Float.self)
+                green = try decoder.decode(Float.self)
+                blue = try decoder.decode(Float.self)
+            }
+        }
+
         public var longitude: Int32
         public var latitude: Int32
-        public var diffuseRed: Float
-        public var diffuseGreen: Float
-        public var diffuseBlue: Float
-        public var ambientRed: Float
-        public var ambientGreen: Float
-        public var ambientBlue: Float
+        public var diffuse: RSW.Light.DiffuseColor
+        public var ambient: RSW.Light.AmbientColor
         public var opacity: Float
 
         public init(from decoder: BinaryDecoder, configuration version: FileFormatVersion) throws {
             if version >= "1.5" {
                 longitude = try decoder.decode(Int32.self)
                 latitude = try decoder.decode(Int32.self)
-                diffuseRed = try decoder.decode(Float.self)
-                diffuseGreen = try decoder.decode(Float.self)
-                diffuseBlue = try decoder.decode(Float.self)
-                ambientRed = try decoder.decode(Float.self)
-                ambientGreen = try decoder.decode(Float.self)
-                ambientBlue = try decoder.decode(Float.self)
+                diffuse = try decoder.decode(RSW.Light.DiffuseColor.self)
+                ambient = try decoder.decode(RSW.Light.AmbientColor.self)
             } else {
                 longitude = 45
                 latitude = 45
-                diffuseRed = 1
-                diffuseGreen = 1
-                diffuseBlue = 1
-                ambientRed = 0.3
-                ambientGreen = 0.3
-                ambientBlue = 0.3
+                diffuse = RSW.Light.DiffuseColor(red: 1, green: 1, blue: 1)
+                ambient = RSW.Light.AmbientColor(red: 0.3, green: 0.3, blue: 0.3)
             }
 
             if version >= "1.7" {
@@ -197,7 +214,7 @@ extension RSW {
 }
 
 extension RSW {
-    public struct BoundingBox: BinaryDecodableWithConfiguration, Sendable {
+    public struct Bounds: BinaryDecodableWithConfiguration, Sendable {
         public var top: Int32
         public var bottom: Int32
         public var left: Int32
@@ -235,9 +252,11 @@ extension RSW {
             }
 
             public var name: String
-            public var animationType: Int32
+            public var animation: Int32
             public var animationSpeed: Float
-            public var blockType: Int32
+            public var animationType: Int32
+            public var flag: UInt8
+            public var index: Int32
             public var modelName: String
             public var nodeName: String
             public var position: SIMD3<Float>
@@ -249,32 +268,40 @@ extension RSW {
 
                 if version >= "1.3" {
                     name = try decoder.decode(String.self, lengthOfBytes: 40, encoding: .dosKorean, fallbackEncoding: .isoLatin1)
-                    animationType = try decoder.decode(Int32.self)
+                    animation = try decoder.decode(Int32.self)
                     animationSpeed = try decoder.decode(Float.self)
-                    blockType = try decoder.decode(Int32.self)
+                    animationType = try decoder.decode(Int32.self)
+
+                    if version >= "2.6", version.major > 2 || (configuration.buildNumber ?? 0) >= 186 {
+                        flag = try decoder.decode(UInt8.self)
+                    } else {
+                        flag = 0
+                    }
+
+                    if version >= "2.7" {
+                        index = try decoder.decode(Int32.self)
+                    } else {
+                        index = -1
+                    }
+
+                    if animationSpeed > 100 || animationSpeed <= 0 {
+                        animationSpeed = 1
+                    }
                 } else {
                     name = ""
-                    animationType = 0
+                    animation = 0
                     animationSpeed = 1
-                    blockType = 0
-                }
-
-                if version >= "2.6", let buildNumber = configuration.buildNumber, buildNumber >= 186 {
-                    // Unknown data
-                    _ = try decoder.decode(Int8.self)
-                }
-
-                if version >= "2.7" {
-                    // Unknown data
-                    _ = try decoder.decode(Int32.self)
+                    animationType = 0
+                    flag = 0
+                    index = -1
                 }
 
                 modelName = try decoder.decode(String.self, lengthOfBytes: 80, encoding: .dosKorean, fallbackEncoding: .isoLatin1)
                 nodeName = try decoder.decode(String.self, lengthOfBytes: 80, encoding: .dosKorean, fallbackEncoding: .isoLatin1)
                 position = try [
-                    decoder.decode(Float.self) / 5,
-                    decoder.decode(Float.self) / 5,
-                    decoder.decode(Float.self) / 5,
+                    decoder.decode(Float.self),
+                    decoder.decode(Float.self),
+                    decoder.decode(Float.self),
                 ]
                 rotation = try [
                     decoder.decode(Float.self),
@@ -282,9 +309,9 @@ extension RSW {
                     decoder.decode(Float.self),
                 ]
                 scale = try [
-                    decoder.decode(Float.self) / 5,
-                    decoder.decode(Float.self) / 5,
-                    decoder.decode(Float.self) / 5,
+                    decoder.decode(Float.self),
+                    decoder.decode(Float.self),
+                    decoder.decode(Float.self),
                 ]
             }
         }
@@ -300,9 +327,9 @@ extension RSW {
             public init(from decoder: BinaryDecoder, configuration version: FileFormatVersion) throws {
                 name = try decoder.decode(String.self, lengthOfBytes: 80, encoding: .dosKorean, fallbackEncoding: .isoLatin1)
                 position = try [
-                    decoder.decode(Float.self) / 5,
-                    decoder.decode(Float.self) / 5,
-                    decoder.decode(Float.self) / 5,
+                    decoder.decode(Float.self),
+                    decoder.decode(Float.self),
+                    decoder.decode(Float.self),
                 ]
                 diffuseRed = try decoder.decode(Int32.self)
                 diffuseGreen = try decoder.decode(Int32.self)
@@ -313,7 +340,7 @@ extension RSW {
 
         public struct Sound: BinaryDecodableWithConfiguration, Sendable {
             public var name: String
-            public var waveName: String
+            public var filename: String
             public var position: SIMD3<Float>
             public var volume: Float
             public var width: Int32
@@ -323,11 +350,11 @@ extension RSW {
 
             public init(from decoder: BinaryDecoder, configuration version: FileFormatVersion) throws {
                 name = try decoder.decode(String.self, lengthOfBytes: 80, encoding: .dosKorean, fallbackEncoding: .isoLatin1)
-                waveName = try decoder.decode(String.self, lengthOfBytes: 80, encoding: .dosKorean, fallbackEncoding: .isoLatin1)
+                filename = try decoder.decode(String.self, lengthOfBytes: 80, encoding: .dosKorean, fallbackEncoding: .isoLatin1)
                 position = try [
-                    decoder.decode(Float.self) / 5,
-                    decoder.decode(Float.self) / 5,
-                    decoder.decode(Float.self) / 5,
+                    decoder.decode(Float.self),
+                    decoder.decode(Float.self),
+                    decoder.decode(Float.self),
                 ]
                 volume = try decoder.decode(Float.self)
                 width = try decoder.decode(Int32.self)
@@ -337,7 +364,7 @@ extension RSW {
                 if version >= "2.0" {
                     cycle = try decoder.decode(Float.self)
                 } else {
-                    cycle = 0
+                    cycle = 4
                 }
             }
         }
@@ -352,9 +379,9 @@ extension RSW {
             public init(from decoder: BinaryDecoder, configuration version: FileFormatVersion) throws {
                 name = try decoder.decode(String.self, lengthOfBytes: 80, encoding: .dosKorean, fallbackEncoding: .isoLatin1)
                 position = try [
-                    decoder.decode(Float.self) / 5,
-                    decoder.decode(Float.self) / 5,
-                    decoder.decode(Float.self) / 5,
+                    decoder.decode(Float.self),
+                    decoder.decode(Float.self),
+                    decoder.decode(Float.self),
                 ]
                 id = try decoder.decode(Int32.self)
                 delay = try decoder.decode(Float.self)
@@ -364,6 +391,51 @@ extension RSW {
                     decoder.decode(Float.self),
                     decoder.decode(Float.self),
                 ]
+            }
+        }
+    }
+}
+
+extension RSW {
+    public struct SpatialTree: BinaryDecodableWithConfiguration, Sendable {
+        public var maximum: SIMD3<Float>
+        public var minimum: SIMD3<Float>
+        public var halfSize: SIMD3<Float>
+        public var center: SIMD3<Float>
+        public var children: [RSW.SpatialTree]
+
+        public init(from decoder: BinaryDecoder, configuration depth: Int) throws {
+            maximum = try [
+                decoder.decode(Float.self),
+                decoder.decode(Float.self),
+                decoder.decode(Float.self),
+            ]
+            minimum = try [
+                decoder.decode(Float.self),
+                decoder.decode(Float.self),
+                decoder.decode(Float.self),
+            ]
+            halfSize = try [
+                decoder.decode(Float.self),
+                decoder.decode(Float.self),
+                decoder.decode(Float.self),
+            ]
+            center = try [
+                decoder.decode(Float.self),
+                decoder.decode(Float.self),
+                decoder.decode(Float.self),
+            ]
+
+            if depth < 5 {
+                var children: [RSW.SpatialTree] = []
+                children.reserveCapacity(4)
+                for _ in 0..<4 {
+                    let child = try decoder.decode(RSW.SpatialTree.self, configuration: depth + 1)
+                    children.append(child)
+                }
+                self.children = children
+            } else {
+                children = []
             }
         }
     }

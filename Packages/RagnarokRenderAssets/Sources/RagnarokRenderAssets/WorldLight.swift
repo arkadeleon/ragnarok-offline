@@ -45,8 +45,8 @@ public struct WorldLight: Sendable {
         self.init(
             longitude: Float(light.longitude),
             latitude: Float(light.latitude),
-            diffuse: [light.diffuseRed, light.diffuseGreen, light.diffuseBlue],
-            ambient: [light.ambientRed, light.ambientGreen, light.ambientBlue],
+            diffuse: [light.diffuse.red, light.diffuse.green, light.diffuse.blue],
+            ambient: [light.ambient.red, light.ambient.green, light.ambient.blue],
             opacity: light.opacity
         )
     }

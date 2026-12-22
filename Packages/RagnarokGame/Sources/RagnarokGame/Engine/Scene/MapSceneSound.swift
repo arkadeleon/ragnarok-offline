@@ -29,12 +29,12 @@ final class MapSceneSound {
     }
 
     init(sound: RSW.Objects.Sound, gnd: GND) {
-        name = sound.waveName
+        name = sound.filename
 
         position = [
-            sound.position.x + Float(gnd.width),
-            -sound.position.y,
-            -(sound.position.z + Float(gnd.height)),
+            sound.position.x / 5 + Float(gnd.width),
+            -sound.position.y / 5,
+            -(sound.position.z / 5 + Float(gnd.height)),
         ]
 
         range = sound.range / 5
