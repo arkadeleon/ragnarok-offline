@@ -20,6 +20,7 @@ struct RagnarokIndicatorsGallery: View {
             VStack(alignment: .leading, spacing: 18) {
                 gaugesSection
                 progressSection
+                badgesSection
             }
             .padding(16)
         }
@@ -114,6 +115,26 @@ struct RagnarokIndicatorsGallery: View {
                 }
                 .progressViewStyle(.ragnarok)
                 .disabled(true)
+            }
+        }
+    }
+
+    private var badgesSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Badges (RagnarokBadge)")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            HStack(spacing: 8) {
+                RagnarokBadge("N", tone: .red)
+                RagnarokBadge("NEW", tone: .red)
+                RagnarokBadge(3)
+                RagnarokBadge(128)
+                RagnarokBadge("Lv.99")
+                RagnarokBadge("ON", tone: .green)
+                RagnarokBadge("Passive", tone: .neutral)
+                RagnarokBadge("OFF")
+                    .disabled(true)
             }
         }
     }

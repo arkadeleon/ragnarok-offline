@@ -85,6 +85,10 @@ struct RagnarokMetrics: Sendable, Hashable {
         isLarge ? 14 : 9
     }
 
+    var badgeHeight: CGFloat {
+        isLarge ? 18 : 14
+    }
+
     var sliderArrowSize: CGFloat {
         isLarge ? 20 : 13
     }
