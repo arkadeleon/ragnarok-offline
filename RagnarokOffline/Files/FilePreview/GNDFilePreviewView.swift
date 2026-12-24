@@ -98,9 +98,11 @@ struct GNDFileGroundView: View {
         )
         let groundEntity = try await Entity(from: groundAsset)
 
-        let translation = simd_float4x4(translation: [-Float(gat.width / 2), 0, Float(gat.height / 2)])
+        let width = groundAsset.width
+        let height = groundAsset.height
+        let translation = simd_float4x4(translation: [-Float(width / 2), 0, Float(height / 2)])
         let rotation = simd_float4x4(rotationX: radians(90))
-        let scaleFactor = 2 / Float(max(gat.width, gat.height)) / 5
+        let scaleFactor = 2 / Float(max(width, height)) / 5
         let scale = simd_float4x4(scale: [scaleFactor, scaleFactor, scaleFactor])
 
         groundEntity.transform.matrix = scale * rotation * translation

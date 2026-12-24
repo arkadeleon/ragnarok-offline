@@ -12,11 +12,11 @@ import RagnarokRendering
 import SwiftUI
 
 public struct GameImmersiveSpaceContent: ImmersiveSpaceContent {
-    public var gameSession: GameSession
+    public var gameSession: GameSession?
 
     public var body: some ImmersiveSpaceContent {
         CompositorLayer(configuration: MapLayerConfiguration()) { layerRenderer in
-            guard let runtime = gameSession.mapRuntime,
+            guard let runtime = gameSession?.mapRuntime,
                   let mapLayerRenderer = MapLayerRenderer(layerRenderer: layerRenderer, runtime: runtime) else {
                 return
             }
@@ -24,7 +24,7 @@ public struct GameImmersiveSpaceContent: ImmersiveSpaceContent {
         }
     }
 
-    public init(gameSession: GameSession) {
+    public init(gameSession: GameSession?) {
         self.gameSession = gameSession
     }
 }

@@ -29,7 +29,9 @@ struct ConfigurationCategoryView: View {
             }
         }
         .formStyle(.grouped)
+        #if !os(visionOS)
         .scrollDismissesKeyboard(.interactively)
+        #endif
         .navigationTitle(category.title)
     }
 

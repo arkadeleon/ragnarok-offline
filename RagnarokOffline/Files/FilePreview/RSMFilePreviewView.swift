@@ -87,8 +87,13 @@ struct RSMFileModelView: View {
 
         let modelAsset = RSMModelRenderAsset(name: file.name, rsm: rsm, textureImages: textureImages)
         let modelEntity = try await Entity(from: modelAsset)
+
+        let maxRange = modelAsset.boundingBox.range.max()
+        let normalizedScale: Float = maxRange > 0 ? 2 / maxRange : 1
+
         modelEntity.orientation = simd_quatf(angle: radians(-180), axis: [1, 0, 0])
-        modelEntity.scale *= [0.25, 0.25, 0.25] / 5
+        modelEntity.scale = [normalizedScale, normalizedScale, normalizedScale] * ([0.25, 0.25, 0.25] / 5)
+        modelEntity.playRSMAnimation(playbackMode: .loop, speed: 1)
         return modelEntity
     }
 

@@ -128,7 +128,9 @@ struct ConfigurationProfileView: View {
                 }
             }
             .formStyle(.grouped)
+            #if !os(visionOS)
             .scrollDismissesKeyboard(.interactively)
+            #endif
             .navigationTitle(profile.name)
             .onAppear {
                 profileName = profile.name

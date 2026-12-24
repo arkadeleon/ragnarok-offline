@@ -8,6 +8,7 @@
 #if os(visionOS)
 
 import RagnarokGame
+import RagnarokReality
 import SwiftUI
 
 @main
@@ -36,9 +37,7 @@ struct visionOSApp: App {
         }
 
         ImmersiveSpace(id: GameSession.immersiveSpaceID) {
-            if let gameSession = appModel.gameSession {
-                GameImmersiveSpaceContent(gameSession: gameSession)
-            }
+            GameImmersiveSpaceContent(gameSession: appModel.gameSession)
         }
         .immersionStyle(selection: $immersionStyle, in: .full)
         .defaultWindowPlacement { content, context in
@@ -52,6 +51,11 @@ struct visionOSApp: App {
 
     init() {
         configureTips()
+
+        RSMModelNodeComponent.registerComponent()
+        RSMModelAnimationComponent.registerComponent()
+        RSMModelTextureAnimationComponent.registerComponent()
+        RSMModelTextureAnimationSystem.registerSystem()
     }
 }
 
