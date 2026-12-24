@@ -29,6 +29,7 @@ struct RagnarokIndicatorsGallery: View {
                 paginationSection
                 pageIndicatorSection
                 toastSection
+                emptyStateSection
             }
             .padding(16)
         }
@@ -271,6 +272,26 @@ struct RagnarokIndicatorsGallery: View {
                     tone: .red,
                     onDismiss: {}
                 )
+            }
+        }
+    }
+
+    private var emptyStateSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Empty State (RagnarokEmptyState)")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            RagnarokEmptyState(
+                "No Items Found",
+                description: "Try adjusting your search filter or check another storage tab."
+            ) {
+                Button("Reset Filter") {}
+            }
+            .background(.ragnarokSurfaceSubtle)
+            .overlay {
+                Rectangle()
+                    .strokeBorder(.ragnarokBorder, lineWidth: RagnarokMetrics.borderWidth)
             }
         }
     }
