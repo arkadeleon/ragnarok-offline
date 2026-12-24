@@ -17,6 +17,7 @@ struct RagnarokIndicatorsGallery: View {
     @State private var currentPage = 3
     @State private var compactPage = 1
     @State private var indicatorPage = 1
+    @State private var isToastPresented = false
 
     var body: some View {
         ScrollView {
@@ -27,10 +28,17 @@ struct RagnarokIndicatorsGallery: View {
                 statusDotsSection
                 paginationSection
                 pageIndicatorSection
+                toastSection
             }
             .padding(16)
         }
         .background(.ragnarokSurface)
+        .ragnarokToast(
+            isPresented: $isToastPresented,
+            title: "Item Acquired",
+            message: "Red Potion (10) added to inventory.",
+            tone: .green
+        )
     }
 
     private var gaugesSection: some View {
@@ -222,6 +230,47 @@ struct RagnarokIndicatorsGallery: View {
                 RagnarokPageIndicator(currentPage: 2, pageCount: 5)
                 RagnarokPageIndicator(currentPage: 1, pageCount: 5)
                     .disabled(true)
+            }
+        }
+    }
+
+    private var toastSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("Toast Banner (RagnarokToastBanner)")
+                    .font(metrics.font.sectionHeader)
+                    .foregroundStyle(.ragnarokTextAccent)
+
+                Spacer()
+
+                Button("Show Toast") {
+                    isToastPresented = true
+                }
+                .buttonStyle(.ragnarokCompact)
+            }
+
+            VStack(alignment: .leading, spacing: 8) {
+                RagnarokToastBanner(
+                    "Connected to Prontera",
+                    message: "Latency 18 ms",
+                    tone: .blue,
+                    onDismiss: {}
+                )
+
+                RagnarokToastBanner("Settings saved.", tone: .green)
+
+                RagnarokToastBanner(
+                    "Weight Over 50%",
+                    message: "HP and SP natural recovery paused.",
+                    tone: .yellow
+                )
+
+                RagnarokToastBanner(
+                    "Connection Lost",
+                    message: "Unable to reach the map server.",
+                    tone: .red,
+                    onDismiss: {}
+                )
             }
         }
     }
