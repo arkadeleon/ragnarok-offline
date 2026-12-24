@@ -21,6 +21,7 @@ struct RagnarokIndicatorsGallery: View {
                 gaugesSection
                 progressSection
                 badgesSection
+                statusDotsSection
             }
             .padding(16)
         }
@@ -136,6 +137,49 @@ struct RagnarokIndicatorsGallery: View {
                 RagnarokBadge("OFF")
                     .disabled(true)
             }
+        }
+    }
+
+    private var statusDotsSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Status Dots (RagnarokStatusDot)")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            HStack(spacing: 14) {
+                HStack(spacing: 5) {
+                    RagnarokStatusDot(tone: .green)
+                    Text("Online")
+                }
+
+                HStack(spacing: 5) {
+                    RagnarokStatusDot(tone: .blue)
+                    Text("Active")
+                }
+
+                HStack(spacing: 5) {
+                    RagnarokStatusDot(tone: .yellow)
+                    Text("Away")
+                }
+
+                HStack(spacing: 5) {
+                    RagnarokStatusDot(tone: .red)
+                    Text("Alert")
+                }
+
+                HStack(spacing: 5) {
+                    RagnarokStatusDot(tone: .neutral)
+                    Text("Offline")
+                }
+
+                HStack(spacing: 5) {
+                    RagnarokStatusDot(tone: .green)
+                    Text("Disabled")
+                }
+                .disabled(true)
+            }
+            .font(metrics.font.caption)
+            .foregroundStyle(.ragnarokTextPrimary)
         }
     }
 
