@@ -16,6 +16,7 @@ struct RagnarokIndicatorsGallery: View {
     @State private var loadingProgress = 0.68
     @State private var currentPage = 3
     @State private var compactPage = 1
+    @State private var indicatorPage = 1
 
     var body: some View {
         ScrollView {
@@ -25,6 +26,7 @@ struct RagnarokIndicatorsGallery: View {
                 badgesSection
                 statusDotsSection
                 paginationSection
+                pageIndicatorSection
             }
             .padding(16)
         }
@@ -204,6 +206,21 @@ struct RagnarokIndicatorsGallery: View {
                 }
 
                 RagnarokPaginationBar(page: .constant(2), pageCount: 8)
+                    .disabled(true)
+            }
+        }
+    }
+
+    private var pageIndicatorSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Page Indicator (RagnarokPageIndicator)")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            HStack(spacing: 20) {
+                RagnarokPageIndicator(currentPage: $indicatorPage, pageCount: 5)
+                RagnarokPageIndicator(currentPage: 2, pageCount: 5)
+                RagnarokPageIndicator(currentPage: 1, pageCount: 5)
                     .disabled(true)
             }
         }

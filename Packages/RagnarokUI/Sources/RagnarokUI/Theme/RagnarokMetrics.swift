@@ -93,6 +93,10 @@ struct RagnarokMetrics: Sendable, Hashable {
         isLarge ? 12 : 9
     }
 
+    var pageIndicatorDotSize: CGFloat {
+        isLarge ? 10 : 8
+    }
+
     var sliderArrowSize: CGFloat {
         isLarge ? 20 : 13
     }
