@@ -30,6 +30,7 @@ struct RagnarokIndicatorsGallery: View {
                 pageIndicatorSection
                 toastSection
                 emptyStateSection
+                scrollIndicatorSection
             }
             .padding(16)
         }
@@ -293,6 +294,42 @@ struct RagnarokIndicatorsGallery: View {
                 Rectangle()
                     .strokeBorder(.ragnarokBorder, lineWidth: RagnarokMetrics.borderWidth)
             }
+        }
+    }
+
+    private var scrollIndicatorSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Scroll Indicator (RagnarokScrollIndicator)")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: 4) {
+                    ForEach(1...16, id: \.self) { index in
+                        HStack {
+                            Text("Prontera Field \(index)")
+                                .font(metrics.font.body)
+                                .foregroundStyle(.ragnarokTextPrimary)
+                            Spacer()
+                            Text("Lv.\(index * 5)")
+                                .font(metrics.font.numeric)
+                                .foregroundStyle(.ragnarokTextSecondary)
+                        }
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                    }
+                }
+                .padding(.vertical, 4)
+            }
+            .ragnarokScrollIndicator(.vertical)
+            .frame(height: 110)
+            .background(.ragnarokSurface)
+            .overlay {
+                Rectangle()
+                    .strokeBorder(.ragnarokBorder, lineWidth: RagnarokMetrics.borderWidth)
+            }
+
+            RagnarokScrollIndicator(axis: .horizontal, progress: 0.35, visibleRatio: 0.3)
         }
     }
 
