@@ -47,6 +47,13 @@ struct RSMModelBoneUniforms {
     float3x3 boneNormalMatrix;
 };
 
+struct RSMModelTextureTransformUniforms {
+    float2 offset;
+    float2 scale;
+    float rotation;
+    float padding;
+};
+
 struct RSMModelRasterizerData {
     float4 position [[position]];
     float2 textureCoordinate;
@@ -61,7 +68,8 @@ rsmModelVertexShader(const device RSMModelVertex *vertices [[buffer(0)]],
                      constant RSMModelVertexUniforms &uniforms [[buffer(1)]],
                      const device RSMModelInstanceUniforms *instances [[buffer(2)]],
                      unsigned int instanceIndex [[instance_id]],
-                     constant RSMModelBoneUniforms &bone [[buffer(3)]])
+                     constant RSMModelBoneUniforms &bone [[buffer(3)]],
+                     constant RSMModelTextureTransformUniforms &textureTransform [[buffer(4)]])
 {
     RSMModelVertex in = vertices[vertexIndex];
     RSMModelInstanceUniforms instance = instances[instanceIndex];
@@ -80,9 +88,17 @@ rsmModelVertexShader(const device RSMModelVertex *vertices [[buffer(0)]],
 
     float4 viewPosition = uniforms.viewMatrix * uniforms.modelMatrix * instance.modelMatrix * bone.boneMatrix * float4(in.position, 1.0);
 
+    float2 centeredUV = in.textureCoordinate - 0.5;
+    float c = cos(textureTransform.rotation);
+    float s = sin(textureTransform.rotation);
+    float2 rotatedUV = float2(
+        c * centeredUV.x - s * centeredUV.y,
+        s * centeredUV.x + c * centeredUV.y
+    );
+
     RSMModelRasterizerData out;
     out.position = uniforms.projectionMatrix * viewPosition;
-    out.textureCoordinate = in.textureCoordinate;
+    out.textureCoordinate = rotatedUV * textureTransform.scale + 0.5 + textureTransform.offset;
     out.color = light * uniforms.weatherLightColor * instance.tintColor.rgb;
     out.alpha = in.alpha * instance.tintColor.a;
     out.viewPosition = viewPosition.xyz;
@@ -94,7 +110,7 @@ rsmModelFragmentShader(RSMModelRasterizerData in [[stage_in]],
                        constant RSMModelFragmentUniforms &uniforms [[buffer(0)]],
                        texture2d<float> colorTexture [[texture(0)]])
 {
-    constexpr sampler textureSampler(mag_filter::linear, min_filter::linear, mip_filter::linear);
+    constexpr sampler textureSampler(mag_filter::linear, min_filter::linear, mip_filter::linear, address::repeat);
     float4 color = colorTexture.sample(textureSampler, in.textureCoordinate);
 
     if (color.a == 0.0) {

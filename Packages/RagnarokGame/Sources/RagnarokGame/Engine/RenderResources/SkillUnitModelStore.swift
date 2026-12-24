@@ -19,7 +19,7 @@ import simd
 final class SkillUnitModelStore {
     private enum PrototypeState {
         case loading(Task<Void, Never>)
-        case loaded(RSMModelRenderAsset)
+        case loaded(RSMModelGeometry)
         case failed
     }
 
@@ -90,7 +90,7 @@ final class SkillUnitModelStore {
             signatures.sort { $0.objectID < $1.objectID }
 
             switch prototypes[modelName] {
-            case .loaded(let prototype):
+            case .loaded(let geometry):
                 if cachedSignatures[modelName] == signatures, let cached = cachedResources[modelName] {
                     resources.append(cached)
                 } else {
@@ -108,10 +108,9 @@ final class SkillUnitModelStore {
                     }
                     let resource = RSMModelRenderResource(
                         device: device,
-                        prototype: prototype,
+                        geometry: geometry,
                         instances: instances,
-                        light: light,
-                        textureCache: textureCache
+                        light: light
                     )
                     cachedSignatures[modelName] = signatures
                     cachedResources[modelName] = resource
@@ -158,9 +157,13 @@ final class SkillUnitModelStore {
                     return
                 }
                 let modelAsset = RSMModelRenderAsset(name: modelName, rsm: modelResource.rsm, textureImages: textureImages)
-                self?.prototypes[modelName] = .loaded(modelAsset)
-                self?.cachedSignatures.removeValue(forKey: modelName)
-                self?.cachedResources.removeValue(forKey: modelName)
+                guard let self else {
+                    return
+                }
+                let geometry = RSMModelGeometry(device: self.device, asset: modelAsset, textureCache: self.textureCache)
+                self.prototypes[modelName] = .loaded(geometry)
+                self.cachedSignatures.removeValue(forKey: modelName)
+                self.cachedResources.removeValue(forKey: modelName)
             } catch {
                 guard !Task.isCancelled else {
                     return

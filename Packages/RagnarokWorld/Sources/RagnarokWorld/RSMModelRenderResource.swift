@@ -23,163 +23,129 @@ struct RSMModelBoneUniforms {
 }
 
 public class RSMModelRenderResource {
-    struct MeshResource {
-        let vertexCount: Int
-        let vertexBuffer: (any MTLBuffer)?
-        let texture: (any MTLTexture)?
+    private struct BatchKey: Hashable {
+        var playbackMode: RSMModelPlaybackMode
+        var animationSpeedBits: UInt32
+        var isReversed: Bool
     }
 
-    struct NodeResource {
-        let nodeIndex: Int
-        let meshes: [RSMModelRenderResource.MeshResource]
+    struct InstanceBatch {
+        var isReversed: Bool
+        var instanceCount: Int
+        var instanceBuffer: (any MTLBuffer)?
+        var playbackState: RSMModelPlaybackState?
+        var boneUniforms: [RSMModelBoneUniforms]
+        var textureTransforms: [[Int : RSMModelTextureTransform]]
     }
 
-    let shadeType: Int32
-    let nodes: [RSMModelRenderResource.NodeResource]
-    let hasAnyAnimation: Bool
-    let instanceCount: Int
-    let instanceBuffer: (any MTLBuffer)?
-
+    let geometry: RSMModelGeometry
     var light: WorldLight
 
-    private let assetNodes: [RSMModelNode]
-    private let animation: RSMModelAnimation?
-    private var playbackState: RSMModelPlaybackState?
-    private(set) var boneMatrices: [RSMModelBoneUniforms]
-
-    public convenience init(
-        device: any MTLDevice,
-        asset: RSMModelRenderAsset,
-        instance: RSMModelInstance,
-        light: WorldLight,
-        textureCache: MetalTextureCache? = nil
-    ) {
-        self.init(
-            device: device,
-            prototype: asset,
-            instances: [instance],
-            light: light,
-            textureCache: textureCache
-        )
-    }
+    private(set) var batches: [RSMModelRenderResource.InstanceBatch]
 
     public init(
         device: any MTLDevice,
-        prototype asset: RSMModelRenderAsset,
+        geometry: RSMModelGeometry,
         instances: [RSMModelInstance],
-        light: WorldLight,
-        textureCache: MetalTextureCache? = nil
+        light: WorldLight
     ) {
-        let textureCache = textureCache ?? MetalTextureCache(device: device)
+        self.geometry = geometry
+        self.light = light
 
-        self.shadeType = asset.shadeType.rawValue
-        self.assetNodes = asset.nodes
-        self.nodes = asset.nodes.map { node in
-            NodeResource(
-                nodeIndex: node.index,
-                meshes: node.meshes.map { mesh in
-                    MeshResource(
-                        vertexCount: mesh.vertices.count,
-                        vertexBuffer: mesh.vertices.isEmpty ? nil : device.makeBuffer(
-                            bytes: mesh.vertices,
-                            length: mesh.vertices.count * MemoryLayout<RSMModelVertex>.stride,
-                            options: []
-                        ),
-                        texture: textureCache.texture(
-                            forName: mesh.textureName,
-                            image: asset.textureImages[mesh.textureName],
-                            mipmapped: true
-                        )
-                    )
-                }
+        let hasAnimation = geometry.animation != nil
+        var batchOrder: [BatchKey] = []
+        var instancesByBatch: [BatchKey : [RSMModelInstance]] = [:]
+
+        for instance in instances {
+            let playbackMode: RSMModelPlaybackMode = hasAnimation ? instance.playbackMode : .none
+            let speedBits: UInt32 = playbackMode == .none ? 0 : instance.animationSpeed.bitPattern
+            let key = BatchKey(
+                playbackMode: playbackMode,
+                animationSpeedBits: speedBits,
+                isReversed: instance.isReversed
             )
+            if instancesByBatch[key] == nil {
+                batchOrder.append(key)
+                instancesByBatch[key] = []
+            }
+            instancesByBatch[key]?.append(instance)
         }
 
-        self.hasAnyAnimation = asset.hasAnyAnimation
-        self.animation = asset.animation
+        self.batches = batchOrder.compactMap { key in
+            guard let batchInstances = instancesByBatch[key], !batchInstances.isEmpty else {
+                return nil
+            }
 
-        if let animation = asset.animation {
-            let firstInstance = instances.first
-            let playbackState = RSMModelPlaybackState(
-                animation: animation,
-                playbackMode: firstInstance?.playbackMode ?? .loop,
-                speed: firstInstance?.animationSpeed ?? 1
+            let instanceUniforms = batchInstances.map { instance in
+                let modelMatrix = instance.matrix * geometry.assetTransformMatrix
+                return RSMModelInstanceUniforms(
+                    modelMatrix: modelMatrix,
+                    normalMatrix: simd_float3x3(modelMatrix).inverse.transpose,
+                    tintColor: .one
+                )
+            }
+            let instanceBuffer = device.makeBuffer(
+                bytes: instanceUniforms,
+                length: instanceUniforms.count * MemoryLayout<RSMModelInstanceUniforms>.stride,
+                options: []
             )
-            self.playbackState = playbackState
-            let pose = animation.evaluatePose(nodes: asset.nodes, atFrame: playbackState.currentFrame)
-            self.boneMatrices = pose.nodeWorldMatrices.map { worldMatrix in
+
+            let playbackState: RSMModelPlaybackState?
+            let boneUniforms: [RSMModelBoneUniforms]
+            let textureTransforms: [[Int : RSMModelTextureTransform]]
+
+            if let animation = geometry.animation, key.playbackMode != .none {
+                let state = RSMModelPlaybackState(
+                    animation: animation,
+                    playbackMode: key.playbackMode,
+                    speed: Float(bitPattern: key.animationSpeedBits)
+                )
+                let pose = animation.evaluatePose(nodes: geometry.assetNodes, atFrame: state.currentFrame)
+                playbackState = state
+                boneUniforms = pose.nodeWorldMatrices.map { worldMatrix in
+                    RSMModelBoneUniforms(
+                        boneMatrix: worldMatrix,
+                        boneNormalMatrix: simd_float3x3(worldMatrix).inverse.transpose
+                    )
+                }
+                textureTransforms = pose.textureTransforms
+            } else {
+                playbackState = nil
+                boneUniforms = geometry.restBoneUniforms
+                textureTransforms = []
+            }
+
+            return InstanceBatch(
+                isReversed: key.isReversed,
+                instanceCount: batchInstances.count,
+                instanceBuffer: instanceBuffer,
+                playbackState: playbackState,
+                boneUniforms: boneUniforms,
+                textureTransforms: textureTransforms
+            )
+        }
+    }
+
+    public func tick() {
+        guard let animation = geometry.animation else {
+            return
+        }
+
+        for index in batches.indices {
+            guard var playbackState = batches[index].playbackState, !playbackState.isFinished else {
+                continue
+            }
+            playbackState.step(tickRate: FrameTimer.defaultTickRate)
+            batches[index].playbackState = playbackState
+
+            let pose = animation.evaluatePose(nodes: geometry.assetNodes, atFrame: playbackState.currentFrame)
+            batches[index].boneUniforms = pose.nodeWorldMatrices.map { worldMatrix in
                 RSMModelBoneUniforms(
                     boneMatrix: worldMatrix,
                     boneNormalMatrix: simd_float3x3(worldMatrix).inverse.transpose
                 )
             }
-        } else {
-            self.playbackState = nil
-            var worldTransforms = [simd_float4x4](repeating: matrix_identity_float4x4, count: asset.nodes.count)
-            var restBoneMatrices = [RSMModelBoneUniforms](
-                repeating: RSMModelBoneUniforms(
-                    boneMatrix: matrix_identity_float4x4,
-                    boneNormalMatrix: matrix_identity_float3x3
-                ),
-                count: asset.nodes.count
-            )
-            for node in asset.nodes {
-                let parentWorldTransform = node.parentIndex.map { worldTransforms[$0] } ?? matrix_identity_float4x4
-                let worldMatrix = parentWorldTransform * node.restMatrix
-                worldTransforms[node.index] = worldMatrix
-                restBoneMatrices[node.index] = RSMModelBoneUniforms(
-                    boneMatrix: worldMatrix,
-                    boneNormalMatrix: simd_float3x3(worldMatrix).inverse.transpose
-                )
-            }
-            self.boneMatrices = restBoneMatrices
+            batches[index].textureTransforms = pose.textureTransforms
         }
-
-        self.instanceCount = instances.count
-        self.instanceBuffer = Self.makeInstanceBuffer(device: device, asset: asset, instances: instances)
-
-        self.light = light
-    }
-
-    public func tick() {
-        guard let animation, var playbackState else {
-            return
-        }
-        playbackState.step(tickRate: FrameTimer.defaultTickRate)
-        self.playbackState = playbackState
-        let pose = animation.evaluatePose(nodes: assetNodes, atFrame: playbackState.currentFrame)
-        self.boneMatrices = pose.nodeWorldMatrices.map { worldMatrix in
-            RSMModelBoneUniforms(
-                boneMatrix: worldMatrix,
-                boneNormalMatrix: simd_float3x3(worldMatrix).inverse.transpose
-            )
-        }
-    }
-}
-
-extension RSMModelRenderResource {
-    private static func makeInstanceBuffer(
-        device: any MTLDevice,
-        asset: RSMModelRenderAsset,
-        instances: [RSMModelInstance]
-    ) -> (any MTLBuffer)? {
-        guard !instances.isEmpty else {
-            return nil
-        }
-
-        let instanceUniforms = instances.map { instance in
-            let modelMatrix = instance.matrix * asset.assetTransformMatrix
-            return RSMModelInstanceUniforms(
-                modelMatrix: modelMatrix,
-                normalMatrix: simd_float3x3(modelMatrix).inverse.transpose,
-                tintColor: .one
-            )
-        }
-
-        return device.makeBuffer(
-            bytes: instanceUniforms,
-            length: instanceUniforms.count * MemoryLayout<RSMModelInstanceUniforms>.stride,
-            options: []
-        )
     }
 }

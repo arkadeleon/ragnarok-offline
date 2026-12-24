@@ -31,6 +31,19 @@ struct RSMModelFragmentUniforms {
     var fogColor: SIMD3<Float>
 }
 
+struct RSMModelTextureTransformUniforms {
+    var offset: SIMD2<Float>
+    var scale: SIMD2<Float>
+    var rotation: Float
+    var padding: Float = 0
+
+    init(_ transform: RSMModelTextureTransform = .identity) {
+        self.offset = [transform.uOffset, transform.vOffset]
+        self.scale = [transform.uScale, transform.vScale]
+        self.rotation = transform.rotation
+    }
+}
+
 public final class RSMModelRenderer {
     public let device: any MTLDevice
 
@@ -77,8 +90,7 @@ public final class RSMModelRenderer {
         renderCommandEncoder.setDepthStencilState(depthStencilState)
 
         for resource in resources {
-            guard resource.instanceCount > 0,
-                  let instanceBuffer = resource.instanceBuffer else {
+            guard !resource.batches.isEmpty else {
                 continue
             }
 
@@ -90,7 +102,7 @@ public final class RSMModelRenderer {
                 lightAmbient: resource.light.ambient,
                 lightDiffuse: resource.light.diffuse,
                 weatherLightColor: weatherLightColor,
-                shadeType: resource.shadeType
+                shadeType: resource.geometry.shadeType
             )
 
             var fragmentUniforms = RSMModelFragmentUniforms(
@@ -105,34 +117,62 @@ public final class RSMModelRenderer {
                 length: MemoryLayout<RSMModelVertexUniforms>.stride,
                 index: 1
             )
-            renderCommandEncoder.setVertexBuffer(instanceBuffer, offset: 0, index: 2)
             renderCommandEncoder.setFragmentBytes(
                 &fragmentUniforms,
                 length: MemoryLayout<RSMModelFragmentUniforms>.stride,
                 index: 0
             )
 
-            let boneMatrices = resource.boneMatrices
-
-            for node in resource.nodes {
-                guard node.nodeIndex < boneMatrices.count else {
+            for batch in resource.batches {
+                guard batch.instanceCount > 0,
+                      let instanceBuffer = batch.instanceBuffer else {
                     continue
                 }
-                var bone = boneMatrices[node.nodeIndex]
-                renderCommandEncoder.setVertexBytes(&bone, length: MemoryLayout<RSMModelBoneUniforms>.stride, index: 3)
 
-                for mesh in node.meshes where mesh.vertexCount > 0 {
-                    renderCommandEncoder.setVertexBuffer(mesh.vertexBuffer, offset: 0, index: 0)
-                    renderCommandEncoder.setFragmentTexture(mesh.texture, index: 0)
+                renderCommandEncoder.setVertexBuffer(instanceBuffer, offset: 0, index: 2)
+                renderCommandEncoder.setFrontFacing(batch.isReversed ? .clockwise : .counterClockwise)
 
-                    renderCommandEncoder.drawPrimitives(
-                        type: .triangle,
-                        vertexStart: 0,
-                        vertexCount: mesh.vertexCount,
-                        instanceCount: resource.instanceCount
-                    )
+                let boneUniforms = batch.boneUniforms
+
+                for node in resource.geometry.nodes {
+                    guard node.nodeIndex < boneUniforms.count else {
+                        continue
+                    }
+
+                    var bone = boneUniforms[node.nodeIndex]
+                    renderCommandEncoder.setVertexBytes(&bone, length: MemoryLayout<RSMModelBoneUniforms>.stride, index: 3)
+
+                    let nodeTextureTransforms = node.nodeIndex < batch.textureTransforms.count
+                        ? batch.textureTransforms[node.nodeIndex]
+                        : [:]
+
+                    for mesh in node.meshes where mesh.vertexCount > 0 {
+                        renderCommandEncoder.setCullMode(mesh.isTwoSided ? .none : .back)
+
+                        var textureTransform = RSMModelTextureTransformUniforms(
+                            nodeTextureTransforms[mesh.textureIndex] ?? .identity
+                        )
+                        renderCommandEncoder.setVertexBytes(
+                            &textureTransform,
+                            length: MemoryLayout<RSMModelTextureTransformUniforms>.stride,
+                            index: 4
+                        )
+
+                        renderCommandEncoder.setVertexBuffer(mesh.vertexBuffer, offset: 0, index: 0)
+                        renderCommandEncoder.setFragmentTexture(mesh.texture, index: 0)
+
+                        renderCommandEncoder.drawPrimitives(
+                            type: .triangle,
+                            vertexStart: 0,
+                            vertexCount: mesh.vertexCount,
+                            instanceCount: batch.instanceCount
+                        )
+                    }
                 }
             }
         }
+
+        renderCommandEncoder.setCullMode(.none)
+        renderCommandEncoder.setFrontFacing(.counterClockwise)
     }
 }

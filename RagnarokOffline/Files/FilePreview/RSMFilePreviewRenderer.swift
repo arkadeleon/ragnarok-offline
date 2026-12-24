@@ -35,7 +35,8 @@ public class RSMFilePreviewRenderer: Renderer {
         self.configuration = configuration
 
         modelRenderer = try RSMModelRenderer(device: device, configuration: configuration)
-        modelResource = RSMModelRenderResource(device: device, asset: asset, instance: instance, light: .preview)
+        let geometry = RSMModelGeometry(device: device, asset: asset)
+        modelResource = RSMModelRenderResource(device: device, geometry: geometry, instances: [instance], light: .preview)
         modelBoundingBox = asset.boundingBox
         fog = Fog()
 

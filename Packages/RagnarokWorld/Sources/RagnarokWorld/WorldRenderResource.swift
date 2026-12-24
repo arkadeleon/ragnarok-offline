@@ -38,12 +38,16 @@ public class WorldRenderResource {
             textureCache: textureCache
         )
         modelResources = asset.modelGroups.map { modelGroup in
-            RSMModelRenderResource(
+            let geometry = RSMModelGeometry(
                 device: device,
-                prototype: modelGroup.prototype,
-                instances: modelGroup.instances,
-                light: asset.light,
+                asset: modelGroup.prototype,
                 textureCache: textureCache
+            )
+            return RSMModelRenderResource(
+                device: device,
+                geometry: geometry,
+                instances: modelGroup.instances,
+                light: asset.light
             )
         }
     }

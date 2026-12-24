@@ -74,7 +74,7 @@ struct RSMModelCompiler {
                   let parents = buildersByName[parentName] else {
                 continue
             }
-            for parent in parents where parent.rsmNode.name != parent.rsmNode.parentName {
+            if let parent = parents.first(where: { $0.rsmNode.name != $0.rsmNode.parentName }) {
                 parent.children.append(builder)
                 builder.parent = parent
             }
@@ -185,6 +185,10 @@ struct RSMModelCompiler {
                 }
             }
         }
+        if !boundingBox.min.x.isFinite {
+            boundingBox.min = .zero
+            boundingBox.max = .zero
+        }
 
         // Step 8: Compute model-level assetTransformMatrix (v1 center offset; v2 Y-flip).
         let assetTransformMatrix: simd_float4x4
@@ -256,9 +260,8 @@ struct RSMModelCompiler {
         let hasAnyAnimation = tracks.contains(where: \.hasAnyKeyframes)
         let animation: RSMModelAnimation?
         if hasAnyAnimation {
-            let effectiveFramesPerSecond = isLegacyV1 ? rsm.framesPerSecond / 3 : rsm.framesPerSecond
             animation = RSMModelAnimation(
-                framesPerSecond: effectiveFramesPerSecond,
+                framesPerSecond: rsm.framesPerSecond,
                 durationInFrames: rsm.animationLength,
                 tracks: tracks
             )
