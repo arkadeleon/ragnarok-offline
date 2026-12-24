@@ -14,6 +14,8 @@ struct RagnarokIndicatorsGallery: View {
     @State private var lowHPRatio = 0.18
     @State private var spRatio = 0.62
     @State private var loadingProgress = 0.68
+    @State private var currentPage = 3
+    @State private var compactPage = 1
 
     var body: some View {
         ScrollView {
@@ -22,6 +24,7 @@ struct RagnarokIndicatorsGallery: View {
                 progressSection
                 badgesSection
                 statusDotsSection
+                paginationSection
             }
             .padding(16)
         }
@@ -180,6 +183,29 @@ struct RagnarokIndicatorsGallery: View {
             }
             .font(metrics.font.caption)
             .foregroundStyle(.ragnarokTextPrimary)
+        }
+    }
+
+    private var paginationSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Pagination (RagnarokPaginationBar)")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            VStack(alignment: .leading, spacing: 8) {
+                RagnarokPaginationBar(page: $currentPage, pageCount: 12)
+
+                RagnarokPaginationBar(
+                    page: $compactPage,
+                    pageCount: 5,
+                    showsEdgeButtons: false
+                ) { page, count in
+                    "Page \(page) of \(count)"
+                }
+
+                RagnarokPaginationBar(page: .constant(2), pageCount: 8)
+                    .disabled(true)
+            }
         }
     }
 
