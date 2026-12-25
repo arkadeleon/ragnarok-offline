@@ -23,7 +23,7 @@ public struct RSMModelPlaybackState: Sendable {
     public private(set) var currentFrame: Double = 0
 
     public var isFinished: Bool {
-        playbackMode == .once && durationInFrames > 0 && currentFrame >= Double(durationInFrames - 1)
+        playbackMode == .once && durationInFrames > 0 && currentFrame >= Double(durationInFrames)
     }
 
     public init(
@@ -49,7 +49,7 @@ public struct RSMModelPlaybackState: Sendable {
         case .none:
             break
         case .once:
-            currentFrame = min(currentFrame + frameStep, Double(durationInFrames - 1))
+            currentFrame = min(currentFrame + frameStep, duration)
         case .loop:
             var nextFrame = (currentFrame + frameStep).truncatingRemainder(dividingBy: duration)
             if nextFrame < 0 {
