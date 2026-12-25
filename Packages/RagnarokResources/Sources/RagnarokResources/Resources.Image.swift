@@ -81,4 +81,19 @@ extension ResourceManager {
         let image = try await image(at: path)
         return image
     }
+
+    public func illustrationImage(forName name: String) async throws -> Resources.Image {
+        var normalizedName = name.lowercased()
+        if !normalizedName.contains(".bmp") && !normalizedName.contains(".png") {
+            normalizedName.append(".bmp")
+        }
+
+        let illustrationPath = ResourcePath.generateIllustrationImagePath(illustrationName: normalizedName)
+        do {
+            return try await image(at: illustrationPath)
+        } catch {
+            let cardPath = ResourcePath.generateCardImagePath(cardName: normalizedName)
+            return try await image(at: cardPath)
+        }
+    }
 }

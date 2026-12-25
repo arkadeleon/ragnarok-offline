@@ -78,6 +78,7 @@ public struct GameView: View {
                 }
             }
         }
+        .observeGameLayout()
         .persistentSystemOverlays(.hidden)
         #if os(iOS)
         .statusBarHidden()

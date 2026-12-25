@@ -13,17 +13,18 @@ import SwiftUI
 
 struct MapView: UIViewControllerRepresentable {
     var runtime: MapSceneRuntime
-    var isWidescreen: Bool
+
+    @Environment(\.gameLayout) private var gameLayout
 
     func makeUIViewController(context: Context) -> MapViewController {
         let viewController = MapViewController(runtime: runtime)
-        viewController.isWidescreen = isWidescreen
+        viewController.layoutSizeClass = gameLayout.sizeClass
         return viewController
     }
 
     func updateUIViewController(_ viewController: MapViewController, context: Context) {
         viewController.update(runtime: runtime)
-        viewController.isWidescreen = isWidescreen
+        viewController.layoutSizeClass = gameLayout.sizeClass
     }
 }
 
@@ -33,9 +34,9 @@ final class MapViewController: UIViewController, MTKViewDelegate, UIGestureRecog
     private let renderer: MapSceneRenderer
     private var mtkView: MTKView!
 
-    /// The thumbstick uses the left half of the map on a wide screen, and the bottom half otherwise.
+    /// The thumbstick uses the bottom half of the map on a compact-width screen, and the left half otherwise.
     /// The camera uses the other half.
-    var isWidescreen = true
+    var layoutSizeClass: GameLayout.SizeClass = .regular
 
     #if os(iOS)
     private let thumbstickView = ThumbstickView()
@@ -315,7 +316,7 @@ final class MapViewController: UIViewController, MTKViewDelegate, UIGestureRecog
 
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
         let location = touch.location(in: mtkView)
-        let isOnThumbstickHalf = isWidescreen ? location.x < mtkView.bounds.midX : location.y >= mtkView.bounds.midY
+        let isOnThumbstickHalf = layoutSizeClass == .compactWidth ? location.y >= mtkView.bounds.midY : location.x < mtkView.bounds.midX
         if gestureRecognizer === thumbstickPanGestureRecognizer {
             return isOnThumbstickHalf
         } else if gestureRecognizer === cameraPanGestureRecognizer {

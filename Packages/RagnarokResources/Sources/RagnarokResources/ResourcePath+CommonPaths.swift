@@ -46,6 +46,14 @@ extension ResourcePath {
         ResourcePath.userInterfaceDirectory.appending(["map", "\(mapName).bmp"])
     }
 
+    public static func generateIllustrationImagePath(illustrationName: String) -> ResourcePath {
+        ResourcePath.userInterfaceDirectory.appending(["illust", illustrationName])
+    }
+
+    public static func generateCardImagePath(cardName: String) -> ResourcePath {
+        ResourcePath.userInterfaceDirectory.appending(["cardbmp", cardName])
+    }
+
     /// - Parameter statusIconName: The original Korean status icon name.
     public static func generateStatusIconImagePath(statusIconName: String) -> ResourcePath {
         ResourcePath.effectDirectory.appending(statusIconName)

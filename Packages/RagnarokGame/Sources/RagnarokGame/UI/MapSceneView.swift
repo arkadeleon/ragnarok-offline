@@ -16,8 +16,8 @@ struct MapSceneView: View {
     #endif
 
     @Environment(PlaySession.self) private var playSession
+    @Environment(\.gameLayout) private var gameLayout
 
-    @State private var screenWidth: CGFloat = 320
     @State private var actionBarHeight: CGFloat = 0
     @State private var presentedMenuItem: MenuItem?
 
@@ -35,8 +35,6 @@ struct MapSceneView: View {
                         await dismissImmersiveSpace()
                     }
                 }
-            #elseif os(iOS)
-            MapView(runtime: runtime, isWidescreen: isWidescreen)
             #else
             MapView(runtime: runtime)
             #endif
@@ -48,14 +46,14 @@ struct MapSceneView: View {
             #endif
         }
         .overlay(alignment: .bottomTrailing) {
-            if isWidescreen {
+            if gameLayout.sizeClass != .compactWidth {
                 actionBar
                     .padding(.trailing, 16)
                     .padding(.bottom, 16)
             }
         }
         .overlay(alignment: .bottom) {
-            if !isWidescreen {
+            if gameLayout.sizeClass == .compactWidth {
                 actionBar
                     .frame(maxWidth: .infinity)
                     .padding(.horizontal, 16)
@@ -91,7 +89,8 @@ struct MapSceneView: View {
             #if os(iOS)
             ChatBoxView()
                 .frame(width: chatBoxWidth)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: isWidescreen ? .bottomLeading : .bottom)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: gameLayout.sizeClass == .compactWidth ? .bottom : .bottomLeading)
+                .ignoresSafeArea(.container)
             #endif
         }
         .overlay(alignment: .center) {
@@ -124,10 +123,10 @@ struct MapSceneView: View {
                 }
             }
         }
+        .overlay {
+            NPCOverlayView(illustration: playSession.illustration, dialog: playSession.dialog)
+        }
         .overlay(alignment: .center) {
-            if let dialog = playSession.dialog {
-                NPCDialogView(dialog: dialog)
-            }
             if let warpList = playSession.warpList {
                 WarpListView(warpList: warpList)
             }
@@ -152,12 +151,6 @@ struct MapSceneView: View {
             if isStorageOpen {
                 presentedMenuItem = nil
             }
-        }
-        .ignoresSafeArea(.container)
-        .onGeometryChange(for: CGFloat.self) { geometryProxy in
-            geometryProxy.size.width + geometryProxy.safeAreaInsets.leading + geometryProxy.safeAreaInsets.trailing
-        } action: { containerWidth in
-            self.screenWidth = containerWidth
         }
     }
 
@@ -190,29 +183,23 @@ struct MapSceneView: View {
         }
     }
 
-    private var isUltraWidescreen: Bool {
-        screenWidth >= 780
-    }
-
-    private var isWidescreen: Bool {
-        screenWidth >= 640
-    }
-
     private var chatBoxWidth: CGFloat {
-        if isUltraWidescreen {
-            360
-        } else if isWidescreen {
+        switch gameLayout.sizeClass {
+        case .compactWidth:
+            gameLayout.size.width - 16 * 2
+        case .compactHeight:
             280
-        } else {
-            screenWidth - 16 * 2
+        case .regular:
+            360
         }
     }
 
     private var statusIconBarBottomPadding: CGFloat {
-        if isWidescreen {
-            16 + actionBarHeight + 8
-        } else {
+        switch gameLayout.sizeClass {
+        case .compactWidth:
             ChatBoxView.contentHeight(for: .compact) + 8 + actionBarHeight + 8
+        case .compactHeight, .regular:
+            16 + actionBarHeight + 8
         }
     }
 }

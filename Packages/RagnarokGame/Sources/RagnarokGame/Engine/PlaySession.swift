@@ -46,6 +46,7 @@ final class PlaySession {
     let messageCenter: MessageCenter
 
     var dialog: NPCDialog?
+    var illustration: NPCIllustration?
     var dealSelectionNPCID: UInt32?
     var npcShop: NPCShop?
     var storage: Storage?
@@ -245,6 +246,7 @@ final class PlaySession {
             }
 
             dialog = nil
+            illustration = nil
             dealSelectionNPCID = nil
             npcShop = nil
             storage = nil
@@ -680,8 +682,12 @@ final class PlaySession {
             }
         case let packet as PACKET_ZC_DIALOG_TEXT_ALIGN:
             dialog?.update(from: packet)
-        case _ as PACKET_ZC_SHOW_IMAGE:
-            break
+        case let packet as PACKET_ZC_SHOW_IMAGE:
+            if packet.type == 255 {
+                illustration = nil
+            } else if let illustration = NPCIllustration(from: packet) {
+                self.illustration = illustration
+            }
         case _ as PACKET_ZC_COMPASS:
             break
         case let packet as PACKET_ZC_SELECT_DEALTYPE:
@@ -692,9 +698,11 @@ final class PlaySession {
             npcShop = NPCShop(from: packet)
         case let packet as PACKET_ZC_PC_PURCHASE_RESULT:
             npcShop = nil
+            illustration = nil
             messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_PC_SELL_RESULT:
             npcShop = nil
+            illustration = nil
             messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_NOTIFY_STOREITEM_COUNTINFO:
             storage?.update(from: packet)
@@ -1162,6 +1170,7 @@ final class PlaySession {
         }
 
         dialog = nil
+        illustration = nil
 
         let packet = PacketFactory.CZ_CHOOSE_MENU(npcID: npcID, select: 255)
         mapClient.sendPacket(packet)
@@ -1197,6 +1206,10 @@ final class PlaySession {
         mapClient.sendPacket(packet)
     }
 
+    func closeIllustration() {
+        illustration = nil
+    }
+
     // MARK: - NPC Shop
 
     func selectDealType(_ dealType: NPCShopDealType) {
@@ -1212,6 +1225,7 @@ final class PlaySession {
 
     func cancelDealSelection() {
         dealSelectionNPCID = nil
+        illustration = nil
     }
 
     func purchaseItems(_ purchases: [NPCShopPurchase]) {
@@ -1238,6 +1252,7 @@ final class PlaySession {
         }
 
         npcShop = nil
+        illustration = nil
 
         let packet = PacketFactory.CZ_NPC_TRADE_QUIT()
         mapClient.sendPacket(packet)
