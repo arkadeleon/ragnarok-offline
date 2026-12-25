@@ -127,6 +127,9 @@ struct MapSceneView: View {
             NPCOverlayView(illustration: playSession.illustration, dialog: playSession.dialog)
         }
         .overlay(alignment: .center) {
+            if let book = playSession.book {
+                BookView(book: book)
+            }
             if let warpList = playSession.warpList {
                 WarpListView(warpList: warpList)
             }

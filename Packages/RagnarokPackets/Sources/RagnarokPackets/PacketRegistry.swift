@@ -857,7 +857,7 @@ let registeredPackets: [Int16 : any DecodablePacket.Type] = [
     HEADER_ZC_BOSS_INFO: PACKET_ZC_BOSS_INFO.self,
 
     // | 0x294 | `clif_readbook` |
-//  HEADER_ZC_READ_BOOK: PACKET_ZC_READ_BOOK.self,
+    HEADER_ZC_READ_BOOK: PACKET_ZC_READ_BOOK.self,
 
     // | 0x298 | `clif_rental_time` |
     HEADER_ZC_CASH_TIME_COUNTER: PACKET_ZC_CASH_TIME_COUNTER.self,

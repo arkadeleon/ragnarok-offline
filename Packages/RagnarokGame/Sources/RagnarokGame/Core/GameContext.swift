@@ -14,6 +14,7 @@ import RagnarokResources
 final class GameContext {
     let resourceManager: ResourceManager
 
+    let bookTable: BookTable
     let itemInfoTable: ItemInfoTable
     let mapInfoTable: MapInfoTable
     let messageStringTable: MessageStringTable
@@ -23,6 +24,7 @@ final class GameContext {
     init(resourceManager: ResourceManager) {
         self.resourceManager = resourceManager
 
+        self.bookTable = BookTable()
         self.itemInfoTable = ItemInfoTable()
         self.mapInfoTable = MapInfoTable()
         self.messageStringTable = MessageStringTable()

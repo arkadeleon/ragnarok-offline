@@ -47,6 +47,7 @@ final class PlaySession {
 
     var dialog: NPCDialog?
     var illustration: NPCIllustration?
+    var book: Book?
     var dealSelectionNPCID: UInt32?
     var npcShop: NPCShop?
     var storage: Storage?
@@ -247,6 +248,7 @@ final class PlaySession {
 
             dialog = nil
             illustration = nil
+            book = nil
             dealSelectionNPCID = nil
             npcShop = nil
             storage = nil
@@ -688,6 +690,8 @@ final class PlaySession {
             } else if let illustration = NPCIllustration(from: packet) {
                 self.illustration = illustration
             }
+        case let packet as PACKET_ZC_READ_BOOK:
+            book = Book(from: packet)
         case _ as PACKET_ZC_COMPASS:
             break
         case let packet as PACKET_ZC_SELECT_DEALTYPE:
@@ -1208,6 +1212,10 @@ final class PlaySession {
 
     func closeIllustration() {
         illustration = nil
+    }
+
+    func closeBook() {
+        book = nil
     }
 
     // MARK: - NPC Shop
