@@ -768,8 +768,10 @@ final class PlaySession {
             break
         case _ as PACKET_ZC_EXTEND_BODYITEM_SIZE:
             break
-        case _ as PACKET_ZC_STATUS_CHANGE_ACK:
-            break
+        case let packet as PACKET_ZC_STATUS_CHANGE_ACK:
+            if packet.ok != 0, let sp = StatusProperty(rawValue: Int(packet.sp)) {
+                playerStatus.update(property: sp, value: Int(packet.value))
+            }
         case _ as PACKET_ZC_NOTIFY_CARTITEM_COUNTINFO:
             break
         case _ as PACKET_ZC_PARTY_CONFIG:
@@ -905,6 +907,7 @@ final class PlaySession {
         mapClient.sendPacket(packet)
     }
 
+    // The official client gates status-up requests with `waitingReqStatusAck` until ack arrives; omitted here.
     func incrementStatusProperty(_ sp: StatusProperty, by amount: Int) {
         guard let mapClient else {
             return
@@ -983,6 +986,7 @@ final class PlaySession {
         mapClient.sendPacket(packet)
     }
 
+    // The official client gates item use with `waitingUseItemAck` until ack arrives; omitted here.
     func useItem(at index: Int) {
         guard let mapClient else {
             return
@@ -1010,6 +1014,7 @@ final class PlaySession {
         mapClient.sendPacket(packet)
     }
 
+    // The official client gates item throw with `waitingItemThrowAck` until ack arrives; omitted here.
     func throwItem(at index: Int, amount: Int) {
         guard let mapClient else {
             return

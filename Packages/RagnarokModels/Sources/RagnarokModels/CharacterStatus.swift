@@ -13,6 +13,8 @@ public struct CharacterStatus {
     public var maxHp = 0
     public var sp = 0
     public var maxSp = 0
+    public var ap = 0
+    public var maxAp = 0
 
     public var baseLevel = 0
     public var baseExp = 0
@@ -46,6 +48,25 @@ public struct CharacterStatus {
     public var luk2 = 0
     public var luk3 = 0
 
+    public var pow = 0
+    public var pow2 = 0
+    public var pow3 = 0
+    public var sta = 0
+    public var sta2 = 0
+    public var sta3 = 0
+    public var wis = 0
+    public var wis2 = 0
+    public var wis3 = 0
+    public var spl = 0
+    public var spl2 = 0
+    public var spl3 = 0
+    public var con = 0
+    public var con2 = 0
+    public var con3 = 0
+    public var crt = 0
+    public var crt2 = 0
+    public var crt3 = 0
+
     public var atk = 0
     public var atk2 = 0
     public var def = 0
@@ -60,6 +81,14 @@ public struct CharacterStatus {
     public var critical = 0
     public var aspd = 0
     public var statusPoint = 0
+
+    public var patk = 0
+    public var smatk = 0
+    public var res = 0
+    public var mres = 0
+    public var hplus = 0
+    public var crate = 0
+    public var traitPoint = 0
 
     public var skillPoint = 0
 
@@ -130,6 +159,10 @@ public struct CharacterStatus {
             sp = value
         case .maxsp:
             maxSp = value
+        case .ap:
+            ap = value
+        case .maxap:
+            maxAp = value
         case .baselevel:
             baseLevel = value
         case .baseexp:
@@ -148,6 +181,18 @@ public struct CharacterStatus {
             maxWeight = value
         case .zeny:
             zeny = value
+        case .str:
+            str = value
+        case .agi:
+            agi = value
+        case .vit:
+            vit = value
+        case .int:
+            int = value
+        case .dex:
+            dex = value
+        case .luk:
+            luk = value
         case .ustr:
             str3 = value
         case .uagi:
@@ -160,6 +205,30 @@ public struct CharacterStatus {
             dex3 = value
         case .uluk:
             luk3 = value
+        case .pow:
+            pow = value
+        case .sta:
+            sta = value
+        case .wis:
+            wis = value
+        case .spl:
+            spl = value
+        case .con:
+            con = value
+        case .crt:
+            crt = value
+        case .upow:
+            pow3 = value
+        case .usta:
+            sta3 = value
+        case .uwis:
+            wis3 = value
+        case .uspl:
+            spl3 = value
+        case .ucon:
+            con3 = value
+        case .ucrt:
+            crt3 = value
         case .atk1:
             atk = value
         case .atk2:
@@ -188,6 +257,20 @@ public struct CharacterStatus {
             aspd = value
         case .statuspoint:
             statusPoint = value
+        case .patk:
+            patk = value
+        case .smatk:
+            smatk = value
+        case .res:
+            res = value
+        case .mres:
+            mres = value
+        case .hplus:
+            hplus = value
+        case .crate:
+            crate = value
+        case .traitpoint:
+            traitPoint = value
         case .skillpoint:
             skillPoint = value
         default:
@@ -215,6 +298,24 @@ public struct CharacterStatus {
         case .luk:
             luk = value
             luk2 = value2
+        case .pow:
+            pow = value
+            pow2 = value2
+        case .sta:
+            sta = value
+            sta2 = value2
+        case .wis:
+            wis = value
+            wis2 = value2
+        case .spl:
+            spl = value
+            spl2 = value2
+        case .con:
+            con = value
+            con2 = value2
+        case .crt:
+            crt = value
+            crt2 = value2
         default:
             break
         }
