@@ -27,7 +27,11 @@ public struct NPCDialog {
 
     private var needsClearMessage = false
 
-    public init(npcID: UInt32, message: String, action: NPCDialogAction? = nil, menu: [String]? = nil, input: NPCDialogInput? = nil) {
+    public var hasMessage: Bool {
+        !message.isEmpty
+    }
+
+    public init(npcID: UInt32, message: String = "", action: NPCDialogAction? = nil, menu: [String]? = nil, input: NPCDialogInput? = nil) {
         self.npcID = npcID
         self.message = message
         self.action = action
@@ -38,6 +42,30 @@ public struct NPCDialog {
     public init(from packet: PACKET_ZC_SAY_DIALOG) {
         self.npcID = packet.NpcID
         self.message = packet.message
+    }
+
+    public init(from packet: PACKET_ZC_WAIT_DIALOG) {
+        self.npcID = packet.NpcID
+        self.message = ""
+        self.action = .next
+    }
+
+    public init(from packet: PACKET_ZC_MENU_LIST) {
+        self.npcID = packet.npcId
+        self.message = ""
+        self.menu = packet.menu.split(separator: ":").map(String.init)
+    }
+
+    public init(from packet: PACKET_ZC_OPEN_EDITDLG) {
+        self.npcID = packet.npcId
+        self.message = ""
+        self.input = .number
+    }
+
+    public init(from packet: PACKET_ZC_OPEN_EDITDLGSTR) {
+        self.npcID = packet.npcId
+        self.message = ""
+        self.input = .text
     }
 
     // MARK: - Update

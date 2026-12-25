@@ -223,11 +223,32 @@ final class PlaySession {
             let mapName = packet.mapName.replacingOccurrences(of: ".gat", with: ".rsw")
             let position = SIMD2(x: Int(packet.xPos), y: Int(packet.yPos))
 
-            if let mapScene, mapScene.mapName == mapName {
+            let isSameMap = mapScene?.mapName == mapName
+            let clearedStatusIDs: [OfficialStatusChangeID] = [
+                .efst_rg_cconfine_m,
+                .efst_rg_cconfine_s,
+                .efst_hiding,
+            ]
+            for statusID in clearedStatusIDs {
+                if statusChanges.contains(where: { $0.statusID == statusID.rawValue }) {
+                    removeStatusChange(statusID: statusID.rawValue)
+                    if isSameMap {
+                        mapScene?.onMapObjectStatusChange(objectID: account.accountID, statusID: statusID.rawValue, isActive: false, isEnter: false)
+                    }
+                }
+            }
+
+            if let mapScene, isSameMap {
                 mapScene.jump(toPosition: position)
                 notifyMapLoaded()
                 break
             }
+
+            dialog = nil
+            dealSelectionNPCID = nil
+            npcShop = nil
+            storage = nil
+            warpList = nil
 
             mapRuntime?.unload()
 
@@ -622,19 +643,39 @@ final class PlaySession {
                 dialog = NPCDialog(from: packet)
             }
         case let packet as PACKET_ZC_WAIT_DIALOG:
-            dialog?.update(from: packet)
+            if dialog?.npcID == packet.NpcID {
+                dialog?.update(from: packet)
+            } else {
+                dialog = NPCDialog(from: packet)
+            }
         case let packet as PACKET_ZC_CLOSE_DIALOG:
-            dialog?.update(from: packet)
+            if dialog?.npcID == packet.npcId, dialog?.hasMessage == true {
+                dialog?.update(from: packet)
+            } else {
+                dialog = nil
+            }
         case let packet as PACKET_ZC_CLEAR_DIALOG:
             if dialog?.npcID == packet.GID {
                 dialog = nil
             }
         case let packet as PACKET_ZC_MENU_LIST:
-            dialog?.update(from: packet)
+            if dialog?.npcID == packet.npcId {
+                dialog?.update(from: packet)
+            } else {
+                dialog = NPCDialog(from: packet)
+            }
         case let packet as PACKET_ZC_OPEN_EDITDLG:
-            dialog?.update(from: packet)
+            if dialog?.npcID == packet.npcId {
+                dialog?.update(from: packet)
+            } else {
+                dialog = NPCDialog(from: packet)
+            }
         case let packet as PACKET_ZC_OPEN_EDITDLGSTR:
-            dialog?.update(from: packet)
+            if dialog?.npcID == packet.npcId {
+                dialog?.update(from: packet)
+            } else {
+                dialog = NPCDialog(from: packet)
+            }
         case _ as PACKET_ZC_SHOW_IMAGE:
             break
         case _ as PACKET_ZC_COMPASS:
@@ -1097,13 +1138,17 @@ final class PlaySession {
     }
 
     func selectMenu(_ select: UInt8) {
-        guard let mapClient, let npcID = dialog?.npcID else {
+        guard let mapClient, let dialog else {
             return
         }
 
-        dialog?.clearMenu()
+        if dialog.hasMessage {
+            self.dialog?.clearMenu()
+        } else {
+            self.dialog = nil
+        }
 
-        let packet = PacketFactory.CZ_CHOOSE_MENU(npcID: npcID, select: select)
+        let packet = PacketFactory.CZ_CHOOSE_MENU(npcID: dialog.npcID, select: select)
         mapClient.sendPacket(packet)
     }
 
@@ -1119,25 +1164,33 @@ final class PlaySession {
     }
 
     func confirmInput(_ value: Int32) {
-        guard let mapClient, let npcID = dialog?.npcID else {
+        guard let mapClient, let dialog else {
             return
         }
 
-        let packet = PacketFactory.CZ_INPUT_EDITDLG(npcID: npcID, value: value)
-        mapClient.sendPacket(packet)
+        if dialog.hasMessage {
+            self.dialog?.clearInput()
+        } else {
+            self.dialog = nil
+        }
 
-        dialog?.clearInput()
+        let packet = PacketFactory.CZ_INPUT_EDITDLG(npcID: dialog.npcID, value: value)
+        mapClient.sendPacket(packet)
     }
 
     func confirmInput(_ value: String) {
-        guard let mapClient, let npcID = dialog?.npcID else {
+        guard let mapClient, let dialog else {
             return
         }
 
-        let packet = PacketFactory.CZ_INPUT_EDITDLGSTR(npcID: npcID, value: value)
-        mapClient.sendPacket(packet)
+        if dialog.hasMessage {
+            self.dialog?.clearInput()
+        } else {
+            self.dialog = nil
+        }
 
-        dialog?.clearInput()
+        let packet = PacketFactory.CZ_INPUT_EDITDLGSTR(npcID: dialog.npcID, value: value)
+        mapClient.sendPacket(packet)
     }
 
     // MARK: - NPC Shop

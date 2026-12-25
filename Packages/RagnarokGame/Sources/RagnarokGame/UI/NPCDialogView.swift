@@ -20,7 +20,9 @@ struct NPCDialogView: View {
     var body: some View {
         GameWindow {
             VStack(spacing: 5) {
-                NPCDialogMessageBox(message: dialog.message)
+                if dialog.hasMessage {
+                    NPCDialogMessageBox(message: dialog.message)
+                }
 
                 if let menu = dialog.menu {
                     NPCDialogMenuBox(menu: menu, selectedIndex: $selectedMenuIndex)
