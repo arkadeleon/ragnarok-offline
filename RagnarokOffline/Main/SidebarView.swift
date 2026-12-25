@@ -42,6 +42,8 @@ struct SidebarView: View {
     @AppStorage("databaseSectionExpanded") private var isDatabaseSectionExpanded = true
     @AppStorage("toolsSectionExpanded") private var isToolsSectionExpanded = true
 
+    @State private var isScrolling = false
+
     var body: some View {
         List(selection: selection) {
             Section(isExpanded: $isClientSectionExpanded) {
@@ -173,6 +175,27 @@ struct SidebarView: View {
         .animation(.spring(response: 0.3, dampingFraction: 0.8), value: isDatabaseSectionExpanded)
         .animation(.spring(response: 0.3, dampingFraction: 0.8), value: isToolsSectionExpanded)
         .toolbarTitleDisplayMode(.inline)
+        .toolbar {
+            #if os(iOS) || os(macOS)
+            if #available(iOS 26.0, macOS 26.0, *) {
+                ToolbarItem(placement: .principal) {
+                    Poring3DView(isScrolling: isScrolling)
+                }
+                .sharedBackgroundVisibility(.hidden)
+            } else {
+                ToolbarItem(placement: .principal) {
+                    Poring3DView(isScrolling: isScrolling)
+                }
+            }
+            #else
+            ToolbarItem(placement: .principal) {
+                Poring3DView(isScrolling: isScrolling)
+            }
+            #endif
+        }
+        .onScrollPhaseChange { _, newPhase in
+            isScrolling = newPhase.isScrolling
+        }
     }
 }
 

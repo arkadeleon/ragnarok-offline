@@ -26,22 +26,6 @@ struct ContentView: View {
         NavigationSplitView {
             SidebarView(selection: $selectedItem)
                 .toolbar {
-                    #if DEBUG
-                    ToolbarItem {
-                        Button {
-                            isWelcomePresented.toggle()
-                        } label: {
-                            Image(systemName: "questionmark")
-                        }
-                    }
-
-                    #if os(iOS) || os(macOS)
-                    if #available(iOS 26.0, macOS 26.0, *) {
-                        ToolbarSpacer()
-                    }
-                    #endif
-                    #endif
-
                     ToolbarItem {
                         Button {
                             isSettingsPresented.toggle()
