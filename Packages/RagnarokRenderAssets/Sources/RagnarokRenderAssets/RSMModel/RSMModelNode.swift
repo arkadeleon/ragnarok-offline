@@ -48,9 +48,11 @@ public struct RSMModelNode: Sendable {
     public var parentIndex: Int?
     public var name: String
 
-    /// Rest-pose local transform relative to parent (or model root).
+    /// Resource base local transform relative to parent (or model root).
+    public var localMatrix: simd_float4x4
+    /// Frame-0 evaluated local transform relative to parent (or model root).
     public var restMatrix: simd_float4x4
-    /// Decomposed rest-pose TRS used as the fallback/start keyframe for animation tracks.
+    /// Decomposed `localMatrix` TRS used as the fallback/start keyframe for animation tracks.
     public var restTransform: RSMModelNodeTransform
 
     public var meshes: [RSMModelMesh]

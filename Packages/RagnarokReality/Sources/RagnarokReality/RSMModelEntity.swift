@@ -89,7 +89,7 @@ extension Entity {
                 for sampleIndex in 0..<frameCount {
                     let progress = Double(sampleIndex) / Double(frameCount - 1)
                     let frame = progress * Double(animation.durationInFrames)
-                    let sampled = animation.sampleLocalTransform(forNodeAt: node.index, atFrame: frame, rest: node.restTransform)
+                    let sampled = animation.sampleLocalTransform(for: node, atFrame: frame)
                     frames.append(
                         Transform(scale: sampled.scale, rotation: sampled.rotation, translation: sampled.position)
                     )

@@ -31,6 +31,7 @@ public final class RSMModelGeometry {
     let animation: RSMModelAnimation?
     let nodes: [RSMModelGeometry.Node]
     let restBoneUniforms: [RSMModelBoneUniforms]
+    let restTextureTransforms: [[Int : RSMModelTextureTransform]]
 
     public init(
         device: any MTLDevice,
@@ -84,5 +85,13 @@ public final class RSMModelGeometry {
             )
         }
         self.restBoneUniforms = restBoneUniforms
+
+        if let animation = asset.animation, animation.tracks.contains(where: \.hasTextureAnimations) {
+            self.restTextureTransforms = asset.nodes.indices.map {
+                animation.sampleTextureTransforms(forNodeAt: $0, atFrame: 0)
+            }
+        } else {
+            self.restTextureTransforms = []
+        }
     }
 }

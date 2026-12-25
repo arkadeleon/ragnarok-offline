@@ -112,7 +112,7 @@ public class RSMModelRenderResource {
             } else {
                 playbackState = nil
                 boneUniforms = geometry.restBoneUniforms
-                textureTransforms = []
+                textureTransforms = geometry.restTextureTransforms
             }
 
             return InstanceBatch(

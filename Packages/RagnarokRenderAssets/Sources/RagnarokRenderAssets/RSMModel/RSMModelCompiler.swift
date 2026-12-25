@@ -29,6 +29,7 @@ struct RSMModelCompiler {
         var children: [NodeBuilder] = []
 
         var index: Int = -1
+        var localMatrix: simd_float4x4 = matrix_identity_float4x4
         var restMatrix: simd_float4x4 = matrix_identity_float4x4
         var restTransform: RSMModelNodeTransform = .identity
         var meshes: [RSMModelMesh] = []
@@ -109,7 +110,7 @@ struct RSMModelCompiler {
 
         let orderedBuilders = builders.sorted(by: { $0.index < $1.index })
 
-        // Step 5: Compute unified rest-pose local transforms (v1 baked vertices vs v2 localTransform).
+        // Step 5: Compute unified base local transforms (v1 baked vertices vs v2 localTransform).
         for builder in orderedBuilders {
             if isLegacyV1 {
                 let rotation: simd_quatf
@@ -124,7 +125,7 @@ struct RSMModelCompiler {
                     scale: builder.rsmNode.scale
                 )
                 builder.restTransform = restTransform
-                builder.restMatrix = restTransform.matrix
+                builder.localMatrix = restTransform.matrix
             } else {
                 let localMatrix: simd_float4x4
                 if let parent = builder.parent {
@@ -132,7 +133,7 @@ struct RSMModelCompiler {
                 } else {
                     localMatrix = builder.resourceMatrix
                 }
-                builder.restMatrix = localMatrix
+                builder.localMatrix = localMatrix
                 builder.restTransform = decomposeTRS(localMatrix)
             }
         }
@@ -162,61 +163,7 @@ struct RSMModelCompiler {
             )
         }
 
-        // Step 7: Compute rest-pose world transforms & bounding box.
-        var worldTransforms = [simd_float4x4](repeating: matrix_identity_float4x4, count: orderedBuilders.count)
-        for builder in orderedBuilders {
-            let parentWorld: simd_float4x4
-            if let parent = builder.parent {
-                parentWorld = worldTransforms[parent.index]
-            } else {
-                parentWorld = matrix_identity_float4x4
-            }
-            worldTransforms[builder.index] = parentWorld * builder.restMatrix
-        }
-
-        var boundingBox = RSMModelBoundingBox()
-        for builder in orderedBuilders {
-            let worldMatrix = worldTransforms[builder.index]
-            for vertex in bakedVerticesByNode[builder.index] {
-                let point = worldMatrix * SIMD4<Float>(vertex, 1)
-                for axis in 0..<3 {
-                    boundingBox.min[axis] = min(boundingBox.min[axis], point[axis])
-                    boundingBox.max[axis] = max(boundingBox.max[axis], point[axis])
-                }
-            }
-        }
-        if !boundingBox.min.x.isFinite {
-            boundingBox.min = .zero
-            boundingBox.max = .zero
-        }
-
-        // Step 8: Compute model-level assetTransformMatrix (v1 center offset; v2 Y-flip).
-        let assetTransformMatrix: simd_float4x4
-        if isLegacyV1 {
-            assetTransformMatrix = matrix_translate(
-                matrix_identity_float4x4,
-                [
-                    -boundingBox.center[0],
-                    -boundingBox.max[1],
-                    -boundingBox.center[2],
-                ]
-            )
-        } else {
-            assetTransformMatrix = matrix_scale(matrix_identity_float4x4, [1, -1, 1])
-        }
-
-        // Step 9: Materialize immutable flat nodes and animation tracks.
-        let nodes = orderedBuilders.map { builder in
-            RSMModelNode(
-                index: builder.index,
-                parentIndex: builder.parent?.index,
-                name: builder.rsmNode.name,
-                restMatrix: builder.restMatrix,
-                restTransform: builder.restTransform,
-                meshes: builder.meshes
-            )
-        }
-
+        // Step 7: Build animation tracks and evaluate frame-0 pose before computing bounds.
         let tracks = orderedBuilders.map { builder in
             var positionKeyframes = builder.rsmNode.positionKeyframes.map {
                 RSMModelKeyframe(frame: $0.frame, value: $0.position)
@@ -228,7 +175,11 @@ struct RSMModelCompiler {
                 RSMModelKeyframe(frame: $0.frame, value: $0.scale)
             }
 
-            if !isLegacyV1 {
+            if isLegacyV1 {
+                if !rotationKeyframes.isEmpty, builder.rsmNode.scale != .one {
+                    scaleKeyframes = [RSMModelKeyframe(frame: 0, value: builder.rsmNode.scale)]
+                }
+            } else {
                 if positionKeyframes.count >= 2, positionKeyframes[0].frame > 0 {
                     positionKeyframes.insert(
                         RSMModelKeyframe(frame: 0, value: builder.restTransform.position),
@@ -267,6 +218,75 @@ struct RSMModelCompiler {
             )
         } else {
             animation = nil
+        }
+
+        for builder in orderedBuilders {
+            if let animation {
+                builder.restMatrix = animation.sampleLocalMatrix(
+                    localMatrix: builder.localMatrix,
+                    restTransform: builder.restTransform,
+                    forNodeAt: builder.index,
+                    atFrame: 0
+                )
+            } else {
+                builder.restMatrix = builder.localMatrix
+            }
+        }
+
+        // Step 8: Compute rest-pose world transforms & bounding box.
+        var worldTransforms = [simd_float4x4](repeating: matrix_identity_float4x4, count: orderedBuilders.count)
+        for builder in orderedBuilders {
+            let parentWorld: simd_float4x4
+            if let parent = builder.parent {
+                parentWorld = worldTransforms[parent.index]
+            } else {
+                parentWorld = matrix_identity_float4x4
+            }
+            worldTransforms[builder.index] = parentWorld * builder.restMatrix
+        }
+
+        var boundingBox = RSMModelBoundingBox()
+        for builder in orderedBuilders {
+            let worldMatrix = worldTransforms[builder.index]
+            for vertex in bakedVerticesByNode[builder.index] {
+                let point = worldMatrix * SIMD4<Float>(vertex, 1)
+                for axis in 0..<3 {
+                    boundingBox.min[axis] = min(boundingBox.min[axis], point[axis])
+                    boundingBox.max[axis] = max(boundingBox.max[axis], point[axis])
+                }
+            }
+        }
+        if !boundingBox.min.x.isFinite {
+            boundingBox.min = .zero
+            boundingBox.max = .zero
+        }
+
+        // Step 9: Compute model-level assetTransformMatrix (v1 center offset; v2 Y-flip).
+        let assetTransformMatrix: simd_float4x4
+        if isLegacyV1 {
+            assetTransformMatrix = matrix_translate(
+                matrix_identity_float4x4,
+                [
+                    -boundingBox.center[0],
+                    -boundingBox.max[1],
+                    -boundingBox.center[2],
+                ]
+            )
+        } else {
+            assetTransformMatrix = matrix_scale(matrix_identity_float4x4, [1, -1, 1])
+        }
+
+        // Step 10: Materialize immutable flat nodes.
+        let nodes = orderedBuilders.map { builder in
+            RSMModelNode(
+                index: builder.index,
+                parentIndex: builder.parent?.index,
+                name: builder.rsmNode.name,
+                localMatrix: builder.localMatrix,
+                restMatrix: builder.restMatrix,
+                restTransform: builder.restTransform,
+                meshes: builder.meshes
+            )
         }
 
         let volumes: [RSM.Volume] = rsm.volumes.map { volume in

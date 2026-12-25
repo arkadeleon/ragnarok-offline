@@ -75,24 +75,54 @@ public struct RSMModelAnimation: Sendable {
         return Double(durationInFrames) / Double(framesPerSecond)
     }
 
-    public func sampleLocalTransform(
-        forNodeAt nodeIndex: Int,
-        atFrame frame: Double,
-        rest: RSMModelNodeTransform
-    ) -> RSMModelNodeTransform {
-        guard nodeIndex < tracks.count else {
-            return rest
+    public func sampleLocalTransform(for node: RSMModelNode, atFrame frame: Double) -> RSMModelNodeTransform {
+        guard node.index < tracks.count else {
+            return node.restTransform
         }
-        let track = tracks[nodeIndex]
+
+        let track = tracks[node.index]
         guard track.hasTransformKeyframes else {
-            return rest
+            return node.restTransform
         }
 
-        let position = sampleVector3(track.positionKeyframes, atFrame: frame, rest: rest.position)
-        let rotation = sampleRotation(track.rotationKeyframes, atFrame: frame, rest: rest.rotation)
-        let scale = sampleVector3(track.scaleKeyframes, atFrame: frame, rest: rest.scale)
+        let position = sampleVector3(track.positionKeyframes, atFrame: frame, rest: node.restTransform.position)
+        let scale = sampleVector3(track.scaleKeyframes, atFrame: frame, rest: .one)
+        if track.rotationKeyframes.isEmpty {
+            return RSMModelNodeTransform(
+                position: position,
+                rotation: node.restTransform.rotation,
+                scale: node.restTransform.scale * scale
+            )
+        } else {
+            let rotation = sampleRotation(track.rotationKeyframes, atFrame: frame, rest: node.restTransform.rotation)
+            return RSMModelNodeTransform(position: position, rotation: rotation, scale: scale)
+        }
+    }
 
-        return RSMModelNodeTransform(position: position, rotation: rotation, scale: scale)
+    func sampleLocalMatrix(
+        localMatrix: simd_float4x4,
+        restTransform: RSMModelNodeTransform,
+        forNodeAt nodeIndex: Int,
+        atFrame frame: Double
+    ) -> simd_float4x4 {
+        guard nodeIndex < tracks.count, tracks[nodeIndex].hasTransformKeyframes else {
+            return localMatrix
+        }
+
+        let track = tracks[nodeIndex]
+        let position = sampleVector3(track.positionKeyframes, atFrame: frame, rest: restTransform.position)
+        let scale = sampleVector3(track.scaleKeyframes, atFrame: frame, rest: .one)
+        if track.rotationKeyframes.isEmpty {
+            var matrix = localMatrix
+            matrix.columns.0 *= scale.x
+            matrix.columns.1 *= scale.y
+            matrix.columns.2 *= scale.z
+            matrix.columns.3 = SIMD4<Float>(position, 1)
+            return matrix
+        } else {
+            let rotation = sampleRotation(track.rotationKeyframes, atFrame: frame, rest: restTransform.rotation)
+            return RSMModelNodeTransform(position: position, rotation: rotation, scale: scale).matrix
+        }
     }
 
     public func sampleLocalMatrix(for node: RSMModelNode, atFrame frame: Double) -> simd_float4x4 {
@@ -100,12 +130,12 @@ public struct RSMModelAnimation: Sendable {
             return node.restMatrix
         }
 
-        let transform = sampleLocalTransform(
+        return sampleLocalMatrix(
+            localMatrix: node.localMatrix,
+            restTransform: node.restTransform,
             forNodeAt: node.index,
-            atFrame: frame,
-            rest: node.restTransform
+            atFrame: frame
         )
-        return transform.matrix
     }
 
     public func sampleTextureTransforms(forNodeAt nodeIndex: Int, atFrame frame: Double) -> [Int : RSMModelTextureTransform] {
