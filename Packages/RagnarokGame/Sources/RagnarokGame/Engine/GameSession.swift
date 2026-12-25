@@ -62,6 +62,7 @@ final public class GameSession {
     private var username: String?
 
     private(set) var isDisconnected = false
+    private(set) var didExit = false
     private(set) var errorMessages: [GameSession.ErrorMessage] = []
     private(set) var account: AccountInfo?
     private(set) var charServers: [CharServerInfo] = []
@@ -100,6 +101,7 @@ final public class GameSession {
         audioPlayer.stop()
 
         isDisconnected = false
+        didExit = false
         errorMessages.removeAll()
     }
 
@@ -605,5 +607,10 @@ extension GameSession: PlaySessionDelegate {
 
     func playSessionDidDisconnect(_ playSession: PlaySession) {
         isDisconnected = true
+    }
+
+    func playSessionDidExit(_ playSession: PlaySession) {
+        stop()
+        didExit = true
     }
 }

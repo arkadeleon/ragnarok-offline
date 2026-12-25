@@ -21,6 +21,7 @@ protocol PlaySessionDelegate: AnyObject {
     func playSessionDidRestart(_ playSession: PlaySession)
     func playSession(_ playSession: PlaySession, didReceiveErrorMessage errorMessage: String)
     func playSessionDidDisconnect(_ playSession: PlaySession)
+    func playSessionDidExit(_ playSession: PlaySession)
 }
 
 @MainActor
@@ -215,7 +216,12 @@ final class PlaySession {
                 delegate?.playSessionDidRestart(self)
             }
         case let packet as PACKET_ZC_ACK_REQ_DISCONNECT:
-            messageCenter.addMessage(for: packet)
+            if packet.result == 0 {
+                stop()
+                delegate?.playSessionDidExit(self)
+            } else {
+                messageCenter.addMessage(for: packet)
+            }
         case let packet as PACKET_ZC_AID:
             account.update(accountID: packet.accountID)
         case _ as PACKET_ZC_PING_LIVE:
@@ -845,7 +851,7 @@ final class PlaySession {
             return
         }
 
-        let packet = PacketFactory.CZ_REQUEST_QUIT()
+        let packet = PacketFactory.CZ_REQ_DISCONNECT()
         mapClient.sendPacket(packet)
     }
 

@@ -134,10 +134,11 @@ public enum PacketFactory {
         return packet
     }
 
-    /// | `PACKET_CZ_REQUEST_QUIT` | `clif_parse_QuitGame` |
-    public static func CZ_REQUEST_QUIT() -> PACKET_CZ_REQUEST_QUIT {
-        var packet = PACKET_CZ_REQUEST_QUIT()
-        packet.packetType = HEADER_CZ_REQUEST_QUIT
+    /// | `PACKET_CZ_REQ_DISCONNECT` | `clif_parse_QuitGame` |
+    public static func CZ_REQ_DISCONNECT() -> PACKET_CZ_REQ_DISCONNECT {
+        var packet = PACKET_CZ_REQ_DISCONNECT()
+        packet.packetType = HEADER_CZ_REQ_DISCONNECT
+        packet.type = 0
         return packet
     }
 

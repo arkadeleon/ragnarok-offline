@@ -13,7 +13,6 @@ struct OptionsView: View {
 
     @Environment(GameContext.self) private var gameContext
     @Environment(PlaySession.self) private var playSession
-    @Environment(\.exitGame) private var exitGame
 
     var body: some View {
         GameWindow {
@@ -77,7 +76,6 @@ struct OptionsView: View {
                     // esc_03a.bmp
                     Button {
                         playSession.requestExit()
-                        exitGame()
                     } label: {
                         Text("Exit", bundle: #bundle)
                     }

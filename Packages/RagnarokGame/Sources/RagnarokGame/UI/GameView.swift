@@ -99,6 +99,11 @@ public struct GameView: View {
             UIApplication.shared.isIdleTimerDisabled = false
             #endif
         }
+        .onChange(of: gameSession?.didExit) { _, didExit in
+            if didExit == true {
+                exitGame()
+            }
+        }
     }
 
     public init(

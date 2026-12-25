@@ -500,7 +500,7 @@ final public class MapSession: SessionProtocol, @unchecked Sendable {
     }
 
     public func requestExit() {
-        let packet = PacketFactory.CZ_REQUEST_QUIT()
+        let packet = PacketFactory.CZ_REQ_DISCONNECT()
         client.sendPacket(packet)
     }
 
