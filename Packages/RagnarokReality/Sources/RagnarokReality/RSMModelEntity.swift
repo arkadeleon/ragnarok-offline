@@ -187,6 +187,30 @@ extension Entity {
         }
     }
 
+    public func setRSMFaceCulling(isReversed: Bool) {
+        if var modelComponent = components[ModelComponent.self] {
+            let targetCulling: PhysicallyBasedMaterial.FaceCulling = isReversed ? .front : .back
+            var didModifyMaterials = false
+            for index in modelComponent.materials.indices {
+                guard var material = modelComponent.materials[index] as? PhysicallyBasedMaterial,
+                      material.faceCulling != .none,
+                      material.faceCulling != targetCulling else {
+                    continue
+                }
+                material.faceCulling = targetCulling
+                modelComponent.materials[index] = material
+                didModifyMaterials = true
+            }
+            if didModifyMaterials {
+                components.set(modelComponent)
+            }
+        }
+
+        for child in children {
+            child.setRSMFaceCulling(isReversed: isReversed)
+        }
+    }
+
     public func playRSMAnimation(playbackMode: RSMModelPlaybackMode = .loop, speed: Float = 1) {
         guard playbackMode != .none,
               speed > 0,

@@ -56,6 +56,9 @@ extension Entity {
             for instance in modelGroup.instances {
                 let clonedModelEntity = modelEntity.clone(recursive: true)
                 clonedModelEntity.transform = Transform(matrix: instance.matrix)
+                if instance.isReversed {
+                    clonedModelEntity.setRSMFaceCulling(isReversed: true)
+                }
                 clonedModelEntity.playRSMAnimation(
                     playbackMode: instance.playbackMode,
                     speed: instance.animationSpeed
