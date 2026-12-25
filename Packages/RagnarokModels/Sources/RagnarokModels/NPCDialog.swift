@@ -17,6 +17,18 @@ public enum NPCDialogInput: Sendable {
     case text
 }
 
+public enum NPCDialogHorizontalAlignment: UInt8, Sendable {
+    case leading = 0
+    case trailing = 1
+    case center = 2
+}
+
+public enum NPCDialogVerticalAlignment: UInt8, Sendable {
+    case top = 3
+    case center = 4
+    case bottom = 5
+}
+
 public struct NPCDialog {
     public let npcID: UInt32
 
@@ -24,6 +36,8 @@ public struct NPCDialog {
     public private(set) var action: NPCDialogAction?
     public private(set) var menu: [String]?
     public private(set) var input: NPCDialogInput?
+    public private(set) var horizontalAlignment: NPCDialogHorizontalAlignment = .leading
+    public private(set) var verticalAlignment: NPCDialogVerticalAlignment = .top
 
     private var needsClearMessage = false
 
@@ -122,6 +136,14 @@ public struct NPCDialog {
 
         action = nil
         input = .text
+    }
+
+    public mutating func update(from packet: PACKET_ZC_DIALOG_TEXT_ALIGN) {
+        if let horizontalAlignment = NPCDialogHorizontalAlignment(rawValue: packet.align) {
+            self.horizontalAlignment = horizontalAlignment
+        } else if let verticalAlignment = NPCDialogVerticalAlignment(rawValue: packet.align) {
+            self.verticalAlignment = verticalAlignment
+        }
     }
 
     // MARK: - Clear

@@ -21,7 +21,11 @@ struct NPCDialogView: View {
         GameWindow {
             VStack(spacing: 5) {
                 if dialog.hasMessage {
-                    NPCDialogMessageBox(message: dialog.message)
+                    NPCDialogMessageBox(
+                        message: dialog.message,
+                        horizontalAlignment: dialog.horizontalAlignment,
+                        verticalAlignment: dialog.verticalAlignment
+                    )
                 }
 
                 if let menu = dialog.menu {
@@ -110,16 +114,41 @@ struct NPCDialogView: View {
 
 private struct NPCDialogMessageBox: View {
     var message: String
+    var horizontalAlignment: NPCDialogHorizontalAlignment
+    var verticalAlignment: NPCDialogVerticalAlignment
 
     var body: some View {
         ScrollView {
             Text(AttributedString(description: message, defaultColor: .gameLabel))
                 .font(.game())
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .multilineTextAlignment(textAlignment)
+                .frame(maxWidth: .infinity, minHeight: 120, alignment: frameAlignment)
                 .padding(5)
         }
         .frame(height: 130)
         .background(Color(#colorLiteral(red: 0.9372549020, green: 0.9568627451, blue: 0.9411764706, alpha: 1)))
+    }
+
+    private var textAlignment: TextAlignment {
+        switch horizontalAlignment {
+        case .leading: .leading
+        case .trailing: .trailing
+        case .center: .center
+        }
+    }
+
+    private var frameAlignment: Alignment {
+        let horizontal: HorizontalAlignment = switch horizontalAlignment {
+        case .leading: .leading
+        case .trailing: .trailing
+        case .center: .center
+        }
+        let vertical: VerticalAlignment = switch verticalAlignment {
+        case .top: .top
+        case .center: .center
+        case .bottom: .bottom
+        }
+        return Alignment(horizontal: horizontal, vertical: vertical)
     }
 }
 

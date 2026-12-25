@@ -330,6 +330,8 @@ final class PlaySession {
             }
         case let packet as PACKET_ZC_WARPLIST:
             warpList = WarpList(from: packet)
+        case let packet as PACKET_ZC_ACK_REMEMBER_WARPPOINT:
+            messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_AUTORUN_SKILL:
             var skill = SkillInfo()
             skill.skillID = Int(packet.skill_id)
@@ -676,6 +678,8 @@ final class PlaySession {
             } else {
                 dialog = NPCDialog(from: packet)
             }
+        case let packet as PACKET_ZC_DIALOG_TEXT_ALIGN:
+            dialog?.update(from: packet)
         case _ as PACKET_ZC_SHOW_IMAGE:
             break
         case _ as PACKET_ZC_COMPASS:

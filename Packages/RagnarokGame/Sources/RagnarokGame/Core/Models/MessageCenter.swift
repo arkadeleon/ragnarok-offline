@@ -149,6 +149,17 @@ final class MessageCenter {
         messages.append(message)
     }
 
+    func addMessage(for packet: PACKET_ZC_ACK_REMEMBER_WARPPOINT) {
+        guard let warpPointRememberedMessage = WarpPointRememberedMessage(from: packet) else {
+            return
+        }
+
+        let messageString = messageStringTable.localizedMessageString(forID: warpPointRememberedMessage.messageID)
+        let messageType: MessageCenter.MessageType = packet.type == 0 ? .system : .error
+        let message = MessageCenter.Message(content: messageString, type: messageType, category: .skill)
+        messages.append(message)
+    }
+
     // MARK: - Battle
 
     func addMessage(for objectAction: MapObjectAction, account: AccountInfo?) {
