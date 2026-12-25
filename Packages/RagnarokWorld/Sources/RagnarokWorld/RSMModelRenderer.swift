@@ -49,6 +49,8 @@ public final class RSMModelRenderer {
 
     private let renderPipelineState: any MTLRenderPipelineState
     private let depthStencilState: (any MTLDepthStencilState)?
+    private let clampSamplerState: (any MTLSamplerState)?
+    private let repeatSamplerState: (any MTLSamplerState)?
 
     public init(device: any MTLDevice, configuration: RenderConfiguration) throws {
         self.device = device
@@ -72,6 +74,22 @@ public final class RSMModelRenderer {
         depthStencilDescriptor.depthCompareFunction = configuration.depthCompareFunction
         depthStencilDescriptor.isDepthWriteEnabled = true
         depthStencilState = device.makeDepthStencilState(descriptor: depthStencilDescriptor)
+
+        let clampSamplerDescriptor = MTLSamplerDescriptor()
+        clampSamplerDescriptor.magFilter = .linear
+        clampSamplerDescriptor.minFilter = .linear
+        clampSamplerDescriptor.mipFilter = .linear
+        clampSamplerDescriptor.sAddressMode = .clampToEdge
+        clampSamplerDescriptor.tAddressMode = .clampToEdge
+        clampSamplerState = device.makeSamplerState(descriptor: clampSamplerDescriptor)
+
+        let repeatSamplerDescriptor = MTLSamplerDescriptor()
+        repeatSamplerDescriptor.magFilter = .linear
+        repeatSamplerDescriptor.minFilter = .linear
+        repeatSamplerDescriptor.mipFilter = .linear
+        repeatSamplerDescriptor.sAddressMode = .repeat
+        repeatSamplerDescriptor.tAddressMode = .repeat
+        repeatSamplerState = device.makeSamplerState(descriptor: repeatSamplerDescriptor)
     }
 
     public func render(
@@ -149,8 +167,9 @@ public final class RSMModelRenderer {
                     for mesh in node.meshes where mesh.vertexCount > 0 {
                         renderCommandEncoder.setCullMode(mesh.isTwoSided ? .none : .back)
 
+                        let activeTextureTransform = nodeTextureTransforms[mesh.textureIndex]
                         var textureTransform = RSMModelTextureTransformUniforms(
-                            nodeTextureTransforms[mesh.textureIndex] ?? .identity
+                            activeTextureTransform ?? .identity
                         )
                         renderCommandEncoder.setVertexBytes(
                             &textureTransform,
@@ -160,6 +179,10 @@ public final class RSMModelRenderer {
 
                         renderCommandEncoder.setVertexBuffer(mesh.vertexBuffer, offset: 0, index: 0)
                         renderCommandEncoder.setFragmentTexture(mesh.texture, index: 0)
+                        renderCommandEncoder.setFragmentSamplerState(
+                            activeTextureTransform != nil ? repeatSamplerState : clampSamplerState,
+                            index: 0
+                        )
 
                         renderCommandEncoder.drawPrimitives(
                             type: .triangle,

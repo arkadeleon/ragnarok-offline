@@ -108,10 +108,10 @@ rsmModelVertexShader(const device RSMModelVertex *vertices [[buffer(0)]],
 fragment float4
 rsmModelFragmentShader(RSMModelRasterizerData in [[stage_in]],
                        constant RSMModelFragmentUniforms &uniforms [[buffer(0)]],
-                       texture2d<float> colorTexture [[texture(0)]])
+                       texture2d<float> colorTexture [[texture(0)]],
+                       sampler colorSampler [[sampler(0)]])
 {
-    constexpr sampler textureSampler(mag_filter::linear, min_filter::linear, mip_filter::linear, address::repeat);
-    float4 color = colorTexture.sample(textureSampler, in.textureCoordinate);
+    float4 color = colorTexture.sample(colorSampler, in.textureCoordinate);
 
     if (color.a == 0.0) {
         discard_fragment();
