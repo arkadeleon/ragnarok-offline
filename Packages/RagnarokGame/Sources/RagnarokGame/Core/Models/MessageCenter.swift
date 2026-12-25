@@ -69,6 +69,86 @@ final class MessageCenter {
         messages.append(.init(from: message))
     }
 
+    // MARK: - Status
+
+    func addMessages(for property: StatusProperty, oldStatus: CharacterStatus, newStatus: CharacterStatus, overweightThresholdPercent: Int) {
+        switch property {
+        case .weight:
+            guard newStatus.maxWeight > 0 else {
+                return
+            }
+
+            let oldPercent = (oldStatus.weight * 100) / newStatus.maxWeight
+            let percent = (newStatus.weight * 100) / newStatus.maxWeight
+
+            if percent > oldPercent {
+                if percent >= overweightThresholdPercent && oldPercent < overweightThresholdPercent {
+                    let messageString = messageStringTable.localizedMessageString(forID: 3311, arguments: overweightThresholdPercent)
+                    let message = MessageCenter.Message(content: messageString, type: .error, category: .general)
+                    messages.append(message)
+                }
+                if percent >= 90 && oldPercent < 90 {
+                    let messageString = messageStringTable.localizedMessageString(forID: 307)
+                    let message = MessageCenter.Message(content: messageString, type: .error, category: .general)
+                    messages.append(message)
+                }
+            } else if percent < oldPercent {
+                if percent < overweightThresholdPercent && oldPercent >= overweightThresholdPercent {
+                    let messageString = messageStringTable.localizedMessageString(forID: 308)
+                    let message = MessageCenter.Message(content: messageString, type: .system, category: .general)
+                    messages.append(message)
+                }
+                if percent < 90 && oldPercent >= 90 {
+                    let messageString = messageStringTable.localizedMessageString(forID: 309)
+                    let message = MessageCenter.Message(content: messageString, type: .system, category: .general)
+                    messages.append(message)
+                }
+            }
+        case .maxweight:
+            guard oldStatus.maxWeight > 0 && newStatus.maxWeight > oldStatus.maxWeight else {
+                return
+            }
+
+            let oldPercent = (newStatus.weight * 100) / oldStatus.maxWeight
+            let percent = (newStatus.weight * 100) / newStatus.maxWeight
+
+            if percent < overweightThresholdPercent && oldPercent >= overweightThresholdPercent {
+                let messageString = messageStringTable.localizedMessageString(forID: 308)
+                let message = MessageCenter.Message(content: messageString, type: .system, category: .general)
+                messages.append(message)
+            }
+            if percent < 90 && oldPercent >= 90 {
+                let messageString = messageStringTable.localizedMessageString(forID: 309)
+                let message = MessageCenter.Message(content: messageString, type: .system, category: .general)
+                messages.append(message)
+            }
+        default:
+            break
+        }
+    }
+
+    // MARK: - Exp
+
+    func addMessage(for packet: PACKET_ZC_NOTIFY_EXP) {
+        if packet.expType == 0 {
+            if packet.varID == 1 {
+                let messageString = messageStringTable.localizedMessageString(forID: 1613, arguments: packet.amount)
+                let message = MessageCenter.Message(content: messageString, type: .info, category: .exp)
+                messages.append(message)
+            } else if packet.varID == 2 {
+                let messageString = messageStringTable.localizedMessageString(forID: 1614, arguments: packet.amount)
+                let message = MessageCenter.Message(content: messageString, type: .info, category: .exp)
+                messages.append(message)
+            }
+        } else if packet.expType == 1 {
+            if packet.varID == 1 {
+                // TODO: Experience gained from Quest, Base:
+            } else if packet.varID == 2 {
+                // TODO: Experience gained from Quest, Job:
+            }
+        }
+    }
+
     // MARK: - Item
 
     func addMessage(for packet: PACKET_ZC_ITEM_PICKUP_ACK) {
@@ -183,28 +263,6 @@ final class MessageCenter {
             // TODO: Party member deals damage
 
             // TODO: Party member receives damage
-        }
-    }
-
-    // MARK: - Exp
-
-    func addMessage(for packet: PACKET_ZC_NOTIFY_EXP) {
-        if packet.expType == 0 {
-            if packet.varID == 1 {
-                let messageString = messageStringTable.localizedMessageString(forID: 1613, arguments: packet.amount)
-                let message = MessageCenter.Message(content: messageString, type: .info, category: .exp)
-                messages.append(message)
-            } else if packet.varID == 2 {
-                let messageString = messageStringTable.localizedMessageString(forID: 1614, arguments: packet.amount)
-                let message = MessageCenter.Message(content: messageString, type: .info, category: .exp)
-                messages.append(message)
-            }
-        } else if packet.expType == 1 {
-            if packet.varID == 1 {
-                // TODO: Experience gained from Quest, Base:
-            } else if packet.varID == 2 {
-                // TODO: Experience gained from Quest, Job:
-            }
         }
     }
 

@@ -39,6 +39,7 @@ final class PlaySession {
     let character: CharacterInfo
 
     var playerStatus: CharacterStatus
+    var overweightThresholdPercent = 50
     var inventory: Inventory
     var skillList: SkillList
     var skillCooldowns: [Int : SkillCooldown]
@@ -394,9 +395,15 @@ final class PlaySession {
             mapScene?.onSkillUnitUpdated(objectID: packet.GID)
         case let packet as PACKET_ZC_SHORTCUT_KEY_LIST:
             shortcutList.update(from: packet)
+        case let packet as PACKET_ZC_RECOVER_PENALTY_OVERWEIGHT:
+            if packet.percentage > 0 {
+                overweightThresholdPercent = Int(packet.percentage)
+            }
         case let packet as PACKET_ZC_PAR_CHANGE:
             if let sp = StatusProperty(rawValue: Int(packet.varID)) {
+                let oldStatus = playerStatus
                 playerStatus.update(property: sp, value: Int(packet.count))
+                messageCenter.addMessages(for: sp, oldStatus: oldStatus, newStatus: playerStatus, overweightThresholdPercent: overweightThresholdPercent)
                 mapScene?.onPlayerStatusChanged(property: sp, value: Int(packet.count))
             }
         case let packet as PACKET_ZC_LONGPAR_CHANGE:
