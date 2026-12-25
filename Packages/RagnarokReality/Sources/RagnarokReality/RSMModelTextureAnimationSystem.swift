@@ -52,9 +52,10 @@ public final class RSMModelTextureAnimationSystem: System {
                 let scale: SIMD2<Float> = [transform.uScale, transform.vScale]
                 let c = cos(rotation)
                 let s = sin(rotation)
+                let scaledHalf = scale * 0.5
                 let rotatedHalf: SIMD2<Float> = [
-                    (c * 0.5 - s * 0.5) * scale.x,
-                    (s * 0.5 + c * 0.5) * scale.y,
+                    c * scaledHalf.x - s * scaledHalf.y,
+                    s * scaledHalf.x + c * scaledHalf.y,
                 ]
                 let offset: SIMD2<Float> = [
                     0.5 - rotatedHalf.x + transform.uOffset,

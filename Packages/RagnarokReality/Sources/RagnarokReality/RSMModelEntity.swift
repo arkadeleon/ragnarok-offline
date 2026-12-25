@@ -102,7 +102,8 @@ extension Entity {
                     frameInterval: frameInterval,
                     isAdditive: false,
                     bindTarget: .transform,
-                    repeatMode: .none
+                    repeatMode: .none,
+                    fillMode: .forwards
                 )
                 if let resource = try? AnimationResource.generate(with: sampledAnimation) {
                     nodeAnimationResources[node.index] = resource
