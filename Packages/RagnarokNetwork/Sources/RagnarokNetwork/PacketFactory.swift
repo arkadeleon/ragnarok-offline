@@ -235,6 +235,14 @@ public enum PacketFactory {
         return packet
     }
 
+    /// | `PACKET_CZ_REQ_ITEMIDENTIFY` | `clif_parse_ItemIdentify` |
+    public static func CZ_REQ_ITEMIDENTIFY(index: UInt16) -> PACKET_CZ_REQ_ITEMIDENTIFY {
+        var packet = PACKET_CZ_REQ_ITEMIDENTIFY()
+        packet.packetType = HEADER_CZ_REQ_ITEMIDENTIFY
+        packet.index = index
+        return packet
+    }
+
     /// | `PACKET_CZ_UPGRADE_SKILLLEVEL` | `clif_parse_SkillUp` |
     public static func CZ_UPGRADE_SKILLLEVEL(skillID: Int) -> PACKET_CZ_UPGRADE_SKILLLEVEL {
         var packet = PACKET_CZ_UPGRADE_SKILLLEVEL()

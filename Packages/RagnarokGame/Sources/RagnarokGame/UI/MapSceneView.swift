@@ -133,6 +133,9 @@ struct MapSceneView: View {
             if let warpList = playSession.warpList {
                 WarpListView(warpList: warpList)
             }
+            if let indices = playSession.itemIdentifyIndices {
+                ItemIdentifyView(indices: indices)
+            }
             if let npcShop = playSession.npcShop {
                 NPCShopView(shop: npcShop)
             }

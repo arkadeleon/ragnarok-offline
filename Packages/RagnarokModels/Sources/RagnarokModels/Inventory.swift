@@ -179,4 +179,12 @@ public struct Inventory {
         item.grade = Int(packet.grade)
         items[index] = item
     }
+
+    public mutating func update(from packet: PACKET_ZC_ACK_ITEMIDENTIFY) {
+        guard packet.result == 0 else {
+            return
+        }
+
+        items[Int(packet.index)]?.isIdentified = true
+    }
 }

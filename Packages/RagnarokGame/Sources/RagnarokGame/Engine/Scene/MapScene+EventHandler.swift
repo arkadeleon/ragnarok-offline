@@ -543,7 +543,7 @@ extension MapScene {
         case 657:
             .ef_potion_berserk
         default:
-            itemID > 600 ? .ef_exit : nil
+            nil
         }
 
         if let effectID {

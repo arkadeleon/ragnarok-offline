@@ -57,7 +57,6 @@ struct EquipmentView: View {
             GameBottomBar {
                 // basic_interface/btn_e_off_a.bmp
                 Button {
-                    gameSession.audioPlayer.playButtonSoundEffect()
                     playSession.unequipAllItems()
                 } label: {
                     Text("Unequip All", bundle: #bundle)

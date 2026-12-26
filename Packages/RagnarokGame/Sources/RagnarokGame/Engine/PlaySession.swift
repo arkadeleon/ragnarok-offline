@@ -54,6 +54,7 @@ final class PlaySession {
     var npcShop: NPCShop?
     var storage: Storage?
     var warpList: WarpList?
+    var itemIdentifyIndices: [Int]?
 
     var interactionMode: GameInteractionMode = .direct
 
@@ -260,6 +261,7 @@ final class PlaySession {
             npcShop = nil
             storage = nil
             warpList = nil
+            itemIdentifyIndices = nil
 
             mapRuntime?.unload()
 
@@ -517,6 +519,12 @@ final class PlaySession {
             if let item = inventory.items[Int(packet.index)] {
                 messageCenter.addMessage(for: packet, itemID: item.itemID)
             }
+        case let packet as PACKET_ZC_ITEMIDENTIFY_LIST:
+            let indices = packet.indices.map(Int.init)
+            itemIdentifyIndices = indices.isEmpty ? nil : indices
+        case let packet as PACKET_ZC_ACK_ITEMIDENTIFY:
+            inventory.update(from: packet)
+            messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_ITEM_THROW_ACK:
             inventory.update(from: packet)
         case let packet as PACKET_ZC_EQUIP_ARROW:
@@ -1049,6 +1057,28 @@ final class PlaySession {
         }
 
         let packet = PacketFactory.CZ_ITEM_THROW(index: index, amount: amount)
+        mapClient.sendPacket(packet)
+    }
+
+    func identifyItem(at index: Int) {
+        guard let mapClient else {
+            return
+        }
+
+        itemIdentifyIndices = nil
+
+        let packet = PacketFactory.CZ_REQ_ITEMIDENTIFY(index: UInt16(index))
+        mapClient.sendPacket(packet)
+    }
+
+    func cancelItemIdentify() {
+        guard let mapClient else {
+            return
+        }
+
+        itemIdentifyIndices = nil
+
+        let packet = PacketFactory.CZ_REQ_ITEMIDENTIFY(index: UInt16(bitPattern: -1))
         mapClient.sendPacket(packet)
     }
 
