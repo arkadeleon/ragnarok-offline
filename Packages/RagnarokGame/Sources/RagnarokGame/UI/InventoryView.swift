@@ -178,6 +178,15 @@ private struct InventoryItemActions: View {
                 }
             }
 
+            if item.type == .card {
+                GameContextMenuButton {
+                    playSession.requestItemCompositionList(forCardAt: item.index)
+                    dismiss()
+                } label: {
+                    Text("Use", bundle: #bundle)
+                }
+            }
+
             if item.isEquippable {
                 if item.isEquipped {
                     GameContextMenuButton {

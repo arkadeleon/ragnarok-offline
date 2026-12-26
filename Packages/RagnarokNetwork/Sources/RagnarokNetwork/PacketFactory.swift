@@ -243,6 +243,23 @@ public enum PacketFactory {
         return packet
     }
 
+    /// | `PACKET_CZ_REQ_ITEMCOMPOSITION_LIST` | `clif_parse_UseCard` |
+    public static func CZ_REQ_ITEMCOMPOSITION_LIST(cardIndex: Int) -> PACKET_CZ_REQ_ITEMCOMPOSITION_LIST {
+        var packet = PACKET_CZ_REQ_ITEMCOMPOSITION_LIST()
+        packet.packetType = HEADER_CZ_REQ_ITEMCOMPOSITION_LIST
+        packet.index = UInt16(cardIndex)
+        return packet
+    }
+
+    /// | `PACKET_CZ_REQ_ITEMCOMPOSITION` | `clif_parse_InsertCard` |
+    public static func CZ_REQ_ITEMCOMPOSITION(cardIndex: UInt16, equipIndex: UInt16) -> PACKET_CZ_REQ_ITEMCOMPOSITION {
+        var packet = PACKET_CZ_REQ_ITEMCOMPOSITION()
+        packet.packetType = HEADER_CZ_REQ_ITEMCOMPOSITION
+        packet.index_card = cardIndex
+        packet.index_equip = equipIndex
+        return packet
+    }
+
     /// | `PACKET_CZ_UPGRADE_SKILLLEVEL` | `clif_parse_SkillUp` |
     public static func CZ_UPGRADE_SKILLLEVEL(skillID: Int) -> PACKET_CZ_UPGRADE_SKILLLEVEL {
         var packet = PACKET_CZ_UPGRADE_SKILLLEVEL()

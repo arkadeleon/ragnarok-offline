@@ -187,4 +187,28 @@ public struct Inventory {
 
         items[Int(packet.index)]?.isIdentified = true
     }
+
+    public mutating func update(from packet: PACKET_ZC_ACK_ITEMCOMPOSITION) {
+        guard packet.result == 0 else {
+            return
+        }
+
+        let cardIndex = Int(packet.cardIndex)
+        let equipIndex = Int(packet.equipIndex)
+        guard var card = items[cardIndex], var equip = items[equipIndex] else {
+            return
+        }
+
+        if let slotIndex = equip.slots.firstIndex(of: 0) {
+            equip.slots[slotIndex] = card.itemID
+            items[equipIndex] = equip
+        }
+
+        card.amount -= 1
+        if card.amount > 0 {
+            items[cardIndex] = card
+        } else {
+            items.removeValue(forKey: cardIndex)
+        }
+    }
 }

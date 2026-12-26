@@ -136,6 +136,9 @@ struct MapSceneView: View {
             if let indices = playSession.itemIdentifyIndices {
                 ItemIdentifyView(indices: indices)
             }
+            if let composition = playSession.itemComposition {
+                ItemCompositionView(cardIndex: composition.cardIndex, equipIndices: composition.equipIndices)
+            }
             if let npcShop = playSession.npcShop {
                 NPCShopView(shop: npcShop)
             }

@@ -55,6 +55,8 @@ final class PlaySession {
     var storage: Storage?
     var warpList: WarpList?
     var itemIdentifyIndices: [Int]?
+    var itemComposition: ItemComposition?
+    var pendingCompositionCardIndex: Int?
 
     var interactionMode: GameInteractionMode = .direct
 
@@ -262,6 +264,8 @@ final class PlaySession {
             storage = nil
             warpList = nil
             itemIdentifyIndices = nil
+            itemComposition = nil
+            pendingCompositionCardIndex = nil
 
             mapRuntime?.unload()
 
@@ -523,6 +527,16 @@ final class PlaySession {
             let indices = packet.indices.map(Int.init)
             itemIdentifyIndices = indices.isEmpty ? nil : indices
         case let packet as PACKET_ZC_ACK_ITEMIDENTIFY:
+            inventory.update(from: packet)
+            messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_ITEMCOMPOSITION_LIST:
+            let equipIndices = packet.indices.map(Int.init)
+            if let cardIndex = pendingCompositionCardIndex, !equipIndices.isEmpty {
+                itemComposition = ItemComposition(cardIndex: cardIndex, equipIndices: equipIndices)
+            } else {
+                itemComposition = nil
+            }
+        case let packet as PACKET_ZC_ACK_ITEMCOMPOSITION:
             inventory.update(from: packet)
             messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_ITEM_THROW_ACK:
@@ -1079,6 +1093,44 @@ final class PlaySession {
         itemIdentifyIndices = nil
 
         let packet = PacketFactory.CZ_REQ_ITEMIDENTIFY(index: UInt16(bitPattern: -1))
+        mapClient.sendPacket(packet)
+    }
+
+    func requestItemCompositionList(forCardAt cardIndex: Int) {
+        guard let mapClient else {
+            return
+        }
+
+        pendingCompositionCardIndex = cardIndex
+
+        let packet = PacketFactory.CZ_REQ_ITEMCOMPOSITION_LIST(cardIndex: cardIndex)
+        mapClient.sendPacket(packet)
+    }
+
+    func composeItem(cardIndex: Int, equipIndex: Int) {
+        guard let mapClient else {
+            return
+        }
+
+        itemComposition = nil
+        pendingCompositionCardIndex = nil
+
+        let packet = PacketFactory.CZ_REQ_ITEMCOMPOSITION(cardIndex: UInt16(cardIndex), equipIndex: UInt16(equipIndex))
+        mapClient.sendPacket(packet)
+    }
+
+    func cancelItemComposition() {
+        guard let mapClient else {
+            return
+        }
+
+        itemComposition = nil
+        pendingCompositionCardIndex = nil
+
+        let packet = PacketFactory.CZ_REQ_ITEMCOMPOSITION(
+            cardIndex: UInt16(bitPattern: -1),
+            equipIndex: UInt16(bitPattern: -1)
+        )
         mapClient.sendPacket(packet)
     }
 
