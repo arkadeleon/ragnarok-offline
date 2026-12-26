@@ -163,15 +163,41 @@ final class MessageCenter {
 
     func addMessage(for packet: PACKET_ZC_ITEM_PICKUP_ACK) {
         if packet.result == 0 {
-            let itemName = itemInfoTable.localizedIdentifiedItemName(forItemID: Int(packet.nameid)) ?? "\(packet.nameid)"
+            let itemID = Int(packet.nameid)
+            let itemName: String = if packet.IsIdentified != 0 {
+                itemInfoTable.localizedIdentifiedItemName(forItemID: itemID) ?? "\(itemID)"
+            } else {
+                itemInfoTable.localizedUnidentifiedItemName(forItemID: itemID) ?? "\(itemID)"
+            }
             let messageString = messageStringTable.localizedMessageString(forID: 153, arguments: itemName, packet.count)
             let message = MessageCenter.Message(content: messageString, type: .system, category: .item)
             messages.append(message)
         } else {
-            let messageString = messageStringTable.localizedMessageString(forID: 53)
+            let pickupFailedMessage = ItemPickupFailedMessage(from: packet)
+            let messageString = messageStringTable.localizedMessageString(forID: pickupFailedMessage.messageID)
             let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
             messages.append(message)
         }
+    }
+
+    func addMessage(for packet: PACKET_ZC_ACK_OPEN_MSGBOX_EXTEND_BODYITEM_SIZE) {
+        guard let expansionMessage = InventoryExpansionMessage(from: packet) else {
+            return
+        }
+
+        let messageString = messageStringTable.localizedMessageString(forID: expansionMessage.messageID)
+        let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
+        messages.append(message)
+    }
+
+    func addMessage(for packet: PACKET_ZC_ACK_EXTEND_BODYITEM_SIZE) {
+        guard let expansionMessage = InventoryExpansionMessage(from: packet) else {
+            return
+        }
+
+        let messageString = messageStringTable.localizedMessageString(forID: expansionMessage.messageID)
+        let message = MessageCenter.Message(content: messageString, type: packet.result == 0 ? .system : .error, category: .item)
+        messages.append(message)
     }
 
     func addMessage(for packet: PACKET_ZC_REQ_WEAR_EQUIP_ACK, itemID: Int) {

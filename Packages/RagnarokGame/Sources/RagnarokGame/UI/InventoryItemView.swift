@@ -139,11 +139,23 @@ struct InventoryItemPreview: View {
     }
 
     private var itemName: String {
-        gameContext.itemInfoTable.localizedIdentifiedItemName(forItemID: item.itemID) ?? "\(item.itemID)"
+        if item.isIdentified {
+            let name = gameContext.itemInfoTable.localizedIdentifiedItemName(forItemID: item.itemID) ?? "\(item.itemID)"
+            if item.refine > 0 {
+                return "+\(item.refine) \(name)"
+            }
+            return name
+        } else {
+            return gameContext.itemInfoTable.localizedUnidentifiedItemName(forItemID: item.itemID) ?? "\(item.itemID)"
+        }
     }
 
     private var itemDescription: String {
-        gameContext.itemInfoTable.localizedIdentifiedItemDescription(forItemID: item.itemID) ?? ""
+        if item.isIdentified {
+            gameContext.itemInfoTable.localizedIdentifiedItemDescription(forItemID: item.itemID) ?? ""
+        } else {
+            gameContext.itemInfoTable.localizedUnidentifiedItemDescription(forItemID: item.itemID) ?? ""
+        }
     }
 
     /// Cards compounded into the equipment. The first slot marks forged and pet items instead of a card.

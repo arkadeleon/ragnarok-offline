@@ -9,7 +9,14 @@ import RagnarokConstants
 import RagnarokPackets
 
 public struct Inventory {
+    public static let baseSize = 100
+
     public var items: [Int : InventoryItem] = [:]
+    public var expansionSize = 0
+
+    public var maxSize: Int {
+        Self.baseSize + expansionSize
+    }
 
     public var usableItems: [InventoryItem] {
         let usableItems = items.values.filter(\.isUsable)
@@ -43,8 +50,18 @@ public struct Inventory {
         }
     }
 
+    public mutating func reset() {
+        items.removeAll()
+    }
+
     public mutating func append(item: InventoryItem) {
         items[item.index] = item
+    }
+
+    public mutating func update(from packet: PACKET_ZC_EXTEND_BODYITEM_SIZE) {
+        if packet.expansionSize >= 0 {
+            expansionSize = Int(packet.expansionSize)
+        }
     }
 
     public mutating func update(from packet: packet_itemlist_normal) {
@@ -73,22 +90,21 @@ public struct Inventory {
             item.amount += amount
             items[index] = item
         } else {
-            var item = InventoryItem()
-            item.index = index
-            item.itemID = Int(packet.nameid)
-            item.type = ItemType(rawValue: Int(packet.type)) ?? .etc
-            item.amount = amount
-            item.location = EquipPositions(rawValue: Int(packet.location))
-            item.slots = packet.slot.card.map(Int.init)
-            items[index] = item
+            items[index] = InventoryItem(from: packet)
         }
     }
 
     public mutating func update(from packet: PACKET_ZC_USE_ITEM_ACK) {
         let usedItem = UsedItem(from: packet)
-        if var item = items[usedItem.index] {
+        guard usedItem.isSuccess, var item = items[usedItem.index] else {
+            return
+        }
+
+        if usedItem.amount > 0 {
             item.amount = usedItem.amount
             items[usedItem.index] = item
+        } else {
+            items.removeValue(forKey: usedItem.index)
         }
     }
 

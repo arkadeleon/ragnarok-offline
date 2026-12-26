@@ -450,6 +450,8 @@ final class PlaySession {
         case let packet as PACKET_ZC_INVENTORY_START:
             // invType: 0 = inventory, 1 = cart, 2 = storage, 3 = guild storage
             switch packet.invType {
+            case 0:
+                inventory.reset()
             case 2:
                 storage = Storage(name: packet.name)
             default:
@@ -491,7 +493,12 @@ final class PlaySession {
             inventory.update(from: packet)
             messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_USE_ITEM_ACK:
-            inventory.update(from: packet)
+            if packet.AID == account.accountID {
+                inventory.update(from: packet)
+            }
+            if packet.result != 0 {
+                mapScene?.onMapObjectUsedItem(objectID: packet.AID, itemID: Int(packet.itemId))
+            }
         case let packet as PACKET_ZC_REQ_WEAR_EQUIP_ACK:
             inventory.update(from: packet)
             if let item = inventory.items[Int(packet.index)] {
@@ -766,8 +773,12 @@ final class PlaySession {
             delegate?.playSession(self, didReceiveErrorMessage: localizedMessage)
         case _ as PACKET_ZC_FRIENDS_LIST:
             break
-        case _ as PACKET_ZC_EXTEND_BODYITEM_SIZE:
-            break
+        case let packet as PACKET_ZC_EXTEND_BODYITEM_SIZE:
+            inventory.update(from: packet)
+        case let packet as PACKET_ZC_ACK_OPEN_MSGBOX_EXTEND_BODYITEM_SIZE:
+            messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_ACK_EXTEND_BODYITEM_SIZE:
+            messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_STATUS_CHANGE_ACK:
             if packet.ok != 0, let sp = StatusProperty(rawValue: Int(packet.sp)) {
                 playerStatus.update(property: sp, value: Int(packet.value))

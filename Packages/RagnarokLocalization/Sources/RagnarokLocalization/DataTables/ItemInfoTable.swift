@@ -32,6 +32,14 @@ final public class ItemInfoTable {
         }
     }
 
+    public func localizedUnidentifiedItemName(forItemID itemID: Int) -> String? {
+        itemInfosByID[itemID]?.unidentifiedItemName
+    }
+
+    public func localizedUnidentifiedItemDescription(forItemID itemID: Int) -> String? {
+        itemInfosByID[itemID]?.unidentifiedItemDescription
+    }
+
     public func localizedIdentifiedItemName(forItemID itemID: Int) -> String? {
         itemInfosByID[itemID]?.identifiedItemName
     }

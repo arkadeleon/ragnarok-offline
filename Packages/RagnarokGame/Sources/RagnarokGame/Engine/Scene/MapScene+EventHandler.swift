@@ -514,6 +514,49 @@ extension MapScene {
         addArrowProjectileEffect(for: objectAction)
     }
 
+    public func onMapObjectUsedItem(objectID: GameObjectID, itemID: Int) {
+        guard let object = world.objects[objectID] else {
+            return
+        }
+
+        let effectID: EffectID? = switch itemID {
+        case 501, 507, 545, 569, 578, 11567, 11568, 11570:
+            .ef_potion1
+        case 502, 579, 11569:
+            .ef_potion2
+        case 503, 508, 546, 11566, 11574:
+            .ef_potion3
+        case 504, 509, 547, 11565, 11573:
+            .ef_potion4
+        case 505, 510, 11572:
+            .ef_potion5
+        case 506, 511, 11571:
+            .ef_potion6
+        case 512, 513, 515, 516, 531, 532, 534, 535, 548:
+            .ef_potion7
+        case 514, 533, 568, 607:
+            .ef_potion8
+        case 645:
+            .ef_potion_con
+        case 656:
+            .ef_potion_
+        case 657:
+            .ef_potion_berserk
+        default:
+            itemID > 600 ? .ef_exit : nil
+        }
+
+        if let effectID {
+            let request = EffectSpawnRequest(
+                effectID: effectID,
+                worldPosition: object.worldPosition,
+                ownerObjectID: objectID,
+                targetObjectID: objectID
+            )
+            spawnEffect(request)
+        }
+    }
+
     public func onMapObjectSkillCast(
         skillID: SkillID,
         sourceObjectID: GameObjectID,
