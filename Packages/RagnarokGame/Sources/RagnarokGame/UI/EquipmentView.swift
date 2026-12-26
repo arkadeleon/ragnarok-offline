@@ -53,6 +53,21 @@ struct EquipmentView: View {
                 .frame(width: 120)
             }
             .frame(height: 134)
+        } bottomBar: {
+            GameBottomBar {
+                // basic_interface/btn_e_off_a.bmp
+                Button {
+                    gameSession.audioPlayer.playButtonSoundEffect()
+                    playSession.unequipAllItems()
+                } label: {
+                    Text("Unequip All", bundle: #bundle)
+                        .padding(.horizontal, 8)
+                }
+                .buttonStyle(.game)
+                .fixedSize(horizontal: true, vertical: false)
+                .frame(height: 20)
+                .disabled(!hasEquippedItems)
+            }
         }
         .gameWindowTitle(Text(gameContext.messageStringTable.localizedMessageString(forID: 104)))
         .gameWindowCloseAction(onClose)
@@ -60,6 +75,10 @@ struct EquipmentView: View {
         .task {
             characterAnimation = await gameSession.characterAnimation(for: playSession.character)
         }
+    }
+
+    private var hasEquippedItems: Bool {
+        playSession.inventory.items.values.contains(where: \.isEquipped)
     }
 }
 

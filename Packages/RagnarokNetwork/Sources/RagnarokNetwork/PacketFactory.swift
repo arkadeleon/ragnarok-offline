@@ -220,6 +220,13 @@ public enum PacketFactory {
         return packet
     }
 
+    /// | `PACKET_CZ_REQ_TAKEOFF_EQUIP_ALL` | `clif_parse_unequipall` |
+    public static func CZ_REQ_TAKEOFF_EQUIP_ALL() -> PACKET_CZ_REQ_TAKEOFF_EQUIP_ALL {
+        var packet = PACKET_CZ_REQ_TAKEOFF_EQUIP_ALL()
+        packet.packetType = HEADER_CZ_REQ_TAKEOFF_EQUIP_ALL
+        return packet
+    }
+
     /// | `PACKET_CZ_ITEM_THROW` | `clif_parse_DropItem` |
     public static func CZ_ITEM_THROW(index: Int, amount: Int) -> PACKET_CZ_ITEM_THROW {
         var packet = PACKET_CZ_ITEM_THROW()

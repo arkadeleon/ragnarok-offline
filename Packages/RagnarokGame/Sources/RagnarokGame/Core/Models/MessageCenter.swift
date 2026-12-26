@@ -230,6 +230,23 @@ final class MessageCenter {
         }
     }
 
+    func addMessage(for packet: PACKET_ZC_ACK_TAKEOFF_EQUIP_ALL) {
+        guard packet.result == 1 || packet.result == 2 else {
+            return
+        }
+
+        let messageString = messageStringTable.localizedMessageString(forID: 3956)
+        let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
+        messages.append(message)
+    }
+
+    func addMessage(for packet: PACKET_ZC_NOTIFY_BIND_ON_EQUIP, itemID: Int) {
+        let itemName = itemInfoTable.localizedIdentifiedItemName(forItemID: itemID) ?? "\(itemID)"
+        let messageString = messageStringTable.localizedMessageString(forID: 1328, arguments: itemName)
+        let message = MessageCenter.Message(content: messageString, type: .system, category: .item)
+        messages.append(message)
+    }
+
     func addMessage(for packet: PACKET_ZC_ACK_ADDITEM_TO_CART) {
         if packet.result == 0 {
             let messageString = messageStringTable.localizedMessageString(forID: 220)

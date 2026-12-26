@@ -509,6 +509,14 @@ final class PlaySession {
             if let item = inventory.items[Int(packet.index)] {
                 messageCenter.addMessage(for: packet, itemID: item.itemID)
             }
+        case let packet as PACKET_ZC_ACK_TAKEOFF_EQUIP_ALL:
+            messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_CHANGE_ITEM_OPTION:
+            inventory.update(from: packet)
+        case let packet as PACKET_ZC_NOTIFY_BIND_ON_EQUIP:
+            if let item = inventory.items[Int(packet.index)] {
+                messageCenter.addMessage(for: packet, itemID: item.itemID)
+            }
         case let packet as PACKET_ZC_ITEM_THROW_ACK:
             inventory.update(from: packet)
         case let packet as PACKET_ZC_EQUIP_ARROW:
@@ -1022,6 +1030,15 @@ final class PlaySession {
         }
 
         let packet = PacketFactory.CZ_REQ_TAKEOFF_EQUIP(index: index)
+        mapClient.sendPacket(packet)
+    }
+
+    func unequipAllItems() {
+        guard let mapClient else {
+            return
+        }
+
+        let packet = PacketFactory.CZ_REQ_TAKEOFF_EQUIP_ALL()
         mapClient.sendPacket(packet)
     }
 

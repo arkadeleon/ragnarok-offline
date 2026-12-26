@@ -165,4 +165,18 @@ public struct Inventory {
             items.removeValue(forKey: index)
         }
     }
+
+    public mutating func update(from packet: PACKET_ZC_CHANGE_ITEM_OPTION) {
+        let index = Int(packet.index)
+        guard var item = items[index] else {
+            return
+        }
+
+        item.isDamaged = packet.isDamaged != 0
+        item.refine = Int(packet.refiningLevel)
+        item.slots = packet.slot.card.map(Int.init)
+        item.options = packet.option_data.filter({ $0.index != 0 }).map(InventoryItem.Option.init(from:))
+        item.grade = Int(packet.grade)
+        items[index] = item
+    }
 }
