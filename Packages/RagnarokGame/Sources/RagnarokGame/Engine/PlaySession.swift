@@ -56,6 +56,7 @@ final class PlaySession {
     var warpList: WarpList?
     var itemIdentifyIndices: [Int]?
     var itemComposition: ItemComposition?
+    var repairItems: [RepairItem]?
     var pendingCompositionCardIndex: Int?
 
     var interactionMode: GameInteractionMode = .direct
@@ -266,6 +267,7 @@ final class PlaySession {
             itemIdentifyIndices = nil
             itemComposition = nil
             pendingCompositionCardIndex = nil
+            repairItems = nil
 
             mapRuntime?.unload()
 
@@ -538,6 +540,11 @@ final class PlaySession {
             }
         case let packet as PACKET_ZC_ACK_ITEMCOMPOSITION:
             inventory.update(from: packet)
+            messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_REPAIRITEMLIST:
+            let items = packet.items.map(RepairItem.init(from:))
+            repairItems = items.isEmpty ? nil : items
+        case let packet as PACKET_ZC_ACK_ITEMREPAIR:
             messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_ITEM_THROW_ACK:
             inventory.update(from: packet)
@@ -1131,6 +1138,28 @@ final class PlaySession {
             cardIndex: UInt16(bitPattern: -1),
             equipIndex: UInt16(bitPattern: -1)
         )
+        mapClient.sendPacket(packet)
+    }
+
+    func repairItem(_ item: RepairItem) {
+        guard let mapClient else {
+            return
+        }
+
+        repairItems = nil
+
+        let packet = PacketFactory.CZ_REQ_ITEMREPAIR(item: item)
+        mapClient.sendPacket(packet)
+    }
+
+    func cancelItemRepair() {
+        guard let mapClient else {
+            return
+        }
+
+        repairItems = nil
+
+        let packet = PacketFactory.CZ_REQ_ITEMREPAIR(item: RepairItem(index: -1))
         mapClient.sendPacket(packet)
     }
 

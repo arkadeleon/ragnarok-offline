@@ -261,6 +261,13 @@ final class MessageCenter {
         messages.append(message)
     }
 
+    func addMessage(for packet: PACKET_ZC_ACK_ITEMREPAIR) {
+        let messageID = packet.result == 0 ? 813 : 814
+        let messageString = messageStringTable.localizedMessageString(forID: messageID)
+        let message = MessageCenter.Message(content: messageString, type: packet.result == 0 ? .system : .error, category: .item)
+        messages.append(message)
+    }
+
     func addMessage(for packet: PACKET_ZC_ACK_ADDITEM_TO_CART) {
         if packet.result == 0 {
             let messageString = messageStringTable.localizedMessageString(forID: 220)
