@@ -268,6 +268,38 @@ final class MessageCenter {
         messages.append(message)
     }
 
+    func addMessage(for packet: PACKET_ZC_NOTIFY_WEAPONITEMLIST) {
+        guard packet.items.isEmpty else {
+            return
+        }
+
+        let messageString = messageStringTable.localizedMessageString(forID: 424)
+        let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
+        messages.append(message)
+    }
+
+    func addMessage(for packet: PACKET_ZC_ACK_WEAPONREFINE) {
+        guard let weaponRefineUsedMessage = WeaponRefineUsedMessage(from: packet) else {
+            return
+        }
+
+        let itemID = Int(packet.itemId)
+        let itemName = itemInfoTable.localizedIdentifiedItemName(forItemID: itemID) ?? "\(itemID)"
+        let messageString = messageStringTable.localizedMessageString(forID: weaponRefineUsedMessage.messageID, arguments: itemName)
+        let message = MessageCenter.Message(content: messageString, type: packet.result == 0 ? .system : .error, category: .item)
+        messages.append(message)
+    }
+
+    func addMessage(for packet: PACKET_ZC_ACK_ITEMREFINING) {
+        guard let itemRefinedMessage = ItemRefinedMessage(from: packet) else {
+            return
+        }
+
+        let messageString = messageStringTable.localizedMessageString(forID: itemRefinedMessage.messageID)
+        let message = MessageCenter.Message(content: messageString, type: packet.result == 0 ? .system : .error, category: .item)
+        messages.append(message)
+    }
+
     func addMessage(for packet: PACKET_ZC_ACK_ADDITEM_TO_CART) {
         if packet.result == 0 {
             let messageString = messageStringTable.localizedMessageString(forID: 220)

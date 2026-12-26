@@ -57,6 +57,7 @@ final class PlaySession {
     var itemIdentifyIndices: [Int]?
     var itemComposition: ItemComposition?
     var repairItems: [RepairItem]?
+    var weaponRefineItems: [WeaponRefineItem]?
     var pendingCompositionCardIndex: Int?
 
     var interactionMode: GameInteractionMode = .direct
@@ -268,6 +269,7 @@ final class PlaySession {
             itemComposition = nil
             pendingCompositionCardIndex = nil
             repairItems = nil
+            weaponRefineItems = nil
 
             mapRuntime?.unload()
 
@@ -546,6 +548,23 @@ final class PlaySession {
             repairItems = items.isEmpty ? nil : items
         case let packet as PACKET_ZC_ACK_ITEMREPAIR:
             messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_NOTIFY_WEAPONITEMLIST:
+            let items = packet.items.map(WeaponRefineItem.init(from:))
+            weaponRefineItems = items.isEmpty ? nil : items
+            messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_ACK_WEAPONREFINE:
+            messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_ACK_ITEMREFINING:
+            inventory.update(from: packet)
+            messageCenter.addMessage(for: packet)
+            switch packet.result {
+            case 0:
+                mapScene?.onEffectSpawned(effectID: .ef_refineok, objectID: account.accountID)
+            case 1, 2:
+                mapScene?.onEffectSpawned(effectID: .ef_refinefail, objectID: account.accountID)
+            default:
+                break
+            }
         case let packet as PACKET_ZC_ITEM_THROW_ACK:
             inventory.update(from: packet)
         case let packet as PACKET_ZC_EQUIP_ARROW:
@@ -1160,6 +1179,28 @@ final class PlaySession {
         repairItems = nil
 
         let packet = PacketFactory.CZ_REQ_ITEMREPAIR(item: RepairItem(index: -1))
+        mapClient.sendPacket(packet)
+    }
+
+    func refineWeapon(at index: Int) {
+        guard let mapClient else {
+            return
+        }
+
+        weaponRefineItems = nil
+
+        let packet = PacketFactory.CZ_REQ_WEAPONREFINE(index: UInt32(index))
+        mapClient.sendPacket(packet)
+    }
+
+    func cancelWeaponRefine() {
+        guard let mapClient else {
+            return
+        }
+
+        weaponRefineItems = nil
+
+        let packet = PacketFactory.CZ_REQ_WEAPONREFINE(index: UInt32(bitPattern: -1))
         mapClient.sendPacket(packet)
     }
 

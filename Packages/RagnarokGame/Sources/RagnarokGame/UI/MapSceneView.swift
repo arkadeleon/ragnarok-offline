@@ -142,6 +142,9 @@ struct MapSceneView: View {
             if let repairItems = playSession.repairItems {
                 ItemRepairView(items: repairItems)
             }
+            if let weaponRefineItems = playSession.weaponRefineItems {
+                WeaponRefineView(items: weaponRefineItems)
+            }
             if let npcShop = playSession.npcShop {
                 NPCShopView(shop: npcShop)
             }

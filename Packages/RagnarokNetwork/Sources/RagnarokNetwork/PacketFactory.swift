@@ -268,6 +268,14 @@ public enum PacketFactory {
         return packet
     }
 
+    /// | `PACKET_CZ_REQ_WEAPONREFINE` | `clif_parse_WeaponRefine` |
+    public static func CZ_REQ_WEAPONREFINE(index: UInt32) -> PACKET_CZ_REQ_WEAPONREFINE {
+        var packet = PACKET_CZ_REQ_WEAPONREFINE()
+        packet.packetType = HEADER_CZ_REQ_WEAPONREFINE
+        packet.index = index
+        return packet
+    }
+
     /// | `PACKET_CZ_UPGRADE_SKILLLEVEL` | `clif_parse_SkillUp` |
     public static func CZ_UPGRADE_SKILLLEVEL(skillID: Int) -> PACKET_CZ_UPGRADE_SKILLLEVEL {
         var packet = PACKET_CZ_UPGRADE_SKILLLEVEL()

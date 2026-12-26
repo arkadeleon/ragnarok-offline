@@ -211,4 +211,8 @@ public struct Inventory {
             items.removeValue(forKey: cardIndex)
         }
     }
+
+    public mutating func update(from packet: PACKET_ZC_ACK_ITEMREFINING) {
+        items[Int(packet.index)]?.refine = Int(packet.value)
+    }
 }
