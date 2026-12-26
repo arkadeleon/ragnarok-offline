@@ -33,6 +33,8 @@ extension MapScene {
         case .baselevel:
             world.player.baseLevel = value
             syncLevelAura(for: world.player)
+        case .joblevel:
+            world.player.jobLevel = value
         default:
             break
         }
@@ -717,7 +719,7 @@ extension MapScene {
         case .base_level_up:
             .ef_angel
         case .job_level_up:
-            .ef_joblvup
+            object.jobLevel > 50 ? .ef_joblvup50 : .ef_joblvup
         case .refine_failure:
             .ef_refinefail
         case .refine_success:

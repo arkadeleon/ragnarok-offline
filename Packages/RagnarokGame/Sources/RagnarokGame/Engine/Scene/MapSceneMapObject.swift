@@ -63,6 +63,7 @@ final class MapSceneMapObject {
     }
 
     var baseLevel: Int
+    var jobLevel: Int
     var hp: Int
     var maxHp: Int
     var sp: Int
@@ -164,6 +165,7 @@ final class MapSceneMapObject {
         headBottom = character.accessory
         garment = character.robePalette
         baseLevel = character.level
+        jobLevel = character.jobLevel
         hp = character.hp
         maxHp = character.maxHp
         sp = character.sp
@@ -211,6 +213,7 @@ final class MapSceneMapObject {
         headBottom = object.headBottom
         garment = object.garment
         baseLevel = object.baseLevel
+        jobLevel = 0
         self.hp = hp
         self.maxHp = maxHp
         self.sp = sp

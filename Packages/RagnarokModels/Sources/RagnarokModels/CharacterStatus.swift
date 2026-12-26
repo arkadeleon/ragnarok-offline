@@ -28,6 +28,7 @@ public struct CharacterStatus {
     public var maxWeight = 0
 
     public var zeny = 0
+    public var manner = 0
 
     public var str = 0
     public var str2 = 0
@@ -181,6 +182,8 @@ public struct CharacterStatus {
             maxWeight = value
         case .zeny:
             zeny = value
+        case .manner:
+            manner = value
         case .str:
             str = value
         case .agi:

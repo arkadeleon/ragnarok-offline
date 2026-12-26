@@ -122,6 +122,16 @@ final class MessageCenter {
                 let message = MessageCenter.Message(content: messageString, type: .system, category: .general)
                 messages.append(message)
             }
+        case .manner:
+            if newStatus.manner < 0 {
+                let messageString = messageStringTable.localizedMessageString(forID: 664, arguments: -newStatus.manner)
+                let message = MessageCenter.Message(content: messageString, type: .error, category: .general)
+                messages.append(message)
+            } else {
+                let messageString = messageStringTable.localizedMessageString(forID: 665)
+                let message = MessageCenter.Message(content: messageString, type: .system, category: .general)
+                messages.append(message)
+            }
         default:
             break
         }
