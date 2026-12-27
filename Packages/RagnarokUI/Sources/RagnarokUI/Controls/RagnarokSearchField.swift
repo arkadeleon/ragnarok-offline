@@ -17,6 +17,7 @@ public struct RagnarokSearchField: View {
     @Environment(\.isEnabled) private var isEnabled
 
     @FocusState private var isFocused: Bool
+    @State private var isClearHovering = false
 
     public var body: some View {
         HStack(spacing: -RagnarokMetrics.borderWidth) {
@@ -45,13 +46,16 @@ public struct RagnarokSearchField: View {
                     } label: {
                         ClearMarkShape()
                             .stroke(
-                                .ragnarokTextSecondary,
+                                isClearHovering ? .ragnarokTextAccent : .ragnarokTextSecondary,
                                 style: StrokeStyle(lineWidth: metrics.isLarge ? 1.5 : 1.2, lineCap: .round)
                             )
                             .frame(width: clearIconSize, height: clearIconSize)
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .onHover { hovering in
+                        isClearHovering = hovering
+                    }
                     .accessibilityLabel("Clear")
                 }
             }

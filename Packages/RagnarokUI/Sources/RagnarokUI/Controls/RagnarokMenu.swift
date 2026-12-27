@@ -30,7 +30,7 @@ public struct RagnarokMenu<Label: View, MenuContent: View>: View {
                     .lineLimit(1)
 
                 MenuChevronShape()
-                    .fill(isEnabled ? .ragnarokTextAccent : .ragnarokTextDisabled)
+                    .fill(isEnabled ? .ragnarokTextPrimary : .ragnarokTextDisabled)
                     .frame(width: indicatorSize.width, height: indicatorSize.height)
                     .scaleEffect(y: chevronPointsUp ? -1 : 1)
             }

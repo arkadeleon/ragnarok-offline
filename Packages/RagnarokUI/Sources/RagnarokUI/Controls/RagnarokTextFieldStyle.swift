@@ -34,6 +34,7 @@ public struct RagnarokSecureField: View {
     @Environment(\.isEnabled) private var isEnabled
 
     @State private var isRevealed = false
+    @State private var isRevealHovering = false
     @FocusState private var isFocused: Bool
 
     public var body: some View {
@@ -56,13 +57,16 @@ public struct RagnarokSecureField: View {
                 } label: {
                     PasswordEyeShape(isSlashed: !isRevealed)
                         .stroke(
-                            isEnabled ? .ragnarokTextAccent : .ragnarokTextDisabled,
+                            revealIconColor,
                             style: StrokeStyle(lineWidth: metrics.isLarge ? 1.5 : 1.2, lineCap: .round, lineJoin: .round)
                         )
                         .frame(width: iconSize, height: iconSize)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .onHover { hovering in
+                    isRevealHovering = hovering
+                }
                 .accessibilityLabel(isRevealed ? "Hide password" : "Show password")
             }
         }
@@ -79,6 +83,13 @@ public struct RagnarokSecureField: View {
 
     private var iconSize: CGFloat {
         metrics.isLarge ? 16 : 12
+    }
+
+    private var revealIconColor: Color {
+        if !isEnabled {
+            return .ragnarokTextDisabled
+        }
+        return isRevealHovering ? .ragnarokTextAccent : .ragnarokTextSecondary
     }
 
     public init(
