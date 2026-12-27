@@ -18,6 +18,8 @@ struct RagnarokContainersGallery: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 titleBarSection
+                RagnarokDivider()
+                bottomBarSection
             }
             .padding(16)
         }
@@ -71,6 +73,51 @@ struct RagnarokContainersGallery: View {
         }
     }
 
+    private var bottomBarSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("BottomBar")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            RagnarokBottomBar {
+                Button("OK") {
+                    lastAction = "OK"
+                }
+                .buttonStyle(.ragnarok)
+
+                Button("Cancel") {
+                    lastAction = "Cancel"
+                }
+                .buttonStyle(.ragnarok)
+            }
+
+            RagnarokBottomBar(showsResizeGrip: true) {
+                Text("Weight: 210 / 2,000")
+            } trailing: {
+                Button("Sort") {
+                    lastAction = "Sorted"
+                }
+                .buttonStyle(.ragnarok)
+            }
+
+            RagnarokBottomBar("Zeny: 1,250,000", showsResizeGrip: true)
+
+            RagnarokBottomBar {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Selected: Red Potion x10")
+                    Text("Total: 500 Zeny")
+                }
+            } trailing: {
+                Button("Buy") {
+                    lastAction = "Bought"
+                }
+                .buttonStyle(.ragnarok)
+            }
+
+            RagnarokBottomBar(showsResizeGrip: true)
+        }
+    }
+
     private var metrics: RagnarokMetrics {
         RagnarokMetrics(controlSize: controlSize)
     }
@@ -79,11 +126,11 @@ struct RagnarokContainersGallery: View {
 #Preview("Containers — Regular") {
     RagnarokContainersGallery()
         .controlSize(.regular)
-        .frame(width: 420, height: 320)
+        .frame(width: 420, height: 500)
 }
 
 #Preview("Containers — Large") {
     RagnarokContainersGallery()
         .controlSize(.large)
-        .frame(width: 420, height: 360)
+        .frame(width: 420, height: 580)
 }
