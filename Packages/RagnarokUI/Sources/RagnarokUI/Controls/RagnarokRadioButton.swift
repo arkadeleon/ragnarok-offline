@@ -15,7 +15,6 @@ public struct RagnarokRadioButton<SelectionValue: Hashable & Sendable, Label: Vi
 
     @Environment(\.controlSize) private var controlSize
     @Environment(\.isEnabled) private var isEnabled
-    @State private var isHovering = false
 
     public var body: some View {
         Button {
@@ -51,9 +50,6 @@ public struct RagnarokRadioButton<SelectionValue: Hashable & Sendable, Label: Vi
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
-        .onHover { hovering in
-            isHovering = hovering
-        }
     }
 
     private var metrics: RagnarokMetrics {
@@ -67,9 +63,6 @@ public struct RagnarokRadioButton<SelectionValue: Hashable & Sendable, Label: Vi
     private var outerBorderColor: Color {
         if !isEnabled {
             return Color(#colorLiteral(red: 0.65, green: 0.65, blue: 0.65, alpha: 1))
-        }
-        if isHovering {
-            return .ragnarokBorderAccent
         }
         return Color(#colorLiteral(red: 0.12, green: 0.12, blue: 0.12, alpha: 1))
     }

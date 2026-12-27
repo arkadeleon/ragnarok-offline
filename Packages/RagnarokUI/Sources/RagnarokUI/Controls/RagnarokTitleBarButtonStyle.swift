@@ -88,8 +88,6 @@ private struct RagnarokTitleBarButtonBody: View {
     @Environment(\.controlSize) private var controlSize
     @Environment(\.isEnabled) private var isEnabled
 
-    @State private var isHovering = false
-
     var body: some View {
         configuration.label
             .foregroundStyle(glyphColor)
@@ -108,9 +106,6 @@ private struct RagnarokTitleBarButtonBody: View {
             }
             .padding(2)
             .contentShape(Rectangle())
-            .onHover { hovering in
-                isHovering = hovering
-            }
     }
 
     private var metrics: RagnarokMetrics {
@@ -125,7 +120,7 @@ private struct RagnarokTitleBarButtonBody: View {
         case .iceBlue:
             return .iceBlue
         case .silver:
-            return isHovering ? .iceBlue : .silver
+            return .silver
         }
     }
 

@@ -206,8 +206,6 @@ private struct SpinArrowButtonBody: View {
     var isDisabled: Bool
     var isPressed: Bool
 
-    @State private var isHovering = false
-
     var body: some View {
         GeometryReader { proxy in
             let width = min(proxy.size.width * 0.52, 9)
@@ -227,9 +225,6 @@ private struct SpinArrowButtonBody: View {
             }
         }
         .contentShape(Rectangle())
-        .onHover { hovering in
-            isHovering = hovering
-        }
     }
 
     private var backgroundColor: Color {
@@ -239,9 +234,6 @@ private struct SpinArrowButtonBody: View {
         if isPressed {
             return Color(#colorLiteral(red: 0.7764705882, green: 0.8588235294, blue: 0.9882352941, alpha: 1))
         }
-        if isHovering {
-            return Color(#colorLiteral(red: 0.8549019608, green: 0.9137254902, blue: 0.9960784314, alpha: 1))
-        }
         return .ragnarokSurface
     }
 
@@ -249,7 +241,7 @@ private struct SpinArrowButtonBody: View {
         if isDisabled {
             return Color(#colorLiteral(red: 0.7529411765, green: 0.7529411765, blue: 0.7529411765, alpha: 1))
         }
-        return (isHovering || isPressed)
+        return isPressed
             ? Color(#colorLiteral(red: 0.5607843137, green: 0.7254901961, blue: 0.9803921569, alpha: 1))
             : Color(#colorLiteral(red: 0.4549019608, green: 0.631372549, blue: 0.9294117647, alpha: 1))
     }

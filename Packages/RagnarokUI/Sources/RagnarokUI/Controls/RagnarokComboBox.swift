@@ -17,7 +17,6 @@ public struct RagnarokComboBox<SelectionValue: Hashable & Sendable, OptionLabel:
     @Environment(\.controlSize) private var controlSize
     @Environment(\.isEnabled) private var isEnabled
 
-    @State private var isHovering = false
     @State private var isExpanded = false
 
     public var body: some View {
@@ -44,9 +43,6 @@ public struct RagnarokComboBox<SelectionValue: Hashable & Sendable, OptionLabel:
             .contentShape(ChamferedRectangle())
         }
         .buttonStyle(.plain)
-        .onHover { hovering in
-            isHovering = hovering
-        }
         .background {
             if isExpanded {
                 Color.clear
@@ -104,7 +100,7 @@ public struct RagnarokComboBox<SelectionValue: Hashable & Sendable, OptionLabel:
         if !isEnabled {
             return .disabled
         }
-        return (isHovering || isExpanded) ? .iceBlue : .silver
+        return isExpanded ? .iceBlue : .silver
     }
 
     public init(

@@ -48,8 +48,6 @@ private struct RagnarokButtonBody: View {
     @Environment(\.controlSize) private var controlSize
     @Environment(\.isEnabled) private var isEnabled
 
-    @State private var isHovering = false
-
     var body: some View {
         configuration.label
             .font(metrics.font.body)
@@ -72,9 +70,6 @@ private struct RagnarokButtonBody: View {
                 GelSurface(tone: surfaceTone)
             }
             .contentShape(ChamferedRectangle())
-            .onHover { hovering in
-                isHovering = hovering
-            }
     }
 
     private var metrics: RagnarokMetrics {
@@ -85,10 +80,7 @@ private struct RagnarokButtonBody: View {
         if !isEnabled {
             return .disabled
         }
-        if configuration.isPressed || isHovering {
-            return .iceBlue
-        }
-        return .silver
+        return configuration.isPressed ? .iceBlue : .silver
     }
 
     private var horizontalPadding: CGFloat {

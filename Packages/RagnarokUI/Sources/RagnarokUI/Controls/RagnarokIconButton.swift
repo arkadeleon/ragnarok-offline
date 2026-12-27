@@ -88,8 +88,6 @@ private struct RagnarokIconButtonBody: View {
     @Environment(\.controlSize) private var controlSize
     @Environment(\.isEnabled) private var isEnabled
 
-    @State private var isHovering = false
-
     var body: some View {
         let chamfer: CGFloat = metrics.isLarge ? 3 : 2
         configuration.label
@@ -108,9 +106,6 @@ private struct RagnarokIconButtonBody: View {
                 )
             }
             .contentShape(ChamferedRectangle(chamfer: chamfer, corners: chamferedCorners))
-            .onHover { hovering in
-                isHovering = hovering
-            }
     }
 
     private var metrics: RagnarokMetrics {
@@ -121,17 +116,14 @@ private struct RagnarokIconButtonBody: View {
         if !isEnabled {
             return .disabled
         }
-        if configuration.isPressed || isHovering {
-            return .iceBlue
-        }
-        return .silver
+        return configuration.isPressed ? .iceBlue : .silver
     }
 
     private var iconColor: Color {
         if !isEnabled {
             return RagnarokColor.textDisabled
         }
-        if configuration.isPressed || isHovering {
+        if configuration.isPressed {
             return RagnarokColor.textAccent
         }
         return Color(#colorLiteral(red: 0.16, green: 0.24, blue: 0.42, alpha: 1))

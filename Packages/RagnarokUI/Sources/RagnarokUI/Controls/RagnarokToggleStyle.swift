@@ -48,8 +48,6 @@ private struct RagnarokToggleBody: View {
     @Environment(\.controlSize) private var controlSize
     @Environment(\.isEnabled) private var isEnabled
 
-    @State private var isHovering = false
-
     var body: some View {
         Button {
             configuration.isOn.toggle()
@@ -66,7 +64,6 @@ private struct RagnarokToggleBody: View {
                     RagnarokCheckboxMark(
                         isChecked: configuration.isOn,
                         isEnabled: isEnabled,
-                        isHovered: isHovering,
                         size: metrics.checkboxSize
                     )
                 }
@@ -82,9 +79,6 @@ private struct RagnarokToggleBody: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .onHover { hovering in
-            isHovering = hovering
-        }
     }
 
     private var metrics: RagnarokMetrics {
@@ -194,7 +188,6 @@ private struct RagnarokToggleOnOffBadge: View {
 private struct RagnarokCheckboxMark: View {
     var isChecked: Bool
     var isEnabled: Bool
-    var isHovered: Bool
     var size: CGFloat
 
     var body: some View {
@@ -225,9 +218,6 @@ private struct RagnarokCheckboxMark: View {
     private var borderColor: Color {
         if !isEnabled {
             return Color(#colorLiteral(red: 0.65, green: 0.65, blue: 0.65, alpha: 1))
-        }
-        if isHovered {
-            return .ragnarokBorderAccent
         }
         return Color(#colorLiteral(red: 0.4274509804, green: 0.4274509804, blue: 0.4274509804, alpha: 1))
     }

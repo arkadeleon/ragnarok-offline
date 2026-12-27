@@ -19,7 +19,6 @@ public struct RagnarokSlider: View {
     @Environment(\.isEnabled) private var isEnabled
 
     @State private var isDragging = false
-    @State private var isHoveringTrack = false
 
     public var body: some View {
         HStack(spacing: 0) {
@@ -107,9 +106,6 @@ public struct RagnarokSlider: View {
                             onEditingChanged(false)
                         }
                 )
-                .onHover { hovering in
-                    isHoveringTrack = hovering
-                }
             }
 
             RagnarokSliderArrowButton(direction: .right, size: metrics.sliderArrowSize) {
@@ -193,7 +189,7 @@ public struct RagnarokSlider: View {
                 .init(color: Color(#colorLiteral(red: 0.76, green: 0.76, blue: 0.76, alpha: 1)), location: 1.00),
             ]
         }
-        if isDragging || isHoveringTrack {
+        if isDragging {
             return [
                 .init(color: Color(#colorLiteral(red: 0.7254901961, green: 0.8039215686, blue: 0.9607843137, alpha: 1)), location: 0.00),
                 .init(color: Color(#colorLiteral(red: 0.568627451, green: 0.6901960784, blue: 0.9254901961, alpha: 1)), location: 0.42),
@@ -293,23 +289,17 @@ private struct RagnarokSliderArrowButton: View {
     var size: CGFloat
     var action: () -> Void
 
-    @State private var isHovering = false
-
     var body: some View {
         Button(action: action) {
             EmptyView()
         }
-        .buttonStyle(RagnarokSliderArrowButtonStyle(direction: direction, size: size, isHovering: isHovering))
-        .onHover { hovering in
-            isHovering = hovering
-        }
+        .buttonStyle(RagnarokSliderArrowButtonStyle(direction: direction, size: size))
     }
 }
 
 private struct RagnarokSliderArrowButtonStyle: ButtonStyle {
     var direction: RagnarokSliderArrowButton.Direction
     var size: CGFloat
-    var isHovering: Bool
 
     @Environment(\.isEnabled) private var isEnabled
 
@@ -370,13 +360,6 @@ private struct RagnarokSliderArrowButtonStyle: ButtonStyle {
             return [
                 .init(color: Color(#colorLiteral(red: 0.5607843137, green: 0.6431372549, blue: 0.862745098, alpha: 1)), location: 0.00),
                 .init(color: Color(#colorLiteral(red: 0.8117647059, green: 0.8431372549, blue: 0.937254902, alpha: 1)), location: 1.00), // #CFD7EF
-            ]
-        }
-        if isHovering {
-            return [
-                .init(color: Color(#colorLiteral(red: 0.9215686275, green: 0.9529411765, blue: 0.9960784314, alpha: 1)), location: 0.00),
-                .init(color: Color(#colorLiteral(red: 0.7254901961, green: 0.7960784314, blue: 0.9411764706, alpha: 1)), location: 0.50),
-                .init(color: Color(#colorLiteral(red: 0.5882352941, green: 0.6745098039, blue: 0.8901960784, alpha: 1)), location: 1.00),
             ]
         }
         // scroll1left.bmp / scroll1right.bmp: #DFE7F6 -> #CFD7EF -> #9CADDE -> #889ED8

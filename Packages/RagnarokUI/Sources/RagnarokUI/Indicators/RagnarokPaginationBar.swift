@@ -121,8 +121,6 @@ private struct PaginationButtonBody: View {
     @Environment(\.controlSize) private var controlSize
     @Environment(\.isEnabled) private var isEnabled
 
-    @State private var isHovering = false
-
     var body: some View {
         let chamfer: CGFloat = metrics.isLarge ? RagnarokMetrics.controlCornerRadius : RagnarokMetrics.insetCornerRadius
         let side = metrics.buttonHeight
@@ -142,9 +140,6 @@ private struct PaginationButtonBody: View {
                 )
             }
             .contentShape(ChamferedRectangle(chamfer: chamfer))
-            .onHover { hovering in
-                isHovering = hovering
-            }
     }
 
     private var metrics: RagnarokMetrics {
@@ -155,17 +150,14 @@ private struct PaginationButtonBody: View {
         if !isEnabled {
             return .disabled
         }
-        if configuration.isPressed || isHovering {
-            return .iceBlue
-        }
-        return .silver
+        return configuration.isPressed ? .iceBlue : .silver
     }
 
     private var strokeColor: Color {
         if !isEnabled {
             return .ragnarokTextDisabled
         }
-        if configuration.isPressed || isHovering {
+        if configuration.isPressed {
             return .ragnarokTextAccent
         }
         return Color(#colorLiteral(red: 0.3529411765, green: 0.4078431373, blue: 0.5254901961, alpha: 1))

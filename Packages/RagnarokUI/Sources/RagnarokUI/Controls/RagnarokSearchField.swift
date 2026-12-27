@@ -122,8 +122,6 @@ private struct RagnarokSearchSubmitButtonBody: View {
 
     @Environment(\.isEnabled) private var isEnabled
 
-    @State private var isHovering = false
-
     var body: some View {
         configuration.label
             .offset(
@@ -134,19 +132,13 @@ private struct RagnarokSearchSubmitButtonBody: View {
                 GelSurface(tone: tone, corners: .trailing)
             }
             .contentShape(ChamferedRectangle(corners: .trailing))
-            .onHover { hovering in
-                isHovering = hovering
-            }
     }
 
     private var tone: GelSurface.Tone {
         if !isEnabled {
             return .disabled
         }
-        if configuration.isPressed || isHovering {
-            return .iceBlue
-        }
-        return .silver
+        return configuration.isPressed ? .iceBlue : .silver
     }
 }
 

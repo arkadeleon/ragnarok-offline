@@ -16,7 +16,6 @@ public struct RagnarokMenu<Label: View, MenuContent: View>: View {
     @Environment(\.controlSize) private var controlSize
     @Environment(\.isEnabled) private var isEnabled
 
-    @State private var isHovering = false
     @State private var isPresented = false
 
     public var body: some View {
@@ -43,9 +42,6 @@ public struct RagnarokMenu<Label: View, MenuContent: View>: View {
             .contentShape(ChamferedRectangle())
         }
         .buttonStyle(.plain)
-        .onHover { hovering in
-            isHovering = hovering
-        }
         .background {
             if isPresented {
                 Color.clear
@@ -87,7 +83,7 @@ public struct RagnarokMenu<Label: View, MenuContent: View>: View {
         if !isEnabled {
             return .disabled
         }
-        return (isHovering || isPresented) ? .iceBlue : .silver
+        return isPresented ? .iceBlue : .silver
     }
 
     private var indicatorSize: CGSize {
