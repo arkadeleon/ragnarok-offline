@@ -214,7 +214,7 @@ struct RagnarokFormControlsGallery: View {
 
             HStack(spacing: 16) {
                 RagnarokStepper("STR", value: $statSTR, in: 1...99)
-                RagnarokStepper(value: $buyCount, in: 0...100, step: 5) { "\($0)x" }
+                RagnarokStepper(value: $buyCount, in: 0...100, step: 5)
                 RagnarokStepper(value: .constant(99), in: 1...99)
                     .disabled(true)
             }
