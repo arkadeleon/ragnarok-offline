@@ -276,6 +276,23 @@ public enum PacketFactory {
         return packet
     }
 
+    /// | `PACKET_CZ_REQ_MAKINGARROW` | `clif_parse_SelectArrow` |
+    public static func CZ_REQ_MAKINGARROW(itemID: UInt32) -> PACKET_CZ_REQ_MAKINGARROW {
+        var packet = PACKET_CZ_REQ_MAKINGARROW()
+        packet.packetType = HEADER_CZ_REQ_MAKINGARROW
+        packet.itemId = itemID
+        return packet
+    }
+
+    /// | `PACKET_CZ_REQ_MAKINGITEM` | `clif_parse_Cooking` |
+    public static func CZ_REQ_MAKINGITEM(type: Int16, itemID: UInt32) -> PACKET_CZ_REQ_MAKINGITEM {
+        var packet = PACKET_CZ_REQ_MAKINGITEM()
+        packet.packetType = HEADER_CZ_REQ_MAKINGITEM
+        packet.type = type
+        packet.itemId = itemID
+        return packet
+    }
+
     /// | `PACKET_CZ_UPGRADE_SKILLLEVEL` | `clif_parse_SkillUp` |
     public static func CZ_UPGRADE_SKILLLEVEL(skillID: Int) -> PACKET_CZ_UPGRADE_SKILLLEVEL {
         var packet = PACKET_CZ_UPGRADE_SKILLLEVEL()

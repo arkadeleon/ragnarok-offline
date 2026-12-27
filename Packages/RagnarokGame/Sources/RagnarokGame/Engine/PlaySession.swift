@@ -58,6 +58,7 @@ final class PlaySession {
     var itemComposition: ItemComposition?
     var repairItems: [RepairItem]?
     var weaponRefineItems: [WeaponRefineItem]?
+    var itemMakingList: ItemMakingList?
     var pendingCompositionCardIndex: Int?
 
     var interactionMode: GameInteractionMode = .direct
@@ -270,6 +271,7 @@ final class PlaySession {
             pendingCompositionCardIndex = nil
             repairItems = nil
             weaponRefineItems = nil
+            itemMakingList = nil
 
             mapRuntime?.unload()
 
@@ -565,6 +567,10 @@ final class PlaySession {
             default:
                 break
             }
+        case let packet as PACKET_ZC_MAKINGARROW_LIST:
+            itemMakingList = ItemMakingList(from: packet)
+        case let packet as PACKET_ZC_MAKINGITEM_LIST:
+            itemMakingList = ItemMakingList(from: packet)
         case let packet as PACKET_ZC_ITEM_THROW_ACK:
             inventory.update(from: packet)
         case let packet as PACKET_ZC_EQUIP_ARROW:
@@ -1202,6 +1208,40 @@ final class PlaySession {
 
         let packet = PacketFactory.CZ_REQ_WEAPONREFINE(index: UInt32(bitPattern: -1))
         mapClient.sendPacket(packet)
+    }
+
+    func makeItem(itemID: Int) {
+        guard let mapClient, let itemMakingList else {
+            return
+        }
+
+        self.itemMakingList = nil
+
+        switch itemMakingList.kind {
+        case .arrow:
+            let packet = PacketFactory.CZ_REQ_MAKINGARROW(itemID: UInt32(itemID))
+            mapClient.sendPacket(packet)
+        case .item(let type):
+            let packet = PacketFactory.CZ_REQ_MAKINGITEM(type: Int16(type), itemID: UInt32(itemID))
+            mapClient.sendPacket(packet)
+        }
+    }
+
+    func cancelItemMaking() {
+        guard let mapClient, let itemMakingList else {
+            return
+        }
+
+        self.itemMakingList = nil
+
+        switch itemMakingList.kind {
+        case .arrow:
+            let packet = PacketFactory.CZ_REQ_MAKINGARROW(itemID: UInt32(bitPattern: -1))
+            mapClient.sendPacket(packet)
+        case .item(let type):
+            let packet = PacketFactory.CZ_REQ_MAKINGITEM(type: Int16(type), itemID: UInt32(bitPattern: -1))
+            mapClient.sendPacket(packet)
+        }
     }
 
     // MARK: - Shortcut
