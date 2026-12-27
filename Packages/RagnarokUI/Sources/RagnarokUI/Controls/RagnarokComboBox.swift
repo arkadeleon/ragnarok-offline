@@ -30,7 +30,7 @@ public struct RagnarokComboBox<SelectionValue: Hashable & Sendable, OptionLabel:
                     .lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                ComboChevronPairShape()
+                RagnarokSymbol(.upDownTriangles)
                     .fill(isEnabled ? .ragnarokTextPrimary : .ragnarokTextDisabled)
                     .frame(width: indicatorSize.width, height: indicatorSize.height)
             }
@@ -212,25 +212,5 @@ private struct RagnarokComboDropdownPanel<SelectionValue: Hashable & Sendable, O
 
     private var maxListHeight: CGFloat {
         metrics.isLarge ? 224 : 144
-    }
-}
-
-private struct ComboChevronPairShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        let gap = rect.height * 0.22
-        let triangleHeight = (rect.height - gap) / 2
-        var path = Path()
-
-        path.move(to: CGPoint(x: rect.midX, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY + triangleHeight))
-        path.addLine(to: CGPoint(x: rect.minX, y: rect.minY + triangleHeight))
-        path.closeSubpath()
-
-        path.move(to: CGPoint(x: rect.minX, y: rect.maxY - triangleHeight))
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY - triangleHeight))
-        path.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
-        path.closeSubpath()
-
-        return path
     }
 }

@@ -210,14 +210,15 @@ private struct SpinArrowButtonBody: View {
         GeometryReader { proxy in
             let width = min(proxy.size.width * 0.52, 9)
             let height = min(proxy.size.height * 0.56, 5)
+            let symbol = RagnarokSymbol(pointsUp ? .triangleUp : .triangleDown)
             ZStack {
                 Rectangle()
                     .fill(backgroundColor)
 
-                SpinTriangleShape(pointsUp: pointsUp)
+                symbol
                     .fill(fillColor)
                     .overlay {
-                        SpinTriangleShape(pointsUp: pointsUp)
+                        symbol
                             .stroke(strokeColor, lineWidth: 0.8)
                     }
                     .frame(width: width, height: height)
@@ -251,24 +252,5 @@ private struct SpinArrowButtonBody: View {
             return Color(#colorLiteral(red: 0.5882352941, green: 0.5882352941, blue: 0.5882352941, alpha: 1))
         }
         return Color(#colorLiteral(red: 0.2549019608, green: 0.3921568627, blue: 0.6901960784, alpha: 1))
-    }
-}
-
-private struct SpinTriangleShape: Shape {
-    var pointsUp: Bool
-
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        if pointsUp {
-            path.move(to: CGPoint(x: rect.midX, y: rect.minY))
-            path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
-            path.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
-        } else {
-            path.move(to: CGPoint(x: rect.minX, y: rect.minY))
-            path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
-            path.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
-        }
-        path.closeSubpath()
-        return path
     }
 }

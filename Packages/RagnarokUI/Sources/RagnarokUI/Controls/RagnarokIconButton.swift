@@ -140,84 +140,47 @@ struct RagnarokIconButtonIconView: View {
     var body: some View {
         switch icon {
         case .arrowUp:
-            TriangleArrowShape(direction: .up).fill()
+            RagnarokSymbol(.triangleUp)
+                .fill()
+                .padding(1.5)
         case .arrowDown:
-            TriangleArrowShape(direction: .down).fill()
+            RagnarokSymbol(.triangleDown)
+                .fill()
+                .padding(1.5)
         case .arrowLeft:
-            TriangleArrowShape(direction: .left).fill()
+            RagnarokSymbol(.triangleLeft)
+                .fill()
+                .padding(1.5)
         case .arrowRight:
-            TriangleArrowShape(direction: .right).fill()
+            RagnarokSymbol(.triangleRight)
+                .fill()
+                .padding(1.5)
         case .plus:
-            PlusMinusShape(isPlus: true)
-                .stroke(style: StrokeStyle(lineWidth: 1.8, lineCap: .square))
+            RagnarokSymbol(.plus)
+                .fill()
+                .padding(1.5)
         case .minus:
-            PlusMinusShape(isPlus: false)
-                .stroke(style: StrokeStyle(lineWidth: 1.8, lineCap: .square))
+            RagnarokSymbol(.minus)
+                .fill()
+                .padding(1.5)
         case .help:
             HelpGlyphView()
         case .sort:
-            SortGridShape().fill()
+            RagnarokSymbol(.sort)
+                .fill()
         case .play:
-            TriangleArrowShape(direction: .right).fill()
+            RagnarokSymbol(.triangleRight)
+                .fill()
+                .padding(1.5)
                 .padding(.leading, 1)
         case .pause:
-            PauseBarsShape().fill()
+            RagnarokSymbol(.pause)
+                .fill()
         case .stop:
-            RoundedRectangle(cornerRadius: 1, style: .continuous).fill()
+            RagnarokSymbol(.stop)
+                .fill()
                 .padding(1.5)
         }
-    }
-}
-
-private struct TriangleArrowShape: Shape {
-    enum Direction {
-        case up, down, left, right
-    }
-
-    var direction: Direction
-
-    func path(in rect: CGRect) -> Path {
-        let insetX = rect.width * 0.14
-        let insetY = rect.height * 0.14
-        let box = rect.insetBy(dx: insetX, dy: insetY)
-
-        var path = Path()
-        switch direction {
-        case .up:
-            path.move(to: CGPoint(x: box.midX, y: box.minY))
-            path.addLine(to: CGPoint(x: box.maxX, y: box.maxY))
-            path.addLine(to: CGPoint(x: box.minX, y: box.maxY))
-        case .down:
-            path.move(to: CGPoint(x: box.minX, y: box.minY))
-            path.addLine(to: CGPoint(x: box.maxX, y: box.minY))
-            path.addLine(to: CGPoint(x: box.midX, y: box.maxY))
-        case .left:
-            path.move(to: CGPoint(x: box.minX, y: box.midY))
-            path.addLine(to: CGPoint(x: box.maxX, y: box.minY))
-            path.addLine(to: CGPoint(x: box.maxX, y: box.maxY))
-        case .right:
-            path.move(to: CGPoint(x: box.minX, y: box.minY))
-            path.addLine(to: CGPoint(x: box.maxX, y: box.midY))
-            path.addLine(to: CGPoint(x: box.minX, y: box.maxY))
-        }
-        path.closeSubpath()
-        return path
-    }
-}
-
-private struct PlusMinusShape: Shape {
-    var isPlus: Bool
-
-    func path(in rect: CGRect) -> Path {
-        let inset = rect.width * 0.15
-        var path = Path()
-        path.move(to: CGPoint(x: rect.minX + inset, y: rect.midY))
-        path.addLine(to: CGPoint(x: rect.maxX - inset, y: rect.midY))
-        if isPlus {
-            path.move(to: CGPoint(x: rect.midX, y: rect.minY + inset))
-            path.addLine(to: CGPoint(x: rect.midX, y: rect.maxY - inset))
-        }
-        return path
     }
 }
 
@@ -254,40 +217,6 @@ private struct HelpHookShape: Shape {
             control1: CGPoint(x: arcCenter.x + radius, y: rect.minY + rect.height * 0.48),
             control2: CGPoint(x: cx, y: rect.minY + rect.height * 0.50)
         )
-        return path
-    }
-}
-
-private struct SortGridShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        let gap = max(1.2, rect.width * 0.14)
-        let cellW = (rect.width - gap) / 2
-        let cellH = (rect.height - gap) / 2
-
-        var path = Path()
-        for row in 0..<2 {
-            for col in 0..<2 {
-                let origin = CGPoint(
-                    x: rect.minX + CGFloat(col) * (cellW + gap),
-                    y: rect.minY + CGFloat(row) * (cellH + gap)
-                )
-                path.addRect(CGRect(origin: origin, size: CGSize(width: cellW, height: cellH)))
-            }
-        }
-        return path
-    }
-}
-
-private struct PauseBarsShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        let insetY = rect.height * 0.12
-        let barW = rect.width * 0.28
-        let gap = rect.width * 0.16
-        let startX = rect.midX - barW - gap / 2
-
-        var path = Path()
-        path.addRect(CGRect(x: startX, y: rect.minY + insetY, width: barW, height: rect.height - insetY * 2))
-        path.addRect(CGRect(x: startX + barW + gap, y: rect.minY + insetY, width: barW, height: rect.height - insetY * 2))
         return path
     }
 }

@@ -197,8 +197,8 @@ private struct RagnarokSliderArrowButtonStyle: ButtonStyle {
     }
 
     func makeBody(configuration: Configuration) -> some View {
-        let shape = SliderArrowShape(direction: direction)
-        shape
+        let symbol = RagnarokSymbol(direction == .left ? .arrowLeft : .arrowRight)
+        symbol
             .fill(
                 LinearGradient(
                     stops: fillStops(isPressed: configuration.isPressed),
@@ -207,7 +207,7 @@ private struct RagnarokSliderArrowButtonStyle: ButtonStyle {
                 )
             )
             .overlay {
-                shape.stroke(
+                symbol.stroke(
                     LinearGradient(
                         stops: strokeStops,
                         startPoint: .top,
@@ -219,6 +219,7 @@ private struct RagnarokSliderArrowButtonStyle: ButtonStyle {
                     )
                 )
             }
+            .padding(RagnarokMetrics.borderWidth / 2)
             .frame(width: arrowWidth, height: size)
             .offset(y: configuration.isPressed ? 0.5 : 0)
             .frame(minWidth: arrowWidth, maxHeight: .infinity)
@@ -245,42 +246,5 @@ private struct RagnarokSliderArrowButtonStyle: ButtonStyle {
             .init(color: Color(#colorLiteral(red: 0.6117647059, green: 0.6784313725, blue: 0.8705882353, alpha: 1)), location: 0.78), // #9CADDE
             .init(color: Color(#colorLiteral(red: 0.5254901961, green: 0.6117647059, blue: 0.8470588235, alpha: 1)), location: 1.00), // #869CD8
         ]
-    }
-}
-
-/// Crystal home-plate pentagon arrow matching `scroll1left.bmp` and `scroll1right.bmp`
-/// (10x13 proportions: 45-degree pointed tip + flat horizontal top/bottom shoulders + flush vertical base).
-private struct SliderArrowShape: Shape {
-    var direction: RagnarokSliderArrowButton.Direction
-
-    func path(in rect: CGRect) -> Path {
-        let strokeHalf: CGFloat = 0.5
-        let minX = rect.minX + strokeHalf
-        let maxX = rect.maxX - strokeHalf
-        let minY = rect.minY + strokeHalf
-        let maxY = rect.maxY - strokeHalf
-        let midY = rect.midY
-        let bevel = min((maxY - minY) * 0.5, max((maxX - minX) * 0.67, 1))
-
-        var path = Path()
-        switch direction {
-        case .left:
-            let shoulderX = minX + bevel
-            path.move(to: CGPoint(x: maxX, y: minY))
-            path.addLine(to: CGPoint(x: shoulderX, y: minY))
-            path.addLine(to: CGPoint(x: minX, y: midY))
-            path.addLine(to: CGPoint(x: shoulderX, y: maxY))
-            path.addLine(to: CGPoint(x: maxX, y: maxY))
-            path.closeSubpath()
-        case .right:
-            let shoulderX = maxX - bevel
-            path.move(to: CGPoint(x: minX, y: minY))
-            path.addLine(to: CGPoint(x: shoulderX, y: minY))
-            path.addLine(to: CGPoint(x: maxX, y: midY))
-            path.addLine(to: CGPoint(x: shoulderX, y: maxY))
-            path.addLine(to: CGPoint(x: minX, y: maxY))
-            path.closeSubpath()
-        }
-        return path
     }
 }

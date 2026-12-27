@@ -237,31 +237,12 @@ private struct PaginationArrowView: View {
     }
 
     private func arrow(in rect: CGRect, pointingLeft: Bool, fill: Color) -> some View {
-        let shape = PaginationTriangleShape(pointingLeft: pointingLeft)
+        let symbol = RagnarokSymbol(pointingLeft ? .triangleLeft : .triangleRight)
         return ZStack {
-            shape.fill(fill)
-            shape.stroke(style: StrokeStyle(lineWidth: 1, lineJoin: .miter, miterLimit: 4))
+            symbol.fill(fill)
+            symbol.stroke(style: StrokeStyle(lineWidth: 1, lineJoin: .miter, miterLimit: 4))
         }
         .frame(width: rect.width, height: rect.height)
         .position(x: rect.midX, y: rect.midY)
-    }
-}
-
-private struct PaginationTriangleShape: Shape {
-    var pointingLeft: Bool
-
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        if pointingLeft {
-            path.move(to: CGPoint(x: rect.minX, y: rect.midY))
-            path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
-            path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
-        } else {
-            path.move(to: CGPoint(x: rect.maxX, y: rect.midY))
-            path.addLine(to: CGPoint(x: rect.minX, y: rect.minY))
-            path.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
-        }
-        path.closeSubpath()
-        return path
     }
 }

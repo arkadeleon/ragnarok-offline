@@ -23,6 +23,8 @@ struct RagnarokThemeGallery: View {
                 RagnarokDivider()
                 surfacePrimitivesSection
                 RagnarokDivider()
+                symbolsSection
+                RagnarokDivider()
                 cooldownSection
                 RagnarokDivider()
                 richTextSection
@@ -220,6 +222,42 @@ struct RagnarokThemeGallery: View {
                         .padding(.horizontal, 6)
                 }
                 .frame(height: metrics.buttonHeight)
+            }
+        }
+    }
+
+    private var symbolsSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("RagnarokSymbol")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 72), spacing: 8)], spacing: 8) {
+                ForEach(RagnarokSymbol.Kind.allCases, id: \.self) { kind in
+                    VStack(spacing: 4) {
+                        RagnarokSymbol(kind)
+                            .fill(Color(#colorLiteral(red: 0.4549019608, green: 0.631372549, blue: 0.9294117647, alpha: 1)))
+                            .overlay {
+                                RagnarokSymbol(kind)
+                                    .stroke(Color(#colorLiteral(red: 0.2549019608, green: 0.3921568627, blue: 0.6901960784, alpha: 1)), lineWidth: 0.8)
+                            }
+                            .frame(width: metrics.isLarge ? 16 : 12, height: metrics.isLarge ? 16 : 12)
+                            .frame(height: metrics.isLarge ? 22 : 18)
+                        Text(kind.rawValue)
+                            .font(metrics.font.caption)
+                            .foregroundStyle(.ragnarokTextSecondary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+                    .padding(.horizontal, 4)
+                    .background(.ragnarokSurfaceSubtle, in: ChamferedRectangle(chamfer: RagnarokMetrics.insetCornerRadius))
+                    .overlay {
+                        ChamferedRectangle(chamfer: RagnarokMetrics.insetCornerRadius)
+                            .strokeBorder(.ragnarokBorder, lineWidth: RagnarokMetrics.borderWidth)
+                    }
+                }
             }
         }
     }

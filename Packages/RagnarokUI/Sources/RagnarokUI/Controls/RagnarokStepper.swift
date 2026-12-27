@@ -30,10 +30,7 @@ public struct RagnarokStepper: View {
             }
 
             HStack(spacing: -RagnarokMetrics.borderWidth) {
-                RagnarokStepperButton(
-                    symbol: .minus,
-                    isDisabled: !canDecrement
-                ) {
+                RagnarokStepperButton(symbol: .minus, isDisabled: !canDecrement) {
                     let next = max(value - step, range.lowerBound)
                     value = next
                     draftText = String(next)
@@ -90,10 +87,7 @@ public struct RagnarokStepper: View {
                         draftText = String(value)
                     }
 
-                RagnarokStepperButton(
-                    symbol: .plus,
-                    isDisabled: !canIncrement
-                ) {
+                RagnarokStepperButton(symbol: .plus, isDisabled: !canIncrement) {
                     let next = min(value + step, range.upperBound)
                     value = next
                     draftText = String(next)
@@ -148,12 +142,7 @@ public struct RagnarokStepper: View {
 // MARK: - Internal Implementation
 
 private struct RagnarokStepperButton: View {
-    enum Symbol {
-        case minus
-        case plus
-    }
-
-    var symbol: Symbol
+    var symbol: RagnarokSymbol.Kind
     var isDisabled: Bool
     var action: () -> Void
 
@@ -168,7 +157,7 @@ private struct RagnarokStepperButton: View {
 }
 
 private struct RagnarokStepperButtonStyle: ButtonStyle {
-    var symbol: RagnarokStepperButton.Symbol
+    var symbol: RagnarokSymbol.Kind
     var isDisabled: Bool
 
     func makeBody(configuration: Configuration) -> some View {
@@ -181,7 +170,7 @@ private struct RagnarokStepperButtonStyle: ButtonStyle {
 }
 
 private struct RagnarokStepperButtonBody: View {
-    var symbol: RagnarokStepperButton.Symbol
+    var symbol: RagnarokSymbol.Kind
     var isDisabled: Bool
     var isPressed: Bool
 
@@ -192,10 +181,10 @@ private struct RagnarokStepperButtonBody: View {
             Rectangle()
                 .fill(backgroundColor)
 
-            StepperSymbolShape(symbol: symbol)
+            RagnarokSymbol(symbol)
                 .fill(fillColor)
                 .overlay {
-                    StepperSymbolShape(symbol: symbol)
+                    RagnarokSymbol(symbol)
                         .stroke(strokeColor, lineWidth: 0.8)
                 }
                 .frame(width: glyphSize, height: glyphSize)
@@ -236,45 +225,5 @@ private struct RagnarokStepperButtonBody: View {
             return Color(#colorLiteral(red: 0.5882352941, green: 0.5882352941, blue: 0.5882352941, alpha: 1)) // #969696
         }
         return Color(#colorLiteral(red: 0.2549019608, green: 0.3921568627, blue: 0.6901960784, alpha: 1)) // #4164B0
-    }
-}
-
-private struct StepperSymbolShape: Shape {
-    var symbol: RagnarokStepperButton.Symbol
-
-    func path(in rect: CGRect) -> Path {
-        let barThickness = (rect.height * 0.24).rounded()
-        let halfBar = barThickness / 2
-        var path = Path()
-
-        switch symbol {
-        case .minus:
-            path.addRect(
-                CGRect(
-                    x: rect.minX,
-                    y: rect.midY - halfBar,
-                    width: rect.width,
-                    height: barThickness
-                )
-            )
-        case .plus:
-            let midX = rect.midX
-            let midY = rect.midY
-            path.move(to: CGPoint(x: midX - halfBar, y: rect.minY))
-            path.addLine(to: CGPoint(x: midX + halfBar, y: rect.minY))
-            path.addLine(to: CGPoint(x: midX + halfBar, y: midY - halfBar))
-            path.addLine(to: CGPoint(x: rect.maxX, y: midY - halfBar))
-            path.addLine(to: CGPoint(x: rect.maxX, y: midY + halfBar))
-            path.addLine(to: CGPoint(x: midX + halfBar, y: midY + halfBar))
-            path.addLine(to: CGPoint(x: midX + halfBar, y: rect.maxY))
-            path.addLine(to: CGPoint(x: midX - halfBar, y: rect.maxY))
-            path.addLine(to: CGPoint(x: midX - halfBar, y: midY + halfBar))
-            path.addLine(to: CGPoint(x: rect.minX, y: midY + halfBar))
-            path.addLine(to: CGPoint(x: rect.minX, y: midY - halfBar))
-            path.addLine(to: CGPoint(x: midX - halfBar, y: midY - halfBar))
-            path.closeSubpath()
-        }
-
-        return path
     }
 }

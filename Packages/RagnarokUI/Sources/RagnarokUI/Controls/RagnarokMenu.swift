@@ -28,7 +28,7 @@ public struct RagnarokMenu<Label: View, MenuContent: View>: View {
                     .foregroundStyle(isEnabled ? .ragnarokTextPrimary : .ragnarokTextDisabled)
                     .lineLimit(1)
 
-                MenuChevronShape()
+                RagnarokSymbol(.triangleDown)
                     .fill(isEnabled ? .ragnarokTextPrimary : .ragnarokTextDisabled)
                     .frame(width: indicatorSize.width, height: indicatorSize.height)
                     .scaleEffect(y: chevronPointsUp ? -1 : 1)
@@ -282,16 +282,5 @@ private struct RagnarokMenuItemRowBody: View {
             return .ragnarokDanger
         }
         return .ragnarokTextPrimary
-    }
-}
-
-private struct MenuChevronShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        path.move(to: CGPoint(x: rect.minX, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
-        path.closeSubpath()
-        return path
     }
 }
