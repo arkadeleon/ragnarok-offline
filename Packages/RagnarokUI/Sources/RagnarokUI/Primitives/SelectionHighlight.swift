@@ -14,12 +14,12 @@ struct SelectionHighlight: View {
     }
 
     var prominence: Prominence = .subtle
-    var cornerRadius: CGFloat = 0
+    var chamfer: CGFloat = 0
 
     var body: some View {
         let color = prominence == .prominent ? RagnarokColor.accent : RagnarokColor.selection
-        if cornerRadius > 0 {
-            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        if chamfer > 0 {
+            ChamferedRectangle(chamfer: chamfer)
                 .fill(color)
         } else {
             Rectangle()

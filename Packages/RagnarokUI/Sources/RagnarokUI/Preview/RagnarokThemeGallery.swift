@@ -178,7 +178,7 @@ struct RagnarokThemeGallery: View {
 
             HStack(spacing: 10) {
                 ZStack(alignment: .leading) {
-                    SelectionHighlight(prominence: .subtle, cornerRadius: 2)
+                    SelectionHighlight(prominence: .subtle, chamfer: RagnarokMetrics.insetCornerRadius)
                     Text("Selection (.subtle)")
                         .font(metrics.font.body)
                         .foregroundStyle(.ragnarokTextPrimary)
@@ -187,7 +187,7 @@ struct RagnarokThemeGallery: View {
                 .frame(height: metrics.buttonHeight)
 
                 ZStack(alignment: .leading) {
-                    SelectionHighlight(prominence: .prominent, cornerRadius: 2)
+                    SelectionHighlight(prominence: .prominent, chamfer: RagnarokMetrics.insetCornerRadius)
                     Text("Selection (.prominent)")
                         .font(metrics.font.body)
                         .foregroundStyle(.ragnarokTextPrimary)
@@ -256,9 +256,9 @@ struct RagnarokThemeGallery: View {
             .font(metrics.font.body)
             .padding(8)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.ragnarokSurfaceSubtle, in: RoundedRectangle(cornerRadius: RagnarokMetrics.insetCornerRadius))
+            .background(.ragnarokSurfaceSubtle, in: ChamferedRectangle(chamfer: RagnarokMetrics.insetCornerRadius))
             .overlay {
-                RoundedRectangle(cornerRadius: RagnarokMetrics.insetCornerRadius)
+                ChamferedRectangle(chamfer: RagnarokMetrics.insetCornerRadius)
                     .strokeBorder(.ragnarokBorder, lineWidth: RagnarokMetrics.borderWidth)
             }
 
@@ -268,7 +268,7 @@ struct RagnarokThemeGallery: View {
                     .ragnarokTextOutline()
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
-                    .background(.ragnarokSurfaceTranslucent, in: RoundedRectangle(cornerRadius: RagnarokMetrics.insetCornerRadius))
+                    .background(.ragnarokSurfaceTranslucent, in: ChamferedRectangle(chamfer: RagnarokMetrics.insetCornerRadius))
 
                 Text("Prontera Castle")
                     .font(metrics.font.windowTitle)
@@ -312,11 +312,11 @@ struct RagnarokThemeGallery: View {
 
     private func swatch(_ name: String, color: Color) -> some View {
         HStack(spacing: 6) {
-            RoundedRectangle(cornerRadius: 2, style: .continuous)
+            ChamferedRectangle(chamfer: RagnarokMetrics.insetCornerRadius)
                 .fill(color)
                 .frame(width: 22, height: 22)
                 .overlay {
-                    RoundedRectangle(cornerRadius: 2, style: .continuous)
+                    ChamferedRectangle(chamfer: RagnarokMetrics.insetCornerRadius)
                         .strokeBorder(.ragnarokBorder, lineWidth: RagnarokMetrics.borderWidth)
                 }
             Text(name)
@@ -326,7 +326,7 @@ struct RagnarokThemeGallery: View {
             Spacer(minLength: 0)
         }
         .padding(4)
-        .background(.ragnarokSurfaceSubtle, in: RoundedRectangle(cornerRadius: 2, style: .continuous))
+        .background(.ragnarokSurfaceSubtle, in: ChamferedRectangle(chamfer: RagnarokMetrics.insetCornerRadius))
     }
 }
 

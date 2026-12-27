@@ -79,15 +79,6 @@ private struct RagnarokToggleBody: View {
             .padding(.horizontal, metrics.isLarge ? 6 : 4)
             .padding(.vertical, variant == .badge ? 0 : (metrics.isLarge ? 4 : 2))
             .frame(height: variant == .badge ? (metrics.isLarge ? 28 : 20) : nil)
-            .overlay {
-                if variant == .badge && isHovering && isEnabled {
-                    RoundedRectangle(cornerRadius: 2, style: .continuous)
-                        .strokeBorder(
-                            Color(#colorLiteral(red: 0.768627451, green: 0.8588235294, blue: 0.9882352941, alpha: 1)),
-                            lineWidth: RagnarokMetrics.borderWidth
-                        )
-                }
-            }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
