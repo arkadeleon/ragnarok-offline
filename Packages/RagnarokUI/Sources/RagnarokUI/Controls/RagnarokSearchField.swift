@@ -58,7 +58,7 @@ public struct RagnarokSearchField: View {
             .padding(.horizontal, metrics.isLarge ? 10 : 6)
             .frame(height: metrics.textFieldHeight)
             .background {
-                InsetSurface(isFocused: isFocused && isEnabled)
+                InsetSurface(isFocused: isFocused)
             }
             .zIndex(isFocused && isEnabled ? 1 : 0)
 
@@ -76,7 +76,6 @@ public struct RagnarokSearchField: View {
                 .accessibilityLabel("Search")
             }
         }
-        .opacity(isEnabled ? 1 : 0.75)
     }
 
     private var metrics: RagnarokMetrics {

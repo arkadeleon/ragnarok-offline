@@ -42,7 +42,7 @@ public struct RagnarokStepper<Value: Strideable>: View where Value.Stride: Signe
                     .padding(.horizontal, metrics.isLarge ? 8 : 5)
                     .frame(minWidth: readoutMinWidth)
                     .frame(height: metrics.buttonHeight)
-                    .background(.ragnarokSurfaceSubtle)
+                    .background(isEnabled ? .ragnarokSurfaceSubtle : Color(#colorLiteral(red: 0.9019607843, green: 0.9019607843, blue: 0.9019607843, alpha: 1)))
                     .overlay(alignment: .top) {
                         Rectangle()
                             .fill(Color(#colorLiteral(red: 0.662745098, green: 0.662745098, blue: 0.662745098, alpha: 1)))
@@ -62,7 +62,6 @@ public struct RagnarokStepper<Value: Strideable>: View where Value.Stride: Signe
                 .accessibilityLabel("Increment")
             }
         }
-        .opacity(isEnabled ? 1 : 0.75)
     }
 
     private var metrics: RagnarokMetrics {

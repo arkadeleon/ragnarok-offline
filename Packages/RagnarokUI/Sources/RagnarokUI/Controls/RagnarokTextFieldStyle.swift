@@ -69,9 +69,8 @@ public struct RagnarokSecureField: View {
         .padding(.horizontal, metrics.isLarge ? 10 : 6)
         .frame(height: metrics.textFieldHeight)
         .background {
-            InsetSurface(isFocused: isFocused && isEnabled)
+            InsetSurface(isFocused: isFocused)
         }
-        .opacity(isEnabled ? 1 : 0.75)
     }
 
     private var metrics: RagnarokMetrics {
@@ -110,9 +109,8 @@ private struct RagnarokTextFieldBodyModifier: ViewModifier {
             .padding(.horizontal, metrics.isLarge ? 10 : 6)
             .frame(height: metrics.textFieldHeight)
             .background {
-                InsetSurface(isFocused: isFocused && isEnabled)
+                InsetSurface(isFocused: isFocused)
             }
-            .opacity(isEnabled ? 1 : 0.75)
     }
 
     private var metrics: RagnarokMetrics {

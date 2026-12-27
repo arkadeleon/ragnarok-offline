@@ -33,7 +33,7 @@ public struct RagnarokNumberField: View {
                 .padding(.horizontal, metrics.isLarge ? 8 : 6)
                 .frame(height: metrics.textFieldHeight)
                 .background {
-                    InsetSurface(isFocused: isFocused && isEnabled)
+                    InsetSurface(isFocused: isFocused)
                 }
                 .zIndex(isFocused && isEnabled ? 1 : 0)
                 .onAppear {
@@ -99,7 +99,6 @@ public struct RagnarokNumberField: View {
                 }
             }
         }
-        .opacity(isEnabled ? 1 : 0.75)
     }
 
     private var metrics: RagnarokMetrics {
