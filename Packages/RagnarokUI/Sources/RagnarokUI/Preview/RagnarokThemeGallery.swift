@@ -132,6 +132,32 @@ struct RagnarokThemeGallery: View {
                 }
             }
 
+            HStack(spacing: 12) {
+                ForEach(CapsuleSurface.Tone.allCases, id: \.self) { tone in
+                    VStack(spacing: 4) {
+                        CapsuleSurface(tone: tone, style: .bar)
+                            .frame(height: metrics.gaugeHeight)
+                        CapsuleSurface(tone: tone, style: .thumb)
+                            .frame(height: metrics.gaugeHeight)
+                        Text(tone.rawValue)
+                            .font(metrics.font.caption)
+                            .foregroundStyle(.ragnarokTextSecondary)
+                    }
+                }
+            }
+
+            HStack(spacing: 12) {
+                ForEach(TrackSurface.Style.allCases, id: \.self) { style in
+                    VStack(spacing: 4) {
+                        TrackSurface(style: style)
+                            .frame(height: metrics.gaugeHeight)
+                        Text("track.\(style.rawValue)")
+                            .font(metrics.font.caption)
+                            .foregroundStyle(.ragnarokTextSecondary)
+                    }
+                }
+            }
+
             HStack(spacing: 10) {
                 PinstripeSurface(axis: .horizontal)
                     .frame(height: metrics.bottomBarHeight)
