@@ -13,6 +13,8 @@ struct RagnarokControlsGallery: View {
     @State private var showBattleMessage = false
     @State private var showBattleFieldInfo = true
     @State private var showCallMessage = true
+    @State private var selectedCategory = "Items"
+    @State private var selectedZoom = "1×"
     @State private var lastAction = "Ready"
 
     var body: some View {
@@ -25,6 +27,8 @@ struct RagnarokControlsGallery: View {
                 iconButtonsSection
                 RagnarokDivider()
                 toggleButtonsSection
+                RagnarokDivider()
+                segmentedControlSection
                 RagnarokDivider()
                 contextMenuSection
             }
@@ -123,6 +127,35 @@ struct RagnarokControlsGallery: View {
         }
     }
 
+    private var segmentedControlSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Segmented Control")
+                .font(metrics.font.sectionHeader)
+                .foregroundStyle(.ragnarokTextAccent)
+
+            RagnarokSegmentedControl(
+                selection: $selectedCategory,
+                options: ["All", "Items", "Equipment", "Cards"],
+                title: { $0 }
+            )
+
+            HStack(spacing: 12) {
+                RagnarokSegmentedControl(
+                    selection: $selectedZoom,
+                    options: ["1×", "2×", "4×"],
+                    title: { $0 }
+                )
+                .fixedSize(horizontal: true, vertical: false)
+
+                RagnarokSegmentedControl(
+                    selection: .constant("Normal"),
+                    options: ["Normal", "Hard"],
+                    title: { $0 }
+                )
+                .disabled(true)
+            }
+        }
+    }
 
     private var contextMenuSection: some View {
         VStack(alignment: .leading, spacing: 8) {
