@@ -215,4 +215,12 @@ public struct Inventory {
     public mutating func update(from packet: PACKET_ZC_ACK_ITEMREFINING) {
         items[Int(packet.index)]?.refine = Int(packet.value)
     }
+
+    public mutating func update(from packet: PACKET_ZC_ACK_MERGE_ITEM) {
+        guard packet.reason == 0 else {
+            return
+        }
+
+        items[Int(packet.index)]?.amount = Int(packet.amount)
+    }
 }

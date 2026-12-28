@@ -302,6 +302,15 @@ public enum PacketFactory {
         return packet
     }
 
+    /// | `PACKET_CZ_REQ_MERGE_ITEM` | `clif_parse_merge_item_req` |
+    public static func CZ_REQ_MERGE_ITEM(indices: [Int]) -> PACKET_CZ_REQ_MERGE_ITEM {
+        var packet = PACKET_CZ_REQ_MERGE_ITEM()
+        packet.packetType = HEADER_CZ_REQ_MERGE_ITEM
+        packet.packetLength = Int16(2 + 2 + indices.count * 2)
+        packet.indices = indices.map(UInt16.init)
+        return packet
+    }
+
     /// | `PACKET_CZ_UPGRADE_SKILLLEVEL` | `clif_parse_SkillUp` |
     public static func CZ_UPGRADE_SKILLLEVEL(skillID: Int) -> PACKET_CZ_UPGRADE_SKILLLEVEL {
         var packet = PACKET_CZ_UPGRADE_SKILLLEVEL()

@@ -133,11 +133,11 @@ struct MapSceneView: View {
             if let warpList = playSession.warpList {
                 WarpListView(warpList: warpList)
             }
-            if let indices = playSession.itemIdentifyIndices {
-                ItemIdentifyView(indices: indices)
+            if let itemIdentifyIndices = playSession.itemIdentifyIndices {
+                ItemIdentifyView(indices: itemIdentifyIndices)
             }
-            if let composition = playSession.itemComposition {
-                ItemCompositionView(cardIndex: composition.cardIndex, equipIndices: composition.equipIndices)
+            if let itemComposition = playSession.itemComposition {
+                ItemCompositionView(cardIndex: itemComposition.cardIndex, equipIndices: itemComposition.equipIndices)
             }
             if let repairItems = playSession.repairItems {
                 ItemRepairView(items: repairItems)
@@ -150,6 +150,9 @@ struct MapSceneView: View {
             }
             if let itemMakingProcessItemID = playSession.itemMakingProcessItemID {
                 ItemMakingProcessView(itemID: itemMakingProcessItemID)
+            }
+            if let itemMergeIndices = playSession.itemMergeIndices {
+                ItemMergeView(indices: itemMergeIndices)
             }
             if let npcShop = playSession.npcShop {
                 NPCShopView(shop: npcShop)

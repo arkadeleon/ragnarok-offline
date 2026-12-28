@@ -60,6 +60,7 @@ final class PlaySession {
     var weaponRefineItems: [WeaponRefineItem]?
     var itemMakingList: ItemMakingList?
     var itemMakingProcessItemID: Int?
+    var itemMergeIndices: [Int]?
     var pendingCompositionCardIndex: Int?
 
     var interactionMode: GameInteractionMode = .direct
@@ -274,6 +275,7 @@ final class PlaySession {
             weaponRefineItems = nil
             itemMakingList = nil
             itemMakingProcessItemID = nil
+            itemMergeIndices = nil
 
             mapRuntime?.unload()
 
@@ -594,6 +596,13 @@ final class PlaySession {
             if let effectID {
                 mapScene?.onEffectSpawned(effectID: effectID, objectID: account.accountID)
             }
+        case let packet as PACKET_ZC_MERGE_ITEM_OPEN:
+            let indices = packet.items.map({ Int($0.index) })
+            itemMergeIndices = indices.isEmpty ? nil : indices
+        case let packet as PACKET_ZC_ACK_MERGE_ITEM:
+            itemMergeIndices = nil
+            inventory.update(from: packet)
+            messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_ITEM_THROW_ACK:
             inventory.update(from: packet)
         case let packet as PACKET_ZC_EQUIP_ARROW:
@@ -1302,6 +1311,23 @@ final class PlaySession {
         mapClient.sendPacket(packet)
     }
 
+    func mergeItems(at indices: [Int]) {
+        guard let mapClient else {
+            return
+        }
+
+        guard indices.count >= 2 else {
+            messageCenter.addItemMergeSelectionErrorMessage()
+            return
+        }
+
+        let packet = PacketFactory.CZ_REQ_MERGE_ITEM(indices: indices)
+        mapClient.sendPacket(packet)
+    }
+
+    func cancelItemMerge() {
+        itemMergeIndices = nil
+    }
 
     // MARK: - Shortcut
 

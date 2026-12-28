@@ -323,6 +323,22 @@ final class MessageCenter {
         messages.append(message)
     }
 
+    func addMessage(for packet: PACKET_ZC_ACK_MERGE_ITEM) {
+        guard let itemMergeResultMessage = ItemMergeResultMessage(from: packet) else {
+            return
+        }
+
+        let messageString = messageStringTable.localizedMessageString(forID: itemMergeResultMessage.messageID)
+        let message = MessageCenter.Message(content: messageString, type: packet.reason == 0 ? .system : .error, category: .item)
+        messages.append(message)
+    }
+
+    func addItemMergeSelectionErrorMessage() {
+        let messageString = messageStringTable.localizedMessageString(forID: 2170)
+        let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
+        messages.append(message)
+    }
+
     func addMessage(for packet: PACKET_ZC_ACK_ADDITEM_TO_CART) {
         if packet.result == 0 {
             let messageString = messageStringTable.localizedMessageString(forID: 220)
