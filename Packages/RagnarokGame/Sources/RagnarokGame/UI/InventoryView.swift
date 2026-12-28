@@ -218,7 +218,7 @@ private struct InventoryItemActions: View {
                     } label: {
                         Text("Remove from Swap", bundle: #bundle)
                     }
-                } else if !item.isEquipped && item.isIdentified {
+                } else if !item.isEquipped && item.isIdentified && item.type != .ammo {
                     GameContextMenuButton {
                         playSession.addSwapEquipItem(at: item.index, location: item.location)
                         dismiss()

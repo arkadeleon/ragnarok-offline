@@ -59,7 +59,7 @@ public struct InventoryItem: Sendable {
     }
 
     public var isEquipped: Bool {
-        !equippedLocation.isEmpty && type != .card
+        !equippedLocation.isEmpty
     }
 
     public var isEtc: Bool {
@@ -93,8 +93,8 @@ public struct InventoryItem: Sendable {
         itemID = Int(item.ITID)
         type = ItemType(rawValue: Int(item.type)) ?? .etc
         amount = Int(item.count)
-        location = EquipPositions(rawValue: 0)
-        equippedLocation = EquipPositions(rawValue: Int(item.WearState))
+        location = EquipPositions(rawValue: Int(item.WearState))
+        equippedLocation = EquipPositions(rawValue: 0)
         slots = item.slot.card.map(Int.init)
         refine = 0
         isIdentified = (item.Flag & 0x01) != 0
