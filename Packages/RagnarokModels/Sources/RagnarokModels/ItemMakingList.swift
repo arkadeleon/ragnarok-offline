@@ -11,6 +11,7 @@ public struct ItemMakingList: Equatable, Hashable, Sendable {
     public enum Kind: Equatable, Hashable, Sendable {
         case arrow
         case item(type: Int)
+        case makable
     }
 
     public var kind: Kind
@@ -28,6 +29,11 @@ public struct ItemMakingList: Equatable, Hashable, Sendable {
 
     public init(from packet: PACKET_ZC_MAKINGITEM_LIST) {
         kind = .item(type: Int(packet.makeItem))
+        itemIDs = packet.items.map { Int($0.itemId) }
+    }
+
+    public init(from packet: PACKET_ZC_MAKABLEITEMLIST) {
+        kind = .makable
         itemIDs = packet.items.map { Int($0.itemId) }
     }
 }

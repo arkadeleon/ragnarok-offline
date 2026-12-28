@@ -571,6 +571,26 @@ final class PlaySession {
             itemMakingList = ItemMakingList(from: packet)
         case let packet as PACKET_ZC_MAKINGITEM_LIST:
             itemMakingList = ItemMakingList(from: packet)
+        case let packet as PACKET_ZC_MAKABLEITEMLIST:
+            let list = ItemMakingList(from: packet)
+            itemMakingList = list.itemIDs.isEmpty ? nil : list
+            messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_ACK_REQMAKINGITEM:
+            messageCenter.addMessage(for: packet)
+            let effectID: EffectID? = switch packet.result {
+            case 0: .ef_refineok
+            case 1: .ef_refinefail
+            case 2: .ef_pharmacy_ok
+            case 3: .ef_pharmacy_fail
+            case 4: .ef_run_make_ok
+            case 5: .ef_run_make_failure
+            case 6: .ef_miresult_make_ok
+            case 7: .ef_miresult_make_fail
+            default: nil
+            }
+            if let effectID {
+                mapScene?.onEffectSpawned(effectID: effectID, objectID: account.accountID)
+            }
         case let packet as PACKET_ZC_ITEM_THROW_ACK:
             inventory.update(from: packet)
         case let packet as PACKET_ZC_EQUIP_ARROW:
@@ -1224,6 +1244,9 @@ final class PlaySession {
         case .item(let type):
             let packet = PacketFactory.CZ_REQ_MAKINGITEM(type: Int16(type), itemID: UInt32(itemID))
             mapClient.sendPacket(packet)
+        case .makable:
+            let packet = PacketFactory.CZ_REQMAKINGITEM(itemID: UInt32(itemID))
+            mapClient.sendPacket(packet)
         }
     }
 
@@ -1240,6 +1263,9 @@ final class PlaySession {
             mapClient.sendPacket(packet)
         case .item(let type):
             let packet = PacketFactory.CZ_REQ_MAKINGITEM(type: Int16(type), itemID: UInt32(bitPattern: -1))
+            mapClient.sendPacket(packet)
+        case .makable:
+            let packet = PacketFactory.CZ_REQMAKINGITEM(itemID: 0)
             mapClient.sendPacket(packet)
         }
     }

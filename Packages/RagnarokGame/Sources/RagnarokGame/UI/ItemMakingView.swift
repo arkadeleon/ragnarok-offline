@@ -16,7 +16,7 @@ struct ItemMakingView: View {
 
     var body: some View {
         ItemSelectionListView(
-            title: "LIST",
+            title: title,
             entries: list.itemIDs.enumerated().map { index, itemID in
                 let name = gameContext.itemInfoTable.localizedIdentifiedItemName(forItemID: itemID) ?? "\(itemID)"
                 return ItemSelectionEntry(id: index, itemID: itemID, name: name)
@@ -28,6 +28,15 @@ struct ItemMakingView: View {
                 playSession.cancelItemMaking()
             }
         )
+    }
+
+    private var title: String {
+        switch list.kind {
+        case .arrow, .item:
+            "LIST"
+        case .makable:
+            gameContext.messageStringTable.localizedMessageString(forID: 425)
+        }
     }
 }
 

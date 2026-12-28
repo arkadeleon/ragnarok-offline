@@ -300,6 +300,29 @@ final class MessageCenter {
         messages.append(message)
     }
 
+    func addMessage(for packet: PACKET_ZC_MAKABLEITEMLIST) {
+        guard packet.items.isEmpty else {
+            return
+        }
+
+        let messageString = messageStringTable.localizedMessageString(forID: 424)
+        let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
+        messages.append(message)
+    }
+
+    func addMessage(for packet: PACKET_ZC_ACK_REQMAKINGITEM) {
+        guard let itemMakingResultMessage = ItemMakingResultMessage(from: packet) else {
+            return
+        }
+
+        let itemID = Int(packet.itemId)
+        let itemName = itemInfoTable.localizedIdentifiedItemName(forItemID: itemID) ?? "\(itemID)"
+        let messageString = messageStringTable.localizedMessageString(forID: itemMakingResultMessage.messageID, arguments: itemName)
+        let isSuccess = packet.result % 2 == 0
+        let message = MessageCenter.Message(content: messageString, type: isSuccess ? .system : .error, category: .item)
+        messages.append(message)
+    }
+
     func addMessage(for packet: PACKET_ZC_ACK_ADDITEM_TO_CART) {
         if packet.result == 0 {
             let messageString = messageStringTable.localizedMessageString(forID: 220)

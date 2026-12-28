@@ -293,6 +293,15 @@ public enum PacketFactory {
         return packet
     }
 
+    /// | `PACKET_CZ_REQMAKINGITEM` | `clif_parse_ProduceMix` |
+    public static func CZ_REQMAKINGITEM(itemID: UInt32, materials: [UInt32] = [0, 0, 0]) -> PACKET_CZ_REQMAKINGITEM {
+        var packet = PACKET_CZ_REQMAKINGITEM()
+        packet.packetType = HEADER_CZ_REQMAKINGITEM
+        packet.itemId = itemID
+        packet.material = materials
+        return packet
+    }
+
     /// | `PACKET_CZ_UPGRADE_SKILLLEVEL` | `clif_parse_SkillUp` |
     public static func CZ_UPGRADE_SKILLLEVEL(skillID: Int) -> PACKET_CZ_UPGRADE_SKILLLEVEL {
         var packet = PACKET_CZ_UPGRADE_SKILLLEVEL()
