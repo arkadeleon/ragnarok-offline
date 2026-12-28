@@ -99,37 +99,22 @@ struct GameTitleBar: View {
     }
 
     private var border: some View {
-        GeometryReader { geometry in
-            Path { path in
-                path.move(to: CGPoint(x: 0.5, y: 3))
-                path.addArc(
-                    center: CGPoint(x: 3, y: 3),
-                    radius: 2.5,
-                    startAngle: .degrees(180),
-                    endAngle: .degrees(270),
-                    clockwise: false
-                )
-                path.addLine(to: CGPoint(x: geometry.size.width - 3, y: 0.5))
-                path.addArc(
-                    center: CGPoint(x: geometry.size.width - 3, y: 3),
-                    radius: 2.5,
-                    startAngle: .degrees(270),
-                    endAngle: .degrees(360),
-                    clockwise: false
-                )
-                path.addLine(to: CGPoint(x: geometry.size.width - 0.5, y: geometry.size.height))
-            }
-            .stroke(
-                LinearGradient(
-                    stops: [
-                        .init(color: Color(#colorLiteral(red: 0.8392156863, green: 0.8784313725, blue: 0.9490196078, alpha: 1)), location: 0),
-                        .init(color: Color(#colorLiteral(red: 0.5098039216, green: 0.5803921569, blue: 0.7843137255, alpha: 1)), location: min(4 / max(geometry.size.width, 1), 1)),
-                    ],
-                    startPoint: .leading,
-                    endPoint: .trailing
-                ),
-                lineWidth: 1
+        ZStack(alignment: .leading) {
+            Color(#colorLiteral(red: 0.5098039216, green: 0.5803921569, blue: 0.7843137255, alpha: 1))
+
+            LinearGradient(
+                colors: [
+                    Color(#colorLiteral(red: 0.8392156863, green: 0.8784313725, blue: 0.9490196078, alpha: 1)),
+                    Color(#colorLiteral(red: 0.5098039216, green: 0.5803921569, blue: 0.7843137255, alpha: 1)),
+                ],
+                startPoint: .leading,
+                endPoint: .trailing
             )
+            .frame(width: 4)
+        }
+        .mask {
+            GameTitleBarBorderShape()
+                .stroke(lineWidth: 1)
         }
         .allowsHitTesting(false)
     }
@@ -137,6 +122,30 @@ struct GameTitleBar: View {
     init(_ title: Text? = nil, closeAction: (() -> Void)? = nil) {
         self.title = title
         self.closeAction = closeAction
+    }
+}
+
+private struct GameTitleBarBorderShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        path.move(to: CGPoint(x: 0.5, y: 3))
+        path.addArc(
+            center: CGPoint(x: 3, y: 3),
+            radius: 2.5,
+            startAngle: .degrees(180),
+            endAngle: .degrees(270),
+            clockwise: false
+        )
+        path.addLine(to: CGPoint(x: rect.width - 3, y: 0.5))
+        path.addArc(
+            center: CGPoint(x: rect.width - 3, y: 3),
+            radius: 2.5,
+            startAngle: .degrees(270),
+            endAngle: .degrees(360),
+            clockwise: false
+        )
+        path.addLine(to: CGPoint(x: rect.width - 0.5, y: rect.height))
+        return path
     }
 }
 

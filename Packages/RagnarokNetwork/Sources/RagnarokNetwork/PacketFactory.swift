@@ -227,6 +227,38 @@ public enum PacketFactory {
         return packet
     }
 
+    /// | `PACKET_CZ_REQ_ADD_SWAP_EQUIPITEM` | `clif_parse_equipswitch_add` |
+    public static func CZ_REQ_ADD_SWAP_EQUIPITEM(index: Int, location: EquipPositions) -> PACKET_CZ_REQ_ADD_SWAP_EQUIPITEM {
+        var packet = PACKET_CZ_REQ_ADD_SWAP_EQUIPITEM()
+        packet.packetType = HEADER_CZ_REQ_ADD_SWAP_EQUIPITEM
+        packet.index = UInt16(index)
+        packet.position = UInt32(location.rawValue)
+        return packet
+    }
+
+    /// | `PACKET_CZ_REQ_REMOVE_SWAP_EQUIPITEM` | `clif_parse_equipswitch_remove` |
+    public static func CZ_REQ_REMOVE_SWAP_EQUIPITEM(index: Int) -> PACKET_CZ_REQ_REMOVE_SWAP_EQUIPITEM {
+        var packet = PACKET_CZ_REQ_REMOVE_SWAP_EQUIPITEM()
+        packet.packetType = HEADER_CZ_REQ_REMOVE_SWAP_EQUIPITEM
+        packet.index = UInt16(index)
+        return packet
+    }
+
+    /// | `PACKET_CZ_REQ_DO_SWAP_EQUIPITEM` | `clif_parse_equipswitch_request` |
+    public static func CZ_REQ_DO_SWAP_EQUIPITEM() -> PACKET_CZ_REQ_DO_SWAP_EQUIPITEM {
+        var packet = PACKET_CZ_REQ_DO_SWAP_EQUIPITEM()
+        packet.packetType = HEADER_CZ_REQ_DO_SWAP_EQUIPITEM
+        return packet
+    }
+
+    /// | `PACKET_CZ_REQ_SWAP_EQUIPITEM_1_ON_1` | `clif_parse_equipswitch_request_single` |
+    public static func CZ_REQ_SWAP_EQUIPITEM_1_ON_1(index: Int) -> PACKET_CZ_REQ_SWAP_EQUIPITEM_1_ON_1 {
+        var packet = PACKET_CZ_REQ_SWAP_EQUIPITEM_1_ON_1()
+        packet.packetType = HEADER_CZ_REQ_SWAP_EQUIPITEM_1_ON_1
+        packet.index = UInt16(index)
+        return packet
+    }
+
     /// | `PACKET_CZ_ITEM_THROW` | `clif_parse_DropItem` |
     public static func CZ_ITEM_THROW(index: Int, amount: Int) -> PACKET_CZ_ITEM_THROW {
         var packet = PACKET_CZ_ITEM_THROW()

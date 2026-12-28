@@ -240,6 +240,50 @@ final class MessageCenter {
         messages.append(message)
     }
 
+    func addMessage(for packet: PACKET_ZC_REQ_WEAR_SWITCHEQUIP_ADD_RESULT, itemID: Int?) {
+        if packet.flag == 0 {
+            guard let itemID else {
+                return
+            }
+
+            let itemName = itemInfoTable.localizedIdentifiedItemName(forItemID: itemID) ?? "\(itemID)"
+            let messageString = messageStringTable.localizedMessageString(forID: 3143)
+            let message = MessageCenter.Message(content: "\(itemName)\(messageString)", type: .system, category: .item)
+            messages.append(message)
+        } else {
+            let messageString = messageStringTable.localizedMessageString(forID: 3033)
+            let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
+            messages.append(message)
+        }
+    }
+
+    func addMessage(for packet: PACKET_ZC_REQ_WEAR_SWITCHEQUIP_REMOVE_RESULT, itemID: Int?) {
+        if packet.failure == 0 {
+            guard let itemID else {
+                return
+            }
+
+            let itemName = itemInfoTable.localizedIdentifiedItemName(forItemID: itemID) ?? "\(itemID)"
+            let messageString = messageStringTable.localizedMessageString(forID: 3144)
+            let message = MessageCenter.Message(content: "\(itemName)\(messageString)", type: .system, category: .item)
+            messages.append(message)
+        } else {
+            let messageString = messageStringTable.localizedMessageString(forID: 3009)
+            let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
+            messages.append(message)
+        }
+    }
+
+    func addMessage(for packet: PACKET_ZC_REQ_FULLSWITCH_RESULT) {
+        guard packet.failed != 0 else {
+            return
+        }
+
+        let messageString = messageStringTable.localizedMessageString(forID: 3040)
+        let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
+        messages.append(message)
+    }
+
     func addMessage(for packet: PACKET_ZC_NOTIFY_BIND_ON_EQUIP, itemID: Int) {
         let itemName = itemInfoTable.localizedIdentifiedItemName(forItemID: itemID) ?? "\(itemID)"
         let messageString = messageStringTable.localizedMessageString(forID: 1328, arguments: itemName)

@@ -527,6 +527,17 @@ final class PlaySession {
             }
         case let packet as PACKET_ZC_ACK_TAKEOFF_EQUIP_ALL:
             messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_SEND_SWAP_EQUIPITEM_INFO:
+            inventory.update(from: packet)
+        case let packet as PACKET_ZC_REQ_WEAR_SWITCHEQUIP_ADD_RESULT:
+            inventory.update(from: packet)
+            messageCenter.addMessage(for: packet, itemID: inventory.items[Int(packet.index)]?.itemID)
+        case let packet as PACKET_ZC_REQ_WEAR_SWITCHEQUIP_REMOVE_RESULT:
+            let itemID = inventory.items[Int(packet.index)]?.itemID
+            inventory.update(from: packet)
+            messageCenter.addMessage(for: packet, itemID: itemID)
+        case let packet as PACKET_ZC_REQ_FULLSWITCH_RESULT:
+            messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_CHANGE_ITEM_OPTION:
             inventory.update(from: packet)
         case let packet as PACKET_ZC_NOTIFY_BIND_ON_EQUIP:
@@ -1128,6 +1139,42 @@ final class PlaySession {
         }
 
         let packet = PacketFactory.CZ_REQ_TAKEOFF_EQUIP_ALL()
+        mapClient.sendPacket(packet)
+    }
+
+    func addSwapEquipItem(at index: Int, location: EquipPositions) {
+        guard let mapClient else {
+            return
+        }
+
+        let packet = PacketFactory.CZ_REQ_ADD_SWAP_EQUIPITEM(index: index, location: location)
+        mapClient.sendPacket(packet)
+    }
+
+    func removeSwapEquipItem(at index: Int) {
+        guard let mapClient else {
+            return
+        }
+
+        let packet = PacketFactory.CZ_REQ_REMOVE_SWAP_EQUIPITEM(index: index)
+        mapClient.sendPacket(packet)
+    }
+
+    func swapAllEquipItems() {
+        guard let mapClient else {
+            return
+        }
+
+        let packet = PacketFactory.CZ_REQ_DO_SWAP_EQUIPITEM()
+        mapClient.sendPacket(packet)
+    }
+
+    func swapEquipItem(at index: Int) {
+        guard let mapClient else {
+            return
+        }
+
+        let packet = PacketFactory.CZ_REQ_SWAP_EQUIPITEM_1_ON_1(index: index)
         mapClient.sendPacket(packet)
     }
 

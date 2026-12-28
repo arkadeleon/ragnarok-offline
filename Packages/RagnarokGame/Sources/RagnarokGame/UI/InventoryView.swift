@@ -203,6 +203,29 @@ private struct InventoryItemActions: View {
                         Text("Equip", bundle: #bundle)
                     }
                 }
+
+                if playSession.inventory.isSwapEquipped(at: item.index) {
+                    GameContextMenuButton {
+                        playSession.swapEquipItem(at: item.index)
+                        dismiss()
+                    } label: {
+                        Text("Swap", bundle: #bundle)
+                    }
+
+                    GameContextMenuButton {
+                        playSession.removeSwapEquipItem(at: item.index)
+                        dismiss()
+                    } label: {
+                        Text("Remove from Swap", bundle: #bundle)
+                    }
+                } else if !item.isEquipped && item.isIdentified {
+                    GameContextMenuButton {
+                        playSession.addSwapEquipItem(at: item.index, location: item.location)
+                        dismiss()
+                    } label: {
+                        Text("Add to Swap", bundle: #bundle)
+                    }
+                }
             }
 
             if !item.isEquipped {
