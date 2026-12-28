@@ -8,6 +8,12 @@
 import RagnarokModels
 import SwiftUI
 
+/// Lists destination maps for warp and teleport skills (`PACKET_ZC_WARPLIST`).
+///
+/// Triggered by:
+/// - Acolyte skill Teleport (`AL_TELEPORT`)
+/// - Acolyte skill Warp Portal (`AL_WARP`)
+/// - Odin's Recall (`ALL_ODINS_RECALL`)
 struct WarpListView: View {
     var warpList: WarpList
 

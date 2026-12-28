@@ -8,6 +8,16 @@
 import RagnarokModels
 import SwiftUI
 
+/// Lists craftable items returned by the server for crafting skills and tools.
+///
+/// Shown on:
+/// - `PACKET_ZC_MAKINGARROW_LIST`: Archer Arrow Crafting (`AC_MAKINGARROW`).
+/// - `PACKET_ZC_MAKINGITEM_LIST`: Cooking Kits, Genetic Mixed Cooking (`GN_MIX_COOKING`),
+///   Create Bomb (`GN_MAKEBOMB`), Special Pharmacy (`GN_S_PHARMACY`),
+///   Meister Manufacture Machine (`MT_M_MACHINE`), and Biolo Bionic Pharmacy (`BO_BIONIC_PHARMACY`).
+/// - `PACKET_ZC_MAKABLEITEMLIST`: Blacksmith smelting/forging (Furnaces and Hammers),
+///   Alchemist Prepare Potion (`AM_PHARMACY`), Rune Knight Rune Mastery (`RK_RUNEMASTERY`),
+///   and Guillotine Cross Create New Poison (`GC_CREATENEWPOISON`).
 struct ItemMakingView: View {
     var list: ItemMakingList
 

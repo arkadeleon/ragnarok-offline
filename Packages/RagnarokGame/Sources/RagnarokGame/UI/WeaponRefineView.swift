@@ -8,6 +8,10 @@
 import RagnarokModels
 import SwiftUI
 
+/// Lists weapons eligible for skill-based refinement (`PACKET_ZC_NOTIFY_WEAPONITEMLIST`).
+///
+/// Triggered by:
+/// - Whitesmith skill Upgrade Weapon (`WS_WEAPONREFINE`)
 struct WeaponRefineView: View {
     var items: [WeaponRefineItem]
 

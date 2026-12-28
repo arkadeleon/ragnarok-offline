@@ -9,6 +9,16 @@ import RagnarokConstants
 import RagnarokResources
 import SwiftUI
 
+/// Secondary confirmation window for items selected from `PACKET_ZC_MAKABLEITEMLIST`.
+///
+/// Displays required materials from `MetalProcessItemList`, and 3 optional forge material slots
+/// (Star Crumb and elemental stones) for Blacksmith weapon forging.
+///
+/// Triggered by:
+/// - Blacksmith smelting/forging (Furnaces and Hammers)
+/// - Alchemist skill Prepare Potion (`AM_PHARMACY`)
+/// - Guillotine Cross skill Create New Poison (`GC_CREATENEWPOISON`)
+/// - Skipped for Rune Knight and Dragon Knight (`RK_RUNEMASTERY`)
 struct ItemMakingProcessView: View {
     var itemID: Int
 

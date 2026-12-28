@@ -7,6 +7,11 @@
 
 import SwiftUI
 
+/// Lists unidentified items in the inventory to appraise (`PACKET_ZC_ITEMIDENTIFY_LIST`).
+///
+/// Triggered by:
+/// - Magnifier item
+/// - Merchant skill Item Appraisal (`MC_IDENTIFY`)
 struct ItemIdentifyView: View {
     var indices: [Int]
 

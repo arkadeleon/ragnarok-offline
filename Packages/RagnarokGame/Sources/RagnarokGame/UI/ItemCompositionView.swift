@@ -7,6 +7,10 @@
 
 import SwiftUI
 
+/// Lists eligible equipment to compound a card into (`PACKET_ZC_ITEMCOMPOSITION_LIST`).
+///
+/// Triggered by:
+/// - Using a card in the inventory (`PACKET_CZ_REQ_ITEMCOMPOSITION_LIST`)
 struct ItemCompositionView: View {
     var cardIndex: Int
     var equipIndices: [Int]

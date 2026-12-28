@@ -8,6 +8,10 @@
 import RagnarokModels
 import SwiftUI
 
+/// Lists damaged equipment available for repair (`PACKET_ZC_REPAIRITEMLIST`).
+///
+/// Triggered by:
+/// - Blacksmith skill Weapon Repair (`BS_REPAIRWEAPON`)
 struct ItemRepairView: View {
     var items: [RepairItem]
 
