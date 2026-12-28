@@ -110,9 +110,6 @@ private struct ItemRefinementProcessView: View {
                 .background(Color(#colorLiteral(red: 0.9764705882, green: 0.9764705882, blue: 0.9764705882, alpha: 1)))
 
                 if refinement.blacksmithBlessingCount > 0 {
-                    let blessingOwned = ownedAmount(forItemID: ItemRefinement.blacksmithBlessingItemID)
-                    let blessingAvailable = blessingOwned >= refinement.blacksmithBlessingCount
-
                     Button {
                         useBlacksmithBlessing.toggle()
                     } label: {
@@ -185,9 +182,8 @@ private struct ItemRefinementProcessView: View {
         .onChange(of: refinement.materials) {
             syncMaterialSelection()
         }
-        .onChange(of: refinement.blacksmithBlessingCount) {
-            if refinement.blacksmithBlessingCount == 0 ||
-                ownedAmount(forItemID: ItemRefinement.blacksmithBlessingItemID) < refinement.blacksmithBlessingCount {
+        .onChange(of: blessingAvailable) { _, isAvailable in
+            if !isAvailable {
                 useBlacksmithBlessing = false
             }
         }
@@ -208,6 +204,14 @@ private struct ItemRefinementProcessView: View {
         }
     }
 
+    private var blessingOwned: Int {
+        ownedAmount(forItemID: ItemRefinement.blacksmithBlessingItemID)
+    }
+
+    private var blessingAvailable: Bool {
+        refinement.blacksmithBlessingCount > 0 && blessingOwned >= refinement.blacksmithBlessingCount
+    }
+
     private var canRefine: Bool {
         guard !refinement.isRequestPending, let material = selectedMaterial else {
             return false
@@ -216,7 +220,7 @@ private struct ItemRefinementProcessView: View {
             return false
         }
         if useBlacksmithBlessing {
-            return ownedAmount(forItemID: ItemRefinement.blacksmithBlessingItemID) >= refinement.blacksmithBlessingCount
+            return blessingAvailable
         }
         return true
     }
