@@ -18,6 +18,7 @@ final class GameContext {
     let itemInfoTable: ItemInfoTable
     let mapInfoTable: MapInfoTable
     let messageStringTable: MessageStringTable
+    let metalProcessItemList: MetalProcessItemList
     let skillInfoTable: SkillInfoTable
     let statusInfoTable: StatusInfoTable
 
@@ -28,6 +29,7 @@ final class GameContext {
         self.itemInfoTable = ItemInfoTable()
         self.mapInfoTable = MapInfoTable()
         self.messageStringTable = MessageStringTable()
+        self.metalProcessItemList = MetalProcessItemList()
         self.skillInfoTable = SkillInfoTable()
         self.statusInfoTable = StatusInfoTable()
     }

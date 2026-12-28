@@ -148,6 +148,9 @@ struct MapSceneView: View {
             if let itemMakingList = playSession.itemMakingList {
                 ItemMakingView(list: itemMakingList)
             }
+            if let itemMakingProcessItemID = playSession.itemMakingProcessItemID {
+                ItemMakingProcessView(itemID: itemMakingProcessItemID)
+            }
             if let npcShop = playSession.npcShop {
                 NPCShopView(shop: npcShop)
             }

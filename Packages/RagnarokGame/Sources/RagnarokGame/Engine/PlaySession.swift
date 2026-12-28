@@ -36,7 +36,7 @@ final class PlaySession {
     private(set) var mapPhase: MapPhase = .connecting
 
     private(set) var account: AccountInfo
-    let character: CharacterInfo
+    private(set) var character: CharacterInfo
 
     var playerStatus: CharacterStatus
     var overweightThresholdPercent = 50
@@ -59,6 +59,7 @@ final class PlaySession {
     var repairItems: [RepairItem]?
     var weaponRefineItems: [WeaponRefineItem]?
     var itemMakingList: ItemMakingList?
+    var itemMakingProcessItemID: Int?
     var pendingCompositionCardIndex: Int?
 
     var interactionMode: GameInteractionMode = .direct
@@ -272,6 +273,7 @@ final class PlaySession {
             repairItems = nil
             weaponRefineItems = nil
             itemMakingList = nil
+            itemMakingProcessItemID = nil
 
             mapRuntime?.unload()
 
@@ -574,6 +576,7 @@ final class PlaySession {
         case let packet as PACKET_ZC_MAKABLEITEMLIST:
             let list = ItemMakingList(from: packet)
             itemMakingList = list.itemIDs.isEmpty ? nil : list
+            itemMakingProcessItemID = nil
             messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_ACK_REQMAKINGITEM:
             messageCenter.addMessage(for: packet)
@@ -640,6 +643,9 @@ final class PlaySession {
             mapScene?.onMapObjectDirectionChanged(objectID: packet.srcId, direction: direction, headDirection: headDirection)
         case let packet as PACKET_ZC_SPRITE_CHANGE:
             if let look = Look(rawValue: Int(packet.type)) {
+                if packet.AID == account.accountID, look == .base {
+                    character.job = Int(packet.val)
+                }
                 mapScene?.onMapObjectSpriteChanged(objectID: packet.AID, look: look, value: Int(packet.val), value2: Int(packet.val2))
             }
         case let packet as PACKET_ZC_STATE_CHANGE:
@@ -1245,8 +1251,12 @@ final class PlaySession {
             let packet = PacketFactory.CZ_REQ_MAKINGITEM(type: Int16(type), itemID: UInt32(itemID))
             mapClient.sendPacket(packet)
         case .makable:
-            let packet = PacketFactory.CZ_REQMAKINGITEM(itemID: UInt32(itemID))
-            mapClient.sendPacket(packet)
+            if JobID(rawValue: character.job)?.skipsItemMakingProcessWindow == true {
+                let packet = PacketFactory.CZ_REQMAKINGITEM(itemID: UInt32(itemID))
+                mapClient.sendPacket(packet)
+            } else {
+                itemMakingProcessItemID = itemID
+            }
         }
     }
 
@@ -1269,6 +1279,29 @@ final class PlaySession {
             mapClient.sendPacket(packet)
         }
     }
+
+    func confirmItemMakingProcess(materials: [Int]) {
+        guard let mapClient, let itemID = itemMakingProcessItemID else {
+            return
+        }
+
+        itemMakingProcessItemID = nil
+
+        let packet = PacketFactory.CZ_REQMAKINGITEM(itemID: UInt32(itemID), materials: materials.map(UInt32.init))
+        mapClient.sendPacket(packet)
+    }
+
+    func cancelItemMakingProcess() {
+        guard let mapClient, itemMakingProcessItemID != nil else {
+            return
+        }
+
+        itemMakingProcessItemID = nil
+
+        let packet = PacketFactory.CZ_REQMAKINGITEM(itemID: 0)
+        mapClient.sendPacket(packet)
+    }
+
 
     // MARK: - Shortcut
 
@@ -1605,5 +1638,18 @@ extension PlaySession {
             account: AccountInfo(from: PACKET_AC_ACCEPT_LOGIN()),
             character: CharacterInfo()
         )
+    }
+}
+
+private extension JobID {
+    // The official client skips the secondary forging confirmation window only for Rune Knight and Dragon Knight.
+    var skipsItemMakingProcessWindow: Bool {
+        switch self {
+        case .rune_knight, .rune_knight_t, .baby_rune_knight, .dragon_knight,
+             .rune_knight2, .rune_knight_t2, .baby_rune_knight2, .dragon_knight2:
+            true
+        default:
+            false
+        }
     }
 }
