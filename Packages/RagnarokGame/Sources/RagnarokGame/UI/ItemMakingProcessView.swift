@@ -190,7 +190,7 @@ private struct ForgeMaterialSlotView: View {
                 Image(decorative: iconImage.cgImage, scale: 1)
             }
         }
-        .frame(width: 30, height: 30)
+        .frame(width: 32, height: 32)
         .task(id: itemID) {
             if let itemID {
                 iconImage = try? await gameContext.resourceManager.itemIconImage(forItemID: itemID)
