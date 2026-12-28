@@ -1,0 +1,313 @@
+{
+  "0000501" : [
+    "1 Red Herb",
+    "1 Empty Potion Bottle"
+  ],
+  "0000503" : [
+    "1 Yellow Herb",
+    "1 Empty Potion Bottle"
+  ],
+  "0000504" : [
+    "1 White Herb",
+    "1 Empty Potion Bottle"
+  ],
+  "0000505" : [
+    "1 Blue Herb",
+    "1 Scell",
+    "1 Empty Potion Bottle"
+  ],
+  "0000545" : [
+    "1 Red Potion",
+    "1 Empty Testtube",
+    "1 Cactus Needle"
+  ],
+  "0000546" : [
+    "1 Yellow Potion",
+    "1 Empty Testtube",
+    "1 Mole Whiskers"
+  ],
+  "0000547" : [
+    "1 White Potion",
+    "1 Empty Testtube",
+    "1 Witched Starsand"
+  ],
+  "0000605" : [
+    "1 Ment",
+    "1 Alchol",
+    "1 Empty Bottle"
+  ],
+  "0000606" : [
+    "1 Aloe",
+    "1 Honey",
+    "1 Empty Bottle"
+  ],
+  "0000970" : [
+    "5 Stem",
+    "1 Empty Bottle",
+    "5 Poison Spore",
+    "1 Empty Testtube"
+  ],
+  "0000994" : [
+    "10 Red Blood"
+  ],
+  "0000995" : [
+    "10 Crystal Blue"
+  ],
+  "0000996" : [
+    "10 Wind of Verdure"
+  ],
+  "0000997" : [
+    "10 Yellow Live"
+  ],
+  "0000998" : [
+    "1 Iron Ore"
+  ],
+  "0000999" : [
+    "5 Iron",
+    "1 Coal"
+  ],
+  "0001000" : [
+    "10 Star Dust"
+  ],
+  "0001101" : [
+    "2 Iron"
+  ],
+  "0001104" : [
+    "30 Iron"
+  ],
+  "0001107" : [
+    "45 Iron",
+    "25 Tooth of Bat"
+  ],
+  "0001110" : [
+    "20 Steel"
+  ],
+  "0001113" : [
+    "35 Steel"
+  ],
+  "0001116" : [
+    "35 Iron",
+    "15 Horrendous Mouth"
+  ],
+  "0001119" : [
+    "8 Oridecon",
+    "15 Steel",
+    "1 Garnet"
+  ],
+  "0001122" : [
+    "40 Steel",
+    "50 Wolf Claw"
+  ],
+  "0001123" : [
+    "8 Oridecon",
+    "10 Steel",
+    "1 Topaz"
+  ],
+  "0001126" : [
+    "8 Oridecon",
+    "5 Steel",
+    "1 Opal"
+  ],
+  "0001129" : [
+    "16 Oridecon",
+    "1 Ruby"
+  ],
+  "0001151" : [
+    "25 Steel",
+    "20 Decayed Nail"
+  ],
+  "0001154" : [
+    "45 Steel"
+  ],
+  "0001157" : [
+    "12 Oridecon",
+    "10 Steel"
+  ],
+  "0001160" : [
+    "12 Oridecon",
+    "20 Steel"
+  ],
+  "0001163" : [
+    "16 Oridecon",
+    "20 Steel",
+    "1 Diamond"
+  ],
+  "0001201" : [
+    "1 Iron",
+    "10 Jellopy"
+  ],
+  "0001204" : [
+    "25 Iron"
+  ],
+  "0001207" : [
+    "50 Iron"
+  ],
+  "0001210" : [
+    "17 Steel"
+  ],
+  "0001213" : [
+    "30 Steel"
+  ],
+  "0001216" : [
+    "40 Steel"
+  ],
+  "0001219" : [
+    "4 Oridecon",
+    "40 Steel",
+    "1 Sapphire"
+  ],
+  "0001222" : [
+    "4 Oridecon",
+    "60 Steel",
+    "1 Zircon"
+  ],
+  "0001301" : [
+    "10 Iron"
+  ],
+  "0001351" : [
+    "110 Iron"
+  ],
+  "0001354" : [
+    "30 Steel"
+  ],
+  "0001357" : [
+    "4 Oridecon",
+    "20 Steel",
+    "30 Orc's Fang"
+  ],
+  "0001360" : [
+    "8 Oridecon",
+    "10 Steel",
+    "1 Amethyst"
+  ],
+  "0001401" : [
+    "3 Iron"
+  ],
+  "0001404" : [
+    "35 Iron"
+  ],
+  "0001407" : [
+    "70 Iron"
+  ],
+  "0001410" : [
+    "12 Oridecon",
+    "3 Ruby",
+    "2 Evil Horn"
+  ],
+  "0001451" : [
+    "25 Steel"
+  ],
+  "0001454" : [
+    "40 Steel"
+  ],
+  "0001457" : [
+    "55 Steel"
+  ],
+  "0001460" : [
+    "8 Oridecon",
+    "10 Steel",
+    "5 Aquamarine"
+  ],
+  "0001463" : [
+    "12 Oridecon",
+    "10 Steel"
+  ],
+  "0001501" : [
+    "3 Iron"
+  ],
+  "0001504" : [
+    "30 Iron"
+  ],
+  "0001507" : [
+    "20 Steel"
+  ],
+  "0001510" : [
+    "33 Steel"
+  ],
+  "0001513" : [
+    "85 Steel",
+    "1 Diamond"
+  ],
+  "0001516" : [
+    "100 Steel",
+    "20 Sharp Scale"
+  ],
+  "0001519" : [
+    "45 Steel"
+  ],
+  "0001522" : [
+    "120  Steel",
+    "1 Orcish Voucher"
+  ],
+  "0001801" : [
+    "160 Iron",
+    "1 Pearl"
+  ],
+  "0001803" : [
+    "50 Steel"
+  ],
+  "0001805" : [
+    "65 Steel"
+  ],
+  "0001807" : [
+    "4 Oridecon",
+    "10 Ruby"
+  ],
+  "0001809" : [
+    "8 Oridecon",
+    "10 Topaz"
+  ],
+  "0001811" : [
+    "4 Oridecon",
+    "10 Opal"
+  ],
+  "0007135" : [
+    "1 Alchol",
+    "1 Fabric",
+    "1 Empty Bottle"
+  ],
+  "0007136" : [
+    "1 Immortal Heart",
+    "1 Empty Bottle"
+  ],
+  "0007137" : [
+    "2 Maneater Blossom",
+    "1 Empty Bottle"
+  ],
+  "0007138" : [
+    "1 Detonator",
+    "1 Tendon",
+    "1 Empty Bottle"
+  ],
+  "0007139" : [
+    "1 Alchol",
+    "1 Zenorc's Fang",
+    "1 Heart of Mermaid",
+    "1 Empty Bottle"
+  ],
+  "0007142" : [
+    "1 Morning Dew of Yggdrasil",
+    "1 Seed of Life",
+    "1 Glass Tube"
+  ],
+  "0012118" : [
+    "2 Frills",
+    "1 Red Gemstone",
+    "1 Empty Potion Bottle"
+  ],
+  "0012119" : [
+    "3 Hearts of Mermaid",
+    "1 Blue Gemstone",
+    "1 Empty Potion Bottle"
+  ],
+  "0012120" : [
+    "2 Large Jellopies",
+    "1 Yellow Gemstone",
+    "1 Empty Potion Bottle"
+  ],
+  "0012121" : [
+    "3 Powders of Butterfly",
+    "1 Blue Gemstone",
+    "1 Empty Potion Bottle"
+  ]
+}

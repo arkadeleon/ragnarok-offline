@@ -1,0 +1,313 @@
+{
+  "0000501" : [
+    "1 Hierba roja",
+    "1 Botella para pociones vacía"
+  ],
+  "0000503" : [
+    "1 Hierba amarilla",
+    "1 Botella para pociones vacía"
+  ],
+  "0000504" : [
+    "1 Hierba blanca",
+    "1 Botella para pociones vacía"
+  ],
+  "0000505" : [
+    "1 Hierba azul",
+    "1 Scell",
+    "1 Botella para pociones vacía"
+  ],
+  "0000545" : [
+    "1 Poción roja",
+    "1 Tubo de ensayo vacío",
+    "1 Pincha de cactus"
+  ],
+  "0000546" : [
+    "1 Poción amarilla",
+    "1 Tubo de ensayo vacío",
+    "1 Bigotes de topo"
+  ],
+  "0000547" : [
+    "1 Poción blanca",
+    "1 Tubo de ensayo vacío",
+    "1 Arena estelar de bruja"
+  ],
+  "0000605" : [
+    "1 Menta",
+    "1 Alcohol",
+    "1 Botella vacía"
+  ],
+  "0000606" : [
+    "1 Aloe",
+    "1 Miel",
+    "1 Botella vacía"
+  ],
+  "0000970" : [
+    "5 Tallo",
+    "1 Botella vacía",
+    "5 Espora venenosa",
+    "1 Tubo de ensayo vacío"
+  ],
+  "0000994" : [
+    "10 Sangre roja"
+  ],
+  "0000995" : [
+    "10 Azul cristal"
+  ],
+  "0000996" : [
+    "10 Viento de verdor"
+  ],
+  "0000997" : [
+    "10 Vida verde"
+  ],
+  "0000998" : [
+    "1 Mineral de hierro"
+  ],
+  "0000999" : [
+    "5 Hierro",
+    "1 Carbón"
+  ],
+  "0001000" : [
+    "10 Polvo de estrellas"
+  ],
+  "0001101" : [
+    "2 Hierro"
+  ],
+  "0001104" : [
+    "30 Hierro"
+  ],
+  "0001107" : [
+    "45 Hierro",
+    "25 Tooth of Bat"
+  ],
+  "0001110" : [
+    "20 Acero"
+  ],
+  "0001113" : [
+    "35 Acero"
+  ],
+  "0001116" : [
+    "35 Hierro",
+    "15 Mandíbula horrible"
+  ],
+  "0001119" : [
+    "8 Oridecon",
+    "15 Acero",
+    "1 Granate"
+  ],
+  "0001122" : [
+    "40 Acero",
+    "50 Garra de lobo"
+  ],
+  "0001123" : [
+    "8 Oridecon",
+    "10 Acero",
+    "1 Topacio"
+  ],
+  "0001129" : [
+    "16 Oridecon",
+    "1 Rubí"
+  ],
+  "0001151" : [
+    "25 Acero",
+    "20 Decayed Nail"
+  ],
+  "0001154" : [
+    "45 Acero"
+  ],
+  "0001157" : [
+    "12 Oridecon",
+    "10 Acero"
+  ],
+  "0001160" : [
+    "12 Oridecon",
+    "20 Acero"
+  ],
+  "0001163" : [
+    "16 Oridecon",
+    "20 Acero",
+    "1 Diamond"
+  ],
+  "0001201" : [
+    "1 Hierro",
+    "10 Jellopy"
+  ],
+  "0001204" : [
+    "25 Hierro"
+  ],
+  "0001207" : [
+    "50 Hierro"
+  ],
+  "0001210" : [
+    "17 Acero"
+  ],
+  "0001213" : [
+    "30 Acero"
+  ],
+  "0001216" : [
+    "40 Acero"
+  ],
+  "0001219" : [
+    "4 Oridecon",
+    "40 Acero",
+    "1 Zafiro"
+  ],
+  "0001222" : [
+    "4 Oridecon",
+    "60 Acero",
+    "1 Zircón"
+  ],
+  "0001301" : [
+    "10 Hierro"
+  ],
+  "0001351" : [
+    "110 Hierro"
+  ],
+  "0001354" : [
+    "30 Acero"
+  ],
+  "0001357" : [
+    "4 Oridecon",
+    "20 Acero",
+    "30 Colmillo de Orco"
+  ],
+  "0001360" : [
+    "8 Oridecon",
+    "10 Acero",
+    "1 Amethyst"
+  ],
+  "0001401" : [
+    "3 Hierro"
+  ],
+  "0001404" : [
+    "35 Hierro"
+  ],
+  "0001407" : [
+    "70 Hierro"
+  ],
+  "0001410" : [
+    "12 Oridecon",
+    "3 Rubí",
+    "2 Evil Horn"
+  ],
+  "0001451" : [
+    "25 Acero"
+  ],
+  "0001454" : [
+    "40 Acero"
+  ],
+  "0001457" : [
+    "55 Acero"
+  ],
+  "0001460" : [
+    "8 Oridecon",
+    "10 Acero",
+    "5 Aguamarina"
+  ],
+  "0001463" : [
+    "12 Oridecon",
+    "10 Acero"
+  ],
+  "0001501" : [
+    "3 Hierro"
+  ],
+  "0001504" : [
+    "30 Hierro"
+  ],
+  "0001507" : [
+    "20 Acero"
+  ],
+  "0001510" : [
+    "33 Acero"
+  ],
+  "0001513" : [
+    "85 Acero",
+    "1 Diamond"
+  ],
+  "0001516" : [
+    "100 Acero",
+    "20 Escama afilada"
+  ],
+  "0001519" : [
+    "45 Acero"
+  ],
+  "0001522" : [
+    "120 Acero",
+    "1 Emblema heroico"
+  ],
+  "0001801" : [
+    "160 Hierro",
+    "1 Pearl"
+  ],
+  "0001803" : [
+    "50 Acero"
+  ],
+  "0001805" : [
+    "65 Acero"
+  ],
+  "0001807" : [
+    "4 Oridecon",
+    "10 Rubí"
+  ],
+  "0001809" : [
+    "8 Oridecon",
+    "10 Topacio"
+  ],
+  "0001811" : [
+    "4 Oridecon",
+    "10 Ópalo"
+  ],
+  "0007135" : [
+    "1 Alcohol",
+    "1 Tela",
+    "1 Botella vacía"
+  ],
+  "0007136" : [
+    "1 Corazón inmortal",
+    "1 Botella vacía"
+  ],
+  "0007137" : [
+    "2 Flor carnívora",
+    "1 Botella vacía"
+  ],
+  "0007138" : [
+    "1 Detonador",
+    "1 Tendón",
+    "1 Botella vacía"
+  ],
+  "0007139" : [
+    "1 Alcohol",
+    "1 Colmillo de Zenorc",
+    "1 Corazón de Obeaune",
+    "1 Botella vacía"
+  ],
+  "0007142" : [
+    "1 Rocío matutino de Yggdrasil",
+    "1 Semilla de vida",
+    "1 Tubo de vidrio"
+  ],
+  "0012118" : [
+    "2 Frills",
+    "1 Gema roja",
+    "1 Botella para pociones vacía"
+  ],
+  "0012119" : [
+    "3 Corazón de Obeaune",
+    "1 Gema azul",
+    "1 Botella para pociones vacía"
+  ],
+  "0012120" : [
+    "2 Jellopy grande",
+    "1 Gema amarilla",
+    "1 Botella para pociones vacía"
+  ],
+  "0012121" : [
+    "3 Polvo de mariposa",
+    "1 Gema azul",
+    "1 Botella para pociones vacía"
+  ],
+  "0100371" : [
+    "1 Semilla de vida",
+    "1 Hierba amarilla",
+    "1 Botella vacía"
+  ]
+}

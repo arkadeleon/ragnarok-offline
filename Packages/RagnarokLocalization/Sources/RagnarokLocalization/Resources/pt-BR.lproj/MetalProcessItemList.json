@@ -1,0 +1,308 @@
+{
+  "0000501" : [
+    "1 Poção vermelha",
+    "1 Garrafa de poção"
+  ],
+  "0000503" : [
+    "1 Erva amarela",
+    "1 Garrafa de poção"
+  ],
+  "0000504" : [
+    "1 Erva branca",
+    "1 Garrafa de poção"
+  ],
+  "0000505" : [
+    "1 Erva azul",
+    "1 Scell",
+    "1 Garrafa de poção"
+  ],
+  "0000545" : [
+    "1 Poção vermelha",
+    "1 Tubo de ensaio",
+    "1 Espinho de cacto"
+  ],
+  "0000546" : [
+    "1 Poção amarela",
+    "1 Tubo de ensaio",
+    "1 Bigode de toupeira"
+  ],
+  "0000547" : [
+    "1 Poção branca",
+    "1 Tubo de ensaio",
+    "1 Areia estelar de bruxa"
+  ],
+  "0000605" : [
+    "1 Menta",
+    "1 Álcool",
+    "1 Garrafa vazia"
+  ],
+  "0000606" : [
+    "1 Aloe",
+    "1 Mel",
+    "1 Garrafa vazia"
+  ],
+  "0000970" : [
+    "5 Caule",
+    "1 Garrafa vazia",
+    "5 Esporo venenoso",
+    "1 Tubo de ensaio"
+  ],
+  "0000994" : [
+    "10 Sangue Escarlate"
+  ],
+  "0000995" : [
+    "10 Cristal Azul"
+  ],
+  "0000996" : [
+    "10 Frescor do Vento"
+  ],
+  "0000997" : [
+    "10 Vida Verdejante"
+  ],
+  "0000998" : [
+    "1 Minério de Ferro"
+  ],
+  "0000999" : [
+    "5 Ferro",
+    "1 Carvão"
+  ],
+  "0001000" : [
+    "10 Poeira Estelar"
+  ],
+  "0001101" : [
+    "2 Ferro"
+  ],
+  "0001104" : [
+    "30 Ferro"
+  ],
+  "0001107" : [
+    "45 Ferro",
+    "25 Dente de Morcego"
+  ],
+  "0001110" : [
+    "20 Aço"
+  ],
+  "0001113" : [
+    "35 Aço"
+  ],
+  "0001116" : [
+    "35 Ferro",
+    "15 Mandíbula Horrenda"
+  ],
+  "0001119" : [
+    "8 Oridecon",
+    "15 Aço",
+    "1 Granada"
+  ],
+  "0001122" : [
+    "40 Aço",
+    "50 Garra de Lobo"
+  ],
+  "0001123" : [
+    "8 Oridecon",
+    "10 Aço",
+    "1 Topazio"
+  ],
+  "0001129" : [
+    "16 Oridecon",
+    "1 Rubi Amaldiçoado"
+  ],
+  "0001151" : [
+    "25 Aço",
+    "20 Unha Apodrecida"
+  ],
+  "0001154" : [
+    "45 Aço"
+  ],
+  "0001157" : [
+    "12 Oridecon",
+    "10 Aço"
+  ],
+  "0001160" : [
+    "12 Oridecon",
+    "20 Aço"
+  ],
+  "0001163" : [
+    "16 Oridecon",
+    "20 Aço",
+    "1 Diamante Rachado"
+  ],
+  "0001201" : [
+    "1 Ferro",
+    "10 Jellopy"
+  ],
+  "0001204" : [
+    "25 Ferro"
+  ],
+  "0001207" : [
+    "50 Ferro"
+  ],
+  "0001210" : [
+    "17 Aço"
+  ],
+  "0001213" : [
+    "30 Aço"
+  ],
+  "0001216" : [
+    "40 Aço"
+  ],
+  "0001219" : [
+    "4 Oridecon",
+    "40 Aço",
+    "1 Safira"
+  ],
+  "0001222" : [
+    "4 Oridecon",
+    "60 Aço",
+    "1 Zircônio"
+  ],
+  "0001301" : [
+    "10 Ferro"
+  ],
+  "0001351" : [
+    "110 Ferro"
+  ],
+  "0001354" : [
+    "30 Aço"
+  ],
+  "0001357" : [
+    "4 Oridecon",
+    "20 Aço",
+    "30 Presa de Orc"
+  ],
+  "0001360" : [
+    "8 Oridecon",
+    "10 Aço",
+    "1 Ametista"
+  ],
+  "0001401" : [
+    "3 Ferro"
+  ],
+  "0001404" : [
+    "35 Ferro"
+  ],
+  "0001407" : [
+    "70 Ferro"
+  ],
+  "0001410" : [
+    "12 Oridecon",
+    "3 Ruby",
+    "2 Chifre diabólico"
+  ],
+  "0001451" : [
+    "25 Aço"
+  ],
+  "0001454" : [
+    "40 Aço"
+  ],
+  "0001457" : [
+    "55 Aço"
+  ],
+  "0001460" : [
+    "8 Oridecon",
+    "10 Aço",
+    "5 Aquamarina"
+  ],
+  "0001463" : [
+    "12 Oridecon",
+    "10 Aço"
+  ],
+  "0001501" : [
+    "3 Ferro"
+  ],
+  "0001504" : [
+    "30 Ferro"
+  ],
+  "0001507" : [
+    "20 Aço"
+  ],
+  "0001510" : [
+    "33 Aço"
+  ],
+  "0001513" : [
+    "85 Aço",
+    "1 Diamante de 1 quilate"
+  ],
+  "0001516" : [
+    "100 Aço",
+    "20 Escama aquática"
+  ],
+  "0001519" : [
+    "45 Aço"
+  ],
+  "0001522" : [
+    "120  Aço",
+    "1 Insígnia do herói"
+  ],
+  "0001801" : [
+    "160 Ferro",
+    "1 Pérola"
+  ],
+  "0001803" : [
+    "50 Aço"
+  ],
+  "0001805" : [
+    "65 Aço"
+  ],
+  "0001807" : [
+    "4 Oridecon",
+    "10 Ruby"
+  ],
+  "0001809" : [
+    "8 Oridecon",
+    "10 Topazio"
+  ],
+  "0001811" : [
+    "4 Oridecon",
+    "10 Opala"
+  ],
+  "0007135" : [
+    "1 Álcool",
+    "1 Tecido",
+    "1 Garrafa vazia"
+  ],
+  "0007136" : [
+    "1 Coração imortal",
+    "1 Garrafa vazia"
+  ],
+  "0007137" : [
+    "2 Flor de planta carnívora",
+    "1 Garrafa vazia"
+  ],
+  "0007138" : [
+    "1 Neurônio",
+    "1 Tendão",
+    "1 Garrafa vazia"
+  ],
+  "0007139" : [
+    "1 Álcool",
+    "1 Presa de Zenorc",
+    "1 Coração de sereia",
+    "1 Garrafa vazia"
+  ],
+  "0007142" : [
+    "1 Orvalho de Yggdrasil",
+    "1 Semente da vida",
+    "1 Capsula de criação"
+  ],
+  "0012118" : [
+    "2 Brasão",
+    "1 Gema vermelha",
+    "1 Garrafa de poção"
+  ],
+  "0012119" : [
+    "3 Coração de sereia",
+    "1 Gema azul",
+    "1 Garrafa de poção"
+  ],
+  "0012120" : [
+    "2 Jellopy tamanho família",
+    "1 Gema amarela",
+    "1 Garrafa de poção"
+  ],
+  "0012121" : [
+    "3 Pó de borboleta",
+    "1 Gema azul",
+    "1 Garrafa de poção"
+  ]
+}
