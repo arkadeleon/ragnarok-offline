@@ -308,6 +308,31 @@ public enum PacketFactory {
         return packet
     }
 
+    /// | `PACKET_CZ_REFINING_SELECT_ITEM` | `clif_parse_refineui_add` |
+    public static func CZ_REFINING_SELECT_ITEM(index: Int) -> PACKET_CZ_REFINING_SELECT_ITEM {
+        var packet = PACKET_CZ_REFINING_SELECT_ITEM()
+        packet.packetType = HEADER_CZ_REFINING_SELECT_ITEM
+        packet.index = Int16(index)
+        return packet
+    }
+
+    /// | `PACKET_CZ_REQ_REFINING` | `clif_parse_refineui_refine` |
+    public static func CZ_REQ_REFINING(index: Int, itemID: Int, useBlacksmithBlessing: Bool) -> PACKET_CZ_REQ_REFINING {
+        var packet = PACKET_CZ_REQ_REFINING()
+        packet.packetType = HEADER_CZ_REQ_REFINING
+        packet.index = Int16(index)
+        packet.itemId = UInt32(itemID)
+        packet.blacksmithBlessing = useBlacksmithBlessing ? 1 : 0
+        return packet
+    }
+
+    /// | `PACKET_CZ_CLOSE_REFINING_UI` | `clif_parse_refineui_close` |
+    public static func CZ_CLOSE_REFINING_UI() -> PACKET_CZ_CLOSE_REFINING_UI {
+        var packet = PACKET_CZ_CLOSE_REFINING_UI()
+        packet.packetType = HEADER_CZ_CLOSE_REFINING_UI
+        return packet
+    }
+
     /// | `PACKET_CZ_REQ_MAKINGARROW` | `clif_parse_SelectArrow` |
     public static func CZ_REQ_MAKINGARROW(itemID: UInt32) -> PACKET_CZ_REQ_MAKINGARROW {
         var packet = PACKET_CZ_REQ_MAKINGARROW()

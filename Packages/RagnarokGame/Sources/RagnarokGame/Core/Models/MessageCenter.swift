@@ -344,6 +344,12 @@ final class MessageCenter {
         messages.append(message)
     }
 
+    func addItemRefinementUnavailableMessage() {
+        let messageString = messageStringTable.localizedMessageString(forID: 2970)
+        let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
+        messages.append(message)
+    }
+
     func addMessage(for packet: PACKET_ZC_MAKABLEITEMLIST) {
         guard packet.items.isEmpty else {
             return

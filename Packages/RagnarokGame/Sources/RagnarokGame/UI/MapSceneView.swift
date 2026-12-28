@@ -145,6 +145,9 @@ struct MapSceneView: View {
             if let weaponRefineItems = playSession.weaponRefineItems {
                 WeaponRefineView(items: weaponRefineItems)
             }
+            if let itemRefinement = playSession.itemRefinement {
+                ItemRefinementView(refinement: itemRefinement)
+            }
             if let itemMakingList = playSession.itemMakingList {
                 ItemMakingView(list: itemMakingList)
             }

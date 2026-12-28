@@ -58,6 +58,7 @@ final class PlaySession {
     var itemComposition: ItemComposition?
     var repairItems: [RepairItem]?
     var weaponRefineItems: [WeaponRefineItem]?
+    var itemRefinement: ItemRefinement?
     var itemMakingList: ItemMakingList?
     var itemMakingProcessItemID: Int?
     var itemMergeIndices: [Int]?
@@ -273,6 +274,7 @@ final class PlaySession {
             pendingCompositionCardIndex = nil
             repairItems = nil
             weaponRefineItems = nil
+            itemRefinement = nil
             itemMakingList = nil
             itemMakingProcessItemID = nil
             itemMergeIndices = nil
@@ -571,13 +573,20 @@ final class PlaySession {
             messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_ACK_WEAPONREFINE:
             messageCenter.addMessage(for: packet)
+        case _ as PACKET_ZC_OPEN_REFINING_UI:
+            itemRefinement = ItemRefinement()
+        case let packet as PACKET_ZC_REFINING_MATERIAL_LIST:
+            if itemRefinement?.update(from: packet) == false {
+                messageCenter.addItemRefinementUnavailableMessage()
+            }
         case let packet as PACKET_ZC_ACK_ITEMREFINING:
             inventory.update(from: packet)
+            itemRefinement?.update(from: packet)
             messageCenter.addMessage(for: packet)
             switch packet.result {
             case 0:
                 mapScene?.onEffectSpawned(effectID: .ef_refineok, objectID: account.accountID)
-            case 1, 2:
+            case 1, 2, 3:
                 mapScene?.onEffectSpawned(effectID: .ef_refinefail, objectID: account.accountID)
             default:
                 break
@@ -1289,6 +1298,49 @@ final class PlaySession {
         weaponRefineItems = nil
 
         let packet = PacketFactory.CZ_REQ_WEAPONREFINE(index: UInt32(bitPattern: -1))
+        mapClient.sendPacket(packet)
+    }
+
+    func selectItemForRefinement(at index: Int) {
+        guard let mapClient, itemRefinement != nil else {
+            return
+        }
+
+        let packet = PacketFactory.CZ_REFINING_SELECT_ITEM(index: index)
+        mapClient.sendPacket(packet)
+    }
+
+    func refineItem(at index: Int, materialItemID: Int, useBlacksmithBlessing: Bool) {
+        guard let mapClient, let itemRefinement, !itemRefinement.isRequestPending else {
+            return
+        }
+
+        self.itemRefinement?.beginRequest()
+
+        let packet = PacketFactory.CZ_REQ_REFINING(
+            index: index,
+            itemID: materialItemID,
+            useBlacksmithBlessing: useBlacksmithBlessing
+        )
+        mapClient.sendPacket(packet)
+    }
+
+    func resetItemRefinement() {
+        guard let itemRefinement, !itemRefinement.isRequestPending else {
+            return
+        }
+
+        self.itemRefinement?.reset()
+    }
+
+    func closeItemRefinement() {
+        guard let mapClient, itemRefinement?.isRequestPending != true else {
+            return
+        }
+
+        itemRefinement = nil
+
+        let packet = PacketFactory.CZ_CLOSE_REFINING_UI()
         mapClient.sendPacket(packet)
     }
 
