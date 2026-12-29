@@ -12,9 +12,9 @@ public struct ItemMergeResultMessage: Sendable {
 
     public init?(from packet: PACKET_ZC_ACK_MERGE_ITEM) {
         let messageID: Int? = switch packet.reason {
-        case 0: 2171    // Item combination succeeded.
-        case 1: 2172    // Item combination is only possible for 1 types of item each.
-        case 2: 2173    // Item quantity is more than 30000.
+        case  0: 2171   // Item combination succeeded.
+        case  1: 2172   // Item combination is only possible for 1 types of item each.
+        case  2: 2173   // Item quantity is more than 30000.
         default: nil
         }
 

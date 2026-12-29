@@ -14,7 +14,7 @@ public struct ItemMakingResultMessage: Sendable {
         let messageID: Int? = switch packet.result {
         case 0, 2, 4, 6: 431    // %s has been made.
         case 1, 3, 5, 7: 430    // Failed to make %s.
-        default: nil
+        default        : nil
         }
 
         guard let messageID else {

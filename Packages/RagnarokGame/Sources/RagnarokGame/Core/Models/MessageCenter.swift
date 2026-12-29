@@ -438,8 +438,8 @@ final class MessageCenter {
         }
     }
 
-    func addMessage(for packet: PACKET_ZC_ACTION_FAILURE) {
-        guard let attackFailedMessage = AttackFailedMessage(from: packet) else {
+    func addMessage(for packet: PACKET_ZC_ACTION_FAILURE, jobID: JobID?) {
+        guard let attackFailedMessage = AttackFailedMessage(from: packet, jobID: jobID) else {
             return
         }
 

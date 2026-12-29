@@ -14,10 +14,10 @@ public struct MakeCharRefusedMessage: Sendable {
         messageID = switch packet.error {
         case 0x00: 10   // Charname already exists
         case 0x01: 298  // You are underaged
-        case 0x02: 1272 // Symbols in Character Names are forbidden
+        case 0x02: 1272 // Please try again after 24 hours.
         case 0x03: 1355 // You are not eligible to open the Character Slot
         case 0xff: 11   // Char creation denied
-        default:   11   // Char creation denied
+        default  : 11   // Char creation denied
         }
     }
 }

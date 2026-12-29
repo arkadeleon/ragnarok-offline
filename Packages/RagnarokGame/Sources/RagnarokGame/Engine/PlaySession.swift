@@ -737,7 +737,7 @@ final class PlaySession {
         case let packet as PACKET_ZC_ATTACK_FAILURE_FOR_DISTANCE:
             mapScene?.onPlayerTooFarToAttack(targetID: packet.targetAID)
         case let packet as PACKET_ZC_ACTION_FAILURE:
-            messageCenter.addMessage(for: packet)
+            messageCenter.addMessage(for: packet, jobID: JobID(rawValue: character.job))
 
         // Skill
         case let packet as PACKET_ZC_SKILLINFO_LIST:
