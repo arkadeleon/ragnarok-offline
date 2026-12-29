@@ -168,7 +168,6 @@ private struct ItemRefinementProcessView: View {
                 }
                 .buttonStyle(.game)
                 .frame(width: 42, height: 20)
-                .disabled(refinement.isRequestPending)
             }
         }
         .gameWindowTitle(Text(title))

@@ -1334,7 +1334,7 @@ final class PlaySession {
     }
 
     func closeItemRefinement() {
-        guard let mapClient, itemRefinement?.isRequestPending != true else {
+        guard let mapClient, itemRefinement != nil else {
             return
         }
 
