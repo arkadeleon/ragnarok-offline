@@ -8,7 +8,7 @@
 import Foundation
 import RagnarokConstants
 import RagnarokEffects
-import RagnarokModels
+import RagnarokNetwork
 import RagnarokRendering
 import RagnarokScript
 import RagnarokSprites

@@ -7,7 +7,7 @@
 
 import RagnarokCore
 import RagnarokLocalization
-import RagnarokModels
+import RagnarokNetwork
 import SwiftUI
 
 struct BookView: View {

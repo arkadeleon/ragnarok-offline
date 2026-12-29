@@ -5,7 +5,7 @@
 //  Created by Leon Li on 2026/12/27.
 //
 
-import RagnarokModels
+import RagnarokNetwork
 import SwiftUI
 
 /// Lists stackable duplicate items in the inventory that can be merged (`PACKET_ZC_MERGE_ITEM_OPEN`).

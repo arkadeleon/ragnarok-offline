@@ -5,7 +5,7 @@
 //  Created by Leon Li on 2026/3/4.
 //
 
-import RagnarokModels
+import RagnarokNetwork
 import SwiftUI
 
 private let ringInnerRadius: CGFloat = 40

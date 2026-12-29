@@ -9,7 +9,6 @@ import Foundation
 import Observation
 import RagnarokConstants
 import RagnarokLocalization
-import RagnarokModels
 import RagnarokNetwork
 import RagnarokPackets
 

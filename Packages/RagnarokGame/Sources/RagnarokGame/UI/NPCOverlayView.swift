@@ -5,7 +5,7 @@
 //  Created by Leon Li on 2026/12/25.
 //
 
-import RagnarokModels
+import RagnarokNetwork
 import SwiftUI
 
 struct NPCOverlayView: View {

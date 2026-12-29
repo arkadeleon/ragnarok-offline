@@ -7,7 +7,7 @@
 
 import Foundation
 import RagnarokCore
-import RagnarokModels
+import RagnarokNetwork
 import RagnarokRenderAssets
 import RagnarokRendering
 import RagnarokResources

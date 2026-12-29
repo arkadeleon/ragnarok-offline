@@ -5,7 +5,7 @@
 //  Created by Leon Li on 2026/12/28.
 //
 
-import RagnarokModels
+import RagnarokNetwork
 import RagnarokResources
 import SwiftUI
 
@@ -197,7 +197,7 @@ private struct ItemRefinementProcessView: View {
         return item.refine > 0 ? "+\(item.refine) \(name)" : name
     }
 
-    private var selectedMaterial: ItemRefinementMaterial? {
+    private var selectedMaterial: ItemRefineMaterial? {
         refinement.materials.first {
             $0.itemID == selectedMaterialID
         }
@@ -252,7 +252,7 @@ private struct ItemRefinementProcessView: View {
 }
 
 private struct ItemRefinementMaterialRow: View {
-    var material: ItemRefinementMaterial
+    var material: ItemRefineMaterial
     var ownedAmount: Int
     var isSelected: Bool
 

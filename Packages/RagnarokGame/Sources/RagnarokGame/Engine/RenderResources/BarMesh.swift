@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import RagnarokModels
+import RagnarokNetwork
 import simd
 
 /// The quads that draw a map object's bars, in sprite pixels of which 32 make one world unit.

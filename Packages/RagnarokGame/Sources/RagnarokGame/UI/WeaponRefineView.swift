@@ -5,7 +5,7 @@
 //  Created by Leon Li on 2026/12/26.
 //
 
-import RagnarokModels
+import RagnarokNetwork
 import SwiftUI
 
 /// Lists weapons eligible for skill-based refinement (`PACKET_ZC_NOTIFY_WEAPONITEMLIST`).

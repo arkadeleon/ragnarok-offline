@@ -5,8 +5,6 @@
 //  Created by Leon Li on 2024/9/25.
 //
 
-import RagnarokModels
-
 @available(*, deprecated, message: "Use raw packet instead.")
 public enum CharServerEvents {
     public struct Accepted: Event {

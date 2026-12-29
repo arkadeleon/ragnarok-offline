@@ -5,7 +5,7 @@
 //  Created by Leon Li on 2026/12/27.
 //
 
-import RagnarokModels
+import RagnarokNetwork
 import SwiftUI
 
 /// Lists craftable items returned by the server for crafting skills and tools.

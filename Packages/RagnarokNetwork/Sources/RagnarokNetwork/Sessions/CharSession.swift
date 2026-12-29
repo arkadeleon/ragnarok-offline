@@ -7,7 +7,6 @@
 
 import Combine
 import Foundation
-import RagnarokModels
 import RagnarokPackets
 
 @available(*, deprecated, message: "Use `NetworkClient` directly instead.")

@@ -7,7 +7,7 @@
 
 import Foundation
 import RagnarokConstants
-import RagnarokModels
+import RagnarokNetwork
 
 struct MapObjectHit {
     struct Combo {

@@ -5,7 +5,7 @@
 //  Created by Leon Li on 2026/1/30.
 //
 
-import RagnarokModels
+import RagnarokNetwork
 import SwiftUI
 
 struct HPSPBarView: View {

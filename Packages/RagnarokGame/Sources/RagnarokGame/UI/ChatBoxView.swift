@@ -5,7 +5,7 @@
 //  Created by Leon Li on 2025/4/16.
 //
 
-import RagnarokModels
+import RagnarokNetwork
 import SwiftUI
 
 struct ChatBoxView: View {

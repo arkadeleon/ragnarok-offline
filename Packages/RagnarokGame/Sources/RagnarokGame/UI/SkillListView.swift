@@ -7,7 +7,7 @@
 
 import RagnarokConstants
 import RagnarokCore
-import RagnarokModels
+import RagnarokNetwork
 import RagnarokResources
 import SwiftUI
 

@@ -5,6 +5,7 @@
 //  Created by Leon Li on 2026/8/23.
 //
 
+import RagnarokNetwork
 import RagnarokSprites
 
 extension ComposedSprite.Configuration {

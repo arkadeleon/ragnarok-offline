@@ -18,7 +18,6 @@ let package = Package(
     dependencies: [
         .package(path: "../BinaryIO"),
         .package(path: "../RagnarokConstants"),
-        .package(path: "../RagnarokModels"),
         .package(path: "../RagnarokPackets"),
     ],
     targets: [
@@ -27,7 +26,6 @@ let package = Package(
             dependencies: [
                 "BinaryIO",
                 "RagnarokConstants",
-                "RagnarokModels",
                 "RagnarokPackets",
             ]
         ),

@@ -6,7 +6,7 @@
 //
 
 import RagnarokConstants
-import RagnarokModels
+import RagnarokNetwork
 import RagnarokResources
 import RagnarokSprites
 import SwiftUI

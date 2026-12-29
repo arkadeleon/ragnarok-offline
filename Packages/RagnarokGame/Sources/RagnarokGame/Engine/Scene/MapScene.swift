@@ -11,7 +11,7 @@ import QuartzCore
 import RagnarokConstants
 import RagnarokCore
 import RagnarokEffects
-import RagnarokModels
+import RagnarokNetwork
 import RagnarokPackets
 import RagnarokRenderAssets
 import RagnarokRendering

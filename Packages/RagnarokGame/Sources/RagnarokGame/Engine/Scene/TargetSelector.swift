@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import RagnarokModels
 import RagnarokRendering
 
 struct TargetSelector {

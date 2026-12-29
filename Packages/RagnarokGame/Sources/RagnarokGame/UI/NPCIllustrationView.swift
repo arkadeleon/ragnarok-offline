@@ -5,7 +5,7 @@
 //  Created by Leon Li on 2026/12/24.
 //
 
-import RagnarokModels
+import RagnarokNetwork
 import RagnarokResources
 import SwiftUI
 

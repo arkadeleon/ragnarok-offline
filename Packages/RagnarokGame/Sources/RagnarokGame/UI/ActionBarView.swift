@@ -5,7 +5,7 @@
 //  Created by Leon Li on 2026/10/11.
 //
 
-import RagnarokModels
+import RagnarokNetwork
 import SwiftUI
 
 struct ActionBarView: View {

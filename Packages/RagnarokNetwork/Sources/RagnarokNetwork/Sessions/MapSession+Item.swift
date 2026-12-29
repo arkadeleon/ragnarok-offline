@@ -6,7 +6,6 @@
 //
 
 import RagnarokConstants
-import RagnarokModels
 import RagnarokPackets
 
 @available(*, deprecated, message: "Use `NetworkClient` directly instead.")

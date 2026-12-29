@@ -8,7 +8,6 @@
 import Combine
 import Foundation
 import RagnarokConstants
-import RagnarokModels
 import RagnarokPackets
 
 @available(*, deprecated, message: "Use `NetworkClient` directly instead.")
@@ -60,9 +59,11 @@ final public class MapSession: SessionProtocol, @unchecked Sendable {
 
         // NPC events
         case npcDialogMessageReceived(npcID: UInt32, message: String)
-        case npcDialogActionReceived(npcID: UInt32, action: NPCDialogAction)
+        case npcDialogNextActionReceived(npcID: UInt32)
+        case npcDialogCloseActionReceived(npcID: UInt32)
         case npcDialogMenuReceived(npcID: UInt32, menu: [String])
-        case npcDialogInputReceived(npcID: UInt32, input: NPCDialogInput)
+        case npcDialogNumberInputReceived(npcID: UInt32)
+        case npcDialogTextInputReceived(npcID: UInt32)
         case npcDialogClosed(npcID: UInt32)
         case npcImageReceived(image: String)
         case minimapMarkPositionReceived(npcID: UInt32, position: SIMD2<Int>)

@@ -7,7 +7,7 @@
 
 import RagnarokConstants
 import RagnarokEffects
-import RagnarokModels
+import RagnarokNetwork
 import RagnarokSprites
 
 enum LevelAura: Equatable, Sendable {

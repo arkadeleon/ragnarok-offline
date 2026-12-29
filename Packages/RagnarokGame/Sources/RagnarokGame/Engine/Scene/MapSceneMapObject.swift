@@ -7,7 +7,7 @@
 
 import Foundation
 import RagnarokConstants
-import RagnarokModels
+import RagnarokNetwork
 import RagnarokSprites
 import simd
 

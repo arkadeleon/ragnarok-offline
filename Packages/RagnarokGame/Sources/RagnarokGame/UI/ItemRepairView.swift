@@ -5,7 +5,7 @@
 //  Created by Leon Li on 2026/12/26.
 //
 
-import RagnarokModels
+import RagnarokNetwork
 import SwiftUI
 
 /// Lists damaged equipment available for repair (`PACKET_ZC_REPAIRITEMLIST`).

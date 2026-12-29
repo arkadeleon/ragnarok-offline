@@ -6,7 +6,6 @@
 //
 
 import QuartzCore
-import RagnarokModels
 import SwiftUI
 
 struct SkillCooldownView: View {

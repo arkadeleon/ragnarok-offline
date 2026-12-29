@@ -5,8 +5,6 @@
 //  Created by Leon Li on 2025/4/1.
 //
 
-import RagnarokModels
-
 @available(*, deprecated, message: "Use raw packet instead.")
 public enum ItemEvents {
     public struct Spawned: Event {

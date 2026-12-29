@@ -9,7 +9,7 @@ import Foundation
 import RagnarokConstants
 import RagnarokCore
 import RagnarokEffects
-import RagnarokModels
+import RagnarokNetwork
 
 struct SkillDamageEffectInfo: Sendable, Equatable {
     enum EffectAnchor: Sendable, Equatable {

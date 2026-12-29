@@ -6,7 +6,7 @@
 //
 
 import RagnarokConstants
-import RagnarokModels
+import RagnarokNetwork
 import RagnarokSprites
 
 extension ComposedSprite.Configuration {

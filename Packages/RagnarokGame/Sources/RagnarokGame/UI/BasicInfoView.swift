@@ -6,7 +6,7 @@
 //
 
 import RagnarokConstants
-import RagnarokModels
+import RagnarokNetwork
 import SwiftUI
 
 struct BasicInfoView: View {

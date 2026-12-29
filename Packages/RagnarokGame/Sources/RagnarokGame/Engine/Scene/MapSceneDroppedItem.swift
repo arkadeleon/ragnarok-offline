@@ -5,7 +5,7 @@
 //  Created by Leon Li on 2026/5/30.
 //
 
-import RagnarokModels
+import RagnarokNetwork
 import RagnarokSprites
 import simd
 

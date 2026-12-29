@@ -18,13 +18,13 @@ extension MapSession {
 
         // See `clif_scriptnext`
         subscription.subscribe(to: PACKET_ZC_WAIT_DIALOG.self) { [unowned self] packet in
-            let event = MapSession.Event.npcDialogActionReceived(npcID: packet.NpcID, action: .next)
+            let event = MapSession.Event.npcDialogNextActionReceived(npcID: packet.NpcID)
             self.postEvent(event)
         }
 
         // See `clif_scriptclose`
         subscription.subscribe(to: PACKET_ZC_CLOSE_DIALOG.self) { [unowned self] packet in
-            let event = MapSession.Event.npcDialogActionReceived(npcID: packet.npcId, action: .close)
+            let event = MapSession.Event.npcDialogCloseActionReceived(npcID: packet.npcId)
             self.postEvent(event)
         }
 
@@ -43,13 +43,13 @@ extension MapSession {
 
         // See `clif_scriptinput`
         subscription.subscribe(to: PACKET_ZC_OPEN_EDITDLG.self) { [unowned self] packet in
-            let event = MapSession.Event.npcDialogInputReceived(npcID: packet.npcId, input: .number)
+            let event = MapSession.Event.npcDialogNumberInputReceived(npcID: packet.npcId)
             self.postEvent(event)
         }
 
         // See `clif_scriptinputstr`
         subscription.subscribe(to: PACKET_ZC_OPEN_EDITDLGSTR.self) { [unowned self] packet in
-            let event = MapSession.Event.npcDialogInputReceived(npcID: packet.npcId, input: .text)
+            let event = MapSession.Event.npcDialogTextInputReceived(npcID: packet.npcId)
             self.postEvent(event)
         }
 

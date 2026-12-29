@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import RagnarokModels
+import RagnarokNetwork
 
 enum GameStage {
     case login(LoginStage.Phase)

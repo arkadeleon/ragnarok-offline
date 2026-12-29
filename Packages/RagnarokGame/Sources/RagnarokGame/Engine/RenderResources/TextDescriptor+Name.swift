@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import RagnarokModels
+import RagnarokNetwork
 
 #if canImport(UIKit)
 import UIKit

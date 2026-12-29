@@ -5,7 +5,7 @@
 //  Created by Leon Li on 2026/9/28.
 //
 
-import RagnarokModels
+import RagnarokNetwork
 import SwiftUI
 
 private enum StorageTab: CaseIterable {

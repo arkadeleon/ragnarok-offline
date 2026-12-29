@@ -7,7 +7,6 @@
 
 import Foundation
 import RagnarokConstants
-import RagnarokModels
 import RagnarokPackets
 
 public enum PacketFactory {

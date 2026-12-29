@@ -5,7 +5,7 @@
 //  Created by Leon Li on 2026/9/7.
 //
 
-import RagnarokModels
+import RagnarokNetwork
 import SwiftUI
 
 /// Lists destination maps for warp and teleport skills (`PACKET_ZC_WARPLIST`).

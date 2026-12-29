@@ -6,7 +6,7 @@
 //
 
 import Observation
-import RagnarokModels
+import RagnarokNetwork
 import RagnarokSprites
 
 @MainActor
