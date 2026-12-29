@@ -261,6 +261,10 @@ public struct Inventory {
     }
 
     public mutating func update(from packet: PACKET_ZC_REQ_WEAR_SWITCHEQUIP_REMOVE_RESULT) {
+        guard packet.failure == 0 else {
+            return
+        }
+
         let index = Int(packet.index)
         swapEquipPositions.removeValue(forKey: index)
     }
