@@ -1,6 +1,6 @@
 //
 //  AttackFailedMessage.swift
-//  RagnarokModels
+//  RagnarokNetwork
 //
 //  Created by Leon Li on 2026/10/15.
 //

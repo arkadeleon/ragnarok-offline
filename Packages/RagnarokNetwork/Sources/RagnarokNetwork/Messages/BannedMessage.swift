@@ -1,6 +1,6 @@
 //
 //  BannedMessage.swift
-//  RagnarokModels
+//  RagnarokNetwork
 //
 //  Created by Leon Li on 2025/6/30.
 //

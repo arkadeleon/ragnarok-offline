@@ -1,6 +1,6 @@
 //
 //  UseSkillFailedMessage.swift
-//  RagnarokModels
+//  RagnarokNetwork
 //
 //  Created by Leon Li on 2026/9/13.
 //

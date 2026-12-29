@@ -1,6 +1,6 @@
 //
 //  DeleteCharMessage.swift
-//  RagnarokModels
+//  RagnarokNetwork
 //
 //  Created by Leon Li on 2026/5/9.
 //
