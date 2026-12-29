@@ -36,7 +36,7 @@ struct BookView: View {
                         currentPage -= 1
                     }
                 } label: {
-                    Text(gameContext.messageStringTable.localizedMessageString(forID: 1297))
+                    Text(gameContext.messageStringTable[1297])
                         .padding(.horizontal, 8)
                 }
                 .buttonStyle(.game)
@@ -48,7 +48,7 @@ struct BookView: View {
                         currentPage += 1
                     }
                 } label: {
-                    Text(gameContext.messageStringTable.localizedMessageString(forID: 1298))
+                    Text(gameContext.messageStringTable[1298])
                         .padding(.horizontal, 8)
                 }
                 .buttonStyle(.game)
@@ -58,7 +58,7 @@ struct BookView: View {
                 Button {
                     playSession.closeBook()
                 } label: {
-                    Text(gameContext.messageStringTable.localizedMessageString(forID: 1299))
+                    Text(gameContext.messageStringTable[1299])
                         .padding(.horizontal, 8)
                 }
                 .buttonStyle(.game)

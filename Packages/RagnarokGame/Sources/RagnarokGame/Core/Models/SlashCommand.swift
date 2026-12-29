@@ -29,7 +29,7 @@ enum SlashCommand: String {
 
 extension MessageCenter {
     func addUnknownSlashCommandMessage() {
-        let messageString = messageStringTable.localizedMessageString(forID: 95)
+        let messageString = messageStringTable[95]
         let message = MessageCenter.Message(content: messageString, type: .info, category: .general)
         messages.append(message)
     }
@@ -41,7 +41,7 @@ extension MessageCenter {
 
     func addSlashCommandHelpMessages() {
         for messageID in SlashCommand.helpMessageIDs {
-            let messageString = messageStringTable.localizedMessageString(forID: messageID)
+            let messageString = messageStringTable[messageID]
             let message = MessageCenter.Message(content: messageString, type: .info, category: .general)
             messages.append(message)
         }

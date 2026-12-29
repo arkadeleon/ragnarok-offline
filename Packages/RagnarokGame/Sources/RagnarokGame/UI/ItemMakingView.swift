@@ -45,7 +45,7 @@ struct ItemMakingView: View {
         case .arrow, .item:
             "LIST"
         case .makable:
-            gameContext.messageStringTable.localizedMessageString(forID: 425)
+            gameContext.messageStringTable[425]
         }
     }
 }

@@ -13,10 +13,10 @@ final class MessageStringTableTests: XCTestCase {
         let locale = Locale(languageCode: .chinese, script: .hanSimplified)
         let messageStringTable = MessageStringTable(locale: locale)
 
-        let doYouAgree = messageStringTable.localizedMessageString(forID: 0)
+        let doYouAgree = messageStringTable[0]
         XCTAssertEqual(doYouAgree, "您同意吗?")
 
-        let youGotApple = messageStringTable.localizedMessageString(forID: 153, arguments: "苹果", 1)
+        let youGotApple = messageStringTable[153, arguments: "苹果", 1]
         XCTAssertEqual(youGotApple, "获得了 苹果 1 个")
     }
 
@@ -24,10 +24,10 @@ final class MessageStringTableTests: XCTestCase {
         let locale = Locale(languageCode: .chinese, script: .hanTraditional)
         let messageStringTable = MessageStringTable(locale: locale)
 
-        let doYouAgree = messageStringTable.localizedMessageString(forID: 0)
+        let doYouAgree = messageStringTable[0]
         XCTAssertEqual(doYouAgree, "請問是否同意？")
 
-        let youGotApple = messageStringTable.localizedMessageString(forID: 153, arguments: "蘋果", 1)
+        let youGotApple = messageStringTable[153, arguments: "蘋果", 1]
         XCTAssertEqual(youGotApple, "取得 蘋果 1 個")
     }
 
@@ -35,10 +35,10 @@ final class MessageStringTableTests: XCTestCase {
         let locale = Locale(languageCode: .english)
         let messageStringTable = MessageStringTable(locale: locale)
 
-        let doYouAgree = messageStringTable.localizedMessageString(forID: 0)
+        let doYouAgree = messageStringTable[0]
         XCTAssertEqual(doYouAgree, "Do you agree?")
 
-        let youGotApple = messageStringTable.localizedMessageString(forID: 153, arguments: "Apple", 1)
+        let youGotApple = messageStringTable[153, arguments: "Apple", 1]
         XCTAssertEqual(youGotApple, "You got Apple (1).")
     }
 
@@ -46,10 +46,10 @@ final class MessageStringTableTests: XCTestCase {
         let locale = Locale(languageCode: .french)
         let messageStringTable = MessageStringTable(locale: locale)
 
-        let doYouAgree = messageStringTable.localizedMessageString(forID: 0)
+        let doYouAgree = messageStringTable[0]
         XCTAssertEqual(doYouAgree, "Acceptez-vous? ")
 
-        let youGotApple = messageStringTable.localizedMessageString(forID: 153, arguments: "Apple", 1)
+        let youGotApple = messageStringTable[153, arguments: "Apple", 1]
         XCTAssertEqual(youGotApple, "Vous obtenez Apple (1). ")
     }
 
@@ -57,10 +57,10 @@ final class MessageStringTableTests: XCTestCase {
         let locale = Locale(languageCode: .german)
         let messageStringTable = MessageStringTable(locale: locale)
 
-        let doYouAgree = messageStringTable.localizedMessageString(forID: 0)
+        let doYouAgree = messageStringTable[0]
         XCTAssertEqual(doYouAgree, "Zustimmen?")
 
-        let youGotApple = messageStringTable.localizedMessageString(forID: 153, arguments: "Apple", 1)
+        let youGotApple = messageStringTable[153, arguments: "Apple", 1]
         XCTAssertEqual(youGotApple, "Apple (1)erhalten.")
     }
 
@@ -68,10 +68,10 @@ final class MessageStringTableTests: XCTestCase {
         let locale = Locale(languageCode: .indonesian)
         let messageStringTable = MessageStringTable(locale: locale)
 
-        let doYouAgree = messageStringTable.localizedMessageString(forID: 0)
+        let doYouAgree = messageStringTable[0]
         XCTAssertEqual(doYouAgree, "Apa kamu Setuju?.")
 
-        let youGotApple = messageStringTable.localizedMessageString(forID: 153, arguments: "Apple", 1)
+        let youGotApple = messageStringTable[153, arguments: "Apple", 1]
         XCTAssertEqual(youGotApple, "Apple yang kamu dapat adalah 1  ")
     }
 
@@ -79,10 +79,10 @@ final class MessageStringTableTests: XCTestCase {
         let locale = Locale(languageCode: .japanese)
         let messageStringTable = MessageStringTable(locale: locale)
 
-        let doYouAgree = messageStringTable.localizedMessageString(forID: 0)
+        let doYouAgree = messageStringTable[0]
         XCTAssertEqual(doYouAgree, "同意しますか？")
 
-        let youGotApple = messageStringTable.localizedMessageString(forID: 153, arguments: "リンゴ", 1)
+        let youGotApple = messageStringTable[153, arguments: "リンゴ", 1]
         XCTAssertEqual(youGotApple, "リンゴ 1 個獲得")
     }
 
@@ -90,10 +90,10 @@ final class MessageStringTableTests: XCTestCase {
         let locale = Locale(languageCode: .korean)
         let messageStringTable = MessageStringTable(locale: locale)
 
-        let doYouAgree = messageStringTable.localizedMessageString(forID: 0)
+        let doYouAgree = messageStringTable[0]
         XCTAssertEqual(doYouAgree, "동의 하십니까?")
 
-        let youGotApple = messageStringTable.localizedMessageString(forID: 153, arguments: "사과", 1)
+        let youGotApple = messageStringTable[153, arguments: "사과", 1]
         XCTAssertEqual(youGotApple, "사과 1 개 획득")
     }
 
@@ -101,10 +101,10 @@ final class MessageStringTableTests: XCTestCase {
         let locale = Locale(languageCode: .portuguese, languageRegion: .brazil)
         let messageStringTable = MessageStringTable(locale: locale)
 
-        let doYouAgree = messageStringTable.localizedMessageString(forID: 0)
+        let doYouAgree = messageStringTable[0]
         XCTAssertEqual(doYouAgree, "Você deseja assistir o Replay?")
 
-        let youGotApple = messageStringTable.localizedMessageString(forID: 153, arguments: "Maçã", 1)
+        let youGotApple = messageStringTable[153, arguments: "Maçã", 1]
         XCTAssertEqual(youGotApple, "Você obteve Maçã (1).")
     }
 
@@ -112,10 +112,10 @@ final class MessageStringTableTests: XCTestCase {
         let locale = Locale(languageCode: .russian)
         let messageStringTable = MessageStringTable(locale: locale)
 
-        let doYouAgree = messageStringTable.localizedMessageString(forID: 0)
+        let doYouAgree = messageStringTable[0]
         XCTAssertEqual(doYouAgree, "Вы согласны?")
 
-        let youGotApple = messageStringTable.localizedMessageString(forID: 153, arguments: "Яблоко", 1)
+        let youGotApple = messageStringTable[153, arguments: "Яблоко", 1]
         XCTAssertEqual(youGotApple, "Вы получаете Яблоко (1).")
     }
 
@@ -123,10 +123,10 @@ final class MessageStringTableTests: XCTestCase {
         let locale = Locale(languageCode: .spanish)
         let messageStringTable = MessageStringTable(locale: locale)
 
-        let doYouAgree = messageStringTable.localizedMessageString(forID: 0)
+        let doYouAgree = messageStringTable[0]
         XCTAssertEqual(doYouAgree, "¿Estás de acuerdo?")
 
-        let youGotApple = messageStringTable.localizedMessageString(forID: 153, arguments: "Apple", 1)
+        let youGotApple = messageStringTable[153, arguments: "Apple", 1]
         XCTAssertEqual(youGotApple, "Obtuviste Apple (1).")
     }
 
@@ -134,10 +134,10 @@ final class MessageStringTableTests: XCTestCase {
         let locale = Locale(languageCode: .thai)
         let messageStringTable = MessageStringTable(locale: locale)
 
-        let doYouAgree = messageStringTable.localizedMessageString(forID: 0)
+        let doYouAgree = messageStringTable[0]
         XCTAssertEqual(doYouAgree, "คุณตกลงหรือไม่?")
 
-        let youGotApple = messageStringTable.localizedMessageString(forID: 153, arguments: "Apple", 1)
+        let youGotApple = messageStringTable[153, arguments: "Apple", 1]
         XCTAssertEqual(youGotApple, "ได้รับ Apple 1 ชิ้น")
     }
 
@@ -145,10 +145,10 @@ final class MessageStringTableTests: XCTestCase {
         let locale = Locale(languageCode: .turkish)
         let messageStringTable = MessageStringTable(locale: locale)
 
-        let doYouAgree = messageStringTable.localizedMessageString(forID: 0)
+        let doYouAgree = messageStringTable[0]
         XCTAssertEqual(doYouAgree, "Do you agree?")
 
-        let youGotApple = messageStringTable.localizedMessageString(forID: 153, arguments: "Apple", 1)
+        let youGotApple = messageStringTable[153, arguments: "Apple", 1]
         XCTAssertEqual(youGotApple, "You got Apple (1).")
     }
 }

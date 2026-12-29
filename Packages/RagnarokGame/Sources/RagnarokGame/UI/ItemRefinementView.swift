@@ -24,7 +24,7 @@ struct ItemRefinementView: View {
             ItemRefinementProcessView(item: selectedItem, refinement: refinement)
         } else {
             ItemSelectionListView(
-                title: title,
+                title: gameContext.messageStringTable[2966],
                 entries: refinableItems.map { item in
                     let baseName = gameContext.itemInfoTable.localizedIdentifiedItemName(forItemID: item.itemID) ?? "\(item.itemID)"
                     let name = item.refine > 0 ? "+\(item.refine) \(baseName)" : baseName
@@ -38,10 +38,6 @@ struct ItemRefinementView: View {
                 }
             )
         }
-    }
-
-    private var title: String {
-        gameContext.messageStringTable.localizedMessageString(forID: 2966)
     }
 
     private var refinableItems: [InventoryItem] {
@@ -189,7 +185,7 @@ private struct ItemRefinementProcessView: View {
     }
 
     private var title: String {
-        gameContext.messageStringTable.localizedMessageString(forID: 2966)
+        gameContext.messageStringTable[2966]
     }
 
     private var itemDisplayName: String {

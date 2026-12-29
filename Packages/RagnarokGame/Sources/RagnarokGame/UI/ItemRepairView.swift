@@ -20,7 +20,7 @@ struct ItemRepairView: View {
 
     var body: some View {
         ItemSelectionListView(
-            title: gameContext.messageStringTable.localizedMessageString(forID: 812),
+            title: gameContext.messageStringTable[812],
             entries: items.map { item in
                 let baseName = gameContext.itemInfoTable.localizedIdentifiedItemName(forItemID: item.itemID) ?? "\(item.itemID)"
                 let name = item.refine > 0 ? "+\(item.refine) \(baseName)" : baseName

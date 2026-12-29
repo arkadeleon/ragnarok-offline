@@ -25,7 +25,7 @@ struct WarpListView: View {
     var body: some View {
         GameWindow {
             VStack(spacing: 5) {
-                Text(gameContext.messageStringTable.localizedMessageString(forID: 213))
+                Text(gameContext.messageStringTable[213])
                     .font(.game())
                     .foregroundStyle(Color.gameLabel)
                     .frame(maxWidth: .infinity, alignment: .leading)

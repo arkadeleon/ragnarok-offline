@@ -68,7 +68,7 @@ struct ItemMergeView: View {
                 .frame(width: 42, height: 20)
             }
         }
-        .gameWindowTitle(Text(gameContext.messageStringTable.localizedMessageString(forID: 2169)))
+        .gameWindowTitle(Text(gameContext.messageStringTable[2169]))
         .gameWindowCloseAction {
             playSession.cancelItemMerge()
         }

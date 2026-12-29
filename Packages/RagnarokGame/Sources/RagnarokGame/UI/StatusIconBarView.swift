@@ -239,9 +239,9 @@ private struct StatusDescriptionView: View {
         let seconds = Int(remainingTime)
 
         let messageStringTable = gameContext.messageStringTable
-        let secondsText = "\(seconds % 60) \(messageStringTable.localizedMessageString(forID: 1808))"
+        let secondsText = "\(seconds % 60) \(messageStringTable[1808])"
         if seconds >= 60 {
-            return "\(seconds / 60) \(messageStringTable.localizedMessageString(forID: 1807)) \(secondsText)"
+            return "\(seconds / 60) \(messageStringTable[1807]) \(secondsText)"
         } else {
             return secondsText
         }

@@ -113,7 +113,7 @@ struct EquipmentView: View {
                 .frame(height: 20)
             }
         }
-        .gameWindowTitle(Text(gameContext.messageStringTable.localizedMessageString(forID: 104)))
+        .gameWindowTitle(Text(gameContext.messageStringTable[104]))
         .gameWindowCloseAction(onClose)
         .frame(width: isShowingSwapEquipment && !isVertical ? 640 : 320)
         .task {

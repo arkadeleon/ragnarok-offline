@@ -82,7 +82,7 @@ struct CharacterMakeView: View {
                 .frame(width: 42, height: 20)
             }
         }
-        .gameWindowTitle(Text(gameContext.messageStringTable.localizedMessageString(forID: 3355)))
+        .gameWindowTitle(Text(gameContext.messageStringTable[3355]))
         .frame(width: 576, height: 342)
         .task {
             character.job = 0

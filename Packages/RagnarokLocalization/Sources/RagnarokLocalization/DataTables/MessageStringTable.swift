@@ -25,11 +25,11 @@ final public class MessageStringTable {
         }
     }
 
-    public func localizedMessageString(forID messageID: Int) -> String {
+    public subscript(messageID: Int) -> String {
         messageStringsByID[messageID] ?? "<MSG_\(messageID)>"
     }
 
-    public func localizedMessageString(forID messageID: Int, arguments: any CVarArg...) -> String {
+    public subscript(messageID: Int, arguments arguments: any CVarArg...) -> String {
         if let messageString = messageStringsByID[messageID] {
             String(format: messageString.replacingOccurrences(of: "%s", with: "%@"), arguments: arguments)
         } else {

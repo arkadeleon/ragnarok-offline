@@ -85,7 +85,7 @@ struct OptionsView: View {
             }
             .padding(.vertical, 20)
         }
-        .gameWindowTitle(Text(gameContext.messageStringTable.localizedMessageString(forID: 1483)))
+        .gameWindowTitle(Text(gameContext.messageStringTable[1483]))
         .gameWindowCloseAction(onClose)
         .frame(width: 280)
     }

@@ -172,8 +172,8 @@ final public class GameSession {
                 break
             }
 
-            let localizedMessage = context.messageStringTable.localizedMessageString(forID: 1)
-            returnToLogin(errorMessage: localizedMessage)
+            let messageString = context.messageStringTable[1]
+            returnToLogin(errorMessage: messageString)
         case .decoding, .encoding:
             break
         }
@@ -259,8 +259,8 @@ final public class GameSession {
             stopLoginClient()
 
             let message = LoginRefusedMessage(from: packet)
-            let localizedMessage = context.messageStringTable.localizedMessageString(forID: message.messageID, arguments: message.unblockTime)
-            let errorMessage = GameSession.ErrorMessage(content: localizedMessage) { gameSession, errorMessage in
+            let messageString = context.messageStringTable[message.messageID, arguments: message.unblockTime]
+            let errorMessage = GameSession.ErrorMessage(content: messageString) { gameSession, errorMessage in
                 gameSession.removeErrorMessage(errorMessage)
                 gameSession.resetLoginPhase()
             }
@@ -269,8 +269,8 @@ final public class GameSession {
             stopLoginClient()
 
             let message = BannedMessage(from: packet)
-            let localizedMessage = context.messageStringTable.localizedMessageString(forID: message.messageID)
-            let errorMessage = GameSession.ErrorMessage(content: localizedMessage) { gameSession, errorMessage in
+            let messageString = context.messageStringTable[message.messageID]
+            let errorMessage = GameSession.ErrorMessage(content: messageString) { gameSession, errorMessage in
                 gameSession.removeErrorMessage(errorMessage)
                 gameSession.resetLoginPhase()
             }
@@ -425,8 +425,8 @@ final public class GameSession {
         case _ as PACKET_HC_REFUSE_ENTER:
             switch stage {
             case .login(.waitingForMapServer):
-                let localizedMessage = context.messageStringTable.localizedMessageString(forID: 9)
-                let errorMessage = GameSession.ErrorMessage(content: localizedMessage) { gameSession, errorMessage in
+                let messageString = context.messageStringTable[9]
+                let errorMessage = GameSession.ErrorMessage(content: messageString) { gameSession, errorMessage in
                     gameSession.removeErrorMessage(errorMessage)
                     gameSession.stage = .login(.characterSelect(gameSession.characters))
                 }
@@ -434,8 +434,8 @@ final public class GameSession {
             default:
                 stopCharClient()
 
-                let localizedMessage = context.messageStringTable.localizedMessageString(forID: 9)
-                let errorMessage = GameSession.ErrorMessage(content: localizedMessage) { gameSession, errorMessage in
+                let messageString = context.messageStringTable[9]
+                let errorMessage = GameSession.ErrorMessage(content: messageString) { gameSession, errorMessage in
                     gameSession.removeErrorMessage(errorMessage)
                     gameSession.resetLoginPhase()
                 }
@@ -450,8 +450,8 @@ final public class GameSession {
                 startMapClient(character: character, mapServer: mapServer)
             }
         case _ as PACKET_HC_NOTIFY_ACCESSIBLE_MAPNAME:
-            let localizedMessage = context.messageStringTable.localizedMessageString(forID: 1811)
-            let errorMessage = GameSession.ErrorMessage(content: localizedMessage) { gameSession, errorMessage in
+            let messageString = context.messageStringTable[1811]
+            let errorMessage = GameSession.ErrorMessage(content: messageString) { gameSession, errorMessage in
                 gameSession.removeErrorMessage(errorMessage)
                 gameSession.stage = .login(.characterSelect(gameSession.characters))
             }
@@ -463,8 +463,8 @@ final public class GameSession {
             stage = .login(.characterSelect(characters))
         case let packet as PACKET_HC_REFUSE_MAKECHAR:
             let message = MakeCharRefusedMessage(from: packet)
-            let localizedMessage = context.messageStringTable.localizedMessageString(forID: message.messageID)
-            let errorMessage = GameSession.ErrorMessage(content: localizedMessage)
+            let messageString = context.messageStringTable[message.messageID]
+            let errorMessage = GameSession.ErrorMessage(content: messageString)
             errorMessages.append(errorMessage)
         case _ as PACKET_HC_ACCEPT_DELETECHAR:
             break
@@ -476,8 +476,8 @@ final public class GameSession {
                 charClient?.sendPacket(packet)
             } else {
                 let message = DeleteCharReservedMessage(from: packet)
-                let localizedMessage = context.messageStringTable.localizedMessageString(forID: message.messageID)
-                let errorMessage = GameSession.ErrorMessage(content: localizedMessage)
+                let messageString = context.messageStringTable[message.messageID]
+                let errorMessage = GameSession.ErrorMessage(content: messageString)
                 errorMessages.append(errorMessage)
             }
         case let packet as PACKET_HC_DELETE_CHAR3:
@@ -486,8 +486,8 @@ final public class GameSession {
                 stage = .login(.characterSelect(characters))
             } else {
                 let message = DeleteCharMessage(from: packet)
-                let localizedMessage = context.messageStringTable.localizedMessageString(forID: message.messageID)
-                let errorMessage = GameSession.ErrorMessage(content: localizedMessage)
+                let messageString = context.messageStringTable[message.messageID]
+                let errorMessage = GameSession.ErrorMessage(content: messageString)
                 errorMessages.append(errorMessage)
             }
         case _ as PACKET_HC_DELETE_CHAR3_CANCEL:
@@ -504,8 +504,8 @@ final public class GameSession {
             stopCharClient()
 
             let message = BannedMessage(from: packet)
-            let localizedMessage = context.messageStringTable.localizedMessageString(forID: message.messageID)
-            let errorMessage = GameSession.ErrorMessage(content: localizedMessage) { gameSession, errorMessage in
+            let messageString = context.messageStringTable[message.messageID]
+            let errorMessage = GameSession.ErrorMessage(content: messageString) { gameSession, errorMessage in
                 gameSession.removeErrorMessage(errorMessage)
                 gameSession.resetLoginPhase()
             }

@@ -34,7 +34,7 @@ struct ItemMakingProcessView: View {
     var body: some View {
         GameWindow {
             VStack(alignment: .leading, spacing: 8) {
-                Text(headerTitle)
+                Text(itemName + gameContext.messageStringTable[427])
                     .font(.game())
                     .foregroundStyle(Color.gameLabel)
 
@@ -108,7 +108,7 @@ struct ItemMakingProcessView: View {
                 .frame(width: 42, height: 20)
             }
         }
-        .gameWindowTitle(Text(windowTitle))
+        .gameWindowTitle(Text(itemName + gameContext.messageStringTable[426]))
         .gameWindowCloseAction {
             playSession.cancelItemMakingProcess()
         }
@@ -120,14 +120,6 @@ struct ItemMakingProcessView: View {
 
     private var itemName: String {
         gameContext.itemInfoTable.localizedIdentifiedItemName(forItemID: itemID) ?? "\(itemID)"
-    }
-
-    private var windowTitle: String {
-        itemName + gameContext.messageStringTable.localizedMessageString(forID: 426)
-    }
-
-    private var headerTitle: String {
-        itemName + gameContext.messageStringTable.localizedMessageString(forID: 427)
     }
 
     private var requiredMaterials: [String] {

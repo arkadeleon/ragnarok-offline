@@ -83,9 +83,9 @@ struct NPCShopView: View {
     private var title: Text {
         switch shop {
         case .buy:
-            Text(gameContext.messageStringTable.localizedMessageString(forID: 186))
+            Text(gameContext.messageStringTable[186])
         case .sell:
-            Text(gameContext.messageStringTable.localizedMessageString(forID: 185))
+            Text(gameContext.messageStringTable[185])
         }
     }
 

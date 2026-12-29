@@ -10,6 +10,7 @@ import SwiftUI
 struct LoginStageView: View {
     var loginPhase: LoginStage.Phase
 
+    @Environment(GameContext.self) private var gameContext
     @Environment(GameSession.self) private var gameSession
 
     var body: some View {
@@ -19,18 +20,14 @@ struct LoginStageView: View {
                     switch loginPhase {
                     case .login:
                         LoginView()
-                    case .loggingIn:
-                        LoginLoadingView()
                     case .charServerList(let charServers):
                         CharServerListView(charServers: charServers)
-                    case .connectingCharServer:
-                        LoginLoadingView()
                     case .characterSelect(let characters):
                         CharacterSelectView(characters: characters)
                     case .characterMake(let slot):
                         CharacterMakeView(slot: slot)
-                    case .waitingForMapServer:
-                        LoginLoadingView()
+                    case .loggingIn, .connectingCharServer, .waitingForMapServer:
+                        MessageBoxView(gameContext.messageStringTable[121])
                     }
                 }
                 .frame(minWidth: geometry.size.width, minHeight: geometry.size.height)

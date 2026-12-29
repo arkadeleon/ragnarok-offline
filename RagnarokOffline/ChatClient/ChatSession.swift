@@ -222,14 +222,14 @@ final class ChatSession {
             let message = LoginRefusedMessage(from: packet)
             messages.append(.serverText("Refused"))
 
-            let localizedMessage = messageStringTable.localizedMessageString(forID: message.messageID, arguments: message.unblockTime)
-            messages.append(.serverText(localizedMessage))
+            let messageString = messageStringTable[message.messageID, arguments: message.unblockTime]
+            messages.append(.serverText(messageString))
         case let packet as PACKET_SC_NOTIFY_BAN:
             let message = BannedMessage(from: packet)
             messages.append(.serverText("Banned"))
 
-            let localizedMessage = messageStringTable.localizedMessageString(forID: message.messageID)
-            messages.append(.serverText(localizedMessage))
+            let messageString = messageStringTable[message.messageID]
+            messages.append(.serverText(messageString))
         default:
             break
         }
@@ -354,8 +354,8 @@ final class ChatSession {
             let message = BannedMessage(from: packet)
             messages.append(.serverText("Banned"))
 
-            let localizedMessage = messageStringTable.localizedMessageString(forID: message.messageID)
-            messages.append(.serverText(localizedMessage))
+            let messageString = messageStringTable[message.messageID]
+            messages.append(.serverText(messageString))
         default:
             break
         }
@@ -453,8 +453,8 @@ final class ChatSession {
             let message = BannedMessage(from: packet)
             messages.append(.serverText("Banned"))
 
-            let localizedMessage = messageStringTable.localizedMessageString(forID: message.messageID)
-            messages.append(.serverText(localizedMessage))
+            let messageString = messageStringTable[message.messageID]
+            messages.append(.serverText(messageString))
         default:
             break
         }

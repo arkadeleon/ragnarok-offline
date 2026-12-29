@@ -34,7 +34,7 @@ struct InventoryView: View {
                 }
                 .fixedSize(horizontal: false, vertical: true)
             }
-            .gameWindowTitle(Text(gameContext.messageStringTable.localizedMessageString(forID: 106)))
+            .gameWindowTitle(Text(gameContext.messageStringTable[106]))
             .gameWindowCloseAction(onClose)
             .geometryGroup()
             .blur(radius: selectedItem == nil && throwingItem == nil ? 0 : 5)

@@ -201,8 +201,8 @@ final class PlaySession {
         switch error {
         case .network, .disconnected:
             if case .connecting = mapPhase {
-                let localizedMessage = context.messageStringTable.localizedMessageString(forID: 1)
-                delegate?.playSession(self, didFailToEnterWithErrorMessage: localizedMessage)
+                let messageString = context.messageStringTable[1]
+                delegate?.playSession(self, didFailToEnterWithErrorMessage: messageString)
             } else {
                 delegate?.playSessionDidDisconnect(self)
             }
@@ -218,8 +218,8 @@ final class PlaySession {
             let currentTime = CACurrentMediaTime()
             serverClock.synchronize(serverTick: packet.startTime, receiveTime: currentTime)
         case _ as PACKET_ZC_REFUSE_ENTER:
-            let localizedMessage = context.messageStringTable.localizedMessageString(forID: 9)
-            delegate?.playSession(self, didFailToEnterWithErrorMessage: localizedMessage)
+            let messageString = context.messageStringTable[9]
+            delegate?.playSession(self, didFailToEnterWithErrorMessage: messageString)
         case let packet as PACKET_ZC_RESTART_ACK:
             if packet.type == 1 {
                 delegate?.playSessionDidRestart(self)
@@ -244,8 +244,8 @@ final class PlaySession {
             }
         case let packet as PACKET_SC_NOTIFY_BAN:
             let message = BannedMessage(from: packet)
-            let localizedMessage = context.messageStringTable.localizedMessageString(forID: message.messageID)
-            delegate?.playSession(self, didReceiveErrorMessage: localizedMessage)
+            let messageString = context.messageStringTable[message.messageID]
+            delegate?.playSession(self, didReceiveErrorMessage: messageString)
         case let packet as PACKET_ZC_NPCACK_MAPMOVE:
             let mapName = packet.mapName.replacingOccurrences(of: ".gat", with: ".rsw")
             let position = SIMD2(x: Int(packet.xPos), y: Int(packet.yPos))

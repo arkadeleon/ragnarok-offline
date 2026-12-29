@@ -20,7 +20,7 @@ struct ItemIdentifyView: View {
 
     var body: some View {
         ItemSelectionListView(
-            title: gameContext.messageStringTable.localizedMessageString(forID: 521),
+            title: gameContext.messageStringTable[521],
             entries: indices.compactMap { index in
                 guard let item = playSession.inventory.items[index] else {
                     return nil

@@ -64,7 +64,7 @@ struct StatusView: View {
             }
             .padding(6)
         }
-        .gameWindowTitle(Text(gameContext.messageStringTable.localizedMessageString(forID: 105)))
+        .gameWindowTitle(Text(gameContext.messageStringTable[105]))
         .gameWindowCloseAction(onClose)
         .frame(width: 320)
     }

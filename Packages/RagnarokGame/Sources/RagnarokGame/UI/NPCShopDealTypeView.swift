@@ -12,7 +12,7 @@ struct NPCShopDealTypeView: View {
     @Environment(GameContext.self) private var gameContext
 
     var body: some View {
-        MessageBoxView(gameContext.messageStringTable.localizedMessageString(forID: 92)) {
+        MessageBoxView(gameContext.messageStringTable[92]) {
             // btn_buy.bmp
             Button {
                 playSession.selectDealType(.buy)

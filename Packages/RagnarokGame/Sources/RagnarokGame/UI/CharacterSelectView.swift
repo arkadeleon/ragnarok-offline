@@ -120,7 +120,7 @@ struct CharacterSelectView: View {
         .frame(width: 576)
         .overlay(alignment: .center) {
             if showingDeleteConfirmation {
-                MessageBoxView(gameContext.messageStringTable.localizedMessageString(forID: 19)) {
+                MessageBoxView(gameContext.messageStringTable[19]) {
                     // btn_ok.bmp
                     Button {
                         if let charID = selectedCharacter?.charID {
@@ -143,7 +143,7 @@ struct CharacterSelectView: View {
                     .frame(width: 42, height: 20)
                 }
             } else if showingCancelConfirmation {
-                MessageBoxView(gameContext.messageStringTable.localizedMessageString(forID: 17)) {
+                MessageBoxView(gameContext.messageStringTable[17]) {
                     // btn_ok.bmp
                     Button {
                         gameSession.exitCurrentPhase()

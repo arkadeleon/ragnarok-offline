@@ -72,7 +72,7 @@ final class MessageCenter {
             return
         }
 
-        let messageString = messageStringTable.localizedMessageString(forID: 502)
+        let messageString = messageStringTable[502]
         let message = MessageCenter.Message(content: messageString, type: .error, category: .general)
         messages.append(message)
     }
@@ -91,23 +91,23 @@ final class MessageCenter {
 
             if percent > oldPercent {
                 if percent >= overweightThresholdPercent && oldPercent < overweightThresholdPercent {
-                    let messageString = messageStringTable.localizedMessageString(forID: 3311, arguments: overweightThresholdPercent)
+                    let messageString = messageStringTable[3311, arguments: overweightThresholdPercent]
                     let message = MessageCenter.Message(content: messageString, type: .error, category: .general)
                     messages.append(message)
                 }
                 if percent >= 90 && oldPercent < 90 {
-                    let messageString = messageStringTable.localizedMessageString(forID: 307)
+                    let messageString = messageStringTable[307]
                     let message = MessageCenter.Message(content: messageString, type: .error, category: .general)
                     messages.append(message)
                 }
             } else if percent < oldPercent {
                 if percent < overweightThresholdPercent && oldPercent >= overweightThresholdPercent {
-                    let messageString = messageStringTable.localizedMessageString(forID: 308)
+                    let messageString = messageStringTable[308]
                     let message = MessageCenter.Message(content: messageString, type: .system, category: .general)
                     messages.append(message)
                 }
                 if percent < 90 && oldPercent >= 90 {
-                    let messageString = messageStringTable.localizedMessageString(forID: 309)
+                    let messageString = messageStringTable[309]
                     let message = MessageCenter.Message(content: messageString, type: .system, category: .general)
                     messages.append(message)
                 }
@@ -121,22 +121,22 @@ final class MessageCenter {
             let percent = (newStatus.weight * 100) / newStatus.maxWeight
 
             if percent < overweightThresholdPercent && oldPercent >= overweightThresholdPercent {
-                let messageString = messageStringTable.localizedMessageString(forID: 308)
+                let messageString = messageStringTable[308]
                 let message = MessageCenter.Message(content: messageString, type: .system, category: .general)
                 messages.append(message)
             }
             if percent < 90 && oldPercent >= 90 {
-                let messageString = messageStringTable.localizedMessageString(forID: 309)
+                let messageString = messageStringTable[309]
                 let message = MessageCenter.Message(content: messageString, type: .system, category: .general)
                 messages.append(message)
             }
         case .manner:
             if newStatus.manner < 0 {
-                let messageString = messageStringTable.localizedMessageString(forID: 664, arguments: -newStatus.manner)
+                let messageString = messageStringTable[664, arguments: -newStatus.manner]
                 let message = MessageCenter.Message(content: messageString, type: .error, category: .general)
                 messages.append(message)
             } else if oldStatus.manner < 0 {
-                let messageString = messageStringTable.localizedMessageString(forID: 665)
+                let messageString = messageStringTable[665]
                 let message = MessageCenter.Message(content: messageString, type: .system, category: .general)
                 messages.append(message)
             }
@@ -148,11 +148,11 @@ final class MessageCenter {
     func addMessage(for packet: PACKET_ZC_NOTIFY_EXP) {
         if packet.expType == 0 {
             if packet.varID == 1 {
-                let messageString = messageStringTable.localizedMessageString(forID: 1613, arguments: packet.amount)
+                let messageString = messageStringTable[1613, arguments: packet.amount]
                 let message = MessageCenter.Message(content: messageString, type: .info, category: .exp)
                 messages.append(message)
             } else if packet.varID == 2 {
-                let messageString = messageStringTable.localizedMessageString(forID: 1614, arguments: packet.amount)
+                let messageString = messageStringTable[1614, arguments: packet.amount]
                 let message = MessageCenter.Message(content: messageString, type: .info, category: .exp)
                 messages.append(message)
             }
@@ -175,12 +175,12 @@ final class MessageCenter {
             } else {
                 itemInfoTable.localizedUnidentifiedItemName(forItemID: itemID) ?? "\(itemID)"
             }
-            let messageString = messageStringTable.localizedMessageString(forID: 153, arguments: itemName, packet.count)
+            let messageString = messageStringTable[153, arguments: itemName, packet.count]
             let message = MessageCenter.Message(content: messageString, type: .system, category: .item)
             messages.append(message)
         } else {
             let pickupFailedMessage = ItemPickupFailedMessage(from: packet)
-            let messageString = messageStringTable.localizedMessageString(forID: pickupFailedMessage.messageID)
+            let messageString = messageStringTable[pickupFailedMessage.messageID]
             let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
             messages.append(message)
         }
@@ -191,7 +191,7 @@ final class MessageCenter {
             return
         }
 
-        let messageString = messageStringTable.localizedMessageString(forID: expansionMessage.messageID)
+        let messageString = messageStringTable[expansionMessage.messageID]
         let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
         messages.append(message)
     }
@@ -201,7 +201,7 @@ final class MessageCenter {
             return
         }
 
-        let messageString = messageStringTable.localizedMessageString(forID: expansionMessage.messageID)
+        let messageString = messageStringTable[expansionMessage.messageID]
         let message = MessageCenter.Message(content: messageString, type: packet.result == 0 ? .system : .error, category: .item)
         messages.append(message)
     }
@@ -213,11 +213,11 @@ final class MessageCenter {
 
         if flag == .ok {
             let itemName = itemInfoTable.localizedIdentifiedItemName(forItemID: itemID) ?? "\(itemID)"
-            let messageString = messageStringTable.localizedMessageString(forID: 170)
+            let messageString = messageStringTable[170]
             let message = MessageCenter.Message(content: "\(itemName) " + messageString, type: .system, category: .item)
             messages.append(message)
         } else {
-            let messageString = messageStringTable.localizedMessageString(forID: 372)
+            let messageString = messageStringTable[372]
             let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
             messages.append(message)
         }
@@ -230,7 +230,7 @@ final class MessageCenter {
 
         if flag != .ok {
             let itemName = itemInfoTable.localizedIdentifiedItemName(forItemID: itemID) ?? "\(itemID)"
-            let messageString = messageStringTable.localizedMessageString(forID: 171)
+            let messageString = messageStringTable[171]
             let message = MessageCenter.Message(content: "\(itemName) " + messageString, type: .error, category: .item)
             messages.append(message)
         }
@@ -241,7 +241,7 @@ final class MessageCenter {
             return
         }
 
-        let messageString = messageStringTable.localizedMessageString(forID: 3956)
+        let messageString = messageStringTable[3956]
         let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
         messages.append(message)
     }
@@ -253,11 +253,11 @@ final class MessageCenter {
             }
 
             let itemName = itemInfoTable.localizedIdentifiedItemName(forItemID: itemID) ?? "\(itemID)"
-            let messageString = messageStringTable.localizedMessageString(forID: 3143)
+            let messageString = messageStringTable[3143]
             let message = MessageCenter.Message(content: "\(itemName)\(messageString)", type: .system, category: .item)
             messages.append(message)
         } else {
-            let messageString = messageStringTable.localizedMessageString(forID: 3033)
+            let messageString = messageStringTable[3033]
             let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
             messages.append(message)
         }
@@ -270,11 +270,11 @@ final class MessageCenter {
             }
 
             let itemName = itemInfoTable.localizedIdentifiedItemName(forItemID: itemID) ?? "\(itemID)"
-            let messageString = messageStringTable.localizedMessageString(forID: 3144)
+            let messageString = messageStringTable[3144]
             let message = MessageCenter.Message(content: "\(itemName)\(messageString)", type: .system, category: .item)
             messages.append(message)
         } else {
-            let messageString = messageStringTable.localizedMessageString(forID: 3009)
+            let messageString = messageStringTable[3009]
             let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
             messages.append(message)
         }
@@ -285,35 +285,35 @@ final class MessageCenter {
             return
         }
 
-        let messageString = messageStringTable.localizedMessageString(forID: 3040)
+        let messageString = messageStringTable[3040]
         let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
         messages.append(message)
     }
 
     func addMessage(for packet: PACKET_ZC_NOTIFY_BIND_ON_EQUIP, itemID: Int) {
         let itemName = itemInfoTable.localizedIdentifiedItemName(forItemID: itemID) ?? "\(itemID)"
-        let messageString = messageStringTable.localizedMessageString(forID: 1328, arguments: itemName)
+        let messageString = messageStringTable[1328, arguments: itemName]
         let message = MessageCenter.Message(content: messageString, type: .system, category: .item)
         messages.append(message)
     }
 
     func addMessage(for packet: PACKET_ZC_ACK_ITEMIDENTIFY) {
         let messageID = packet.result == 0 ? 491 : 492
-        let messageString = messageStringTable.localizedMessageString(forID: messageID)
+        let messageString = messageStringTable[messageID]
         let message = MessageCenter.Message(content: messageString, type: packet.result == 0 ? .system : .error, category: .item)
         messages.append(message)
     }
 
     func addMessage(for packet: PACKET_ZC_ACK_ITEMCOMPOSITION) {
         let messageID = packet.result == 0 ? 493 : 494
-        let messageString = messageStringTable.localizedMessageString(forID: messageID)
+        let messageString = messageStringTable[messageID]
         let message = MessageCenter.Message(content: messageString, type: packet.result == 0 ? .system : .error, category: .item)
         messages.append(message)
     }
 
     func addMessage(for packet: PACKET_ZC_ACK_ITEMREPAIR) {
         let messageID = packet.result == 0 ? 813 : 814
-        let messageString = messageStringTable.localizedMessageString(forID: messageID)
+        let messageString = messageStringTable[messageID]
         let message = MessageCenter.Message(content: messageString, type: packet.result == 0 ? .system : .error, category: .item)
         messages.append(message)
     }
@@ -323,7 +323,7 @@ final class MessageCenter {
             return
         }
 
-        let messageString = messageStringTable.localizedMessageString(forID: 424)
+        let messageString = messageStringTable[424]
         let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
         messages.append(message)
     }
@@ -335,7 +335,7 @@ final class MessageCenter {
 
         let itemID = Int(packet.itemId)
         let itemName = itemInfoTable.localizedIdentifiedItemName(forItemID: itemID) ?? "\(itemID)"
-        let messageString = messageStringTable.localizedMessageString(forID: weaponRefineUsedMessage.messageID, arguments: itemName)
+        let messageString = messageStringTable[weaponRefineUsedMessage.messageID, arguments: itemName]
         let message = MessageCenter.Message(content: messageString, type: packet.result == 0 ? .system : .error, category: .item)
         messages.append(message)
     }
@@ -345,13 +345,13 @@ final class MessageCenter {
             return
         }
 
-        let messageString = messageStringTable.localizedMessageString(forID: itemRefinedMessage.messageID)
+        let messageString = messageStringTable[itemRefinedMessage.messageID]
         let message = MessageCenter.Message(content: messageString, type: packet.result == 0 ? .system : .error, category: .item)
         messages.append(message)
     }
 
     func addItemRefinementUnavailableMessage() {
-        let messageString = messageStringTable.localizedMessageString(forID: 2970)
+        let messageString = messageStringTable[2970]
         let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
         messages.append(message)
     }
@@ -361,7 +361,7 @@ final class MessageCenter {
             return
         }
 
-        let messageString = messageStringTable.localizedMessageString(forID: 424)
+        let messageString = messageStringTable[424]
         let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
         messages.append(message)
     }
@@ -373,7 +373,7 @@ final class MessageCenter {
 
         let itemID = Int(packet.itemId)
         let itemName = itemInfoTable.localizedIdentifiedItemName(forItemID: itemID) ?? "\(itemID)"
-        let messageString = messageStringTable.localizedMessageString(forID: itemMakingResultMessage.messageID, arguments: itemName)
+        let messageString = messageStringTable[itemMakingResultMessage.messageID, arguments: itemName]
         let isSuccess = packet.result % 2 == 0
         let message = MessageCenter.Message(content: messageString, type: isSuccess ? .system : .error, category: .item)
         messages.append(message)
@@ -384,13 +384,13 @@ final class MessageCenter {
             return
         }
 
-        let messageString = messageStringTable.localizedMessageString(forID: itemMergeResultMessage.messageID)
+        let messageString = messageStringTable[itemMergeResultMessage.messageID]
         let message = MessageCenter.Message(content: messageString, type: packet.reason == 0 ? .system : .error, category: .item)
         messages.append(message)
     }
 
     func addItemMergeSelectionErrorMessage() {
-        let messageString = messageStringTable.localizedMessageString(forID: 2170)
+        let messageString = messageStringTable[2170]
         let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
         messages.append(message)
     }
@@ -401,11 +401,11 @@ final class MessageCenter {
 
     func addMessage(for packet: PACKET_ZC_ACK_ADDITEM_TO_CART) {
         if packet.result == 0 {
-            let messageString = messageStringTable.localizedMessageString(forID: 220)
+            let messageString = messageStringTable[220]
             let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
             messages.append(message)
         } else if packet.result == 1 {
-            let messageString = messageStringTable.localizedMessageString(forID: 221)
+            let messageString = messageStringTable[221]
             let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
             messages.append(message)
         }
@@ -417,12 +417,12 @@ final class MessageCenter {
         if objectAction.damage > 0 {
             if objectAction.sourceObjectID == account?.accountID {
                 // I deal damage
-                let messageString = messageStringTable.localizedMessageString(forID: 1607, arguments: "\(objectAction.targetObjectID)", objectAction.damage)
+                let messageString = messageStringTable[1607, arguments: "\(objectAction.targetObjectID)", objectAction.damage]
                 let message = MessageCenter.Message(content: messageString, type: .info, category: .battle)
                 messages.append(message)
             } else if objectAction.targetObjectID == account?.accountID {
                 // I receive damage
-                let messageString = messageStringTable.localizedMessageString(forID: 1605, arguments: "\(objectAction.sourceObjectID)", objectAction.damage)
+                let messageString = messageStringTable[1605, arguments: "\(objectAction.sourceObjectID)", objectAction.damage]
                 let message = MessageCenter.Message(content: messageString, type: .info, category: .battle)
                 messages.append(message)
             }
@@ -442,7 +442,7 @@ final class MessageCenter {
             return
         }
 
-        let messageString = messageStringTable.localizedMessageString(forID: attackFailedMessage.messageID)
+        let messageString = messageStringTable[attackFailedMessage.messageID]
         let message = MessageCenter.Message(content: messageString, type: packet.type == 3 ? .system : .error, category: .item)
         messages.append(message)
     }
@@ -455,7 +455,7 @@ final class MessageCenter {
         }
 
         let useSkillFailedMessage = UseSkillFailedMessage(from: packet)
-        let messageString = messageStringTable.localizedMessageString(forID: useSkillFailedMessage.messageID)
+        let messageString = messageStringTable[useSkillFailedMessage.messageID]
         let message = MessageCenter.Message(content: messageString, type: .error, category: .skill)
         messages.append(message)
     }
@@ -465,7 +465,7 @@ final class MessageCenter {
             return
         }
 
-        let messageString = messageStringTable.localizedMessageString(forID: warpPointRememberedMessage.messageID)
+        let messageString = messageStringTable[warpPointRememberedMessage.messageID]
         let messageType: MessageCenter.MessageType = packet.type == 0 ? .system : .error
         let message = MessageCenter.Message(content: messageString, type: messageType, category: .skill)
         messages.append(message)
@@ -489,20 +489,20 @@ final class MessageCenter {
         case 7: 1797
         default: 57
         }
-        let messageString = messageStringTable.localizedMessageString(forID: messageID)
+        let messageString = messageStringTable[messageID]
         let message = MessageCenter.Message(content: messageString, type: packet.result == 0 ? .system : .error, category: .item)
         messages.append(message)
     }
 
     func addMessage(for packet: PACKET_ZC_PC_SELL_RESULT) {
         let messageID = packet.result == 0 ? 54 : 57
-        let messageString = messageStringTable.localizedMessageString(forID: messageID)
+        let messageString = messageStringTable[messageID]
         let message = MessageCenter.Message(content: messageString, type: packet.result == 0 ? .system : .error, category: .item)
         messages.append(message)
     }
 
     func addInsufficientZenyMessage() {
-        let messageString = messageStringTable.localizedMessageString(forID: 55)
+        let messageString = messageStringTable[55]
         let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
         messages.append(message)
     }
