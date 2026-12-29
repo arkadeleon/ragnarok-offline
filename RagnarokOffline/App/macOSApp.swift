@@ -33,8 +33,10 @@ struct macOSApp: App {
                 serverPort: UInt16(appModel.settings.serverPort)!
             )
             GameWindowView(configuration: configuration, resourceManager: appModel.resourceManager)
+                .frame(minWidth: 640, minHeight: 480)
         }
         .windowStyle(.hiddenTitleBar)
+        .windowResizability(.contentMinSize)
         .restorationBehavior(.disabled)
     }
 
