@@ -553,8 +553,10 @@ final class PlaySession {
             inventory.update(from: packet)
             messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_ITEMCOMPOSITION_LIST:
+            let cardIndex = pendingCompositionCardIndex
+            pendingCompositionCardIndex = nil
             let equipIndices = packet.indices.map(Int.init)
-            if let cardIndex = pendingCompositionCardIndex, !equipIndices.isEmpty {
+            if let cardIndex, !equipIndices.isEmpty {
                 itemComposition = ItemComposition(cardIndex: cardIndex, equipIndices: equipIndices)
             } else {
                 itemComposition = nil
