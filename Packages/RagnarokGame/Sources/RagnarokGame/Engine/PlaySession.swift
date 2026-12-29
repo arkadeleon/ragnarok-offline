@@ -543,6 +543,7 @@ final class PlaySession {
         case let packet as PACKET_ZC_CHANGE_ITEM_OPTION:
             inventory.update(from: packet)
         case let packet as PACKET_ZC_NOTIFY_BIND_ON_EQUIP:
+            inventory.update(from: packet)
             if let item = inventory.items[Int(packet.index)] {
                 messageCenter.addMessage(for: packet, itemID: item.itemID)
             }

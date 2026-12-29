@@ -196,6 +196,10 @@ public struct Inventory {
         items[index] = item
     }
 
+    public mutating func update(from packet: PACKET_ZC_NOTIFY_BIND_ON_EQUIP) {
+        items[Int(packet.index)]?.bindOnEquipType = 2
+    }
+
     public mutating func update(from packet: PACKET_ZC_ACK_ITEMIDENTIFY) {
         guard packet.result == 0 else {
             return
