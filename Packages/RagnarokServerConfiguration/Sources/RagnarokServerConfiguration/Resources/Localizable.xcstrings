@@ -18148,6 +18148,38 @@
         }
       }
     },
+    "preset.development.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard 1× rates with common GM commands and unrestricted warp enabled."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "官方 1 倍倍率，默认开启常用 GM 指令与无限制传送权限。"
+          }
+        }
+      }
+    },
+    "preset.development.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Development"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开发调试"
+          }
+        }
+      }
+    },
     "preset.high_rate.description" : {
       "localizations" : {
         "en" : {

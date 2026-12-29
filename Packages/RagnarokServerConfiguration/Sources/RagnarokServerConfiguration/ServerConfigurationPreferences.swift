@@ -52,11 +52,11 @@ public struct ServerConfigurationPreferences: Codable, Equatable, Sendable {
         if let id = selectedProfileIDByMode[mode], profile(for: id) != nil {
             return id
         }
-        return ServerConfigurationProfile.officialID
+        return ServerConfigurationProfile.developmentID
     }
 
     func selectedProfile(for mode: ServerConfigurationMode) -> ServerConfigurationProfile {
-        profile(for: selectedProfileID(for: mode)) ?? .official
+        profile(for: selectedProfileID(for: mode)) ?? .development
     }
 
     func isSelected(
@@ -117,7 +117,7 @@ public struct ServerConfigurationPreferences: Codable, Equatable, Sendable {
         guard profile(for: profileID) != nil else {
             return
         }
-        if profileID == ServerConfigurationProfile.officialID {
+        if profileID == ServerConfigurationProfile.developmentID {
             selectedProfileIDByMode[mode] = nil
         } else {
             selectedProfileIDByMode[mode] = profileID

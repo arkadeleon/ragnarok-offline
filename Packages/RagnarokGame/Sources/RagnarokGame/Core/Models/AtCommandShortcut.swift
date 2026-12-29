@@ -30,19 +30,8 @@ extension AtCommandShortcutGroup {
             shortcuts: [
                 AtCommandShortcut(title: "Base +1", command: "@blvl 1"),
                 AtCommandShortcut(title: "Job +1", command: "@jlvl 1"),
+                AtCommandShortcut(title: "All Skills", command: "@allskill"),
                 AtCommandShortcut(title: "Zeny +10000", command: "@zeny 10000"),
-                AtCommandShortcut(title: "Autoloot", command: "@autoloot"),
-            ]
-        ),
-        AtCommandShortcutGroup(
-            title: "Stats",
-            shortcuts: [
-                AtCommandShortcut(title: "STR +1", command: "@str 1"),
-                AtCommandShortcut(title: "AGI +1", command: "@agi 1"),
-                AtCommandShortcut(title: "VIT +1", command: "@vit 1"),
-                AtCommandShortcut(title: "INT +1", command: "@int 1"),
-                AtCommandShortcut(title: "DEX +1", command: "@dex 1"),
-                AtCommandShortcut(title: "LUK +1", command: "@luk 1"),
             ]
         ),
         AtCommandShortcutGroup(
@@ -71,6 +60,7 @@ extension AtCommandShortcutGroup {
                 AtCommandShortcut(title: "Heal", command: "@heal"),
                 AtCommandShortcut(title: "Resurrect", command: "@alive"),
                 AtCommandShortcut(title: "Mount", command: "@mount"),
+                AtCommandShortcut(title: "Autoloot", command: "@autoloot"),
             ]
         ),
     ]

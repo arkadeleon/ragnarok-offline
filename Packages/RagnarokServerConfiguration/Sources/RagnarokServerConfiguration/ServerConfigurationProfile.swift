@@ -12,6 +12,7 @@ struct ServerConfigurationProfile: Identifiable, Codable, Hashable, Sendable {
     static let lowRateID = "low_rate"
     static let midRateID = "mid_rate"
     static let highRateID = "high_rate"
+    static let developmentID = "development"
 
     static let official = ServerConfigurationProfile(
         id: officialID,
@@ -81,11 +82,40 @@ struct ServerConfigurationProfile: Identifiable, Codable, Hashable, Sendable {
         ]
     )
 
+    static let development = ServerConfigurationProfile(
+        id: developmentID,
+        name: String(localized: "preset.development.title", bundle: .module),
+        description: String(localized: "preset.development.description", bundle: .module),
+        isPreset: true,
+        values: [
+            ConfigurationField.ID(target: .groupsCommands, key: "jobchange"): .bool(true),
+            ConfigurationField.ID(target: .groupsCommands, key: "alive"): .bool(true),
+            ConfigurationField.ID(target: .groupsCommands, key: "heal"): .bool(true),
+            ConfigurationField.ID(target: .groupsCommands, key: "item"): .bool(true),
+            ConfigurationField.ID(target: .groupsCommands, key: "baselevelup"): .bool(true),
+            ConfigurationField.ID(target: .groupsCommands, key: "joblevelup"): .bool(true),
+            ConfigurationField.ID(target: .groupsCommands, key: "monster"): .bool(true),
+            ConfigurationField.ID(target: .groupsCommands, key: "zeny"): .bool(true),
+            ConfigurationField.ID(target: .groupsCommands, key: "str"): .bool(true),
+            ConfigurationField.ID(target: .groupsCommands, key: "agi"): .bool(true),
+            ConfigurationField.ID(target: .groupsCommands, key: "vit"): .bool(true),
+            ConfigurationField.ID(target: .groupsCommands, key: "int"): .bool(true),
+            ConfigurationField.ID(target: .groupsCommands, key: "dex"): .bool(true),
+            ConfigurationField.ID(target: .groupsCommands, key: "luk"): .bool(true),
+            ConfigurationField.ID(target: .groupsCommands, key: "mount_peco"): .bool(true),
+            ConfigurationField.ID(target: .groupsCommands, key: "autoloot"): .bool(true),
+            ConfigurationField.ID(target: .groupsCommands, key: "effect"): .bool(true),
+            ConfigurationField.ID(target: .groupsCommands, key: "allskill"): .bool(true),
+            ConfigurationField.ID(target: .groupsPermissions, key: "any_warp"): .bool(true),
+        ]
+    )
+
     static let presets: [ServerConfigurationProfile] = [
         .official,
         .lowRate,
         .midRate,
         .highRate,
+        .development,
     ]
 
     let id: String

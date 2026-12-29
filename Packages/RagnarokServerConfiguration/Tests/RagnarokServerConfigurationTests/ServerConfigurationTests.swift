@@ -338,22 +338,26 @@ struct ServerConfigurationTests {
 
     @Test func preferencesIsolateModeSelectionAndRoundTripJSON() throws {
         var preferences = ServerConfigurationPreferences()
-        #expect(preferences.selectedProfileID(for: .renewal) == ServerConfigurationProfile.officialID)
-        #expect(preferences.configuration(for: .renewal) == ConfigurationBuilder.appBaseline)
+        let builder = ConfigurationBuilder()
+        let expectedDevelopmentConfig = builder.build(mode: .renewal, customValues: ServerConfigurationProfile.development.values)
+        #expect(preferences.selectedProfileID(for: .renewal) == ServerConfigurationProfile.developmentID)
+        #expect(preferences.configuration(for: .renewal) == expectedDevelopmentConfig)
+        #expect(expectedDevelopmentConfig.groups?.contains("item: true") == true)
+        #expect(expectedDevelopmentConfig.groups?.contains("any_warp: true") == true)
 
         preferences.selectProfile(ServerConfigurationProfile.lowRateID, for: .renewal)
         #expect(preferences.selectedProfileID(for: .renewal) == ServerConfigurationProfile.lowRateID)
-        #expect(preferences.selectedProfileID(for: .prerenewal) == ServerConfigurationProfile.officialID)
+        #expect(preferences.selectedProfileID(for: .prerenewal) == ServerConfigurationProfile.developmentID)
 
         let data = try JSONEncoder().encode(preferences)
         let decoded = try JSONDecoder().decode(ServerConfigurationPreferences.self, from: data)
         #expect(decoded == preferences)
         #expect(decoded.configuration(for: .renewal).battleConf?.contains("base_exp_rate: 500") == true)
-        #expect(decoded.configuration(for: .prerenewal) == ConfigurationBuilder.appBaseline)
+        #expect(decoded.configuration(for: .prerenewal) == expectedDevelopmentConfig)
 
         preferences.reset(for: .renewal)
-        #expect(preferences.selectedProfileID(for: .renewal) == ServerConfigurationProfile.officialID)
-        #expect(preferences.configuration(for: .renewal) == ConfigurationBuilder.appBaseline)
+        #expect(preferences.selectedProfileID(for: .renewal) == ServerConfigurationProfile.developmentID)
+        #expect(preferences.configuration(for: .renewal) == expectedDevelopmentConfig)
     }
 
     @Test func customProfileLifecycleAndPresetProtection() {
@@ -371,7 +375,7 @@ struct ServerConfigurationTests {
 
         preferences.selectProfile(custom.id, for: .renewal)
         #expect(preferences.isSelected(custom.id, for: .renewal))
-        #expect(preferences.isSelected(ServerConfigurationProfile.officialID, for: .prerenewal))
+        #expect(preferences.isSelected(ServerConfigurationProfile.developmentID, for: .prerenewal))
 
         preferences.renameProfile(custom.id, to: "Card Hunt")
         #expect(preferences.profile(for: custom.id)?.name == "Card Hunt")
@@ -380,10 +384,10 @@ struct ServerConfigurationTests {
         #expect(preferences.modifiedFieldCount(in: .experience, in: custom.id, mode: .renewal) == 4)
         #expect(preferences.modifiedFieldCount(in: .drops, in: custom.id, mode: .renewal) == 6)
 
-        // Deleting an active custom profile reverts that mode to Official.
+        // Deleting an active custom profile reverts that mode to the default preset.
         preferences.deleteProfile(custom.id)
         #expect(preferences.profile(for: custom.id) == nil)
-        #expect(preferences.selectedProfileID(for: .renewal) == ServerConfigurationProfile.officialID)
+        #expect(preferences.selectedProfileID(for: .renewal) == ServerConfigurationProfile.developmentID)
 
         // Default names auto-increment when adding multiple profiles.
         let first = preferences.addCustomProfile()
