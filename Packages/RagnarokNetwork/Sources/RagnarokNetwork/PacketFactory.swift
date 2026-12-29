@@ -11,8 +11,11 @@ import RagnarokModels
 import RagnarokPackets
 
 public enum PacketFactory {
+}
 
-    // MARK: - CA (Client → Login Server)
+// MARK: - CA (Client → Login Server)
+
+extension PacketFactory {
 
     /// | `PACKET_CA_LOGIN` | `logclif_parse_reqauth_raw` |
     public static func CA_LOGIN(username: String, password: String) -> PACKET_CA_LOGIN {
@@ -32,8 +35,11 @@ public enum PacketFactory {
         packet.name = username
         return packet
     }
+}
 
-    // MARK: - CH (Client → Char Server)
+// MARK: - CH (Client → Char Server)
+
+extension PacketFactory {
 
     /// | `PACKET_CH_ENTER` | `chclif_parse_reqtoconnect` |
     public static func CH_ENTER(account: AccountInfo) -> PACKET_CH_ENTER {
@@ -92,8 +98,13 @@ public enum PacketFactory {
         packet.AID = accountID
         return packet
     }
+}
 
-    // MARK: - CZ (Client → Map Server)
+// MARK: - CZ (Client → Map Server)
+
+extension PacketFactory {
+
+    // MARK: - Map
 
     /// | `PACKET_CZ_ENTER` | `clif_parse_LoadEndAck` |
     public static func CZ_ENTER(account: AccountInfo, charID: UInt32) -> PACKET_CZ_ENTER {
@@ -106,18 +117,24 @@ public enum PacketFactory {
         return packet
     }
 
-    /// | `PACKET_CZ_REQUEST_MOVE` | `clif_parse_WalkToXY` |
-    public static func CZ_REQUEST_MOVE(position: SIMD2<Int>) -> PACKET_CZ_REQUEST_MOVE {
-        var packet = PACKET_CZ_REQUEST_MOVE()
-        packet.x = Int16(position.x)
-        packet.y = Int16(position.y)
-        return packet
-    }
-
     /// | `PACKET_CZ_NOTIFY_ACTORINIT` | `clif_parse_LoadEndAck` |
     public static func CZ_NOTIFY_ACTORINIT() -> PACKET_CZ_NOTIFY_ACTORINIT {
         var packet = PACKET_CZ_NOTIFY_ACTORINIT()
         packet.packetType = HEADER_CZ_NOTIFY_ACTORINIT
+        return packet
+    }
+
+    /// | `PACKET_CZ_REQUEST_TIME` | `clif_keepalive` |
+    public static func CZ_REQUEST_TIME(clientTime: UInt32) -> PACKET_CZ_REQUEST_TIME {
+        var packet = PACKET_CZ_REQUEST_TIME()
+        packet.clientTime = clientTime
+        return packet
+    }
+
+    /// | `PACKET_CZ_PING_LIVE` | `clif_parse_dull` |
+    public static func CZ_PING_LIVE() -> PACKET_CZ_PING_LIVE {
+        var packet = PACKET_CZ_PING_LIVE()
+        packet.packetType = HEADER_CZ_PING_LIVE
         return packet
     }
 
@@ -142,28 +159,7 @@ public enum PacketFactory {
         return packet
     }
 
-    /// | `PACKET_CZ_REQUEST_TIME` | `clif_keepalive` |
-    public static func CZ_REQUEST_TIME(clientTime: UInt32) -> PACKET_CZ_REQUEST_TIME {
-        var packet = PACKET_CZ_REQUEST_TIME()
-        packet.clientTime = clientTime
-        return packet
-    }
-
-    /// | `PACKET_CZ_REQUEST_ACT` | `clif_parse_ActionRequest` |
-    public static func CZ_REQUEST_ACT(targetID: UInt32, actionType: DamageType) -> PACKET_CZ_REQUEST_ACT {
-        var packet = PACKET_CZ_REQUEST_ACT()
-        packet.targetID = targetID
-        packet.action = UInt8(actionType.rawValue)
-        return packet
-    }
-
-    /// | `PACKET_CZ_CHANGE_DIRECTION` | `clif_parse_ChangeDir` |
-    public static func CZ_CHANGE_DIRECTION(headDirection: UInt16, direction: UInt8) -> PACKET_CZ_CHANGE_DIRECTION {
-        var packet = PACKET_CZ_CHANGE_DIRECTION()
-        packet.headDirection = headDirection
-        packet.direction = direction
-        return packet
-    }
+    // MARK: - Status
 
     /// | `PACKET_CZ_STATUS_CHANGE` | `clif_parse_StatusUp` |
     public static func CZ_STATUS_CHANGE(property: StatusProperty, amount: Int) -> PACKET_CZ_STATUS_CHANGE {
@@ -182,12 +178,7 @@ public enum PacketFactory {
         return packet
     }
 
-    /// | `PACKET_CZ_REQUEST_CHAT` | `clif_parse_GlobalMessage` |
-    public static func CZ_REQUEST_CHAT(message: String) -> PACKET_CZ_REQUEST_CHAT {
-        var packet = PACKET_CZ_REQUEST_CHAT()
-        packet.message = message
-        return packet
-    }
+    // MARK: - Item
 
     /// | `PACKET_CZ_ITEM_PICKUP` | `clif_parse_TakeItem` |
     public static func CZ_ITEM_PICKUP(objectID: UInt32) -> PACKET_CZ_ITEM_PICKUP {
@@ -201,6 +192,14 @@ public enum PacketFactory {
         var packet = PACKET_CZ_USE_ITEM()
         packet.index = UInt16(index)
         packet.accountID = accountID
+        return packet
+    }
+
+    /// | `PACKET_CZ_ITEM_THROW` | `clif_parse_DropItem` |
+    public static func CZ_ITEM_THROW(index: Int, amount: Int) -> PACKET_CZ_ITEM_THROW {
+        var packet = PACKET_CZ_ITEM_THROW()
+        packet.index = UInt16(index)
+        packet.amount = Int16(amount)
         return packet
     }
 
@@ -256,14 +255,6 @@ public enum PacketFactory {
         var packet = PACKET_CZ_REQ_SWAP_EQUIPITEM_1_ON_1()
         packet.packetType = HEADER_CZ_REQ_SWAP_EQUIPITEM_1_ON_1
         packet.index = UInt16(index)
-        return packet
-    }
-
-    /// | `PACKET_CZ_ITEM_THROW` | `clif_parse_DropItem` |
-    public static func CZ_ITEM_THROW(index: Int, amount: Int) -> PACKET_CZ_ITEM_THROW {
-        var packet = PACKET_CZ_ITEM_THROW()
-        packet.index = UInt16(index)
-        packet.amount = Int16(amount)
         return packet
     }
 
@@ -368,6 +359,60 @@ public enum PacketFactory {
         return packet
     }
 
+    // MARK: - Storage
+
+    /// | `PACKET_CZ_MOVE_ITEM_FROM_BODY_TO_STORE` | `clif_parse_MoveToKafra` |
+    public static func CZ_MOVE_ITEM_FROM_BODY_TO_STORE(index: Int, amount: Int) -> PACKET_CZ_MOVE_ITEM_FROM_BODY_TO_STORE {
+        var packet = PACKET_CZ_MOVE_ITEM_FROM_BODY_TO_STORE()
+        packet.index = UInt16(index)
+        packet.amount = Int32(amount)
+        return packet
+    }
+
+    /// | `PACKET_CZ_MOVE_ITEM_FROM_STORE_TO_BODY` | `clif_parse_MoveFromKafra` |
+    public static func CZ_MOVE_ITEM_FROM_STORE_TO_BODY(index: Int, amount: Int) -> PACKET_CZ_MOVE_ITEM_FROM_STORE_TO_BODY {
+        var packet = PACKET_CZ_MOVE_ITEM_FROM_STORE_TO_BODY()
+        packet.index = UInt16(index)
+        packet.amount = Int32(amount)
+        return packet
+    }
+
+    /// | `PACKET_CZ_CLOSE_STORE` | `clif_parse_CloseKafra` |
+    public static func CZ_CLOSE_STORE() -> PACKET_CZ_CLOSE_STORE {
+        let packet = PACKET_CZ_CLOSE_STORE()
+        return packet
+    }
+
+    // MARK: - Cart
+
+    // MARK: - Action
+
+    /// | `PACKET_CZ_REQUEST_MOVE` | `clif_parse_WalkToXY` |
+    public static func CZ_REQUEST_MOVE(position: SIMD2<Int>) -> PACKET_CZ_REQUEST_MOVE {
+        var packet = PACKET_CZ_REQUEST_MOVE()
+        packet.x = Int16(position.x)
+        packet.y = Int16(position.y)
+        return packet
+    }
+
+    /// | `PACKET_CZ_REQUEST_ACT` | `clif_parse_ActionRequest` |
+    public static func CZ_REQUEST_ACT(targetID: UInt32, actionType: DamageType) -> PACKET_CZ_REQUEST_ACT {
+        var packet = PACKET_CZ_REQUEST_ACT()
+        packet.targetID = targetID
+        packet.action = UInt8(actionType.rawValue)
+        return packet
+    }
+
+    /// | `PACKET_CZ_CHANGE_DIRECTION` | `clif_parse_ChangeDir` |
+    public static func CZ_CHANGE_DIRECTION(headDirection: UInt16, direction: UInt8) -> PACKET_CZ_CHANGE_DIRECTION {
+        var packet = PACKET_CZ_CHANGE_DIRECTION()
+        packet.headDirection = headDirection
+        packet.direction = direction
+        return packet
+    }
+
+    // MARK: - Skill
+
     /// | `PACKET_CZ_UPGRADE_SKILLLEVEL` | `clif_parse_SkillUp` |
     public static func CZ_UPGRADE_SKILLLEVEL(skillID: Int) -> PACKET_CZ_UPGRADE_SKILLLEVEL {
         var packet = PACKET_CZ_UPGRADE_SKILLLEVEL()
@@ -403,6 +448,8 @@ public enum PacketFactory {
         return packet
     }
 
+    // MARK: - Shortcut
+
     /// | `PACKET_CZ_SHORTCUT_KEY_CHANGE2` | `clif_parse_Hotkey` |
     public static func CZ_SHORTCUT_KEY_CHANGE2(change: ShortcutChange) -> PACKET_CZ_SHORTCUT_KEY_CHANGE2 {
         var packet = PACKET_CZ_SHORTCUT_KEY_CHANGE2()
@@ -421,6 +468,17 @@ public enum PacketFactory {
         packet.rowshift = UInt8(rowShift)
         return packet
     }
+
+    // MARK: - Chat
+
+    /// | `PACKET_CZ_REQUEST_CHAT` | `clif_parse_GlobalMessage` |
+    public static func CZ_REQUEST_CHAT(message: String) -> PACKET_CZ_REQUEST_CHAT {
+        var packet = PACKET_CZ_REQUEST_CHAT()
+        packet.message = message
+        return packet
+    }
+
+    // MARK: - NPC Dialog
 
     /// | `PACKET_CZ_CONTACTNPC` | `clif_parse_NpcClicked` |
     public static func CZ_CONTACTNPC(npcID: UInt32) -> PACKET_CZ_CONTACTNPC {
@@ -475,6 +533,8 @@ public enum PacketFactory {
         return packet
     }
 
+    // MARK: - NPC Shop
+
     /// | `PACKET_CZ_ACK_SELECT_DEALTYPE` | `clif_parse_NpcBuySellSelected` |
     public static func CZ_ACK_SELECT_DEALTYPE(npcID: UInt32, dealType: NPCShopDealType) -> PACKET_CZ_ACK_SELECT_DEALTYPE {
         var packet = PACKET_CZ_ACK_SELECT_DEALTYPE()
@@ -519,32 +579,15 @@ public enum PacketFactory {
         return packet
     }
 
-    /// | `PACKET_CZ_MOVE_ITEM_FROM_BODY_TO_STORE` | `clif_parse_MoveToKafra` |
-    public static func CZ_MOVE_ITEM_FROM_BODY_TO_STORE(index: Int, amount: Int) -> PACKET_CZ_MOVE_ITEM_FROM_BODY_TO_STORE {
-        var packet = PACKET_CZ_MOVE_ITEM_FROM_BODY_TO_STORE()
-        packet.index = UInt16(index)
-        packet.amount = Int32(amount)
-        return packet
-    }
+    // MARK: - Banking
 
-    /// | `PACKET_CZ_MOVE_ITEM_FROM_STORE_TO_BODY` | `clif_parse_MoveFromKafra` |
-    public static func CZ_MOVE_ITEM_FROM_STORE_TO_BODY(index: Int, amount: Int) -> PACKET_CZ_MOVE_ITEM_FROM_STORE_TO_BODY {
-        var packet = PACKET_CZ_MOVE_ITEM_FROM_STORE_TO_BODY()
-        packet.index = UInt16(index)
-        packet.amount = Int32(amount)
-        return packet
-    }
+    // MARK: - Quest
 
-    /// | `PACKET_CZ_CLOSE_STORE` | `clif_parse_CloseKafra` |
-    public static func CZ_CLOSE_STORE() -> PACKET_CZ_CLOSE_STORE {
-        let packet = PACKET_CZ_CLOSE_STORE()
-        return packet
-    }
+    // MARK: - Memorial Dungeon
 
-    /// | `PACKET_CZ_PING_LIVE` | `clif_parse_dull` |
-    public static func CZ_PING_LIVE() -> PACKET_CZ_PING_LIVE {
-        var packet = PACKET_CZ_PING_LIVE()
-        packet.packetType = HEADER_CZ_PING_LIVE
-        return packet
-    }
+    // MARK: - Pet
+
+    // MARK: - Homunculus
+
+    // MARK: - Mercenary
 }

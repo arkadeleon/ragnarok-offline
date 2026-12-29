@@ -56,13 +56,13 @@ final class PlaySession {
     var warpList: WarpList?
     var itemIdentifyIndices: [Int]?
     var itemComposition: ItemComposition?
+    var pendingCompositionCardIndex: Int?
     var repairItems: [RepairItem]?
     var weaponRefineItems: [WeaponRefineItem]?
     var itemRefinement: ItemRefinement?
     var itemMakingList: ItemMakingList?
     var itemMakingProcessItemID: Int?
     var itemMergeIndices: [Int]?
-    var pendingCompositionCardIndex: Int?
 
     var interactionMode: GameInteractionMode = .direct
 
@@ -108,35 +108,6 @@ final class PlaySession {
     }
 
     /// Keeps the current cooldown when it would end later than the new one.
-    func setSkillCooldown(_ cooldown: SkillCooldown) {
-        if let current = skillCooldowns[cooldown.skillID], current.endTime >= cooldown.endTime {
-            return
-        }
-        skillCooldowns[cooldown.skillID] = cooldown
-    }
-
-    /// Puts every skill in the shortcut list on cooldown, such as after a skill with a cast delay.
-    func setGlobalSkillCooldown(startTime: TimeInterval, duration: TimeInterval) {
-        for shortcut in shortcutList.rows.joined() {
-            if case .skill(let skillID, _) = shortcut {
-                let cooldown = SkillCooldown(skillID: skillID, startTime: startTime, duration: duration)
-                setSkillCooldown(cooldown)
-            }
-        }
-    }
-
-    /// A status which is already active keeps its place in the list.
-    func setStatusChange(_ statusChange: StatusChange) {
-        if let index = statusChanges.firstIndex(where: { $0.statusID == statusChange.statusID }) {
-            statusChanges[index] = statusChange
-        } else {
-            statusChanges.append(statusChange)
-        }
-    }
-
-    func removeStatusChange(statusID: Int) {
-        statusChanges.removeAll(where: { $0.statusID == statusID })
-    }
 
     // MARK: - Map Client
 
@@ -195,6 +166,34 @@ final class PlaySession {
         mapPhase = .connecting
     }
 
+    /// Keep alive and synchronize the server clock.
+    ///
+    /// Send ``PACKET_CZ_REQUEST_TIME`` every second for the first 5 seconds, then every 10 seconds.
+    /// The map server drops it until the map is loaded, so it restarts after each map load.
+    private func startKeepalive() {
+        guard let mapClient else {
+            return
+        }
+
+        let startTime = CACurrentMediaTime()
+
+        keepaliveTask?.cancel()
+        keepaliveTask = Task {
+            var requestCount = 0
+            while !Task.isCancelled {
+                let currentTime = CACurrentMediaTime()
+                let clientTime = Int((currentTime - startTime) * 1000)
+                serverTimeRequestTime = currentTime
+
+                let packet = PacketFactory.CZ_REQUEST_TIME(clientTime: UInt32(truncatingIfNeeded: clientTime))
+                mapClient.sendPacket(packet)
+
+                try? await Task.sleep(for: requestCount < 5 ? .seconds(1) : .seconds(10))
+                requestCount += 1
+            }
+        }
+    }
+
     private func handleClientError(_ error: NetworkClientError, from client: NetworkClient) {
         guard client === mapClient else {
             return
@@ -215,6 +214,7 @@ final class PlaySession {
 
     private func handlePacket(_ packet: any DecodablePacket) {
         switch packet {
+        // Map
         case let packet as PACKET_ZC_ACCEPT_ENTER:
             let currentTime = CACurrentMediaTime()
             serverClock.synchronize(serverTick: packet.startTime, receiveTime: currentTime)
@@ -237,6 +237,16 @@ final class PlaySession {
         case _ as PACKET_ZC_PING_LIVE:
             let packet = PacketFactory.CZ_PING_LIVE()
             mapClient?.sendPacket(packet)
+        case let packet as PACKET_ZC_NOTIFY_TIME:
+            if let requestTime = serverTimeRequestTime {
+                let currentTime = CACurrentMediaTime()
+                serverClock.synchronize(serverTick: packet.time, receiveTime: currentTime, roundTripTime: currentTime - requestTime)
+                serverTimeRequestTime = nil
+            }
+        case let packet as PACKET_SC_NOTIFY_BAN:
+            let message = BannedMessage(from: packet)
+            let localizedMessage = context.messageStringTable.localizedMessageString(forID: message.messageID)
+            delegate?.playSession(self, didReceiveErrorMessage: localizedMessage)
         case let packet as PACKET_ZC_NPCACK_MAPMOVE:
             let mapName = packet.mapName.replacingOccurrences(of: ".gat", with: ".rsw")
             let position = SIMD2(x: Int(packet.xPos), y: Int(packet.yPos))
@@ -319,100 +329,11 @@ final class PlaySession {
                     logger.warning("Map scene failed to load: \(error)")
                 }
             }
-        case let packet as PACKET_ZC_NOTIFY_PLAYERMOVE:
-            let moveData = MoveData(from: packet.moveData)
-            mapScene?.onPlayerMoved(
-                startTime: serverClock.time(forServerTick: packet.moveStartTime),
-                startPosition: moveData.startPosition,
-                endPosition: moveData.endPosition
-            )
+
+        // Status
         case let packet as PACKET_ZC_STATUS:
             let basicStatus = CharacterBasicStatus(from: packet)
             playerStatus.update(from: basicStatus)
-        case let packet as PACKET_ZC_SKILLINFO_LIST:
-            skillList.replace(from: packet)
-        case let packet as PACKET_ZC_SKILLINFO_UPDATE:
-            skillList.update(from: packet)
-        case let packet as PACKET_ZC_SKILLINFO_UPDATE2:
-            skillList.update(from: packet)
-        case let packet as PACKET_ZC_ADD_SKILL:
-            skillList.add(from: packet)
-        case let packet as PACKET_ZC_SKILLINFO_DELETE:
-            skillList.delete(from: packet)
-        case let packet as PACKET_ZC_SKILL_POSTDELAY:
-            let currentTime = CACurrentMediaTime()
-            let cooldown = SkillCooldown(from: packet, startTime: currentTime)
-            setSkillCooldown(cooldown)
-        case let packet as PACKET_ZC_USESKILL_ACK:
-            if let skillID = SkillID(rawValue: Int(packet.skillId)) {
-                let element = Element(rawValue: Int(packet.element)) ?? .neutral
-                let targetObjectID = packet.dstId != 0 ? packet.dstId : nil
-                let gridPosition = SIMD2(Int(packet.x), Int(packet.y))
-                mapScene?.onMapObjectSkillCast(
-                    skillID: skillID,
-                    sourceObjectID: packet.srcId,
-                    targetObjectID: targetObjectID,
-                    gridPosition: gridPosition,
-                    element: element,
-                    castTime: TimeInterval(packet.delayTime) / 1000
-                )
-            }
-        case let packet as PACKET_ZC_WARPLIST:
-            warpList = WarpList(from: packet)
-        case let packet as PACKET_ZC_ACK_REMEMBER_WARPPOINT:
-            messageCenter.addMessage(for: packet)
-        case let packet as PACKET_ZC_AUTORUN_SKILL:
-            var skill = SkillInfo()
-            skill.skillID = Int(packet.skill_id)
-            skill.flag = Int(packet.skill_type)
-            skill.level = Int(packet.skill_lv)
-            skill.spCost = Int(packet.skill_sp)
-            skill.attackRange = Int(packet.skill_range)
-            mapScene?.useSkill(skill, level: skill.level)
-        case let packet as PACKET_ZC_DISPEL:
-            mapScene?.onMapObjectSkillCastCancelled(sourceObjectID: packet.gid)
-        case let packet as PACKET_ZC_ACK_TOUSESKILL:
-            messageCenter.addMessage(for: packet)
-        case let packet as PACKET_ZC_USE_SKILL:
-            if let skillID = SkillID(rawValue: Int(packet.SKID)) {
-                mapScene?.onMapObjectSkillUsed(
-                    skillID: skillID,
-                    level: Int(packet.level),
-                    sourceObjectID: packet.srcAID,
-                    targetObjectID: packet.targetAID,
-                    isSuccess: packet.result == 1
-                )
-            }
-        case let packet as PACKET_ZC_NOTIFY_SKILL:
-            let objectSkill = MapObjectSkill(from: packet)
-            mapScene?.onMapObjectSkillPerformed(objectSkill: objectSkill)
-        case let packet as PACKET_ZC_NOTIFY_GROUNDSKILL:
-            if let skillID = SkillID(rawValue: Int(packet.SKID)) {
-                let position = SIMD2(Int(packet.xPos), Int(packet.yPos))
-                mapScene?.onGroundSkillCast(
-                    skillID: skillID,
-                    level: Int(packet.level),
-                    sourceObjectID: packet.AID,
-                    position: position
-                )
-            }
-        case let packet as packet_skill_entry:
-            let position = SIMD2(Int(packet.xPos), Int(packet.yPos))
-            mapScene?.onSkillUnitEntered(
-                objectID: packet.AID,
-                creatorObjectID: packet.creatorAID,
-                rawUnitID: Int(packet.job),
-                gridPosition: position,
-                range: Int(packet.RadiusRange),
-                level: Int(packet.level),
-                isVisible: packet.isVisible != 0
-            )
-        case let packet as PACKET_ZC_SKILL_DISAPPEAR:
-            mapScene?.onSkillUnitDisappeared(objectID: packet.GID)
-        case let packet as PACKET_ZC_SKILL_UPDATE:
-            mapScene?.onSkillUnitUpdated(objectID: packet.GID)
-        case let packet as PACKET_ZC_SHORTCUT_KEY_LIST:
-            shortcutList.update(from: packet)
         case let packet as PACKET_ZC_RECOVER_PENALTY_OVERWEIGHT:
             if packet.percentage > 0 {
                 overweightThresholdPercent = Int(packet.percentage)
@@ -436,16 +357,16 @@ final class PlaySession {
             if let sp = StatusProperty(rawValue: Int(packet.statusID)) {
                 playerStatus.update(property: sp, value: Int(packet.value))
             }
+        case let packet as PACKET_ZC_STATUS_CHANGE_ACK:
+            if packet.ok != 0, let sp = StatusProperty(rawValue: Int(packet.sp)) {
+                playerStatus.update(property: sp, value: Int(packet.value))
+            }
         case let packet as PACKET_ZC_COUPLESTATUS:
             if let sp = StatusProperty(rawValue: Int(packet.statusType)) {
                 playerStatus.update(property: sp, value: Int(packet.defaultStatus), value2: Int(packet.plusStatus))
             }
         case let packet as PACKET_ZC_ATTACK_RANGE:
             playerStatus.update(from: packet)
-        case let packet as PACKET_ZC_ATTACK_FAILURE_FOR_DISTANCE:
-            mapScene?.onPlayerTooFarToAttack(targetID: packet.targetAID)
-        case let packet as PACKET_ZC_ACTION_FAILURE:
-            messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_RECOVERY:
             if let statusProperty = StatusProperty(rawValue: Int(packet.type)) {
                 switch statusProperty {
@@ -465,6 +386,116 @@ final class PlaySession {
             }
         case let packet as PACKET_ZC_NOTIFY_EXP:
             messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_HP_INFO:
+            mapScene?.onMapObjectHealthUpdated(objectID: packet.GID, hp: Int(packet.HP), maxHp: Int(packet.maxHP))
+        case let packet as PACKET_ZC_SPRITE_CHANGE:
+            if let look = Look(rawValue: Int(packet.type)) {
+                if packet.AID == account.accountID, look == .base {
+                    character.job = Int(packet.val)
+                }
+                mapScene?.onMapObjectSpriteChanged(objectID: packet.AID, look: look, value: Int(packet.val), value2: Int(packet.val2))
+            }
+        case let packet as PACKET_ZC_STATE_CHANGE:
+            let bodyState = StatusChangeOption1(rawValue: Int(packet.bodyState)) ?? .none
+            let healthState = StatusChangeOption2(rawValue: Int(packet.healthState))
+            let effectState = StatusChangeOption(rawValue: Int(packet.effectState))
+            mapScene?.onMapObjectStateChanged(objectID: packet.AID, bodyState: bodyState, healthState: healthState, effectState: effectState)
+        case let packet as PACKET_ZC_MSG_STATE_CHANGE:
+            if packet.AID == account.accountID {
+                if packet.state != 0 {
+                    let currentTime = CACurrentMediaTime()
+                    let statusChange = StatusChange(statusID: Int(packet.index), startTime: currentTime, duration: nil)
+                    setStatusChange(statusChange)
+                } else {
+                    removeStatusChange(statusID: Int(packet.index))
+                }
+            }
+            mapScene?.onMapObjectStatusChange(
+                objectID: packet.AID,
+                statusID: Int(packet.index),
+                isActive: packet.state != 0,
+                isEnter: false
+            )
+        case let packet as PACKET_ZC_MSG_STATE_CHANGE3:
+            if packet.AID == account.accountID {
+                let currentTime = CACurrentMediaTime()
+                switch OfficialStatusChangeID(rawValue: Int(packet.index)) {
+                case .efst_postdelay, .efst_groundmagic:
+                    if packet.remain > 0 {
+                        setGlobalSkillCooldown(startTime: currentTime, duration: TimeInterval(packet.remain) / 1000)
+                    }
+                default:
+                    break
+                }
+
+                if packet.state != 0 {
+                    let statusChange = StatusChange(from: packet, startTime: currentTime)
+                    setStatusChange(statusChange)
+                } else {
+                    removeStatusChange(statusID: Int(packet.index))
+                }
+            }
+            mapScene?.onMapObjectStatusChange(
+                objectID: packet.AID,
+                statusID: Int(packet.index),
+                isActive: packet.state != 0,
+                values: (Int(packet.val1), Int(packet.val2), Int(packet.val3)),
+                isEnter: false
+            )
+        case let packet as PACKET_ZC_EFST_SET_ENTER:
+            if packet.targetID == account.accountID {
+                let currentTime = CACurrentMediaTime()
+                let duration: TimeInterval? = packet.duration2 == 9999 ? nil : TimeInterval(packet.duration2) / 1000
+                let statusChange = StatusChange(statusID: Int(packet.type), startTime: currentTime, duration: duration)
+                setStatusChange(statusChange)
+            }
+            mapScene?.onMapObjectStatusChange(
+                objectID: packet.targetID,
+                statusID: Int(packet.type),
+                isActive: true,
+                values: (Int(packet.val1), Int(packet.val2), Int(packet.val3)),
+                isEnter: true
+            )
+        case let packet as PACKET_ZC_EQUIPMENT_EFFECT:
+            mapScene?.onMapObjectHatEffectsChanged(
+                objectID: packet.aid,
+                hatEffectIDs: packet.effects.map(Int.init),
+                isActive: packet.status != 0
+            )
+        case let packet as PACKET_ZC_NOTIFY_EFFECT:
+            if let effect = NotifyEffect(rawValue: Int(packet.effectId)) {
+                mapScene?.onSpecialEffectSpawned(effect: effect, objectID: packet.aid)
+            }
+        case let packet as PACKET_ZC_NOTIFY_EFFECT2:
+            let effectID = EffectID(rawValue: Int(packet.effectID))
+            mapScene?.onEffectSpawned(effectID: effectID, objectID: packet.AID)
+        case let packet as PACKET_ZC_NOTIFY_EFFECT3:
+            let effectID = EffectID(rawValue: Int(packet.effectId))
+            let amount = Int(packet.num)
+            if packet.aid == account.accountID {
+                switch effectID {
+                case .ef_hptime:
+                    let hp = min(max(0, playerStatus.hp + amount), playerStatus.maxHp)
+                    if playerStatus.hp != hp {
+                        playerStatus.hp = hp
+                        mapScene?.onPlayerStatusChanged(property: .hp, value: hp)
+                    }
+                case .ef_sptime:
+                    let sp = min(max(0, playerStatus.sp + amount), playerStatus.maxSp)
+                    if playerStatus.sp != sp {
+                        playerStatus.sp = sp
+                        mapScene?.onPlayerStatusChanged(property: .sp, value: sp)
+                    }
+                default:
+                    break
+                }
+            }
+            mapScene?.onVisualEffectSpawned(effectID: effectID, objectID: packet.aid, amount: amount)
+        case let packet as PACKET_ZC_RESURRECTION:
+            logger.info("Object \(packet.gid) resurrected")
+            mapScene?.onMapObjectResurrected(objectID: packet.gid)
+
+        // Item
         case let packet as PACKET_ZC_INVENTORY_START:
             // invType: 0 = inventory, 1 = cart, 2 = storage, 3 = guild storage
             switch packet.invType {
@@ -497,6 +528,12 @@ final class PlaySession {
             default:
                 break
             }
+        case let packet as PACKET_ZC_EXTEND_BODYITEM_SIZE:
+            inventory.update(from: packet)
+        case let packet as PACKET_ZC_ACK_OPEN_MSGBOX_EXTEND_BODYITEM_SIZE:
+            messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_ACK_EXTEND_BODYITEM_SIZE:
+            messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_ITEM_ENTRY:
             let item = DroppedItem(from: packet)
             let position = SIMD2(x: Int(packet.x), y: Int(packet.y))
@@ -517,6 +554,10 @@ final class PlaySession {
             if packet.result != 0 {
                 mapScene?.onMapObjectUsedItem(objectID: packet.AID, itemID: Int(packet.itemId))
             }
+        case let packet as PACKET_ZC_ITEM_THROW_ACK:
+            inventory.update(from: packet)
+        case let packet as PACKET_ZC_DELETE_ITEM_FROM_BODY:
+            inventory.update(from: packet)
         case let packet as PACKET_ZC_REQ_WEAR_EQUIP_ACK:
             inventory.update(from: packet)
             if let item = inventory.items[Int(packet.index)] {
@@ -529,6 +570,8 @@ final class PlaySession {
             }
         case let packet as PACKET_ZC_ACK_TAKEOFF_EQUIP_ALL:
             messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_EQUIP_ARROW:
+            inventory.update(from: packet)
         case let packet as PACKET_ZC_SEND_SWAP_EQUIPITEM_INFO:
             inventory.update(from: packet)
         case let packet as PACKET_ZC_REQ_WEAR_SWITCHEQUIP_ADD_RESULT:
@@ -626,12 +669,29 @@ final class PlaySession {
             itemMergeIndices = nil
             inventory.update(from: packet)
             messageCenter.addMessage(for: packet)
-        case let packet as PACKET_ZC_ITEM_THROW_ACK:
-            inventory.update(from: packet)
-        case let packet as PACKET_ZC_EQUIP_ARROW:
-            inventory.update(from: packet)
-        case let packet as PACKET_ZC_DELETE_ITEM_FROM_BODY:
-            inventory.update(from: packet)
+
+        // Storage
+        case let packet as PACKET_ZC_NOTIFY_STOREITEM_COUNTINFO:
+            storage?.update(from: packet)
+        case let packet as PACKET_ZC_ADD_ITEM_TO_STORE:
+            storage?.update(from: packet)
+        case let packet as PACKET_ZC_DELETE_ITEM_FROM_STORE:
+            storage?.update(from: packet)
+        case _ as PACKET_ZC_CLOSE_STORE:
+            storage = nil
+
+        // Cart
+        case _ as PACKET_ZC_NOTIFY_CARTITEM_COUNTINFO:
+            break
+
+        // Action
+        case let packet as PACKET_ZC_NOTIFY_PLAYERMOVE:
+            let moveData = MoveData(from: packet.moveData)
+            mapScene?.onPlayerMoved(
+                startTime: serverClock.time(forServerTick: packet.moveStartTime),
+                startPosition: moveData.startPosition,
+                endPosition: moveData.endPosition
+            )
         case let packet as packet_spawn_unit:
             let object = MapObject(from: packet)
             let posDir = PosDir(from: packet.PosDir)
@@ -666,122 +726,135 @@ final class PlaySession {
             let type = UnitClearType(rawValue: Int(packet.type)) ?? .outsight
             logger.info("Object \(objectID) vanished (type: \(packet.type))")
             mapScene?.onMapObjectVanished(objectID: objectID, type: type)
-        case let packet as PACKET_ZC_RESURRECTION:
-            logger.info("Object \(packet.gid) resurrected")
-            mapScene?.onMapObjectResurrected(objectID: packet.gid)
         case let packet as PACKET_ZC_CHANGE_DIRECTION:
             let direction = Direction(rawValue: Int(packet.dir)) ?? .north
             let headDirection = HeadDirection(rawValue: Int(packet.headDir)) ?? .lookForward
             mapScene?.onMapObjectDirectionChanged(objectID: packet.srcId, direction: direction, headDirection: headDirection)
-        case let packet as PACKET_ZC_SPRITE_CHANGE:
-            if let look = Look(rawValue: Int(packet.type)) {
-                if packet.AID == account.accountID, look == .base {
-                    character.job = Int(packet.val)
-                }
-                mapScene?.onMapObjectSpriteChanged(objectID: packet.AID, look: look, value: Int(packet.val), value2: Int(packet.val2))
-            }
-        case let packet as PACKET_ZC_STATE_CHANGE:
-            let bodyState = StatusChangeOption1(rawValue: Int(packet.bodyState)) ?? .none
-            let healthState = StatusChangeOption2(rawValue: Int(packet.healthState))
-            let effectState = StatusChangeOption(rawValue: Int(packet.effectState))
-            mapScene?.onMapObjectStateChanged(objectID: packet.AID, bodyState: bodyState, healthState: healthState, effectState: effectState)
         case let packet as PACKET_ZC_NOTIFY_ACT:
             let objectAction = MapObjectAction(from: packet)
             mapScene?.onMapObjectActionPerformed(objectAction: objectAction)
             messageCenter.addMessage(for: objectAction, account: account)
-        case let packet as PACKET_ZC_HP_INFO:
-            mapScene?.onMapObjectHealthUpdated(objectID: packet.GID, hp: Int(packet.HP), maxHp: Int(packet.maxHP))
-        case let packet as PACKET_ZC_MSG_STATE_CHANGE:
-            if packet.AID == account.accountID {
-                if packet.state != 0 {
-                    let currentTime = CACurrentMediaTime()
-                    let statusChange = StatusChange(statusID: Int(packet.index), startTime: currentTime, duration: nil)
-                    setStatusChange(statusChange)
-                } else {
-                    removeStatusChange(statusID: Int(packet.index))
-                }
-            }
-            mapScene?.onMapObjectStatusChange(
-                objectID: packet.AID,
-                statusID: Int(packet.index),
-                isActive: packet.state != 0,
-                isEnter: false
-            )
-        case let packet as PACKET_ZC_MSG_STATE_CHANGE3:
-            if packet.AID == account.accountID {
-                let currentTime = CACurrentMediaTime()
-                switch OfficialStatusChangeID(rawValue: Int(packet.index)) {
-                case .efst_postdelay, .efst_groundmagic:
-                    if packet.remain > 0 {
-                        setGlobalSkillCooldown(startTime: currentTime, duration: TimeInterval(packet.remain) / 1000)
-                    }
-                default:
-                    break
-                }
+        case let packet as PACKET_ZC_ATTACK_FAILURE_FOR_DISTANCE:
+            mapScene?.onPlayerTooFarToAttack(targetID: packet.targetAID)
+        case let packet as PACKET_ZC_ACTION_FAILURE:
+            messageCenter.addMessage(for: packet)
 
-                if packet.state != 0 {
-                    let statusChange = StatusChange(from: packet, startTime: currentTime)
-                    setStatusChange(statusChange)
-                } else {
-                    removeStatusChange(statusID: Int(packet.index))
-                }
+        // Skill
+        case let packet as PACKET_ZC_SKILLINFO_LIST:
+            skillList.replace(from: packet)
+        case let packet as PACKET_ZC_SKILLINFO_UPDATE:
+            skillList.update(from: packet)
+        case let packet as PACKET_ZC_SKILLINFO_UPDATE2:
+            skillList.update(from: packet)
+        case let packet as PACKET_ZC_ADD_SKILL:
+            skillList.add(from: packet)
+        case let packet as PACKET_ZC_SKILLINFO_DELETE:
+            skillList.delete(from: packet)
+        case let packet as PACKET_ZC_SKILL_POSTDELAY:
+            let currentTime = CACurrentMediaTime()
+            let cooldown = SkillCooldown(from: packet, startTime: currentTime)
+            setSkillCooldown(cooldown)
+        case let packet as PACKET_ZC_USESKILL_ACK:
+            if let skillID = SkillID(rawValue: Int(packet.skillId)) {
+                let element = Element(rawValue: Int(packet.element)) ?? .neutral
+                let targetObjectID = packet.dstId != 0 ? packet.dstId : nil
+                let gridPosition = SIMD2(Int(packet.x), Int(packet.y))
+                mapScene?.onMapObjectSkillCast(
+                    skillID: skillID,
+                    sourceObjectID: packet.srcId,
+                    targetObjectID: targetObjectID,
+                    gridPosition: gridPosition,
+                    element: element,
+                    castTime: TimeInterval(packet.delayTime) / 1000
+                )
             }
-            mapScene?.onMapObjectStatusChange(
+        case let packet as PACKET_ZC_WARPLIST:
+            warpList = WarpList(from: packet)
+        case let packet as PACKET_ZC_ACK_REMEMBER_WARPPOINT:
+            messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_AUTORUN_SKILL:
+            var skill = SkillInfo()
+            skill.skillID = Int(packet.skill_id)
+            skill.flag = Int(packet.skill_type)
+            skill.level = Int(packet.skill_lv)
+            skill.spCost = Int(packet.skill_sp)
+            skill.attackRange = Int(packet.skill_range)
+            mapScene?.useSkill(skill, level: skill.level)
+        case let packet as PACKET_ZC_DISPEL:
+            mapScene?.onMapObjectSkillCastCancelled(sourceObjectID: packet.gid)
+        case let packet as PACKET_ZC_ACK_TOUSESKILL:
+            messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_USE_SKILL:
+            if let skillID = SkillID(rawValue: Int(packet.SKID)) {
+                mapScene?.onMapObjectSkillUsed(
+                    skillID: skillID,
+                    level: Int(packet.level),
+                    sourceObjectID: packet.srcAID,
+                    targetObjectID: packet.targetAID,
+                    isSuccess: packet.result == 1
+                )
+            }
+        case let packet as PACKET_ZC_NOTIFY_SKILL:
+            let objectSkill = MapObjectSkill(from: packet)
+            mapScene?.onMapObjectSkillPerformed(objectSkill: objectSkill)
+        case let packet as PACKET_ZC_NOTIFY_GROUNDSKILL:
+            if let skillID = SkillID(rawValue: Int(packet.SKID)) {
+                let position = SIMD2(Int(packet.xPos), Int(packet.yPos))
+                mapScene?.onGroundSkillCast(
+                    skillID: skillID,
+                    level: Int(packet.level),
+                    sourceObjectID: packet.AID,
+                    position: position
+                )
+            }
+        case let packet as packet_skill_entry:
+            let position = SIMD2(Int(packet.xPos), Int(packet.yPos))
+            mapScene?.onSkillUnitEntered(
                 objectID: packet.AID,
-                statusID: Int(packet.index),
-                isActive: packet.state != 0,
-                values: (Int(packet.val1), Int(packet.val2), Int(packet.val3)),
-                isEnter: false
+                creatorObjectID: packet.creatorAID,
+                rawUnitID: Int(packet.job),
+                gridPosition: position,
+                range: Int(packet.RadiusRange),
+                level: Int(packet.level),
+                isVisible: packet.isVisible != 0
             )
-        case let packet as PACKET_ZC_EFST_SET_ENTER:
-            if packet.targetID == account.accountID {
-                let currentTime = CACurrentMediaTime()
-                let duration: TimeInterval? = packet.duration2 == 9999 ? nil : TimeInterval(packet.duration2) / 1000
-                let statusChange = StatusChange(statusID: Int(packet.type), startTime: currentTime, duration: duration)
-                setStatusChange(statusChange)
-            }
-            mapScene?.onMapObjectStatusChange(
-                objectID: packet.targetID,
-                statusID: Int(packet.type),
-                isActive: true,
-                values: (Int(packet.val1), Int(packet.val2), Int(packet.val3)),
-                isEnter: true
-            )
-        case let packet as PACKET_ZC_EQUIPMENT_EFFECT:
-            mapScene?.onMapObjectHatEffectsChanged(
-                objectID: packet.aid,
-                hatEffectIDs: packet.effects.map(Int.init),
-                isActive: packet.status != 0
-            )
-        case let packet as PACKET_ZC_NOTIFY_EFFECT:
-            if let effect = NotifyEffect(rawValue: Int(packet.effectId)) {
-                mapScene?.onSpecialEffectSpawned(effect: effect, objectID: packet.aid)
-            }
-        case let packet as PACKET_ZC_NOTIFY_EFFECT2:
-            let effectID = EffectID(rawValue: Int(packet.effectID))
-            mapScene?.onEffectSpawned(effectID: effectID, objectID: packet.AID)
-        case let packet as PACKET_ZC_NOTIFY_EFFECT3:
-            let effectID = EffectID(rawValue: Int(packet.effectId))
-            let amount = Int(packet.num)
-            if packet.aid == account.accountID {
-                switch effectID {
-                case .ef_hptime:
-                    let hp = min(max(0, playerStatus.hp + amount), playerStatus.maxHp)
-                    if playerStatus.hp != hp {
-                        playerStatus.hp = hp
-                        mapScene?.onPlayerStatusChanged(property: .hp, value: hp)
-                    }
-                case .ef_sptime:
-                    let sp = min(max(0, playerStatus.sp + amount), playerStatus.maxSp)
-                    if playerStatus.sp != sp {
-                        playerStatus.sp = sp
-                        mapScene?.onPlayerStatusChanged(property: .sp, value: sp)
-                    }
-                default:
-                    break
-                }
-            }
-            mapScene?.onVisualEffectSpawned(effectID: effectID, objectID: packet.aid, amount: amount)
+        case let packet as PACKET_ZC_SKILL_DISAPPEAR:
+            mapScene?.onSkillUnitDisappeared(objectID: packet.GID)
+        case let packet as PACKET_ZC_SKILL_UPDATE:
+            mapScene?.onSkillUnitUpdated(objectID: packet.GID)
+
+        // Shortcut
+        case let packet as PACKET_ZC_SHORTCUT_KEY_LIST:
+            shortcutList.update(from: packet)
+
+        // Chat
+        case let packet as PACKET_ZC_NOTIFY_CHAT:
+            let message = ChatMessage(from: packet)
+            messageCenter.add(message)
+        case let packet as PACKET_ZC_WHISPER:
+            let message = ChatMessage(from: packet)
+            messageCenter.add(message)
+        case let packet as PACKET_ZC_NOTIFY_PLAYERCHAT:
+            let message = ChatMessage(from: packet)
+            messageCenter.add(message)
+        case let packet as PACKET_ZC_NPC_CHAT:
+            let message = ChatMessage(from: packet)
+            messageCenter.add(message)
+        case let packet as PACKET_ZC_NOTIFY_CHAT_PARTY:
+            let message = ChatMessage(from: packet)
+            messageCenter.add(message)
+        case let packet as PACKET_ZC_GUILD_CHAT:
+            let message = ChatMessage(from: packet)
+            messageCenter.add(message)
+        case let packet as PACKET_ZC_NOTIFY_CLAN_CHAT:
+            let message = ChatMessage(from: packet)
+            messageCenter.add(message)
+        case _ as PACKET_ZC_BROADCAST:
+            break
+        case _ as PACKET_ZC_BROADCAST2:
+            break
+
+        // NPC Dialog
         case let packet as PACKET_ZC_SAY_DIALOG:
             if dialog?.npcID == packet.NpcID {
                 dialog?.update(from: packet)
@@ -834,6 +907,8 @@ final class PlaySession {
             book = Book(from: packet)
         case _ as PACKET_ZC_COMPASS:
             break
+
+        // NPC Shop
         case let packet as PACKET_ZC_SELECT_DEALTYPE:
             dealSelectionNPCID = packet.npcId
         case let packet as PACKET_ZC_PC_PURCHASE_ITEMLIST:
@@ -848,105 +923,25 @@ final class PlaySession {
             npcShop = nil
             illustration = nil
             messageCenter.addMessage(for: packet)
-        case let packet as PACKET_ZC_NOTIFY_STOREITEM_COUNTINFO:
-            storage?.update(from: packet)
-        case let packet as PACKET_ZC_ADD_ITEM_TO_STORE:
-            storage?.update(from: packet)
-        case let packet as PACKET_ZC_DELETE_ITEM_FROM_STORE:
-            storage?.update(from: packet)
-        case _ as PACKET_ZC_CLOSE_STORE:
-            storage = nil
-        case let packet as PACKET_ZC_NOTIFY_CHAT:
-            let message = ChatMessage(from: packet)
-            messageCenter.add(message)
-        case let packet as PACKET_ZC_WHISPER:
-            let message = ChatMessage(from: packet)
-            messageCenter.add(message)
-        case let packet as PACKET_ZC_NOTIFY_PLAYERCHAT:
-            let message = ChatMessage(from: packet)
-            messageCenter.add(message)
-        case let packet as PACKET_ZC_NPC_CHAT:
-            let message = ChatMessage(from: packet)
-            messageCenter.add(message)
-        case let packet as PACKET_ZC_NOTIFY_CHAT_PARTY:
-            let message = ChatMessage(from: packet)
-            messageCenter.add(message)
-        case let packet as PACKET_ZC_GUILD_CHAT:
-            let message = ChatMessage(from: packet)
-            messageCenter.add(message)
-        case let packet as PACKET_ZC_NOTIFY_CLAN_CHAT:
-            let message = ChatMessage(from: packet)
-            messageCenter.add(message)
+
+        // Other
         case _ as PACKET_ZC_ALL_ACH_LIST:
             break
         case _ as PACKET_ZC_ACH_UPDATE:
             break
-        case let packet as PACKET_ZC_NOTIFY_TIME:
-            if let requestTime = serverTimeRequestTime {
-                let currentTime = CACurrentMediaTime()
-                serverClock.synchronize(serverTick: packet.time, receiveTime: currentTime, roundTripTime: currentTime - requestTime)
-                serverTimeRequestTime = nil
-            }
-        case let packet as PACKET_SC_NOTIFY_BAN:
-            let message = BannedMessage(from: packet)
-            let localizedMessage = context.messageStringTable.localizedMessageString(forID: message.messageID)
-            delegate?.playSession(self, didReceiveErrorMessage: localizedMessage)
         case _ as PACKET_ZC_FRIENDS_LIST:
-            break
-        case let packet as PACKET_ZC_EXTEND_BODYITEM_SIZE:
-            inventory.update(from: packet)
-        case let packet as PACKET_ZC_ACK_OPEN_MSGBOX_EXTEND_BODYITEM_SIZE:
-            messageCenter.addMessage(for: packet)
-        case let packet as PACKET_ZC_ACK_EXTEND_BODYITEM_SIZE:
-            messageCenter.addMessage(for: packet)
-        case let packet as PACKET_ZC_STATUS_CHANGE_ACK:
-            if packet.ok != 0, let sp = StatusProperty(rawValue: Int(packet.sp)) {
-                playerStatus.update(property: sp, value: Int(packet.value))
-            }
-        case _ as PACKET_ZC_NOTIFY_CARTITEM_COUNTINFO:
             break
         case _ as PACKET_ZC_PARTY_CONFIG:
             break
         case _ as PACKET_ZC_REPUTE_INFO:
             break
-        case _ as PACKET_ZC_BROADCAST:
-            break
-        case _ as PACKET_ZC_BROADCAST2:
-            break
+
         default:
             break
         }
     }
 
-    /// Keep alive and synchronize the server clock.
-    ///
-    /// Send ``PACKET_CZ_REQUEST_TIME`` every second for the first 5 seconds, then every 10 seconds.
-    /// The map server drops it until the map is loaded, so it restarts after each map load.
-    private func startKeepalive() {
-        guard let mapClient else {
-            return
-        }
-
-        let startTime = CACurrentMediaTime()
-
-        keepaliveTask?.cancel()
-        keepaliveTask = Task {
-            var requestCount = 0
-            while !Task.isCancelled {
-                let currentTime = CACurrentMediaTime()
-                let clientTime = Int((currentTime - startTime) * 1000)
-                serverTimeRequestTime = currentTime
-
-                let packet = PacketFactory.CZ_REQUEST_TIME(clientTime: UInt32(truncatingIfNeeded: clientTime))
-                mapClient.sendPacket(packet)
-
-                try? await Task.sleep(for: requestCount < 5 ? .seconds(1) : .seconds(10))
-                requestCount += 1
-            }
-        }
-    }
-
-    // MARK: - Map Operations
+    // MARK: - Map
 
     func notifyMapLoaded() {
         guard let mapClient else {
@@ -995,48 +990,7 @@ final class PlaySession {
         mapClient.sendPacket(packet)
     }
 
-    // MARK: - Player
-
-    /// Request move to position.
-    ///
-    /// Send ``PACKET_CZ_REQUEST_MOVE``
-    func requestMove(to position: SIMD2<Int>) {
-        guard let mapClient else {
-            return
-        }
-
-        let packet = PacketFactory.CZ_REQUEST_MOVE(position: position)
-        mapClient.sendPacket(packet)
-    }
-
-    /// Request action on target.
-    ///
-    /// Send ``PACKET_CZ_REQUEST_ACT``
-    func requestAction(_ actionType: DamageType, onTarget targetID: GameObjectID = 0) {
-        guard let mapClient else {
-            return
-        }
-
-        let packet = PacketFactory.CZ_REQUEST_ACT(targetID: targetID, actionType: actionType)
-        mapClient.sendPacket(packet)
-    }
-
-    /// Change direction.
-    ///
-    /// Send ``PACKET_CZ_CHANGE_DIRECTION``
-    ///
-    /// Receive ``PACKET_ZC_CHANGE_DIRECTION``
-    func changeDirection(direction: Direction, headDirection: HeadDirection) {
-        guard let mapClient else {
-            return
-        }
-
-        let packet = PacketFactory.CZ_CHANGE_DIRECTION(
-            headDirection: UInt16(headDirection.rawValue),
-            direction: UInt8(direction.rawValue)
-        )
-        mapClient.sendPacket(packet)
-    }
+    // MARK: - Status
 
     // The official client gates status-up requests with `waitingReqStatusAck` until ack arrives; omitted here.
     func incrementStatusProperty(_ sp: StatusProperty, by amount: Int) {
@@ -1056,54 +1010,17 @@ final class PlaySession {
         }
     }
 
-    func upgradeSkillLevel(skillID: Int) {
-        guard let mapClient else {
-            return
+    /// A status which is already active keeps its place in the list.
+    func setStatusChange(_ statusChange: StatusChange) {
+        if let index = statusChanges.firstIndex(where: { $0.statusID == statusChange.statusID }) {
+            statusChanges[index] = statusChange
+        } else {
+            statusChanges.append(statusChange)
         }
-
-        let packet = PacketFactory.CZ_UPGRADE_SKILLLEVEL(skillID: skillID)
-        mapClient.sendPacket(packet)
     }
 
-    func useSkill(skillID: Int, level: Int, onTarget targetID: GameObjectID) {
-        guard let mapClient else {
-            return
-        }
-
-        let packet = PacketFactory.CZ_USE_SKILL(
-            skillID: skillID,
-            selectedLevel: max(level, 1),
-            targetID: targetID
-        )
-        mapClient.sendPacket(packet)
-    }
-
-    func useSkill(skillID: Int, level: Int, toGround position: SIMD2<Int>) {
-        guard let mapClient else {
-            return
-        }
-
-        let packet = PacketFactory.CZ_USE_SKILL_TOGROUND(
-            skillID: skillID,
-            selectedLevel: max(level, 1),
-            position: position
-        )
-        mapClient.sendPacket(packet)
-    }
-
-    func selectWarpPoint(mapName: String) {
-        guard let mapClient, let warpList else {
-            return
-        }
-
-        let packet = PacketFactory.CZ_SELECT_WARPPOINT(skillID: warpList.skillID, mapName: mapName)
-        mapClient.sendPacket(packet)
-
-        self.warpList = nil
-    }
-
-    func cancelWarpPoint() {
-        selectWarpPoint(mapName: "cancel")
+    func removeStatusChange(statusID: Int) {
+        statusChanges.removeAll(where: { $0.statusID == statusID })
     }
 
     // MARK: - Item
@@ -1124,6 +1041,16 @@ final class PlaySession {
         }
 
         let packet = PacketFactory.CZ_USE_ITEM(index: index, accountID: account.accountID)
+        mapClient.sendPacket(packet)
+    }
+
+    // The official client gates item throw with `waitingItemThrowAck` until ack arrives; omitted here.
+    func throwItem(at index: Int, amount: Int) {
+        guard let mapClient else {
+            return
+        }
+
+        let packet = PacketFactory.CZ_ITEM_THROW(index: index, amount: amount)
         mapClient.sendPacket(packet)
     }
 
@@ -1187,16 +1114,6 @@ final class PlaySession {
         }
 
         let packet = PacketFactory.CZ_REQ_SWAP_EQUIPITEM_1_ON_1(index: index)
-        mapClient.sendPacket(packet)
-    }
-
-    // The official client gates item throw with `waitingItemThrowAck` until ack arrives; omitted here.
-    func throwItem(at index: Int, amount: Int) {
-        guard let mapClient else {
-            return
-        }
-
-        let packet = PacketFactory.CZ_ITEM_THROW(index: index, amount: amount)
         mapClient.sendPacket(packet)
     }
 
@@ -1431,6 +1348,151 @@ final class PlaySession {
         itemMergeIndices = nil
     }
 
+    // MARK: - Storage
+
+    func moveItemToStorage(index: Int, amount: Int) {
+        guard let mapClient, storage != nil else {
+            return
+        }
+
+        let packet = PacketFactory.CZ_MOVE_ITEM_FROM_BODY_TO_STORE(index: index, amount: amount)
+        mapClient.sendPacket(packet)
+    }
+
+    func moveItemFromStorage(index: Int, amount: Int) {
+        guard let mapClient, storage != nil else {
+            return
+        }
+
+        let packet = PacketFactory.CZ_MOVE_ITEM_FROM_STORE_TO_BODY(index: index, amount: amount)
+        mapClient.sendPacket(packet)
+    }
+
+    func closeStorage() {
+        guard let mapClient else {
+            return
+        }
+
+        storage = nil
+
+        let packet = PacketFactory.CZ_CLOSE_STORE()
+        mapClient.sendPacket(packet)
+    }
+
+    // MARK: - Cart
+
+    // MARK: - Action
+
+    /// Request move to position.
+    ///
+    /// Send ``PACKET_CZ_REQUEST_MOVE``
+    func requestMove(to position: SIMD2<Int>) {
+        guard let mapClient else {
+            return
+        }
+
+        let packet = PacketFactory.CZ_REQUEST_MOVE(position: position)
+        mapClient.sendPacket(packet)
+    }
+
+    /// Request action on target.
+    ///
+    /// Send ``PACKET_CZ_REQUEST_ACT``
+    func requestAction(_ actionType: DamageType, onTarget targetID: GameObjectID = 0) {
+        guard let mapClient else {
+            return
+        }
+
+        let packet = PacketFactory.CZ_REQUEST_ACT(targetID: targetID, actionType: actionType)
+        mapClient.sendPacket(packet)
+    }
+
+    /// Change direction.
+    ///
+    /// Send ``PACKET_CZ_CHANGE_DIRECTION``
+    ///
+    /// Receive ``PACKET_ZC_CHANGE_DIRECTION``
+    func changeDirection(direction: Direction, headDirection: HeadDirection) {
+        guard let mapClient else {
+            return
+        }
+
+        let packet = PacketFactory.CZ_CHANGE_DIRECTION(
+            headDirection: UInt16(headDirection.rawValue),
+            direction: UInt8(direction.rawValue)
+        )
+        mapClient.sendPacket(packet)
+    }
+
+    // MARK: - Skill
+
+    func upgradeSkillLevel(skillID: Int) {
+        guard let mapClient else {
+            return
+        }
+
+        let packet = PacketFactory.CZ_UPGRADE_SKILLLEVEL(skillID: skillID)
+        mapClient.sendPacket(packet)
+    }
+
+    func useSkill(skillID: Int, level: Int, onTarget targetID: GameObjectID) {
+        guard let mapClient else {
+            return
+        }
+
+        let packet = PacketFactory.CZ_USE_SKILL(
+            skillID: skillID,
+            selectedLevel: max(level, 1),
+            targetID: targetID
+        )
+        mapClient.sendPacket(packet)
+    }
+
+    func useSkill(skillID: Int, level: Int, toGround position: SIMD2<Int>) {
+        guard let mapClient else {
+            return
+        }
+
+        let packet = PacketFactory.CZ_USE_SKILL_TOGROUND(
+            skillID: skillID,
+            selectedLevel: max(level, 1),
+            position: position
+        )
+        mapClient.sendPacket(packet)
+    }
+
+    func setSkillCooldown(_ cooldown: SkillCooldown) {
+        if let current = skillCooldowns[cooldown.skillID], current.endTime >= cooldown.endTime {
+            return
+        }
+        skillCooldowns[cooldown.skillID] = cooldown
+    }
+
+    /// Puts every skill in the shortcut list on cooldown, such as after a skill with a cast delay.
+    func setGlobalSkillCooldown(startTime: TimeInterval, duration: TimeInterval) {
+        for shortcut in shortcutList.rows.joined() {
+            if case .skill(let skillID, _) = shortcut {
+                let cooldown = SkillCooldown(skillID: skillID, startTime: startTime, duration: duration)
+                setSkillCooldown(cooldown)
+            }
+        }
+    }
+
+    func selectWarpPoint(mapName: String) {
+        guard let mapClient, let warpList else {
+            return
+        }
+
+        let packet = PacketFactory.CZ_SELECT_WARPPOINT(skillID: warpList.skillID, mapName: mapName)
+        mapClient.sendPacket(packet)
+
+        self.warpList = nil
+    }
+
+    func cancelWarpPoint() {
+        selectWarpPoint(mapName: "cancel")
+    }
+
     // MARK: - Shortcut
 
     func useShortcut(_ shortcut: Shortcut) {
@@ -1501,6 +1563,37 @@ final class PlaySession {
 
         let packet = PacketFactory.CZ_SHORTCUTKEYBAR_ROTATE2(rowShift: rowShift)
         mapClient.sendPacket(packet)
+    }
+
+    /// An item which is no longer in the inventory is dimmed, and cannot be used.
+    func isShortcutAvailable(_ shortcut: Shortcut) -> Bool {
+        switch shortcut {
+        case .empty, .skill:
+            true
+        case .item(let itemID):
+            inventory.items.values.contains(where: { $0.itemID == itemID })
+        }
+    }
+
+    /// The number shown beside the icon: how many of an item are left, or the level a skill is used at.
+    func shortcutLabel(_ shortcut: Shortcut) -> String? {
+        switch shortcut {
+        case .empty:
+            nil
+        case .item(let itemID):
+            inventory.items.values.first(where: { $0.itemID == itemID }).map({ "\($0.amount)" })
+        case .skill(_, let level):
+            "\(level)"
+        }
+    }
+
+    func skillCooldown(for shortcut: Shortcut) -> SkillCooldown? {
+        switch shortcut {
+        case .empty, .item:
+            nil
+        case .skill(let skillID, _):
+            skillCooldowns[skillID]
+        }
     }
 
     // MARK: - Chat
@@ -1691,69 +1784,17 @@ final class PlaySession {
         mapClient.sendPacket(packet)
     }
 
-    // MARK: - Storage
+    // MARK: - Banking
 
-    func moveItemToStorage(index: Int, amount: Int) {
-        guard let mapClient, storage != nil else {
-            return
-        }
+    // MARK: - Quest
 
-        let packet = PacketFactory.CZ_MOVE_ITEM_FROM_BODY_TO_STORE(index: index, amount: amount)
-        mapClient.sendPacket(packet)
-    }
+    // MARK: - Memorial Dungeon
 
-    func moveItemFromStorage(index: Int, amount: Int) {
-        guard let mapClient, storage != nil else {
-            return
-        }
+    // MARK: - Pet
 
-        let packet = PacketFactory.CZ_MOVE_ITEM_FROM_STORE_TO_BODY(index: index, amount: amount)
-        mapClient.sendPacket(packet)
-    }
+    // MARK: - Homunculus
 
-    func closeStorage() {
-        guard let mapClient else {
-            return
-        }
-
-        storage = nil
-
-        let packet = PacketFactory.CZ_CLOSE_STORE()
-        mapClient.sendPacket(packet)
-    }
-}
-
-extension PlaySession {
-    /// An item which is no longer in the inventory is dimmed, and cannot be used.
-    func isShortcutAvailable(_ shortcut: Shortcut) -> Bool {
-        switch shortcut {
-        case .empty, .skill:
-            true
-        case .item(let itemID):
-            inventory.items.values.contains(where: { $0.itemID == itemID })
-        }
-    }
-
-    /// The number shown beside the icon: how many of an item are left, or the level a skill is used at.
-    func shortcutLabel(_ shortcut: Shortcut) -> String? {
-        switch shortcut {
-        case .empty:
-            nil
-        case .item(let itemID):
-            inventory.items.values.first(where: { $0.itemID == itemID }).map({ "\($0.amount)" })
-        case .skill(_, let level):
-            "\(level)"
-        }
-    }
-
-    func skillCooldown(for shortcut: Shortcut) -> SkillCooldown? {
-        switch shortcut {
-        case .empty, .item:
-            nil
-        case .skill(let skillID, _):
-            skillCooldowns[skillID]
-        }
-    }
+    // MARK: - Mercenary
 }
 
 extension PlaySession {

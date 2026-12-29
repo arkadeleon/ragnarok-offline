@@ -45,6 +45,8 @@ public struct Inventory {
     public init() {
     }
 
+    // MARK: - Query
+
     public func item(equippedAt location: EquipPositions) -> InventoryItem? {
         items.values.first {
             $0.equippedLocation.contains(location)
@@ -62,6 +64,8 @@ public struct Inventory {
         swapEquipPositions[index].map({ !$0.isEmpty }) ?? false
     }
 
+    // MARK: - List
+
     public mutating func reset() {
         items.removeAll()
         swapEquipPositions.removeAll()
@@ -78,18 +82,20 @@ public struct Inventory {
     }
 
     public mutating func update(from packet: packet_itemlist_normal) {
-        let items = packet.list.map { InventoryItem(from: $0) }
+        let items = packet.list.map(InventoryItem.init(from:))
         for item in items {
             self.items[item.index] = item
         }
     }
 
     public mutating func update(from packet: packet_itemlist_equip) {
-        let items = packet.list.map { InventoryItem(from: $0) }
+        let items = packet.list.map(InventoryItem.init(from:))
         for item in items {
             self.items[item.index] = item
         }
     }
+
+    // MARK: - Item
 
     public mutating func update(from packet: PACKET_ZC_ITEM_PICKUP_ACK) {
         guard packet.result == 0 else {
@@ -122,6 +128,48 @@ public struct Inventory {
         }
     }
 
+    public mutating func update(from packet: PACKET_ZC_ITEM_THROW_ACK) {
+        let index = Int(packet.index)
+        let amount = Int(packet.count)
+        guard amount > 0, var item = items[index] else {
+            return
+        }
+
+        item.amount -= amount
+        if item.amount > 0 {
+            items[index] = item
+        } else {
+            items.removeValue(forKey: index)
+            swapEquipPositions.removeValue(forKey: index)
+        }
+    }
+
+    public mutating func update(from packet: PACKET_ZC_DELETE_ITEM_FROM_BODY) {
+        let index = Int(packet.index)
+        let amount = Int(packet.count)
+        guard amount > 0, var item = items[index] else {
+            return
+        }
+
+        item.amount -= amount
+        if item.amount > 0 {
+            items[index] = item
+        } else {
+            items.removeValue(forKey: index)
+            swapEquipPositions.removeValue(forKey: index)
+        }
+    }
+
+    public mutating func update(from packet: PACKET_ZC_ACK_MERGE_ITEM) {
+        guard packet.reason == 0 else {
+            return
+        }
+
+        items[Int(packet.index)]?.amount = Int(packet.amount)
+    }
+
+    // MARK: - Equipment
+
     public mutating func update(from packet: PACKET_ZC_REQ_WEAR_EQUIP_ACK) {
         guard let flag = ItemEquipAcknowledgeFlag(rawValue: Int(packet.result)), flag == .ok else {
             return
@@ -141,22 +189,6 @@ public struct Inventory {
         items[index]?.equippedLocation = EquipPositions(rawValue: 0)
     }
 
-    public mutating func update(from packet: PACKET_ZC_ITEM_THROW_ACK) {
-        let index = Int(packet.index)
-        let amount = Int(packet.count)
-        guard amount > 0, var item = items[index] else {
-            return
-        }
-
-        item.amount -= amount
-        if item.amount > 0 {
-            items[index] = item
-        } else {
-            items.removeValue(forKey: index)
-            swapEquipPositions.removeValue(forKey: index)
-        }
-    }
-
     public mutating func update(from packet: PACKET_ZC_EQUIP_ARROW) {
         for key in items.keys where items[key]?.equippedLocation == .ammo {
             items[key]?.equippedLocation = EquipPositions(rawValue: 0)
@@ -166,21 +198,38 @@ public struct Inventory {
         items[index]?.equippedLocation = .ammo
     }
 
-    public mutating func update(from packet: PACKET_ZC_DELETE_ITEM_FROM_BODY) {
-        let index = Int(packet.index)
-        let amount = Int(packet.count)
-        guard amount > 0, var item = items[index] else {
+    // MARK: - Swap Equipment
+
+    public mutating func update(from packet: PACKET_ZC_SEND_SWAP_EQUIPITEM_INFO) {
+        swapEquipPositions.removeAll()
+
+        for entry in packet.items {
+            let index = Int(entry.index)
+            let position = EquipPositions(rawValue: Int(entry.position))
+            swapEquipPositions[index] = position
+        }
+    }
+
+    public mutating func update(from packet: PACKET_ZC_REQ_WEAR_SWITCHEQUIP_ADD_RESULT) {
+        guard packet.flag == 0 else {
             return
         }
 
-        item.amount -= amount
-        if item.amount > 0 {
-            items[index] = item
-        } else {
-            items.removeValue(forKey: index)
-            swapEquipPositions.removeValue(forKey: index)
-        }
+        let index = Int(packet.index)
+        let position = EquipPositions(rawValue: Int(packet.position))
+        swapEquipPositions[index] = position
     }
+
+    public mutating func update(from packet: PACKET_ZC_REQ_WEAR_SWITCHEQUIP_REMOVE_RESULT) {
+        guard packet.failure == 0 else {
+            return
+        }
+
+        let index = Int(packet.index)
+        swapEquipPositions.removeValue(forKey: index)
+    }
+
+    // MARK: - Modification
 
     public mutating func update(from packet: PACKET_ZC_CHANGE_ITEM_OPTION) {
         let index = Int(packet.index)
@@ -234,42 +283,5 @@ public struct Inventory {
 
     public mutating func update(from packet: PACKET_ZC_ACK_ITEMREFINING) {
         items[Int(packet.index)]?.refine = Int(packet.value)
-    }
-
-    public mutating func update(from packet: PACKET_ZC_ACK_MERGE_ITEM) {
-        guard packet.reason == 0 else {
-            return
-        }
-
-        items[Int(packet.index)]?.amount = Int(packet.amount)
-    }
-
-    public mutating func update(from packet: PACKET_ZC_SEND_SWAP_EQUIPITEM_INFO) {
-        swapEquipPositions.removeAll()
-
-        for entry in packet.items {
-            let index = Int(entry.index)
-            let position = EquipPositions(rawValue: Int(entry.position))
-            swapEquipPositions[index] = position
-        }
-    }
-
-    public mutating func update(from packet: PACKET_ZC_REQ_WEAR_SWITCHEQUIP_ADD_RESULT) {
-        guard packet.flag == 0 else {
-            return
-        }
-
-        let index = Int(packet.index)
-        let position = EquipPositions(rawValue: Int(packet.position))
-        swapEquipPositions[index] = position
-    }
-
-    public mutating func update(from packet: PACKET_ZC_REQ_WEAR_SWITCHEQUIP_REMOVE_RESULT) {
-        guard packet.failure == 0 else {
-            return
-        }
-
-        let index = Int(packet.index)
-        swapEquipPositions.removeValue(forKey: index)
     }
 }

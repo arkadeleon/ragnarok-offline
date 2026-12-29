@@ -65,8 +65,16 @@ final class MessageCenter {
         self.messageStringTable = messageStringTable
     }
 
-    func add(_ message: ChatMessage) {
-        messages.append(.init(from: message))
+    // MARK: - Map
+
+    func addMessage(for packet: PACKET_ZC_ACK_REQ_DISCONNECT) {
+        guard packet.result != 0 else {
+            return
+        }
+
+        let messageString = messageStringTable.localizedMessageString(forID: 502)
+        let message = MessageCenter.Message(content: messageString, type: .error, category: .general)
+        messages.append(message)
     }
 
     // MARK: - Status
@@ -136,8 +144,6 @@ final class MessageCenter {
             break
         }
     }
-
-    // MARK: - Exp
 
     func addMessage(for packet: PACKET_ZC_NOTIFY_EXP) {
         if packet.expType == 0 {
@@ -389,6 +395,10 @@ final class MessageCenter {
         messages.append(message)
     }
 
+    // MARK: - Storage
+
+    // MARK: - Cart
+
     func addMessage(for packet: PACKET_ZC_ACK_ADDITEM_TO_CART) {
         if packet.result == 0 {
             let messageString = messageStringTable.localizedMessageString(forID: 220)
@@ -398,6 +408,32 @@ final class MessageCenter {
             let messageString = messageStringTable.localizedMessageString(forID: 221)
             let message = MessageCenter.Message(content: messageString, type: .error, category: .item)
             messages.append(message)
+        }
+    }
+
+    // MARK: - Action
+
+    func addMessage(for objectAction: MapObjectAction, account: AccountInfo?) {
+        if objectAction.damage > 0 {
+            if objectAction.sourceObjectID == account?.accountID {
+                // I deal damage
+                let messageString = messageStringTable.localizedMessageString(forID: 1607, arguments: "\(objectAction.targetObjectID)", objectAction.damage)
+                let message = MessageCenter.Message(content: messageString, type: .info, category: .battle)
+                messages.append(message)
+            } else if objectAction.targetObjectID == account?.accountID {
+                // I receive damage
+                let messageString = messageStringTable.localizedMessageString(forID: 1605, arguments: "\(objectAction.sourceObjectID)", objectAction.damage)
+                let message = MessageCenter.Message(content: messageString, type: .info, category: .battle)
+                messages.append(message)
+            }
+
+            // TODO: My buddy deals damage
+
+            // TODO: My buddy receives damage
+
+            // TODO: Party member deals damage
+
+            // TODO: Party member receives damage
         }
     }
 
@@ -435,30 +471,10 @@ final class MessageCenter {
         messages.append(message)
     }
 
-    // MARK: - Battle
+    // MARK: - Chat
 
-    func addMessage(for objectAction: MapObjectAction, account: AccountInfo?) {
-        if objectAction.damage > 0 {
-            if objectAction.sourceObjectID == account?.accountID {
-                // I deal damage
-                let messageString = messageStringTable.localizedMessageString(forID: 1607, arguments: "\(objectAction.targetObjectID)", objectAction.damage)
-                let message = MessageCenter.Message(content: messageString, type: .info, category: .battle)
-                messages.append(message)
-            } else if objectAction.targetObjectID == account?.accountID {
-                // I receive damage
-                let messageString = messageStringTable.localizedMessageString(forID: 1605, arguments: "\(objectAction.sourceObjectID)", objectAction.damage)
-                let message = MessageCenter.Message(content: messageString, type: .info, category: .battle)
-                messages.append(message)
-            }
-
-            // TODO: My buddy deals damage
-
-            // TODO: My buddy receives damage
-
-            // TODO: Party member deals damage
-
-            // TODO: Party member receives damage
-        }
+    func add(_ message: ChatMessage) {
+        messages.append(.init(from: message))
     }
 
     // MARK: - NPC Shop
@@ -491,15 +507,15 @@ final class MessageCenter {
         messages.append(message)
     }
 
-    // MARK: - Exit
+    // MARK: - Banking
 
-    func addMessage(for packet: PACKET_ZC_ACK_REQ_DISCONNECT) {
-        guard packet.result != 0 else {
-            return
-        }
+    // MARK: - Quest
 
-        let messageString = messageStringTable.localizedMessageString(forID: 502)
-        let message = MessageCenter.Message(content: messageString, type: .error, category: .general)
-        messages.append(message)
-    }
+    // MARK: - Memorial Dungeon
+
+    // MARK: - Pet
+
+    // MARK: - Homunculus
+
+    // MARK: - Mercenary
 }
