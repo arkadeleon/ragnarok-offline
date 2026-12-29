@@ -256,12 +256,6 @@ final class PlaySession {
                 }
             }
 
-            if let mapScene, isSameMap {
-                mapScene.jump(toPosition: position)
-                notifyMapLoaded()
-                break
-            }
-
             dialog = nil
             illustration = nil
             book = nil
@@ -278,6 +272,12 @@ final class PlaySession {
             itemMakingList = nil
             itemMakingProcessItemID = nil
             itemMergeIndices = nil
+
+            if let mapScene, isSameMap {
+                mapScene.jump(toPosition: position)
+                notifyMapLoaded()
+                break
+            }
 
             mapRuntime?.unload()
 
