@@ -12,6 +12,7 @@ import RagnarokLocalization
 import RagnarokNetwork
 import RagnarokPackets
 
+@MainActor
 @Observable
 final class MessageCenter {
     enum MessageType {
@@ -30,6 +31,8 @@ final class MessageCenter {
 
     struct MessageColor: Equatable, Sendable {
         static let red = MessageColor(red: 255, green: 0, blue: 0)
+        static let yellow = MessageColor(red: 255, green: 255, blue: 0)
+        static let cyan = MessageColor(red: 0, green: 255, blue: 255)
 
         var red: UInt8
         var green: UInt8
@@ -78,11 +81,30 @@ final class MessageCenter {
         }
     }
 
+    struct Broadcast: Identifiable {
+        let id = UUID()
+        var content: String
+        var color: MessageCenter.MessageColor
+        var fontSize: Int
+
+        init(
+            content: String,
+            color: MessageCenter.MessageColor,
+            fontSize: Int = 12
+        ) {
+            self.content = content
+            self.color = color
+            self.fontSize = fontSize
+        }
+    }
+
     let itemInfoTable: ItemInfoTable
     let skillInfoTable: SkillInfoTable
     let messageStringTable: MessageStringTable
 
     private let messageCapacity = 400
+    private let broadcastCapacity = 3
+    private let broadcastDuration: Duration = .seconds(20)
 
     var messages: [MessageCenter.Message] = [] {
         didSet {
@@ -92,7 +114,11 @@ final class MessageCenter {
         }
     }
 
+    var broadcasts: [MessageCenter.Broadcast] = []
+
     var inputHistory = ChatInputHistory()
+
+    @ObservationIgnored private var broadcastExpirationTasks: [UUID : Task<Void, Never>] = [:]
 
     init(itemInfoTable: ItemInfoTable, skillInfoTable: SkillInfoTable, messageStringTable: MessageStringTable) {
         self.itemInfoTable = itemInfoTable
@@ -594,6 +620,110 @@ final class MessageCenter {
         }
         let message = MessageCenter.Message(content: messageString, type: .system, category: .general)
         messages.append(message)
+    }
+
+    // MARK: - Broadcast
+
+    func addMessage(for packet: PACKET_ZC_BROADCAST) {
+        var content = packet.message
+        var color: MessageCenter.MessageColor = .yellow
+
+        let prefix = String(content.prefix(4)).lowercased()
+        if prefix == "tool", content.count >= 10 {
+            let colorStart = content.index(content.startIndex, offsetBy: 4)
+            let colorEnd = content.index(colorStart, offsetBy: 6)
+            if let rgb = UInt32(content[colorStart..<colorEnd], radix: 16) {
+                color = MessageCenter.MessageColor(rgb: rgb)
+            }
+            content = String(content[colorEnd...])
+        } else if prefix == "blue" {
+            color = .cyan
+            content = String(content.dropFirst(4))
+        } else if content.hasPrefix("블루") {
+            color = .cyan
+            content = String(content.dropFirst(2))
+        } else if prefix == "micc", content.utf8.count >= 34 {
+            let utf8 = content.utf8
+            let colorStart = utf8.index(utf8.startIndex, offsetBy: 28)
+            let colorEnd = utf8.index(colorStart, offsetBy: 6)
+            if let hex = String(utf8[colorStart..<colorEnd]), let rgb = UInt32(hex, radix: 16) {
+                color = MessageCenter.MessageColor(rgb: rgb)
+            }
+            content = String(utf8[colorEnd...]) ?? ""
+        } else if prefix == "ssss" {
+            content = String(content.dropFirst(4))
+        } else {
+            content = stripBroadcastTag(in: content)
+        }
+
+        guard !content.isEmpty else {
+            return
+        }
+
+        let broadcast = MessageCenter.Broadcast(content: content, color: color)
+        addBroadcast(broadcast)
+    }
+
+    func addMessage(for packet: PACKET_ZC_BROADCAST2) {
+        let content = stripBroadcastTag(in: packet.message)
+        guard !content.isEmpty else {
+            return
+        }
+
+        let color = MessageCenter.MessageColor(rgb: packet.fontColor)
+        let fontSize = packet.fontSize > 0 ? min(max(Int(packet.fontSize), 12), 20) : 12
+        let broadcast = MessageCenter.Broadcast(content: content, color: color, fontSize: fontSize)
+        addBroadcast(broadcast)
+    }
+
+    func clearBroadcasts() {
+        for task in broadcastExpirationTasks.values {
+            task.cancel()
+        }
+        broadcastExpirationTasks.removeAll()
+        broadcasts.removeAll()
+    }
+
+    private func addBroadcast(_ broadcast: MessageCenter.Broadcast) {
+        let message = MessageCenter.Message(content: broadcast.content, type: .system, category: .general, color: broadcast.color)
+        messages.append(message)
+
+        broadcasts.append(broadcast)
+        if broadcasts.count > broadcastCapacity {
+            let overflowCount = broadcasts.count - broadcastCapacity
+            for removedBroadcast in broadcasts.prefix(overflowCount) {
+                broadcastExpirationTasks.removeValue(forKey: removedBroadcast.id)?.cancel()
+            }
+            broadcasts.removeFirst(overflowCount)
+        }
+
+        let broadcastID = broadcast.id
+        let duration = broadcastDuration
+        broadcastExpirationTasks[broadcastID] = Task { [weak self] in
+            try? await Task.sleep(for: duration)
+            guard !Task.isCancelled else {
+                return
+            }
+            self?.removeBroadcast(id: broadcastID)
+        }
+    }
+
+    private func removeBroadcast(id: UUID) {
+        broadcastExpirationTasks.removeValue(forKey: id)
+        broadcasts.removeAll(where: { $0.id == id })
+    }
+
+    private func stripBroadcastTag(in text: String) -> String {
+        guard let hashIndex = text.firstIndex(of: "#"), hashIndex > text.startIndex else {
+            return text
+        }
+        if let colonIndex = text.firstIndex(of: ":") {
+            guard hashIndex < colonIndex else {
+                return text
+            }
+            return String(text[..<hashIndex]) + String(text[colonIndex...])
+        }
+        return String(text[..<hashIndex])
     }
 
     // MARK: - NPC Shop

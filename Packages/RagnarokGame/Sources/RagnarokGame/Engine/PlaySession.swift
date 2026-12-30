@@ -144,6 +144,7 @@ final class PlaySession {
 
     func stop() {
         mapRuntime?.unload()
+        messageCenter.clearBroadcasts()
 
         keepaliveTask?.cancel()
         keepaliveTask = nil
@@ -271,6 +272,7 @@ final class PlaySession {
             }
 
             mapRuntime?.unload()
+            messageCenter.clearBroadcasts()
 
             let progress = Progress()
             mapPhase = .loading(progress)
@@ -887,10 +889,12 @@ final class PlaySession {
             messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_FORMATSTRING_MSG:
             messageCenter.addMessage(for: packet)
-        case _ as PACKET_ZC_BROADCAST:
-            break
-        case _ as PACKET_ZC_BROADCAST2:
-            break
+
+        // Broadcast
+        case let packet as PACKET_ZC_BROADCAST:
+            messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_BROADCAST2:
+            messageCenter.addMessage(for: packet)
 
         // NPC Dialog
         case let packet as PACKET_ZC_SAY_DIALOG:

@@ -94,6 +94,11 @@ struct MapSceneView: View {
             .padding(.trailing, 16)
             .padding(.bottom, statusIconBarBottomPadding)
         }
+        .overlay(alignment: .top) {
+            BroadcastBannerView(broadcasts: playSession.messageCenter.broadcasts)
+                .padding(.top, 16)
+                .padding(.horizontal, 16)
+        }
         .ignoresSafeArea()
         .overlay {
             #if os(iOS)

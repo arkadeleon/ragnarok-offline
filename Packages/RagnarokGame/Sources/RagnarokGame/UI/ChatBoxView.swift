@@ -200,7 +200,7 @@ private struct ChatMessageListView: View {
     }
 }
 
-private extension Color {
+extension Color {
     init(_ color: MessageCenter.MessageColor) {
         self.init(
             red: Double(color.red) / 255,
