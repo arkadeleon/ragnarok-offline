@@ -874,6 +874,14 @@ final class PlaySession {
         case let packet as PACKET_ZC_NOTIFY_CLAN_CHAT:
             let message = ChatMessage(from: packet)
             messageCenter.add(message)
+        case let packet as PACKET_ZC_MSG:
+            messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_MSG_VALUE:
+            messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_MSG_COLOR:
+            messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_FORMATSTRING_MSG:
+            messageCenter.addMessage(for: packet)
         case _ as PACKET_ZC_BROADCAST:
             break
         case _ as PACKET_ZC_BROADCAST2:

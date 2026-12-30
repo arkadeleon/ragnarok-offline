@@ -181,7 +181,7 @@ private struct ChatMessageListView: View {
                     Text(message.content)
                         .id(message.id)
                         .font(.game())
-                        .foregroundStyle(Color.white)
+                        .foregroundStyle(message.color.map(Color.init) ?? .white)
                 }
             }
             .padding(.horizontal, 3)
@@ -197,6 +197,16 @@ private struct ChatMessageListView: View {
                 isAtBottom = newGeometry.visibleRect.maxY >= newGeometry.contentSize.height + newGeometry.contentInsets.bottom - 1
             }
         }
+    }
+}
+
+private extension Color {
+    init(_ color: MessageCenter.MessageColor) {
+        self.init(
+            red: Double(color.red) / 255,
+            green: Double(color.green) / 255,
+            blue: Double(color.blue) / 255
+        )
     }
 }
 

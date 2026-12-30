@@ -28,16 +28,49 @@ final class MessageCenter {
         case exp
     }
 
+    struct MessageColor: Equatable, Sendable {
+        static let red = MessageColor(red: 255, green: 0, blue: 0)
+
+        var red: UInt8
+        var green: UInt8
+        var blue: UInt8
+
+        init(red: UInt8, green: UInt8, blue: UInt8) {
+            self.red = red
+            self.green = green
+            self.blue = blue
+        }
+
+        init(bgr: UInt32) {
+            self.red = UInt8(bgr & 0xFF)
+            self.green = UInt8((bgr >> 8) & 0xFF)
+            self.blue = UInt8((bgr >> 16) & 0xFF)
+        }
+
+        init(rgb: UInt32) {
+            self.red = UInt8((rgb >> 16) & 0xFF)
+            self.green = UInt8((rgb >> 8) & 0xFF)
+            self.blue = UInt8(rgb & 0xFF)
+        }
+    }
+
     struct Message: Identifiable {
         let id = UUID()
         var content: String
         var type: MessageCenter.MessageType?
         var category: MessageCenter.MessageCategory?
+        var color: MessageCenter.MessageColor?
 
-        init(content: String, type: MessageCenter.MessageType, category: MessageCenter.MessageCategory) {
+        init(
+            content: String,
+            type: MessageCenter.MessageType,
+            category: MessageCenter.MessageCategory,
+            color: MessageCenter.MessageColor? = nil
+        ) {
             self.content = content
             self.type = type
             self.category = category
+            self.color = color
         }
 
         init(from message: ChatMessage) {
@@ -475,6 +508,70 @@ final class MessageCenter {
 
     func add(_ message: ChatMessage) {
         messages.append(.init(from: message))
+    }
+
+    func addMessage(for packet: PACKET_ZC_MSG) {
+        let messageID = Int(packet.msgId)
+        let messageString = messageStringTable[messageID]
+        let messageType: MessageCenter.MessageType = switch messageID {
+        case 1221, 1222, 1879, 1880, 2182: .error
+        default: .system
+        }
+        let message = MessageCenter.Message(content: messageString, type: messageType, category: .general)
+        messages.append(message)
+    }
+
+    func addMessage(for packet: PACKET_ZC_MSG_VALUE) {
+        let messageID = Int(packet.message)
+        let messageString: String
+        if messageID == 3278 {
+            let itemID = Int(packet.value)
+            let itemName = itemInfoTable.localizedIdentifiedItemName(forItemID: itemID) ?? "\(itemID)"
+            messageString = messageStringTable[messageID, arguments: itemName]
+        } else {
+            messageString = messageStringTable[messageID, arguments: Int(packet.value)]
+        }
+        let message = MessageCenter.Message(content: messageString, type: .info, category: .general)
+        messages.append(message)
+    }
+
+    func addMessage(for packet: PACKET_ZC_MSG_COLOR) {
+        let messageID = Int(packet.MessageId)
+        let messageString = messageStringTable[messageID]
+        let messageType: MessageCenter.MessageType
+        let messageColor: MessageCenter.MessageColor
+        switch messageID {
+        case 1221, 1222, 1879, 1880, 2182:
+            messageType = .error
+            messageColor = .red
+        default:
+            messageType = .system
+            messageColor = MessageCenter.MessageColor(bgr: packet.MessageColor)
+        }
+        let message = MessageCenter.Message(content: messageString, type: messageType, category: .general, color: messageColor)
+        messages.append(message)
+    }
+
+    func addMessage(for packet: PACKET_ZC_FORMATSTRING_MSG) {
+        let messageID = Int(packet.MessageId)
+        let format = messageStringTable[messageID]
+        let placeholderCount = format.components(separatedBy: "%s").count - 1
+        let arguments = packet.MessageString.split(separator: "\0", omittingEmptySubsequences: false).map(String.init)
+        let messageString: String
+        switch placeholderCount {
+        case 0:
+            messageString = format
+        case 1:
+            messageString = messageStringTable[messageID, arguments: arguments[0]]
+        case 2 where arguments.count >= 2:
+            messageString = messageStringTable[messageID, arguments: arguments[0], arguments[1]]
+        case 3 where arguments.count >= 3:
+            messageString = messageStringTable[messageID, arguments: arguments[0], arguments[1], arguments[2]]
+        default:
+            return
+        }
+        let message = MessageCenter.Message(content: messageString, type: .system, category: .general)
+        messages.append(message)
     }
 
     // MARK: - NPC Shop
