@@ -371,7 +371,7 @@ private struct StorageItemActions: View {
     let playSession = PlaySession(context: .testing)
 
     let storage = {
-        var storage = Storage(name: "Storage")
+        let storage = Storage(name: "Storage")
         storage.maxAmount = 600
 
         for (index, itemID) in (501...520).enumerated() {

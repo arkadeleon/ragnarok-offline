@@ -19,7 +19,7 @@ struct MapSceneView: View {
     @Environment(\.gameLayout) private var gameLayout
 
     @State private var actionBarHeight: CGFloat = 0
-    @State private var presentedMenuItem: MenuItem?
+    @State private var isWorldMapPresented = false
 
     var body: some View {
         ZStack {
@@ -65,10 +65,20 @@ struct MapSceneView: View {
                 BasicInfoView(character: playSession.character, status: playSession.playerStatus)
 
                 MenuView { item in
-                    if item == presentedMenuItem {
-                        presentedMenuItem = nil
-                    } else {
-                        presentedMenuItem = item
+                    let isCompact = gameLayout.sizeClass != .regular
+                    switch item {
+                    case .status:
+                        playSession.windowManager.toggle(.status, isCompact: isCompact)
+                    case .equipment:
+                        playSession.windowManager.toggle(.equipment, isCompact: isCompact)
+                    case .inventory:
+                        playSession.windowManager.toggle(.inventory, isCompact: isCompact)
+                    case .skill:
+                        playSession.windowManager.toggle(.skill, isCompact: isCompact)
+                    case .worldMap:
+                        isWorldMapPresented.toggle()
+                    case .options:
+                        playSession.windowManager.toggle(.options, isCompact: isCompact)
                     }
                 }
             }
@@ -93,90 +103,17 @@ struct MapSceneView: View {
                 .ignoresSafeArea(.container)
             #endif
         }
-        .overlay(alignment: .center) {
-            if let item = presentedMenuItem {
-                switch item {
-                case .status:
-                    StatusView(status: playSession.playerStatus) {
-                        presentedMenuItem = nil
-                    }
-                case .equipment:
-                    EquipmentView {
-                        presentedMenuItem = nil
-                    }
-                case .inventory:
-                    InventoryView(inventory: playSession.inventory) {
-                        presentedMenuItem = nil
-                    }
-                case .skill:
-                    SkillListView(skillList: playSession.skillList) {
-                        presentedMenuItem = nil
-                    }
-                case .worldMap:
-                    WorldMapView(currentMapName: runtime.scene.mapName) {
-                        presentedMenuItem = nil
-                    }
-                case .options:
-                    OptionsView(isPlayerDead: runtime.scene.state.isPlayerDead) {
-                        presentedMenuItem = nil
-                    }
-                }
-            }
-        }
         .overlay {
             NPCOverlayView(illustration: playSession.illustration, dialog: playSession.dialog)
         }
         .overlay(alignment: .center) {
-            if let book = playSession.book {
-                BookView(book: book)
-            }
-            if let warpList = playSession.warpList {
-                WarpListView(warpList: warpList)
-            }
-            if let itemIdentifyIndices = playSession.itemIdentifyIndices {
-                ItemIdentifyView(indices: itemIdentifyIndices)
-            }
-            if let itemComposition = playSession.itemComposition {
-                ItemCompositionView(cardIndex: itemComposition.cardIndex, equipIndices: itemComposition.equipIndices)
-            }
-            if let repairItems = playSession.repairItems {
-                ItemRepairView(items: repairItems)
-            }
-            if let weaponRefineItems = playSession.weaponRefineItems {
-                WeaponRefineView(items: weaponRefineItems)
-            }
-            if let itemRefinement = playSession.itemRefinement {
-                ItemRefinementView(refinement: itemRefinement)
-            }
-            if let itemMakingList = playSession.itemMakingList {
-                ItemMakingView(list: itemMakingList)
-            }
-            if let itemMakingProcessItemID = playSession.itemMakingProcessItemID {
-                ItemMakingProcessView(itemID: itemMakingProcessItemID)
-            }
-            if let itemMergeIndices = playSession.itemMergeIndices {
-                ItemMergeView(indices: itemMergeIndices)
-            }
-            if let npcShop = playSession.npcShop {
-                NPCShopView(shop: npcShop)
-            }
-            if playSession.dealSelectionNPCID != nil {
-                NPCShopDealTypeView()
-            }
-            if let storage = playSession.storage {
-                StorageView(storage: storage)
-            }
+            GameWindowHostView()
         }
-        .onChange(of: runtime.scene.state.isPlayerDead) { _, newValue in
-            if newValue {
-                presentedMenuItem = .options
-            } else if presentedMenuItem == .options {
-                presentedMenuItem = nil
-            }
-        }
-        .onChange(of: playSession.storage != nil) { _, isStorageOpen in
-            if isStorageOpen {
-                presentedMenuItem = nil
+        .overlay(alignment: .center) {
+            if isWorldMapPresented {
+                WorldMapView(currentMapName: runtime.scene.mapName) {
+                    isWorldMapPresented = false
+                }
             }
         }
     }

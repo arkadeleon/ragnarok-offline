@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct OptionsView: View {
-    var isPlayerDead: Bool
     var onClose: () -> Void = {}
 
     @Environment(GameContext.self) private var gameContext
@@ -17,7 +16,7 @@ struct OptionsView: View {
     var body: some View {
         GameWindow {
             VStack(spacing: 3) {
-                if isPlayerDead {
+                if playSession.mapScene?.state.isPlayerDead == true {
                     // esc_05a.bmp
                     Button {
                         playSession.resurrectInPlace()
@@ -92,7 +91,7 @@ struct OptionsView: View {
 }
 
 #Preview {
-    OptionsView(isPlayerDead: false)
+    OptionsView()
         .padding()
         .environment(GameSession.testing)
         .environment(GameContext.testing)

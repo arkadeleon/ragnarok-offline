@@ -5,49 +5,38 @@
 //  Created by Leon Li on 2026/12/28.
 //
 
+import Observation
 import RagnarokNetwork
 import RagnarokPackets
 
-struct ItemRefinement: Equatable, Sendable {
+@MainActor
+@Observable
+final class ItemRefinement {
     static let blacksmithBlessingItemID = 6635
 
-    var selectedItemIndex: Int?
-    var blacksmithBlessingCount = 0
-    var materials: [ItemRefineMaterial] = []
+    var item: InventoryItem
+    var blacksmithBlessingCount: Int
+    var materials: [ItemRefineMaterial]
     var isRequestPending = false
 
-    mutating func reset() {
-        selectedItemIndex = nil
-        blacksmithBlessingCount = 0
-        materials = []
-        isRequestPending = false
+    init?(from packet: PACKET_ZC_REFINING_MATERIAL_LIST, item: InventoryItem) {
+        let index = Int(packet.itemIndex)
+        let materials = packet.req.map(ItemRefineMaterial.init(from:))
+        guard index == item.index, !materials.isEmpty else {
+            return nil
+        }
+
+        self.item = item
+        self.blacksmithBlessingCount = Int(packet.blacksmithBlessing)
+        self.materials = materials
     }
 
-    mutating func beginRequest() {
+    func beginRequest() {
         isRequestPending = true
     }
 
-    @discardableResult
-    mutating func update(from packet: PACKET_ZC_REFINING_MATERIAL_LIST) -> Bool {
-        let index = Int(packet.itemIndex)
-        let newMaterials = packet.req.map(ItemRefineMaterial.init(from:))
+    func update(from packet: PACKET_ZC_ACK_ITEMREFINING) {
+        item.refine = Int(packet.value)
         isRequestPending = false
-
-        guard index != -1, !newMaterials.isEmpty else {
-            return false
-        }
-
-        selectedItemIndex = index
-        blacksmithBlessingCount = Int(packet.blacksmithBlessing)
-        materials = newMaterials
-        return true
-    }
-
-    mutating func update(from packet: PACKET_ZC_ACK_ITEMREFINING) {
-        if packet.result == 1 {
-            reset()
-        } else {
-            isRequestPending = false
-        }
     }
 }

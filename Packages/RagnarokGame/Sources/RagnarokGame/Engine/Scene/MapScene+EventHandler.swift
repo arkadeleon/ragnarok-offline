@@ -252,6 +252,7 @@ extension MapScene {
 
         if objectID == world.player.objectID {
             state.isPlayerDead = true
+            playSession.windowManager.open(.options)
         }
     }
 
@@ -268,6 +269,7 @@ extension MapScene {
 
         if objectID == world.player.objectID {
             state.isPlayerDead = false
+            playSession.windowManager.close(.options)
         }
     }
 

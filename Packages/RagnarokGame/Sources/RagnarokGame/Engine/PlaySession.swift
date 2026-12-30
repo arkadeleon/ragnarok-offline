@@ -45,23 +45,12 @@ final class PlaySession {
     var statusChanges: [StatusChange]
     var shortcutList: ShortcutList
     let messageCenter: MessageCenter
+    let windowManager = GameWindowManager()
 
     var dialog: NPCDialog?
     var illustration: NPCIllustration?
-    var book: Book?
-    var dealSelectionNPCID: UInt32?
-    var npcShop: NPCShop?
-    var storage: Storage?
-    var warpList: WarpList?
-    var itemIdentifyIndices: [Int]?
-    var itemComposition: ItemComposition?
-    var pendingCompositionCardIndex: Int?
-    var repairItems: [RepairItem]?
-    var weaponRefineItems: [WeaponRefineItem]?
-    var itemRefinement: ItemRefinement?
-    var itemMakingList: ItemMakingList?
-    var itemMakingProcessItemID: Int?
-    var itemMergeIndices: [Int]?
+
+    @ObservationIgnored private var pendingCompositionCardIndex: Int?
 
     var interactionMode: GameInteractionMode = .direct
 
@@ -267,20 +256,12 @@ final class PlaySession {
 
             dialog = nil
             illustration = nil
-            book = nil
-            dealSelectionNPCID = nil
-            npcShop = nil
-            storage = nil
-            warpList = nil
-            itemIdentifyIndices = nil
-            itemComposition = nil
             pendingCompositionCardIndex = nil
-            repairItems = nil
-            weaponRefineItems = nil
-            itemRefinement = nil
-            itemMakingList = nil
-            itemMakingProcessItemID = nil
-            itemMergeIndices = nil
+
+            if mapScene?.state.isPlayerDead == true {
+                windowManager.close(.options)
+            }
+            windowManager.closeTransientWindows()
 
             if let mapScene, isSameMap {
                 mapScene.jump(toPosition: position)
@@ -501,7 +482,8 @@ final class PlaySession {
             case 0:
                 inventory.reset()
             case 2:
-                storage = Storage(name: packet.name)
+                let storage = Storage(name: packet.name)
+                windowManager.open(.storage(storage))
             default:
                 break
             }
@@ -513,7 +495,9 @@ final class PlaySession {
             case 0:
                 inventory.update(from: packet)
             case 2:
-                storage?.update(from: packet)
+                if case .storage(let storage) = windowManager.window(for: .storage) {
+                    storage.update(from: packet)
+                }
             default:
                 break
             }
@@ -523,7 +507,9 @@ final class PlaySession {
             case 0:
                 inventory.update(from: packet)
             case 2:
-                storage?.update(from: packet)
+                if case .storage(let storage) = windowManager.window(for: .storage) {
+                    storage.update(from: packet)
+                }
             default:
                 break
             }
@@ -591,7 +577,11 @@ final class PlaySession {
             }
         case let packet as PACKET_ZC_ITEMIDENTIFY_LIST:
             let indices = packet.indices.map(Int.init)
-            itemIdentifyIndices = indices.isEmpty ? nil : indices
+            if indices.isEmpty {
+                windowManager.close(.itemIdentify)
+            } else {
+                windowManager.open(.itemIdentify(indices))
+            }
         case let packet as PACKET_ZC_ACK_ITEMIDENTIFY:
             inventory.update(from: packet)
             messageCenter.addMessage(for: packet)
@@ -600,33 +590,53 @@ final class PlaySession {
             pendingCompositionCardIndex = nil
             let equipIndices = packet.indices.map(Int.init)
             if let cardIndex, !equipIndices.isEmpty {
-                itemComposition = ItemComposition(cardIndex: cardIndex, equipIndices: equipIndices)
+                let itemComposition = ItemComposition(cardIndex: cardIndex, equipIndices: equipIndices)
+                windowManager.open(.itemComposition(itemComposition))
             } else {
-                itemComposition = nil
+                windowManager.close(.itemComposition)
             }
         case let packet as PACKET_ZC_ACK_ITEMCOMPOSITION:
             inventory.update(from: packet)
             messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_REPAIRITEMLIST:
             let items = packet.items.map(RepairItem.init(from:))
-            repairItems = items.isEmpty ? nil : items
+            if items.isEmpty {
+                windowManager.close(.itemRepair)
+            } else {
+                windowManager.open(.itemRepair(items))
+            }
         case let packet as PACKET_ZC_ACK_ITEMREPAIR:
             messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_NOTIFY_WEAPONITEMLIST:
             let items = packet.items.map(WeaponRefineItem.init(from:))
-            weaponRefineItems = items.isEmpty ? nil : items
+            if items.isEmpty {
+                windowManager.close(.weaponRefine)
+            } else {
+                windowManager.open(.weaponRefine(items))
+            }
             messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_ACK_WEAPONREFINE:
             messageCenter.addMessage(for: packet)
         case _ as PACKET_ZC_OPEN_REFINING_UI:
-            itemRefinement = ItemRefinement()
+            windowManager.open(.itemRefinement)
         case let packet as PACKET_ZC_REFINING_MATERIAL_LIST:
-            if itemRefinement?.update(from: packet) == false {
+            guard windowManager.isOpen(.itemRefinement) else {
+                break
+            }
+            if let item = inventory.items[Int(packet.itemIndex)],
+               let refinement = ItemRefinement(from: packet, item: item) {
+                windowManager.open(.itemRefinementProcess(refinement))
+            } else {
                 messageCenter.addItemRefinementUnavailableMessage()
             }
         case let packet as PACKET_ZC_ACK_ITEMREFINING:
             inventory.update(from: packet)
-            itemRefinement?.update(from: packet)
+            if case .itemRefinementProcess(let itemRefinement) = windowManager.window(for: .itemRefinementProcess) {
+                itemRefinement.update(from: packet)
+            }
+            if packet.result == 1 {
+                windowManager.close(.itemRefinementProcess)
+            }
             messageCenter.addMessage(for: packet)
             switch packet.result {
             case 0:
@@ -637,13 +647,19 @@ final class PlaySession {
                 break
             }
         case let packet as PACKET_ZC_MAKINGARROW_LIST:
-            itemMakingList = ItemMakingList(from: packet)
+            let list = ItemMakingList(from: packet)
+            windowManager.open(.itemMaking(list))
         case let packet as PACKET_ZC_MAKINGITEM_LIST:
-            itemMakingList = ItemMakingList(from: packet)
+            let list = ItemMakingList(from: packet)
+            windowManager.open(.itemMaking(list))
         case let packet as PACKET_ZC_MAKABLEITEMLIST:
             let list = ItemMakingList(from: packet)
-            itemMakingList = list.itemIDs.isEmpty ? nil : list
-            itemMakingProcessItemID = nil
+            if list.itemIDs.isEmpty {
+                windowManager.close(.itemMaking)
+            } else {
+                windowManager.open(.itemMaking(list))
+            }
+            windowManager.close(.itemMakingProcess)
             messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_ACK_REQMAKINGITEM:
             messageCenter.addMessage(for: packet)
@@ -663,21 +679,31 @@ final class PlaySession {
             }
         case let packet as PACKET_ZC_MERGE_ITEM_OPEN:
             let indices = packet.items.map({ Int($0.index) })
-            itemMergeIndices = indices.isEmpty ? nil : indices
+            if indices.isEmpty {
+                windowManager.close(.itemMerge)
+            } else {
+                windowManager.open(.itemMerge(indices))
+            }
         case let packet as PACKET_ZC_ACK_MERGE_ITEM:
-            itemMergeIndices = nil
+            windowManager.close(.itemMerge)
             inventory.update(from: packet)
             messageCenter.addMessage(for: packet)
 
         // Storage
         case let packet as PACKET_ZC_NOTIFY_STOREITEM_COUNTINFO:
-            storage?.update(from: packet)
+            if case .storage(let storage) = windowManager.window(for: .storage) {
+                storage.update(from: packet)
+            }
         case let packet as PACKET_ZC_ADD_ITEM_TO_STORE:
-            storage?.update(from: packet)
+            if case .storage(let storage) = windowManager.window(for: .storage) {
+                storage.update(from: packet)
+            }
         case let packet as PACKET_ZC_DELETE_ITEM_FROM_STORE:
-            storage?.update(from: packet)
+            if case .storage(let storage) = windowManager.window(for: .storage) {
+                storage.update(from: packet)
+            }
         case _ as PACKET_ZC_CLOSE_STORE:
-            storage = nil
+            windowManager.close(.storage)
 
         // Cart
         case _ as PACKET_ZC_NOTIFY_CARTITEM_COUNTINFO:
@@ -768,7 +794,7 @@ final class PlaySession {
                 )
             }
         case let packet as PACKET_ZC_WARPLIST:
-            warpList = WarpList(from: packet)
+            windowManager.open(.warpList(WarpList(from: packet)))
         case let packet as PACKET_ZC_ACK_REMEMBER_WARPPOINT:
             messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_AUTORUN_SKILL:
@@ -903,23 +929,23 @@ final class PlaySession {
                 self.illustration = illustration
             }
         case let packet as PACKET_ZC_READ_BOOK:
-            book = Book(from: packet)
+            windowManager.open(.book(Book(from: packet)))
         case _ as PACKET_ZC_COMPASS:
             break
 
         // NPC Shop
         case let packet as PACKET_ZC_SELECT_DEALTYPE:
-            dealSelectionNPCID = packet.npcId
+            windowManager.open(.npcShopDealType(packet.npcId))
         case let packet as PACKET_ZC_PC_PURCHASE_ITEMLIST:
-            npcShop = NPCShop(from: packet)
+            windowManager.open(.npcShop(NPCShop(from: packet)))
         case let packet as PACKET_ZC_PC_SELL_ITEMLIST:
-            npcShop = NPCShop(from: packet)
+            windowManager.open(.npcShop(NPCShop(from: packet)))
         case let packet as PACKET_ZC_PC_PURCHASE_RESULT:
-            npcShop = nil
+            windowManager.close(.npcShop)
             illustration = nil
             messageCenter.addMessage(for: packet)
         case let packet as PACKET_ZC_PC_SELL_RESULT:
-            npcShop = nil
+            windowManager.close(.npcShop)
             illustration = nil
             messageCenter.addMessage(for: packet)
 
@@ -1121,7 +1147,7 @@ final class PlaySession {
             return
         }
 
-        itemIdentifyIndices = nil
+        windowManager.close(.itemIdentify)
 
         let packet = PacketFactory.CZ_REQ_ITEMIDENTIFY(index: UInt16(index))
         mapClient.sendPacket(packet)
@@ -1132,7 +1158,7 @@ final class PlaySession {
             return
         }
 
-        itemIdentifyIndices = nil
+        windowManager.close(.itemIdentify)
 
         let packet = PacketFactory.CZ_REQ_ITEMIDENTIFY(index: UInt16(bitPattern: -1))
         mapClient.sendPacket(packet)
@@ -1154,7 +1180,7 @@ final class PlaySession {
             return
         }
 
-        itemComposition = nil
+        windowManager.close(.itemComposition)
         pendingCompositionCardIndex = nil
 
         let packet = PacketFactory.CZ_REQ_ITEMCOMPOSITION(cardIndex: UInt16(cardIndex), equipIndex: UInt16(equipIndex))
@@ -1166,7 +1192,7 @@ final class PlaySession {
             return
         }
 
-        itemComposition = nil
+        windowManager.close(.itemComposition)
         pendingCompositionCardIndex = nil
 
         let packet = PacketFactory.CZ_REQ_ITEMCOMPOSITION(
@@ -1181,7 +1207,7 @@ final class PlaySession {
             return
         }
 
-        repairItems = nil
+        windowManager.close(.itemRepair)
 
         let packet = PacketFactory.CZ_REQ_ITEMREPAIR(item: item)
         mapClient.sendPacket(packet)
@@ -1192,7 +1218,7 @@ final class PlaySession {
             return
         }
 
-        repairItems = nil
+        windowManager.close(.itemRepair)
 
         let packet = PacketFactory.CZ_REQ_ITEMREPAIR(item: RepairItem(index: -1))
         mapClient.sendPacket(packet)
@@ -1203,7 +1229,7 @@ final class PlaySession {
             return
         }
 
-        weaponRefineItems = nil
+        windowManager.close(.weaponRefine)
 
         let packet = PacketFactory.CZ_REQ_WEAPONREFINE(index: UInt32(index))
         mapClient.sendPacket(packet)
@@ -1214,14 +1240,14 @@ final class PlaySession {
             return
         }
 
-        weaponRefineItems = nil
+        windowManager.close(.weaponRefine)
 
         let packet = PacketFactory.CZ_REQ_WEAPONREFINE(index: UInt32(bitPattern: -1))
         mapClient.sendPacket(packet)
     }
 
     func selectItemForRefinement(at index: Int) {
-        guard let mapClient, itemRefinement != nil else {
+        guard let mapClient, windowManager.isOpen(.itemRefinement) else {
             return
         }
 
@@ -1230,11 +1256,13 @@ final class PlaySession {
     }
 
     func refineItem(at index: Int, materialItemID: Int, useBlacksmithBlessing: Bool) {
-        guard let mapClient, let itemRefinement, !itemRefinement.isRequestPending else {
+        guard let mapClient,
+              case .itemRefinementProcess(let itemRefinement) = windowManager.window(for: .itemRefinementProcess),
+              !itemRefinement.isRequestPending else {
             return
         }
 
-        self.itemRefinement?.beginRequest()
+        itemRefinement.beginRequest()
 
         let packet = PacketFactory.CZ_REQ_REFINING(
             index: index,
@@ -1244,31 +1272,31 @@ final class PlaySession {
         mapClient.sendPacket(packet)
     }
 
-    func resetItemRefinement() {
-        guard let itemRefinement, !itemRefinement.isRequestPending else {
+    func closeItemRefinementProcess() {
+        guard case .itemRefinementProcess(let itemRefinement) = windowManager.window(for: .itemRefinementProcess),
+              !itemRefinement.isRequestPending else {
             return
         }
 
-        self.itemRefinement?.reset()
+        windowManager.close(.itemRefinementProcess)
     }
 
     func closeItemRefinement() {
-        guard let mapClient, itemRefinement != nil else {
+        guard let mapClient, windowManager.isOpen(.itemRefinement) else {
             return
         }
 
-        itemRefinement = nil
+        windowManager.close(.itemRefinementProcess)
+        windowManager.close(.itemRefinement)
 
         let packet = PacketFactory.CZ_CLOSE_REFINING_UI()
         mapClient.sendPacket(packet)
     }
 
     func makeItem(itemID: Int) {
-        guard let mapClient, let itemMakingList else {
+        guard let mapClient, case .itemMaking(let itemMakingList) = windowManager.close(.itemMaking) else {
             return
         }
-
-        self.itemMakingList = nil
 
         switch itemMakingList.kind {
         case .arrow:
@@ -1282,17 +1310,15 @@ final class PlaySession {
                 let packet = PacketFactory.CZ_REQMAKINGITEM(itemID: UInt32(itemID))
                 mapClient.sendPacket(packet)
             } else {
-                itemMakingProcessItemID = itemID
+                windowManager.open(.itemMakingProcess(itemID))
             }
         }
     }
 
     func cancelItemMaking() {
-        guard let mapClient, let itemMakingList else {
+        guard let mapClient, case .itemMaking(let itemMakingList) = windowManager.close(.itemMaking) else {
             return
         }
-
-        self.itemMakingList = nil
 
         switch itemMakingList.kind {
         case .arrow:
@@ -1308,22 +1334,18 @@ final class PlaySession {
     }
 
     func confirmItemMakingProcess(materials: [Int]) {
-        guard let mapClient, let itemID = itemMakingProcessItemID else {
+        guard let mapClient, case .itemMakingProcess(let itemID) = windowManager.close(.itemMakingProcess) else {
             return
         }
-
-        itemMakingProcessItemID = nil
 
         let packet = PacketFactory.CZ_REQMAKINGITEM(itemID: UInt32(itemID), materials: materials.map(UInt32.init))
         mapClient.sendPacket(packet)
     }
 
     func cancelItemMakingProcess() {
-        guard let mapClient, itemMakingProcessItemID != nil else {
+        guard let mapClient, windowManager.close(.itemMakingProcess) != nil else {
             return
         }
-
-        itemMakingProcessItemID = nil
 
         let packet = PacketFactory.CZ_REQMAKINGITEM(itemID: 0)
         mapClient.sendPacket(packet)
@@ -1344,13 +1366,13 @@ final class PlaySession {
     }
 
     func cancelItemMerge() {
-        itemMergeIndices = nil
+        windowManager.close(.itemMerge)
     }
 
     // MARK: - Storage
 
     func moveItemToStorage(index: Int, amount: Int) {
-        guard let mapClient, storage != nil else {
+        guard let mapClient, windowManager.isOpen(.storage) else {
             return
         }
 
@@ -1359,7 +1381,7 @@ final class PlaySession {
     }
 
     func moveItemFromStorage(index: Int, amount: Int) {
-        guard let mapClient, storage != nil else {
+        guard let mapClient, windowManager.isOpen(.storage) else {
             return
         }
 
@@ -1372,7 +1394,7 @@ final class PlaySession {
             return
         }
 
-        storage = nil
+        windowManager.close(.storage)
 
         let packet = PacketFactory.CZ_CLOSE_STORE()
         mapClient.sendPacket(packet)
@@ -1478,14 +1500,12 @@ final class PlaySession {
     }
 
     func selectWarpPoint(mapName: String) {
-        guard let mapClient, let warpList else {
+        guard let mapClient, case .warpList(let warpList) = windowManager.close(.warpList) else {
             return
         }
 
         let packet = PacketFactory.CZ_SELECT_WARPPOINT(skillID: warpList.skillID, mapName: mapName)
         mapClient.sendPacket(packet)
-
-        self.warpList = nil
     }
 
     func cancelWarpPoint() {
@@ -1732,24 +1752,22 @@ final class PlaySession {
     }
 
     func closeBook() {
-        book = nil
+        windowManager.close(.book)
     }
 
     // MARK: - NPC Shop
 
     func selectDealType(_ dealType: NPCShopDealType) {
-        guard let mapClient, let npcID = dealSelectionNPCID else {
+        guard let mapClient, case .npcShopDealType(let npcID) = windowManager.close(.npcShopDealType) else {
             return
         }
-
-        dealSelectionNPCID = nil
 
         let packet = PacketFactory.CZ_ACK_SELECT_DEALTYPE(npcID: npcID, dealType: dealType)
         mapClient.sendPacket(packet)
     }
 
     func cancelDealSelection() {
-        dealSelectionNPCID = nil
+        windowManager.close(.npcShopDealType)
         illustration = nil
     }
 
@@ -1776,7 +1794,7 @@ final class PlaySession {
             return
         }
 
-        npcShop = nil
+        windowManager.close(.npcShop)
         illustration = nil
 
         let packet = PacketFactory.CZ_NPC_TRADE_QUIT()

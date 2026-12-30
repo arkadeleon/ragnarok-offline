@@ -5,11 +5,14 @@
 //  Created by Leon Li on 2026/9/26.
 //
 
+import Observation
 import RagnarokConstants
 import RagnarokNetwork
 import RagnarokPackets
 
-struct Storage: Sendable {
+@MainActor
+@Observable
+final class Storage {
     var name: String
     var items: [Int : InventoryItem] = [:]
     var amount = 0
@@ -19,26 +22,26 @@ struct Storage: Sendable {
         self.name = name
     }
 
-    mutating func update(from packet: packet_itemlist_normal) {
+    func update(from packet: packet_itemlist_normal) {
         let items = packet.list.map(InventoryItem.init(from:))
         for item in items {
             self.items[item.index] = item
         }
     }
 
-    mutating func update(from packet: packet_itemlist_equip) {
+    func update(from packet: packet_itemlist_equip) {
         let items = packet.list.map(InventoryItem.init(from:))
         for item in items {
             self.items[item.index] = item
         }
     }
 
-    mutating func update(from packet: PACKET_ZC_NOTIFY_STOREITEM_COUNTINFO) {
+    func update(from packet: PACKET_ZC_NOTIFY_STOREITEM_COUNTINFO) {
         amount = Int(packet.amount)
         maxAmount = Int(packet.max_amount)
     }
 
-    mutating func update(from packet: PACKET_ZC_ADD_ITEM_TO_STORE) {
+    func update(from packet: PACKET_ZC_ADD_ITEM_TO_STORE) {
         let index = Int(packet.index)
         let amount = Int(packet.amount)
 
@@ -56,7 +59,7 @@ struct Storage: Sendable {
         }
     }
 
-    mutating func update(from packet: PACKET_ZC_DELETE_ITEM_FROM_STORE) {
+    func update(from packet: PACKET_ZC_DELETE_ITEM_FROM_STORE) {
         let index = Int(packet.index)
         let amount = Int(packet.amount)
         guard amount > 0, var item = items[index] else {

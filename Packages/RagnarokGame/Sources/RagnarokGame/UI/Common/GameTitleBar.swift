@@ -7,26 +7,38 @@
 
 import SwiftUI
 
+struct GameTitleBarDragAreaPreferenceKey: PreferenceKey {
+    static let defaultValue: Anchor<CGRect>? = nil
+
+    static func reduce(value: inout Anchor<CGRect>?, nextValue: () -> Anchor<CGRect>?) {
+        value = value ?? nextValue()
+    }
+}
+
 struct GameTitleBar: View {
     var title: Text?
     var closeAction: (() -> Void)?
 
     var body: some View {
         HStack(spacing: 0) {
-            if let title {
-                GameTitleBarButtonBackground(isPressed: false)
-                    .frame(width: 11, height: 11)
-                    .padding(.leading, 6)
-                    .padding(.trailing, 4)
+            HStack(spacing: 0) {
+                if let title {
+                    GameTitleBarButtonBackground(isPressed: false)
+                        .frame(width: 11, height: 11)
+                        .padding(.leading, 6)
+                        .padding(.trailing, 4)
 
-                title
-                    .font(.game(size: 11, weight: .bold))
-                    .foregroundStyle(Color.gameLabel)
-                    .shadow(color: .white, radius: 0, x: 1, y: 1)
-                    .lineLimit(1)
+                    title
+                        .font(.game(size: 11, weight: .bold))
+                        .foregroundStyle(Color.gameLabel)
+                        .shadow(color: .white, radius: 0, x: 1, y: 1)
+                        .lineLimit(1)
+                }
+
+                Spacer()
             }
-
-            Spacer()
+            .frame(maxHeight: .infinity)
+            .anchorPreference(key: GameTitleBarDragAreaPreferenceKey.self, value: .bounds) { $0 }
 
             if let closeAction {
                 GameCloseButton(action: closeAction)
