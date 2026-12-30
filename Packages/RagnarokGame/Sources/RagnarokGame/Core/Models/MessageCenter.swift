@@ -79,6 +79,7 @@ final class MessageCenter {
     }
 
     let itemInfoTable: ItemInfoTable
+    let skillInfoTable: SkillInfoTable
     let messageStringTable: MessageStringTable
 
     private let messageCapacity = 400
@@ -93,8 +94,9 @@ final class MessageCenter {
 
     var inputHistory = ChatInputHistory()
 
-    init(itemInfoTable: ItemInfoTable, messageStringTable: MessageStringTable) {
+    init(itemInfoTable: ItemInfoTable, skillInfoTable: SkillInfoTable, messageStringTable: MessageStringTable) {
         self.itemInfoTable = itemInfoTable
+        self.skillInfoTable = skillInfoTable
         self.messageStringTable = messageStringTable
     }
 
@@ -501,6 +503,26 @@ final class MessageCenter {
         let messageString = messageStringTable[warpPointRememberedMessage.messageID]
         let messageType: MessageCenter.MessageType = packet.type == 0 ? .system : .error
         let message = MessageCenter.Message(content: messageString, type: messageType, category: .skill)
+        messages.append(message)
+    }
+
+    func addMessage(for packet: PACKET_ZC_MSG_SKILL) {
+        let skillID = Int(packet.skillId)
+        let skillName = skillInfoTable.localizedSkillName(forSkillID: skillID) ?? "\(skillID)"
+        let messageString = messageStringTable[Int(packet.msgId)]
+        let messageColor = MessageCenter.MessageColor(bgr: 0xFFCDCD)
+        let message = MessageCenter.Message(content: "[\(skillName)] \(messageString)", type: .system, category: .skill, color: messageColor)
+        messages.append(message)
+    }
+
+    func addMessage(for packet: PACKET_ZC_SKILLMSG) {
+        guard let skillMessage = SkillMessage(from: packet) else {
+            return
+        }
+
+        let messageString = messageStringTable[skillMessage.messageID]
+        let messageColor = MessageCenter.MessageColor(bgr: 0x9B9BFF)
+        let message = MessageCenter.Message(content: messageString, type: .system, category: .skill, color: messageColor)
         messages.append(message)
     }
 

@@ -91,6 +91,7 @@ final class PlaySession {
         self.shortcutList = ShortcutList()
         self.messageCenter = MessageCenter(
             itemInfoTable: context.itemInfoTable,
+            skillInfoTable: context.skillInfoTable,
             messageStringTable: context.messageStringTable
         )
     }
@@ -847,6 +848,10 @@ final class PlaySession {
             mapScene?.onSkillUnitDisappeared(objectID: packet.GID)
         case let packet as PACKET_ZC_SKILL_UPDATE:
             mapScene?.onSkillUnitUpdated(objectID: packet.GID)
+        case let packet as PACKET_ZC_MSG_SKILL:
+            messageCenter.addMessage(for: packet)
+        case let packet as PACKET_ZC_SKILLMSG:
+            messageCenter.addMessage(for: packet)
 
         // Shortcut
         case let packet as PACKET_ZC_SHORTCUT_KEY_LIST:
