@@ -242,7 +242,11 @@ private struct EmotionListLoader {
             entries.append(entry)
         }
 
-        let order = (call("GetEmotionOrderList", with: [], in: context).arrayValue ?? []).compactMap(\.intValue)
+        let rawOrder = (call("GetEmotionOrderList", with: [], in: context).arrayValue ?? []).compactMap(\.intValue)
+        var order: [Int] = []
+        for emotionID in rawOrder where !order.contains(emotionID) {
+            order.append(emotionID)
+        }
 
         let rawEnumPairs = call("GetEmotionEnumPairs", with: [], in: context).arrayValue ?? []
         var emotionIDsByName: [String : Int] = [:]

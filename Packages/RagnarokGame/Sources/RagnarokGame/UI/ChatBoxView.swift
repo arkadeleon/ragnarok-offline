@@ -6,6 +6,9 @@
 //
 
 import RagnarokNetwork
+import RagnarokResources
+import RagnarokScript
+import RagnarokSprites
 import SwiftUI
 
 struct ChatBoxView: View {
@@ -14,13 +17,15 @@ struct ChatBoxView: View {
         case full
     }
 
-    enum MessageGroup {
+    enum MessageGroup: CaseIterable, Hashable {
         case chat
+        case emotion
         case command
 
         var title: String {
             switch self {
             case .chat: "Chat"
+            case .emotion: "Emotion"
             case .command: "Command"
             }
         }
@@ -47,7 +52,7 @@ struct ChatBoxView: View {
     @Environment(PlaySession.self) private var playSession
 
     @State private var viewStyle: ViewStyle = .compact
-    @State private var messageGroup: MessageGroup = .chat
+    @State private var messageGroup: MessageGroup? = .chat
     @State private var message = ""
 
     @FocusState private var isFocused: Bool
@@ -56,8 +61,9 @@ struct ChatBoxView: View {
         VStack(spacing: 0) {
             if viewStyle == .full {
                 HStack(spacing: 0) {
-                    MessageGroupButton(group: .chat, selection: $messageGroup)
-                    MessageGroupButton(group: .command, selection: $messageGroup)
+                    ForEach(MessageGroup.allCases, id: \.self) { group in
+                        MessageGroupButton(group: group, selection: $messageGroup)
+                    }
                 }
                 .frame(height: ChatBoxView.messageHeaderHeight)
 
@@ -66,16 +72,29 @@ struct ChatBoxView: View {
                     .frame(height: 1)
             }
 
-            Group {
-                switch messageGroup {
-                case .chat:
+            ScrollView(.horizontal) {
+                HStack(spacing: 0) {
                     ChatMessageListView(messages: playSession.messageCenter.messages)
-                case .command:
+                        .containerRelativeFrame(.horizontal)
+                        .id(MessageGroup.chat)
+
+                    EmotionListView(isActive: messageGroup == .emotion) { emotionID in
+                        playSession.sendEmotion(emotionID)
+                    }
+                    .containerRelativeFrame(.horizontal)
+                    .id(MessageGroup.emotion)
+
                     AtCommandShortcutListView(groups: AtCommandShortcutGroup.allGroups) { shortcut in
                         send(shortcut.command)
                     }
+                    .containerRelativeFrame(.horizontal)
+                    .id(MessageGroup.command)
                 }
+                .scrollTargetLayout()
             }
+            .scrollIndicators(.hidden)
+            .scrollTargetBehavior(.paging)
+            .scrollPosition(id: $messageGroup)
             .frame(height: ChatBoxView.perMessageHeight * CGFloat(ChatBoxView.messageCount(for: viewStyle)))
             .onTapGesture {
                 switch viewStyle {
@@ -151,11 +170,13 @@ struct ChatBoxView: View {
 
 private struct MessageGroupButton: View {
     var group: ChatBoxView.MessageGroup
-    @Binding var selection: ChatBoxView.MessageGroup
+    @Binding var selection: ChatBoxView.MessageGroup?
 
     var body: some View {
         Button {
-            selection = group
+            withAnimation(.spring(duration: 0.25)) {
+                selection = group
+            }
         } label: {
             Text(group.title)
                 .font(.game())
@@ -200,13 +221,132 @@ private struct ChatMessageListView: View {
     }
 }
 
-extension Color {
-    init(_ color: MessageCenter.MessageColor) {
-        self.init(
-            red: Double(color.red) / 255,
-            green: Double(color.green) / 255,
-            blue: Double(color.blue) / 255
-        )
+private struct EmotionListView: View {
+    var isActive: Bool
+    var emotionAction: (Int) -> Void
+
+    @Environment(GameContext.self) private var gameContext
+
+    @State private var emotionList: EmotionList?
+    @State private var emotionSprite: SpriteResource?
+    @State private var entries: [EmotionList.Entry] = []
+    @State private var imagesByActionIndex: [Int : CGImage] = [:]
+
+    var body: some View {
+        ScrollView {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 40), spacing: 4)], spacing: 4) {
+                ForEach(entries, id: \.emotionID) { entry in
+                    EmotionButton(image: imagesByActionIndex[entry.actionIndex]) {
+                        sendEmotion(for: entry)
+                    }
+                    .help(tooltip(for: entry))
+                    .task(id: entry.actionIndex) {
+                        await loadImage(forActionIndex: entry.actionIndex)
+                    }
+                }
+            }
+            .padding(8)
+        }
+        .scrollIndicators(.hidden)
+        .clipped()
+        .task(id: isActive) {
+            guard isActive, emotionSprite == nil else {
+                return
+            }
+            await loadResources()
+        }
+    }
+
+    private func loadResources() async {
+        let emotionList = await gameContext.resourceManager.emotionList()
+        self.emotionList = emotionList
+
+        let spritePath = ResourcePath.spriteDirectory.appending(["이팩트", "emotion"])
+        guard let emotionSprite = try? await gameContext.resourceManager.sprite(at: spritePath) else {
+            return
+        }
+        self.emotionSprite = emotionSprite
+
+        let orderedEntries: [EmotionList.Entry]
+        if !emotionList.order.isEmpty {
+            orderedEntries = emotionList.order.compactMap({ emotionList.entry(forEmotionID: $0) })
+        } else {
+            orderedEntries = emotionList.entries
+        }
+
+        entries = orderedEntries.filter { entry in
+            !entry.isChatProhibit && emotionSprite.act.action(at: entry.actionIndex) != nil
+        }
+    }
+
+    private func loadImage(forActionIndex actionIndex: Int) async {
+        guard imagesByActionIndex[actionIndex] == nil, let emotionSprite else {
+            return
+        }
+
+        let renderer = SpriteAnimationRenderer(scale: 2)
+        let animation = await renderer.render(sprite: emotionSprite, actionIndex: actionIndex)
+        guard !Task.isCancelled, !animation.frames.isEmpty else {
+            return
+        }
+
+        let frameIndex = animation.frames.count / 2
+        if let image = animation.frames[frameIndex] ?? animation.frames.compactMap(\.self).first {
+            imagesByActionIndex[actionIndex] = image
+        }
+    }
+
+    private func sendEmotion(for entry: EmotionList.Entry) {
+        let emotionID: Int
+        if entry.emotionID == emotionList?.diceEmotionID {
+            emotionID = entry.emotionID + Int.random(in: 0..<6)
+        } else if entry.emotionID == emotionList?.yutEmotionID {
+            emotionID = entry.emotionID + Int.random(in: 0..<7)
+        } else {
+            emotionID = entry.emotionID
+        }
+        emotionAction(emotionID)
+    }
+
+    private func tooltip(for entry: EmotionList.Entry) -> String {
+        if let messageStringID = entry.messageStringID {
+            let messageString = gameContext.messageStringTable[messageStringID].trimmingCharacters(in: .whitespaces)
+            if !messageString.isEmpty {
+                return messageString
+            }
+        }
+        if let command = entry.commands.first?.trimmingCharacters(in: .whitespaces), !command.isEmpty {
+            return command.hasPrefix("/") ? command : "/\(command)"
+        }
+        return ""
+    }
+}
+
+private struct EmotionButton: View {
+    var image: CGImage?
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            ZStack {
+                if let image {
+                    Image(decorative: image, scale: 2)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(
+                            maxWidth: min(CGFloat(image.width) / 2, 32),
+                            maxHeight: min(CGFloat(image.height) / 2, 28)
+                        )
+                }
+            }
+            .padding(4)
+            .frame(maxWidth: .infinity)
+            .frame(height: 36)
+            .background(Color.white.opacity(0.12))
+            .clipShape(RoundedRectangle(cornerRadius: 3, style: .circular))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }
 
@@ -267,6 +407,16 @@ private struct ChatInputHistoryButton: View {
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)
+    }
+}
+
+extension Color {
+    init(_ color: MessageCenter.MessageColor) {
+        self.init(
+            red: Double(color.red) / 255,
+            green: Double(color.green) / 255,
+            blue: Double(color.blue) / 255
+        )
     }
 }
 
