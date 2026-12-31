@@ -28,6 +28,13 @@ protocol MapSceneObserver: AnyObject {
     func mapSceneDidAddItem(_ item: MapSceneDroppedItem)
     func mapSceneDidRemoveItem(objectID: GameObjectID)
     func mapSceneDidSpawnEffect(_ request: EffectSpawnRequest)
+    func mapSceneDidSpawnStatusSprite(
+        _ kind: StatusSpriteEffectKind,
+        worldPosition: SIMD3<Float>,
+        ownerObjectID: GameObjectID?,
+        attachmentKey: EffectAttachmentKey
+    )
+    func mapSceneDidSpawnEmotion(emotionID: Int, worldPosition: SIMD3<Float>, ownerObjectID: GameObjectID)
     func mapSceneDidSpawnArrowProjectile(
         from sourceWorldPosition: SIMD3<Float>,
         to targetWorldPosition: SIMD3<Float>,
@@ -41,12 +48,6 @@ protocol MapSceneObserver: AnyObject {
         targetObjectID: GameObjectID?,
         sourceJobID: Int,
         delay: TimeInterval
-    )
-    func mapSceneDidSpawnStatusSprite(
-        _ kind: StatusSpriteEffectKind,
-        worldPosition: SIMD3<Float>,
-        ownerObjectID: GameObjectID?,
-        attachmentKey: EffectAttachmentKey
     )
     func mapSceneDidRemoveEffects(ownedBy ownerObjectID: GameObjectID, key: EffectAttachmentKey?)
     func mapSceneDidClear()
@@ -69,6 +70,7 @@ public final class MapScene {
     var skillEffectInfoTable: SkillEffectInfoTable?
     var ez2strEffectTable: EZ2STREffectTable?
     var hatEffectTable: HatEffectTable?
+    var emotionList: EmotionList?
 
     var camera = MapSceneCamera()
     var lastCameraWorldPosition: SIMD3<Float>?
@@ -139,6 +141,7 @@ public final class MapScene {
         async let skillEffectInfoTableTask = resourceManager.skillEffectInfoTable()
         async let ez2strEffectTableTask = resourceManager.ez2strEffectTable()
         async let hatEffectTableTask = resourceManager.hatEffectTable()
+        async let emotionListTask = resourceManager.emotionList()
 
         let fogParameterTable = await fogParameterTableTask
         if let parameter = fogParameterTable.fogParameter(forMapName: mapName) {
@@ -148,6 +151,7 @@ public final class MapScene {
         skillEffectInfoTable = await skillEffectInfoTableTask
         ez2strEffectTable = await ez2strEffectTableTask
         hatEffectTable = await hatEffectTableTask
+        emotionList = await emotionListTask
 
         world.sounds = worldResource.rsw.sounds.map { sound in
             MapSceneSound(sound: sound, gnd: worldResource.gnd)
@@ -422,6 +426,24 @@ extension MapScene {
         observer?.mapSceneDidSpawnEffect(request)
     }
 
+    func spawnStatusSprite(
+        _ kind: StatusSpriteEffectKind,
+        worldPosition: SIMD3<Float>,
+        ownerObjectID: GameObjectID? = nil,
+        attachmentKey: EffectAttachmentKey = .untagged
+    ) {
+        observer?.mapSceneDidSpawnStatusSprite(
+            kind,
+            worldPosition: worldPosition,
+            ownerObjectID: ownerObjectID,
+            attachmentKey: attachmentKey
+        )
+    }
+
+    func spawnEmotion(emotionID: Int, worldPosition: SIMD3<Float>, ownerObjectID: GameObjectID) {
+        observer?.mapSceneDidSpawnEmotion(emotionID: emotionID, worldPosition: worldPosition, ownerObjectID: ownerObjectID)
+    }
+
     func spawnArrowProjectile(
         from sourceWorldPosition: SIMD3<Float>,
         to targetWorldPosition: SIMD3<Float>,
@@ -451,20 +473,6 @@ extension MapScene {
             targetObjectID: targetObjectID,
             sourceJobID: sourceJobID,
             delay: delay
-        )
-    }
-
-    func spawnStatusSprite(
-        _ kind: StatusSpriteEffectKind,
-        worldPosition: SIMD3<Float>,
-        ownerObjectID: GameObjectID? = nil,
-        attachmentKey: EffectAttachmentKey = .untagged
-    ) {
-        observer?.mapSceneDidSpawnStatusSprite(
-            kind,
-            worldPosition: worldPosition,
-            ownerObjectID: ownerObjectID,
-            attachmentKey: attachmentKey
         )
     }
 

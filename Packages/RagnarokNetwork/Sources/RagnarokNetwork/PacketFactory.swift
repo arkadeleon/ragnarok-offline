@@ -477,6 +477,14 @@ extension PacketFactory {
         return packet
     }
 
+    /// | `PACKET_CZ_REQ_EMOTION` | `clif_parse_Emotion` |
+    public static func CZ_REQ_EMOTION(emotionID: Int) -> PACKET_CZ_REQ_EMOTION {
+        var packet = PACKET_CZ_REQ_EMOTION()
+        packet.packetType = HEADER_CZ_REQ_EMOTION
+        packet.emotion_type = UInt8(emotionID)
+        return packet
+    }
+
     // MARK: - NPC Dialog
 
     /// | `PACKET_CZ_CONTACTNPC` | `clif_parse_NpcClicked` |

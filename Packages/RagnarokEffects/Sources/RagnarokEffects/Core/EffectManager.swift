@@ -37,6 +37,7 @@ public final class EffectManager {
     public var ez2strEffectTable: EZ2STREffectTable?
     public var hatEffectTable: HatEffectTable?
     public var forceRenderEffectTable: ForceRenderEffectTable?
+    public var emotionList: EmotionList?
     public var usesEffects: Bool
     public var usesMinimalEffects: Bool
 
@@ -51,6 +52,7 @@ public final class EffectManager {
         ez2strEffectTable: EZ2STREffectTable? = nil,
         hatEffectTable: HatEffectTable? = nil,
         forceRenderEffectTable: ForceRenderEffectTable? = nil,
+        emotionList: EmotionList? = nil,
         usesEffects: Bool = true,
         usesMinimalEffects: Bool = false
     ) {
@@ -58,6 +60,7 @@ public final class EffectManager {
         self.ez2strEffectTable = ez2strEffectTable
         self.hatEffectTable = hatEffectTable
         self.forceRenderEffectTable = forceRenderEffectTable
+        self.emotionList = emotionList
         self.usesEffects = usesEffects
         self.usesMinimalEffects = usesMinimalEffects
     }
@@ -96,52 +99,6 @@ public final class EffectManager {
         }
 
         enqueue(instances, id: id, delay: request.delay)
-        return id
-    }
-
-    @discardableResult
-    public func spawnArrowProjectile(
-        from sourceWorldPosition: SIMD3<Float>,
-        to targetWorldPosition: SIMD3<Float>,
-        targetObjectID: EffectTargetID? = nil,
-        sourceObjectID: EffectTargetID? = nil,
-        sourceJobID: Int = 0,
-        delay: TimeInterval = 0,
-        id: UUID = UUID()
-    ) -> UUID {
-        let request = EffectSpawnRequest(
-            effectID: .ef_none,
-            worldPosition: sourceWorldPosition,
-            sourceWorldPosition: sourceWorldPosition,
-            targetWorldPosition: targetWorldPosition,
-            targetObjectID: targetObjectID,
-            sourceObjectID: sourceObjectID,
-            delay: delay
-        )
-        let effect = ArrowEffect(id: id, request: request)
-        effect.sourceJobID = sourceJobID
-
-        enqueue([effect], id: id, delay: delay)
-        return id
-    }
-
-    @discardableResult
-    public func spawnStatusSprite(
-        _ kind: StatusSpriteEffectKind,
-        worldPosition: SIMD3<Float>,
-        ownerObjectID: EffectTargetID? = nil,
-        attachmentKey: EffectAttachmentKey = .untagged,
-        delay: TimeInterval = 0,
-        id: UUID = UUID()
-    ) -> UUID {
-        let effect = StatusSpriteEffect(
-            id: id,
-            kind: kind,
-            worldPosition: worldPosition,
-            ownerObjectID: ownerObjectID,
-            attachmentKey: attachmentKey
-        )
-        enqueue([effect], id: id, delay: delay)
         return id
     }
 
@@ -325,6 +282,76 @@ public final class EffectManager {
 }
 
 extension EffectManager {
+    @discardableResult
+    public func spawnStatusSprite(
+        _ kind: StatusSpriteEffectKind,
+        worldPosition: SIMD3<Float>,
+        ownerObjectID: EffectTargetID? = nil,
+        attachmentKey: EffectAttachmentKey = .untagged,
+        delay: TimeInterval = 0,
+        id: UUID = UUID()
+    ) -> UUID {
+        let effect = StatusSpriteEffect(
+            id: id,
+            kind: kind,
+            worldPosition: worldPosition,
+            ownerObjectID: ownerObjectID,
+            attachmentKey: attachmentKey
+        )
+        enqueue([effect], id: id, delay: delay)
+        return id
+    }
+
+    @discardableResult
+    public func spawnEmotion(
+        emotionID: Int,
+        worldPosition: SIMD3<Float>,
+        ownerObjectID: EffectTargetID,
+        id: UUID = UUID()
+    ) -> UUID? {
+        guard let entry = emotionList?.entry(forEmotionID: emotionID) else {
+            return nil
+        }
+
+        removeEffects(ownedBy: ownerObjectID, key: .emotion)
+
+        let effect = EmotionSpriteEffect(
+            id: id,
+            actionIndex: entry.actionIndex,
+            isChatProhibit: entry.isChatProhibit,
+            worldPosition: worldPosition,
+            ownerObjectID: ownerObjectID
+        )
+        enqueue([effect], id: id, delay: 0)
+        return id
+    }
+
+    @discardableResult
+    public func spawnArrowProjectile(
+        from sourceWorldPosition: SIMD3<Float>,
+        to targetWorldPosition: SIMD3<Float>,
+        targetObjectID: EffectTargetID? = nil,
+        sourceObjectID: EffectTargetID? = nil,
+        sourceJobID: Int = 0,
+        delay: TimeInterval = 0,
+        id: UUID = UUID()
+    ) -> UUID {
+        let request = EffectSpawnRequest(
+            effectID: .ef_none,
+            worldPosition: sourceWorldPosition,
+            sourceWorldPosition: sourceWorldPosition,
+            targetWorldPosition: targetWorldPosition,
+            targetObjectID: targetObjectID,
+            sourceObjectID: sourceObjectID,
+            delay: delay
+        )
+        let effect = ArrowEffect(id: id, request: request)
+        effect.sourceJobID = sourceJobID
+
+        enqueue([effect], id: id, delay: delay)
+        return id
+    }
+
     public nonisolated static var mandraAttackJobIDs: Set<Int> {
         MandraAttackEffect.supportedJobIDs
     }

@@ -11,8 +11,10 @@ import Observation
 import QuartzCore
 import RagnarokConstants
 import RagnarokEffects
+import RagnarokLocalization
 import RagnarokNetwork
 import RagnarokPackets
+import RagnarokScript
 
 @MainActor
 protocol PlaySessionDelegate: AnyObject {
@@ -878,6 +880,8 @@ final class PlaySession {
             mapScene?.onMapObjectChat(objectID: packet.accountID, message: packet.message, color: color)
         case let packet as PACKET_ZC_SHOWSCRIPT:
             mapScene?.onMapObjectChat(objectID: packet.accountID, message: packet.message)
+        case let packet as PACKET_ZC_EMOTION:
+            mapScene?.onMapObjectEmotion(objectID: UInt32(bitPattern: packet.GID), emotionID: Int(packet.type))
         case let packet as PACKET_ZC_NOTIFY_CHAT_PARTY:
             let message = ChatMessage(from: packet)
             messageCenter.add(message)
@@ -1660,23 +1664,33 @@ final class PlaySession {
         }
     }
 
-    private func performSlashCommand(_ message: String) {
-        guard let slashCommand = SlashCommand(message: message) else {
-            messageCenter.addUnknownSlashCommandMessage()
+    func sendEmotion(_ emotionID: Int) {
+        guard let mapClient else {
             return
         }
 
-        switch slashCommand {
-        case .where:
-            if let mapScene {
-                let mapName = mapScene.mapName.replacingOccurrences(of: ".rsw", with: "")
-                let localizedMapName = context.mapInfoTable.localizedMapName(forMapName: mapName) ?? mapName
-                messageCenter.addLocationMessage(mapName: mapName, localizedMapName: localizedMapName, position: mapScene.world.player.gridPosition)
+        let packet = PacketFactory.CZ_REQ_EMOTION(emotionID: emotionID)
+        mapClient.sendPacket(packet)
+    }
+
+    private func performSlashCommand(_ message: String) {
+        if let slashCommand = SlashCommand(message: message) {
+            switch slashCommand {
+            case .where:
+                if let mapScene {
+                    let mapName = mapScene.mapName.replacingOccurrences(of: ".rsw", with: "")
+                    let localizedMapName = context.mapInfoTable.localizedMapName(forMapName: mapName) ?? mapName
+                    messageCenter.addLocationMessage(mapName: mapName, localizedMapName: localizedMapName, position: mapScene.world.player.gridPosition)
+                }
+            case .sit, .stand:
+                mapScene?.toggleSit()
+            case .help:
+                messageCenter.addSlashCommandHelpMessages()
             }
-        case .sit, .stand:
-            mapScene?.toggleSit()
-        case .help:
-            messageCenter.addSlashCommandHelpMessages()
+        } else if let emotionID = mapScene?.emotionList?.emotionID(forSlashCommand: message, messageStringTable: context.messageStringTable) {
+            sendEmotion(emotionID)
+        } else {
+            messageCenter.addUnknownSlashCommandMessage()
         }
     }
 
@@ -1860,6 +1874,46 @@ private extension JobID {
             true
         default:
             false
+        }
+    }
+}
+
+private extension EmotionList {
+    func emotionID(forSlashCommand message: String, messageStringTable: MessageStringTable) -> Int? {
+        guard message.hasPrefix("/"), let token = message.dropFirst().split(separator: " ", maxSplits: 1).first else {
+            return nil
+        }
+
+        let name = String(token).lowercased()
+
+        let matchedEmotionID: Int?
+        if let emotionID = emotionID(forCommand: name) {
+            matchedEmotionID = emotionID
+        } else {
+            let entry = entries.first(where: { entry in
+                entry.messageStringIDs.contains(where: { messageStringID in
+                    let command = messageStringTable[messageStringID].trimmingCharacters(in: .whitespaces)
+                    let normalizedCommand = command.hasPrefix("/") ? String(command.dropFirst()).lowercased() : command.lowercased()
+                    return normalizedCommand == name
+                })
+            })
+            matchedEmotionID = entry?.emotionID
+        }
+
+        if let emotionID = matchedEmotionID {
+            if emotionID == diceEmotionID {
+                return emotionID + Int.random(in: 0..<6)
+            } else if emotionID == yutEmotionID {
+                return emotionID + Int.random(in: 0..<7)
+            } else {
+                return emotionID
+            }
+        } else if name == "dice", let diceEmotionID {
+            return diceEmotionID + Int.random(in: 0..<6)
+        } else if name == "yut", let yutEmotionID {
+            return yutEmotionID + Int.random(in: 0..<7)
+        } else {
+            return nil
         }
     }
 }

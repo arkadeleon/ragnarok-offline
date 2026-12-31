@@ -92,12 +92,14 @@ final class MapSceneRenderResources {
         async let ez2strEffectTable = resourceManager.ez2strEffectTable()
         async let hatEffectTable = resourceManager.hatEffectTable()
         async let forceRenderEffectTable = resourceManager.forceRenderEffectTable()
+        async let emotionList = resourceManager.emotionList()
         effectAssetStore = assetStore
         effectManager = await EffectManager(
             assetStore: assetStore,
             ez2strEffectTable: ez2strEffectTable,
             hatEffectTable: hatEffectTable,
-            forceRenderEffectTable: forceRenderEffectTable
+            forceRenderEffectTable: forceRenderEffectTable,
+            emotionList: emotionList
         )
     }
 
@@ -169,6 +171,24 @@ extension MapSceneRenderResources: MapSceneObserver {
         effectManager.spawn(request)
     }
 
+    func mapSceneDidSpawnStatusSprite(
+        _ kind: StatusSpriteEffectKind,
+        worldPosition: SIMD3<Float>,
+        ownerObjectID: GameObjectID?,
+        attachmentKey: EffectAttachmentKey
+    ) {
+        effectManager.spawnStatusSprite(
+            kind,
+            worldPosition: worldPosition,
+            ownerObjectID: ownerObjectID,
+            attachmentKey: attachmentKey
+        )
+    }
+
+    func mapSceneDidSpawnEmotion(emotionID: Int, worldPosition: SIMD3<Float>, ownerObjectID: GameObjectID) {
+        effectManager.spawnEmotion(emotionID: emotionID, worldPosition: worldPosition, ownerObjectID: ownerObjectID)
+    }
+
     func mapSceneDidSpawnArrowProjectile(
         from sourceWorldPosition: SIMD3<Float>,
         to targetWorldPosition: SIMD3<Float>,
@@ -198,20 +218,6 @@ extension MapSceneRenderResources: MapSceneObserver {
             targetObjectID: targetObjectID,
             sourceJobID: sourceJobID,
             delay: delay
-        )
-    }
-
-    func mapSceneDidSpawnStatusSprite(
-        _ kind: StatusSpriteEffectKind,
-        worldPosition: SIMD3<Float>,
-        ownerObjectID: GameObjectID?,
-        attachmentKey: EffectAttachmentKey
-    ) {
-        effectManager.spawnStatusSprite(
-            kind,
-            worldPosition: worldPosition,
-            ownerObjectID: ownerObjectID,
-            attachmentKey: attachmentKey
         )
     }
 

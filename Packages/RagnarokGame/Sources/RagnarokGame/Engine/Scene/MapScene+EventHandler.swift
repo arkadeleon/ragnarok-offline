@@ -732,6 +732,14 @@ extension MapScene {
         object.chat = MapObjectChat(message: message, color: color)
     }
 
+    func onMapObjectEmotion(objectID: GameObjectID, emotionID: Int) {
+        guard let object = world.objects[objectID] else {
+            return
+        }
+
+        spawnEmotion(emotionID: emotionID, worldPosition: object.worldPosition, ownerObjectID: objectID)
+    }
+
     // MARK: - Dropped Item
 
     public func onItemSpawned(item: DroppedItem, position: SIMD2<Int>) {
