@@ -863,18 +863,25 @@ final class PlaySession {
         case let packet as PACKET_ZC_NOTIFY_CHAT:
             let message = ChatMessage(from: packet)
             messageCenter.add(message)
+            mapScene?.onMapObjectChat(objectID: packet.GID, message: packet.Message)
         case let packet as PACKET_ZC_WHISPER:
             let message = ChatMessage(from: packet)
             messageCenter.add(message)
         case let packet as PACKET_ZC_NOTIFY_PLAYERCHAT:
             let message = ChatMessage(from: packet)
             messageCenter.add(message)
+            mapScene?.onMapObjectChat(objectID: account.accountID, message: packet.Message)
         case let packet as PACKET_ZC_NPC_CHAT:
             let message = ChatMessage(from: packet)
             messageCenter.add(message)
+            let color = packet.color != 0 ? MessageCenter.MessageColor(bgr: packet.color) : nil
+            mapScene?.onMapObjectChat(objectID: packet.accountID, message: packet.message, color: color)
+        case let packet as PACKET_ZC_SHOWSCRIPT:
+            mapScene?.onMapObjectChat(objectID: packet.accountID, message: packet.message)
         case let packet as PACKET_ZC_NOTIFY_CHAT_PARTY:
             let message = ChatMessage(from: packet)
             messageCenter.add(message)
+            mapScene?.onMapObjectChat(objectID: UInt32(packet.AID), message: packet.chatMsg)
         case let packet as PACKET_ZC_GUILD_CHAT:
             let message = ChatMessage(from: packet)
             messageCenter.add(message)

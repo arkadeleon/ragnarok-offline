@@ -23,6 +23,11 @@ struct MapObjectOverlay: Identifiable, Equatable {
         var objectType: MapObjectType
     }
 
+    struct Chat: Equatable {
+        var message: String
+        var color: MessageCenter.MessageColor?
+    }
+
     let id: GameObjectID
     var hpBar: HPBar?
     var hpBarPosition: CGPoint?
@@ -30,6 +35,8 @@ struct MapObjectOverlay: Identifiable, Equatable {
     var namePosition: CGPoint?
     var castProgress: Float?
     var castBarPosition: CGPoint?
+    var chat: Chat?
+    var chatPosition: CGPoint?
 }
 
 @MainActor

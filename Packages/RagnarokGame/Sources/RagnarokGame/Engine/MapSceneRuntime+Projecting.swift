@@ -58,8 +58,9 @@ extension MapSceneRuntime {
             let showsHPBar = object.showsHPSPBar && object.maxHp > 0
             let showsName = object.objectID == targetObjectID && !object.name.isEmpty
             let castProgress = object.cast?.progress
+            let objectChat = object.chat
 
-            guard showsHPBar || showsName || castProgress != nil else {
+            guard showsHPBar || showsName || castProgress != nil || objectChat != nil else {
                 continue
             }
 
@@ -106,7 +107,17 @@ extension MapSceneRuntime {
                 }
             }
 
-            guard hpBar != nil || name != nil || resolvedCastProgress != nil else {
+            var chat: MapObjectOverlay.Chat?
+            var chatPosition: CGPoint?
+            if let objectChat {
+                let anchor = object.worldPosition + cameraUp * (81 * overlayUnit)
+                if let point = project(anchor, camera: camera, in: bounds), visibleBounds.contains(point) {
+                    chat = MapObjectOverlay.Chat(message: objectChat.message, color: objectChat.color)
+                    chatPosition = point
+                }
+            }
+
+            guard hpBar != nil || name != nil || resolvedCastProgress != nil || chat != nil else {
                 continue
             }
 
@@ -118,7 +129,9 @@ extension MapSceneRuntime {
                     name: name,
                     namePosition: namePosition,
                     castProgress: resolvedCastProgress,
-                    castBarPosition: castBarPosition
+                    castBarPosition: castBarPosition,
+                    chat: chat,
+                    chatPosition: chatPosition
                 )
             )
         }

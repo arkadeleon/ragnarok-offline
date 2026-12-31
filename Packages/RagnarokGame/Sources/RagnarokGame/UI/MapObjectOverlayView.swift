@@ -12,7 +12,7 @@ struct MapObjectOverlayView: View {
     var overlayState: MapObjectOverlayState
 
     var body: some View {
-        TopCenteredOverlayLayout {
+        MapObjectOverlayLayout {
             ForEach(overlayState.overlays) { overlay in
                 if let hpBar = overlay.hpBar, let position = overlay.hpBarPosition {
                     HPBarView(
@@ -35,13 +35,26 @@ struct MapObjectOverlayView: View {
                     CastBarView(progress: CGFloat(castProgress))
                         .layoutValue(key: OverlayPositionKey.self, value: position)
                 }
+
+                if let chat = overlay.chat, let position = overlay.chatPosition {
+                    MapObjectChatView(message: chat.message, color: chat.color)
+                        .layoutValue(key: OverlayPositionKey.self, value: position)
+                        .layoutValue(key: OverlayVerticalAnchorKey.self, value: .bottom)
+                        .layoutValue(key: OverlayMaxWidthKey.self, value: 220)
+                        .layoutValue(key: OverlayClampToBoundsKey.self, value: true)
+                }
             }
         }
         .allowsHitTesting(false)
     }
 }
 
-private struct TopCenteredOverlayLayout: Layout {
+private enum OverlayVerticalAnchor {
+    case top
+    case bottom
+}
+
+private struct MapObjectOverlayLayout: Layout {
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         proposal.replacingUnspecifiedDimensions()
     }
@@ -52,9 +65,15 @@ private struct TopCenteredOverlayLayout: Layout {
                 continue
             }
 
-            let size = subview.sizeThatFits(.unspecified)
+            let subviewProposal = ProposedViewSize(width: subview[OverlayMaxWidthKey.self], height: nil)
+            let size = subview.sizeThatFits(subviewProposal)
             var x = bounds.minX + position.x - size.width / 2
-            var y = bounds.minY + position.y
+            var y = switch subview[OverlayVerticalAnchorKey.self] {
+            case .top:
+                bounds.minY + position.y
+            case .bottom:
+                bounds.minY + position.y - size.height
+            }
 
             if subview[OverlayClampToBoundsKey.self] {
                 let margin: CGFloat = 3
@@ -73,6 +92,14 @@ private struct TopCenteredOverlayLayout: Layout {
 
 private struct OverlayPositionKey: LayoutValueKey {
     static let defaultValue: CGPoint? = nil
+}
+
+private struct OverlayVerticalAnchorKey: LayoutValueKey {
+    static let defaultValue: OverlayVerticalAnchor = .top
+}
+
+private struct OverlayMaxWidthKey: LayoutValueKey {
+    static let defaultValue: CGFloat? = nil
 }
 
 private struct OverlayClampToBoundsKey: LayoutValueKey {

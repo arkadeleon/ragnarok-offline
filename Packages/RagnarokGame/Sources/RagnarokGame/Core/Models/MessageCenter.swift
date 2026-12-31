@@ -78,6 +78,7 @@ final class MessageCenter {
 
         init(from message: ChatMessage) {
             self.content = message.content
+            self.color = message.color != 0 ? MessageCenter.MessageColor(bgr: message.color) : nil
         }
     }
 

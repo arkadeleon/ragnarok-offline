@@ -86,6 +86,7 @@ final class MapSceneMapObject {
     var movement: MapObjectMovement?
     var death: MapObjectDeath?
     var cast: MapObjectCast?
+    var chat: MapObjectChat?
     var effectModifiers = MapObjectEffectModifiers()
     var activeStatusTints: [Int : SIMD3<Float>] = [:]
     var activeStatusFreezes: Set<Int> = []
@@ -365,6 +366,13 @@ final class MapSceneMapObject {
             cast?.tick()
             if cast?.isFinished == true {
                 cast = nil
+            }
+        }
+
+        if chat != nil {
+            chat?.tick()
+            if chat?.isExpired == true {
+                chat = nil
             }
         }
 

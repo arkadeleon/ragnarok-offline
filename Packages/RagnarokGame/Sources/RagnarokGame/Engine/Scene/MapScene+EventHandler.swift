@@ -724,6 +724,14 @@ extension MapScene {
         )
     }
 
+    func onMapObjectChat(objectID: GameObjectID, message: String, color: MessageCenter.MessageColor? = nil) {
+        guard !message.isEmpty, let object = world.objects[objectID] else {
+            return
+        }
+
+        object.chat = MapObjectChat(message: message, color: color)
+    }
+
     // MARK: - Dropped Item
 
     public func onItemSpawned(item: DroppedItem, position: SIMD2<Int>) {

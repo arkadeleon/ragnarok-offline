@@ -1076,7 +1076,7 @@ let registeredPackets: [Int16 : any DecodablePacket.Type] = [
     HEADER_ZC_SE_PC_BUY_CASHITEM_RESULT: PACKET_ZC_SE_PC_BUY_CASHITEM_RESULT.self,
 
     // | 0x8b3 | `clif_showscript` |
-//  HEADER_ZC_SHOWSCRIPT: PACKET_ZC_SHOWSCRIPT.self,
+    HEADER_ZC_SHOWSCRIPT: PACKET_ZC_SHOWSCRIPT.self,
 
     // | 0x8c0 | `clif_parse_CashShopReqTab` |
     HEADER_ZC_ACK_SE_CASH_ITEM_LIST2: PACKET_ZC_ACK_SE_CASH_ITEM_LIST2.self,
