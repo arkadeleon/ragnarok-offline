@@ -34,12 +34,9 @@ final class MapSceneRenderResources {
     private var effectAssetStore: EffectAssetStore?
     private(set) var effectManager = EffectManager()
 
-    let textTextureCache: TextTextureCache
-
     init(device: any MTLDevice) {
         self.device = device
         self.textureCache = MetalTextureCache(device: device)
-        self.textTextureCache = TextTextureCache(device: device)
     }
 
     func loadWorld(_ asset: WorldAsset) {
@@ -144,7 +141,6 @@ final class MapSceneRenderResources {
         effectAssetStore?.removeAll()
         effectAssetStore = nil
 
-        textTextureCache.removeAll()
         textureCache.removeAll()
 
         world = nil

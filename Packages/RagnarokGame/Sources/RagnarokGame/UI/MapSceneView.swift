@@ -37,6 +37,7 @@ struct MapSceneView: View {
                 }
             #else
             MapView(runtime: runtime)
+            MapObjectOverlayView(overlayState: runtime.overlayState)
             #endif
         }
         .overlay(alignment: .bottomLeading) {

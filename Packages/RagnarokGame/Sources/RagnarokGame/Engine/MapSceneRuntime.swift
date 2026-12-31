@@ -23,6 +23,7 @@ final class MapSceneRuntime {
     let scene: MapScene
     let world: WorldResource
     let renderResources: MapSceneRenderResources
+    let overlayState = MapObjectOverlayState()
     var lastCamera: RenderCamera?
     private var frameTimer: FrameTimer = .default
 
@@ -67,6 +68,7 @@ final class MapSceneRuntime {
     func unload() {
         scene.unload()
         renderResources.removeAll()
+        overlayState.removeAll()
         lastCamera = nil
         frameTimer.reset()
     }
@@ -161,12 +163,6 @@ final class MapSceneRuntime {
             queue.submit(targetSelector: targetSelector, transform: MapSceneRenderer.RenderPayload.targetSelector)
         }
 
-        queue.submit(bars: collectBarPayloads(), transform: MapSceneRenderer.RenderPayload.bar)
-
-        if let text = collectTextPayload() {
-            queue.submit(text: text, transform: MapSceneRenderer.RenderPayload.text)
-        }
-
         queue.submit(combatTexts: collectCombatTextPayloads(), transform: MapSceneRenderer.RenderPayload.combatText)
 
         return queue
@@ -204,80 +200,6 @@ final class MapSceneRuntime {
         )
     }
 
-    private func collectBarPayloads() -> [BarRenderer.RenderPayload] {
-        let hpspBars = scene.world.objects.values.compactMap { object -> BarRenderer.RenderPayload? in
-            guard object.showsHPSPBar, !object.effectState.contains(.cloak) else {
-                return nil
-            }
-            let mesh = BarMesh.mesh(
-                hp: object.hp,
-                maxHp: object.maxHp,
-                sp: object.sp,
-                maxSp: object.maxSp,
-                objectType: object.type
-            )
-            guard !mesh.vertices.isEmpty else {
-                return nil
-            }
-            return BarRenderer.RenderPayload(
-                vertices: mesh.vertices,
-                worldPosition: object.worldPosition + [0, -0.8, 0]
-            )
-        }
-
-        let castBars = scene.world.objects.values.compactMap { object -> BarRenderer.RenderPayload? in
-            guard let cast = object.cast, !object.effectState.contains(.cloak) else {
-                return nil
-            }
-            let mesh = BarMesh.mesh(cast: cast)
-            return BarRenderer.RenderPayload(
-                vertices: mesh.vertices,
-                worldPosition: object.worldPosition
-            )
-        }
-
-        return hpspBars + castBars
-    }
-
-    /// The target selector's object shows its name 2 points under its HP bar.
-    /// Without a bar, the name is centered where the bar would be.
-    private func collectTextPayload() -> TextRenderer.RenderPayload? {
-        guard let targetSelector = scene.targetSelector,
-              let target = scene.world.objects[targetSelector.objectID],
-              !target.effectState.contains(.cloak) else {
-            return nil
-        }
-
-        let targetNameText = TextDescriptor(name: target.name, objectType: target.type)
-        let textTextures = renderResources.textTextureCache.synchronize(texts: [targetNameText])
-        guard let textTexture = textTextures[targetNameText] else {
-            return nil
-        }
-
-        var barBottom: Float? = nil
-        if target.showsHPSPBar {
-            let barMesh = BarMesh.mesh(
-                hp: target.hp,
-                maxHp: target.maxHp,
-                sp: target.sp,
-                maxSp: target.maxSp,
-                objectType: target.type
-            )
-            barBottom = barMesh.vertices.map(\.position.y).min()
-        }
-
-        let textTop = if let barBottom {
-            barBottom - 2
-        } else {
-            targetNameText.size.y / 2
-        }
-        let textMesh = TextMesh(size: targetNameText.size, top: textTop)
-        return TextRenderer.RenderPayload(
-            vertices: textMesh.vertices,
-            worldPosition: target.worldPosition + [0, -0.8, 0],
-            texture: textTexture
-        )
-    }
 
     private func collectCombatTextPayloads() -> [CombatTextRenderer.RenderPayload] {
         guard let combatTextGlyphSet = renderResources.combatTextGlyphSet,

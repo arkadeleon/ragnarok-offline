@@ -16,6 +16,117 @@ public enum HitTestResult: Sendable {
 }
 
 extension MapSceneRuntime {
+
+    /// Projects a world position into view coordinates with a top-left origin.
+    func project(_ worldPosition: SIMD3<Float>, camera: RenderCamera, in bounds: CGRect) -> CGPoint? {
+        guard bounds.width > 0, bounds.height > 0 else {
+            return nil
+        }
+
+        let clipPosition = camera.projectionMatrix * camera.viewMatrix * SIMD4<Float>(worldPosition, 1)
+        guard clipPosition.w > 0 else {
+            return nil
+        }
+
+        let ndcX = clipPosition.x / clipPosition.w
+        let ndcY = clipPosition.y / clipPosition.w
+
+        let x = CGFloat(ndcX * 0.5 + 0.5) * bounds.width
+        let y = CGFloat(0.5 - ndcY * 0.5) * bounds.height
+        return CGPoint(
+            x: (x * 2).rounded() / 2,
+            y: (y * 2).rounded() / 2
+        )
+    }
+
+    /// Recomputes projected screen positions for in-world object overlays.
+    func updateOverlays(camera: RenderCamera, bounds: CGRect) {
+        let cameraUp = SIMD3<Float>(
+            camera.viewMatrix[0][1],
+            camera.viewMatrix[1][1],
+            camera.viewMatrix[2][1]
+        )
+        let pixelRatio: Float = 1.0 / 32.0
+        // Official client offsets are authored in 480p UI units and divided by g_heightScale (1.34 / 768).
+        let overlayUnit: Float = (768.0 / (480.0 * 1.34)) * pixelRatio
+        let visibleBounds = bounds.insetBy(dx: -120, dy: -120)
+        let targetObjectID = scene.targetSelector?.objectID
+
+        var overlays: [MapObjectOverlay] = []
+
+        for object in scene.world.objects.values where !object.effectState.contains(.cloak) {
+            let showsHPBar = object.showsHPSPBar && object.maxHp > 0
+            let showsName = object.objectID == targetObjectID && !object.name.isEmpty
+            let castProgress = object.cast?.progress
+
+            guard showsHPBar || showsName || castProgress != nil else {
+                continue
+            }
+
+            var hpBar: MapObjectOverlay.HPBar?
+            var hpBarPosition: CGPoint?
+            if showsHPBar {
+                let anchor = object.worldPosition + cameraUp * (-12 * overlayUnit)
+                if let point = project(anchor, camera: camera, in: bounds), visibleBounds.contains(point) {
+                    hpBar = MapObjectOverlay.HPBar(
+                        hp: object.hp,
+                        maxHp: object.maxHp,
+                        sp: object.sp,
+                        maxSp: object.maxSp,
+                        objectType: object.type
+                    )
+                    hpBarPosition = point
+                }
+            }
+
+            var name: MapObjectOverlay.Name?
+            var namePosition: CGPoint?
+            if showsName {
+                let anchor = object.worldPosition + cameraUp * (-20 * overlayUnit)
+                if var point = project(anchor, camera: camera, in: bounds), visibleBounds.contains(point) {
+                    if let hpBar, let hpBarPosition {
+                        let barHeight: CGFloat = hpBar.maxSp > 0 ? 9 : 5
+                        point.y = max(point.y, hpBarPosition.y + barHeight + 2)
+                    }
+                    let displayName = String(object.name.prefix(while: { $0 != "#" }))
+                    if !displayName.isEmpty {
+                        name = MapObjectOverlay.Name(text: displayName, objectType: object.type)
+                        namePosition = point
+                    }
+                }
+            }
+
+            var castBarPosition: CGPoint?
+            var resolvedCastProgress: Float?
+            if let castProgress {
+                let anchor = object.worldPosition + cameraUp * (81 * overlayUnit)
+                if let point = project(anchor, camera: camera, in: bounds), visibleBounds.contains(point) {
+                    resolvedCastProgress = castProgress
+                    castBarPosition = point
+                }
+            }
+
+            guard hpBar != nil || name != nil || resolvedCastProgress != nil else {
+                continue
+            }
+
+            overlays.append(
+                MapObjectOverlay(
+                    id: object.objectID,
+                    hpBar: hpBar,
+                    hpBarPosition: hpBarPosition,
+                    name: name,
+                    namePosition: namePosition,
+                    castProgress: resolvedCastProgress,
+                    castBarPosition: castBarPosition
+                )
+            )
+        }
+
+        overlays.sort(by: { $0.id < $1.id })
+        overlayState.update(overlays: overlays)
+    }
+
     /// Selects the next target among the objects drawn inside the viewport.
     func selectNextTarget() {
         guard let lastCamera else {

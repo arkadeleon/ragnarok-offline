@@ -25,8 +25,6 @@ final class MapSceneRenderer {
         case effect(EffectRenderer.RenderPayload)
         case tileSelector(TileSelectorRenderer.RenderPayload)
         case targetSelector(TargetSelectorRenderer.RenderPayload)
-        case bar(BarRenderer.RenderPayload)
-        case text(TextRenderer.RenderPayload)
         case combatText(CombatTextRenderer.RenderPayload)
     }
 
@@ -41,9 +39,7 @@ final class MapSceneRenderer {
 
     private let worldRenderer: WorldRenderer
     private let spriteRenderer: SpriteRenderer
-    private let textRenderer: TextRenderer
     private let combatTextRenderer: CombatTextRenderer
-    private let barRenderer: BarRenderer
     private let effectRenderer: EffectRenderer
     private let tileSelectorRenderer: TileSelectorRenderer
     private let targetSelectorRenderer: TargetSelectorRenderer
@@ -56,9 +52,7 @@ final class MapSceneRenderer {
 
         worldRenderer = try WorldRenderer(device: device, configuration: configuration)
         spriteRenderer = try SpriteRenderer(device: device, configuration: configuration)
-        textRenderer = try TextRenderer(device: device, configuration: configuration)
         combatTextRenderer = try CombatTextRenderer(device: device, configuration: configuration)
-        barRenderer = try BarRenderer(device: device, configuration: configuration)
         effectRenderer = try EffectRenderer(device: device, configuration: configuration)
         tileSelectorRenderer = try TileSelectorRenderer(device: device, configuration: configuration)
         targetSelectorRenderer = try TargetSelectorRenderer(device: device, configuration: configuration)
@@ -298,20 +292,6 @@ final class MapSceneRenderer {
                 )
             case .targetSelector(let payload):
                 targetSelectorRenderer.render(
-                    payload: payload,
-                    modelMatrix: item.modelMatrix,
-                    camera: camera,
-                    renderCommandEncoder: renderCommandEncoder
-                )
-            case .bar(let payload):
-                barRenderer.render(
-                    payload: payload,
-                    modelMatrix: item.modelMatrix,
-                    camera: camera,
-                    renderCommandEncoder: renderCommandEncoder
-                )
-            case .text(let payload):
-                textRenderer.render(
                     payload: payload,
                     modelMatrix: item.modelMatrix,
                     camera: camera,

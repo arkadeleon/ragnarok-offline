@@ -146,6 +146,7 @@ final class MapViewController: UIViewController, MTKViewDelegate, UIGestureRecog
         let viewport = MTLViewport(size: view.drawableSize)
         let camera = runtime.makeCamera(viewport: viewport)
         runtime.lastCamera = camera
+        runtime.updateOverlays(camera: camera, bounds: view.bounds)
 
         let frame = RenderFrame(
             time: currentTime,
@@ -416,6 +417,7 @@ final class MapViewController: NSViewController, MTKViewDelegate {
         let viewport = MTLViewport(size: view.drawableSize)
         let camera = runtime.makeCamera(viewport: viewport)
         runtime.lastCamera = camera
+        runtime.updateOverlays(camera: camera, bounds: view.bounds)
 
         let frame = RenderFrame(
             time: currentTime,
